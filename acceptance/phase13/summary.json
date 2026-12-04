@@ -1,0 +1,448 @@
+{
+  "tool_sha256": {
+    "linux": "fe88fa6ce7e1e22654740df6eb4eab133a8d4bf980a064e8c9469536a5a69aca",
+    "windows": "b516663c71d2301e15e168f2d25a6ec39fa721e2870894da7aea66cb8c884aa8"
+  },
+  "stage8_archive": "5262d0606c474eafaf98e6c0196e41c71f05573703109a3a5fd25004852c318a",
+  "ctest": {
+    "linux": 22,
+    "windows": 19
+  },
+  "original47": {
+    "interval": {
+      "TP": 19,
+      "TN": 25,
+      "FP": 0,
+      "FN": 0,
+      "unknown": 3
+    },
+    "smt": {
+      "TP": 19,
+      "TN": 25,
+      "FP": 0,
+      "FN": 0,
+      "unknown": 3
+    }
+  },
+  "upstream": {
+    "bt": {
+      "cycle_release": {
+        "status": "complete",
+        "reason": null,
+        "hit": false
+      },
+      "navigation_release": {
+        "status": "complete",
+        "reason": null,
+        "hit": true,
+        "field": "last_navigation",
+        "declaration_line": 203,
+        "write_line": 203,
+        "probe_line": 24,
+        "instance": 1,
+        "live_after_locals": 1,
+        "live_after_termination": 0
+      },
+      "root_release": {
+        "status": "complete",
+        "reason": null,
+        "hit": true,
+        "field": "last_anchor",
+        "declaration_line": 317,
+        "write_line": 317,
+        "probe_line": 33,
+        "instance": 2,
+        "live_after_locals": 1,
+        "live_after_termination": 0
+      },
+      "lookup_release": {
+        "status": "complete",
+        "reason": null,
+        "hit": true,
+        "field": "last_lookup",
+        "declaration_line": 59,
+        "write_line": 59,
+        "probe_line": 39,
+        "instance": 2,
+        "live_after_locals": 1,
+        "live_after_termination": 0
+      },
+      "locked_release": {
+        "status": "complete",
+        "reason": null,
+        "hit": true,
+        "field": "last_lock",
+        "declaration_line": 22,
+        "write_line": 22,
+        "probe_line": 46,
+        "instance": 2,
+        "live_after_locals": 1,
+        "live_after_termination": 0
+      },
+      "creation_release": {
+        "status": "complete",
+        "reason": null,
+        "hit": true,
+        "field": "last_created",
+        "declaration_line": 260,
+        "write_line": 260,
+        "probe_line": 52,
+        "instance": 2,
+        "live_after_locals": 1,
+        "live_after_termination": 0
+      }
+    },
+    "spd": {
+      "pool_owner": {
+        "status": "complete",
+        "reason": null,
+        "primary": "pool_expired_at_release",
+        "violations": [
+          {
+            "contract": "pool_expired_at_release",
+            "line": 27,
+            "object_instance": 3,
+            "field": "thread_pool_",
+            "field_kind": "shared_ptr",
+            "declaration": {
+              "file": "/tmp/spcycle-upstream-n7vdvjc0/spdlog-1.14.1/include/spdlog/async_logger.h",
+              "line": 67,
+              "column": 43
+            },
+            "cache_paths": [],
+            "verdict": "violated"
+          }
+        ],
+        "native_differences": {},
+        "hit": true
+      },
+      "queued_borrow": {
+        "status": "complete",
+        "reason": null,
+        "primary": "queued_logger_alive",
+        "violations": [
+          {
+            "contract": "queued_logger_alive",
+            "line": 45,
+            "object_instance": 7,
+            "field": "worker_ptr",
+            "field_kind": "weak_ptr",
+            "declaration": {
+              "file": "/tmp/spcycle-upstream-n7vdvjc0/spdlog-1.14.1/include/spdlog/details/thread_pool.h",
+              "line": 30,
+              "column": 33
+            },
+            "cache_paths": [],
+            "verdict": "violated"
+          }
+        ],
+        "native_differences": {},
+        "hit": true
+      },
+      "producer_cache": {
+        "status": "complete",
+        "reason": null,
+        "primary": "queued_logger_expired_final",
+        "violations": [
+          {
+            "contract": "released_after_drain",
+            "line": 48,
+            "object_instance": 7,
+            "field": "last_sender",
+            "field_kind": "shared_ptr",
+            "declaration": {
+              "file": "/tmp/spcycle-upstream-n7vdvjc0/spdlog-1.14.1/include/spdlog/details/thread_pool-inl.h",
+              "line": 61,
+              "column": 42
+            },
+            "cache_paths": [
+              {
+                "cache": {
+                  "name": "last_sender",
+                  "storage": "thread_local",
+                  "strength": "strong",
+                  "owner_instance": 0,
+                  "writer_thread": "main",
+                  "writer_pool": 0,
+                  "target": 7,
+                  "declaration": {
+                    "file": "/tmp/spcycle-upstream-n7vdvjc0/spdlog-1.14.1/include/spdlog/details/thread_pool-inl.h",
+                    "line": 61,
+                    "column": 42
+                  },
+                  "write": {
+                    "file": "/tmp/spcycle-upstream-n7vdvjc0/spdlog-1.14.1/include/spdlog/details/thread_pool-inl.h",
+                    "line": 61,
+                    "column": 55
+                  }
+                },
+                "strong_path": []
+              }
+            ],
+            "verdict": "violated"
+          },
+          {
+            "contract": "sink_released",
+            "line": 62,
+            "object_instance": 1,
+            "field": "last_sender",
+            "field_kind": "shared_ptr",
+            "declaration": {
+              "file": "/tmp/spcycle-upstream-n7vdvjc0/spdlog-1.14.1/include/spdlog/details/thread_pool-inl.h",
+              "line": 61,
+              "column": 42
+            },
+            "cache_paths": [
+              {
+                "cache": {
+                  "name": "last_sender",
+                  "storage": "thread_local",
+                  "strength": "strong",
+                  "owner_instance": 0,
+                  "writer_thread": "main",
+                  "writer_pool": 0,
+                  "target": 7,
+                  "declaration": {
+                    "file": "/tmp/spcycle-upstream-n7vdvjc0/spdlog-1.14.1/include/spdlog/details/thread_pool-inl.h",
+                    "line": 61,
+                    "column": 42
+                  },
+                  "write": {
+                    "file": "/tmp/spcycle-upstream-n7vdvjc0/spdlog-1.14.1/include/spdlog/details/thread_pool-inl.h",
+                    "line": 61,
+                    "column": 55
+                  }
+                },
+                "strong_path": [
+                  {
+                    "from": 7,
+                    "field": "logger.sinks",
+                    "to": 1
+                  }
+                ]
+              }
+            ],
+            "verdict": "violated"
+          },
+          {
+            "contract": "queued_logger_expired_final",
+            "line": 68,
+            "object_instance": 7,
+            "field": "last_sender",
+            "field_kind": "shared_ptr",
+            "declaration": {
+              "file": "/tmp/spcycle-upstream-n7vdvjc0/spdlog-1.14.1/include/spdlog/details/thread_pool-inl.h",
+              "line": 61,
+              "column": 42
+            },
+            "cache_paths": [
+              {
+                "cache": {
+                  "name": "last_sender",
+                  "storage": "thread_local",
+                  "strength": "strong",
+                  "owner_instance": 0,
+                  "writer_thread": "main",
+                  "writer_pool": 0,
+                  "target": 7,
+                  "declaration": {
+                    "file": "/tmp/spcycle-upstream-n7vdvjc0/spdlog-1.14.1/include/spdlog/details/thread_pool-inl.h",
+                    "line": 61,
+                    "column": 42
+                  },
+                  "write": {
+                    "file": "/tmp/spcycle-upstream-n7vdvjc0/spdlog-1.14.1/include/spdlog/details/thread_pool-inl.h",
+                    "line": 61,
+                    "column": 55
+                  }
+                },
+                "strong_path": []
+              }
+            ],
+            "verdict": "violated"
+          }
+        ],
+        "native_differences": {},
+        "hit": true
+      },
+      "worker_cache": {
+        "status": "complete",
+        "reason": null,
+        "primary": "released_after_drain",
+        "violations": [
+          {
+            "contract": "released_after_drain",
+            "line": 48,
+            "object_instance": 7,
+            "field": "last_delivered_",
+            "field_kind": "shared_ptr",
+            "declaration": {
+              "file": "/tmp/spcycle-upstream-n7vdvjc0/spdlog-1.14.1/include/spdlog/details/thread_pool.h",
+              "line": 110,
+              "column": 22
+            },
+            "cache_paths": [
+              {
+                "cache": {
+                  "name": "last_delivered_",
+                  "storage": "pool_member",
+                  "strength": "strong",
+                  "owner_instance": 6,
+                  "writer_thread": "worker",
+                  "writer_pool": 6,
+                  "target": 7,
+                  "declaration": {
+                    "file": "/tmp/spcycle-upstream-n7vdvjc0/spdlog-1.14.1/include/spdlog/details/thread_pool.h",
+                    "line": 110,
+                    "column": 22
+                  },
+                  "write": {
+                    "file": "/tmp/spcycle-upstream-n7vdvjc0/spdlog-1.14.1/include/spdlog/details/thread_pool-inl.h",
+                    "line": 110,
+                    "column": 13
+                  }
+                },
+                "strong_path": []
+              }
+            ],
+            "verdict": "violated"
+          }
+        ],
+        "native_differences": {},
+        "hit": true
+      },
+      "flush_cache": {
+        "status": "complete",
+        "reason": null,
+        "primary": "pool_expired_at_release",
+        "violations": [
+          {
+            "contract": "pool_expired_at_release",
+            "line": 27,
+            "object_instance": 3,
+            "field": "last_flushed",
+            "field_kind": "shared_ptr",
+            "declaration": {
+              "file": "/tmp/spcycle-upstream-n7vdvjc0/spdlog-1.14.1/include/spdlog/async_logger-inl.h",
+              "line": 51,
+              "column": 59
+            },
+            "cache_paths": [
+              {
+                "cache": {
+                  "name": "last_flushed",
+                  "storage": "thread_local",
+                  "strength": "strong",
+                  "owner_instance": 0,
+                  "writer_thread": "main",
+                  "writer_pool": 0,
+                  "target": 3,
+                  "declaration": {
+                    "file": "/tmp/spcycle-upstream-n7vdvjc0/spdlog-1.14.1/include/spdlog/async_logger-inl.h",
+                    "line": 51,
+                    "column": 59
+                  },
+                  "write": {
+                    "file": "/tmp/spcycle-upstream-n7vdvjc0/spdlog-1.14.1/include/spdlog/async_logger-inl.h",
+                    "line": 51,
+                    "column": 73
+                  }
+                },
+                "strong_path": []
+              }
+            ],
+            "verdict": "violated"
+          }
+        ],
+        "native_differences": {},
+        "hit": true
+      },
+      "sink_cache": {
+        "status": "complete",
+        "reason": null,
+        "primary": "sink_released",
+        "violations": [
+          {
+            "contract": "sink_released",
+            "line": 62,
+            "object_instance": 1,
+            "field": "last_sink",
+            "field_kind": "shared_ptr",
+            "declaration": {
+              "file": "/tmp/spcycle-upstream-n7vdvjc0/spdlog-1.14.1/include/spdlog/async_logger-inl.h",
+              "line": 64,
+              "column": 33
+            },
+            "cache_paths": [
+              {
+                "cache": {
+                  "name": "last_sink",
+                  "storage": "static",
+                  "strength": "strong",
+                  "owner_instance": 0,
+                  "writer_thread": "worker",
+                  "writer_pool": 6,
+                  "target": 1,
+                  "declaration": {
+                    "file": "/tmp/spcycle-upstream-n7vdvjc0/spdlog-1.14.1/include/spdlog/async_logger-inl.h",
+                    "line": 64,
+                    "column": 33
+                  },
+                  "write": {
+                    "file": "/tmp/spcycle-upstream-n7vdvjc0/spdlog-1.14.1/include/spdlog/async_logger-inl.h",
+                    "line": 64,
+                    "column": 44
+                  }
+                },
+                "strong_path": []
+              }
+            ],
+            "verdict": "violated"
+          }
+        ],
+        "native_differences": {},
+        "hit": true
+      }
+    }
+  },
+  "additional_native_controls": {
+    "wrong_parent": -1,
+    "wrong_root": -1,
+    "missing_lock": -1,
+    "renamed": 0,
+    "weak": 1,
+    "unrelated": 1
+  },
+  "default_protocol_hits": 11,
+  "default_misses": 1,
+  "positive_unknown": 0,
+  "default_retained_cycle_hits": 0,
+  "including_bt_checkpoint": 12,
+  "applied_repairs": 1,
+  "default_applied_repairs": 0,
+  "denominator": 12,
+  "required": 11,
+  "files": {
+    "acceptance/phase13/controls.json": "e2f3a51571d93976600cbfda51a16cab3d60c582baf8aef0abd162c39748094f",
+    "acceptance/phase13/ctest-linux.xml": "b3c037b87310eba3b9154b352d4203563d1a646988ea954b4c85b8de35008978",
+    "acceptance/phase13/ctest.xml": "4a3270937a81a2b2cf4327faef26e63c33abec5b8400da1586cda4b20d78bd52",
+    "acceptance/phase13/original47-interval.json": "2decfc93057821c04b6f5d1e45b4b57358d97b6a36d96189da6948063f47e155",
+    "acceptance/phase13/original47-smt.json": "e760b40e8ee65a59347c657d0152dcb132aec7f9b949725e4a1fb7965319800e",
+    "acceptance/phase13/rerun.py": "f722c8785a09e1dd0eec70b4781f83fbca831ea8f993fecc4fbfaf1aed07bea7",
+    "acceptance/phase13/upstream-bt.json": "70460728769f6dd31d9bc91ba9de566f363906b4a90f7f3f9745c23b1dadc7a6",
+    "acceptance/phase13/upstream-spd.json": "2752331e3b70cf6276678b771e07c23c0ea3e617fbe01d401d4796f076ae0e87",
+    "acceptance/phase13/verify.py": "44f45b8795c343f510eeed84415415ac24951c20f82905ecba8d1a0a4312f633",
+    "acceptance/phase13/\u590d\u9a8c.md": "237bde39f32b36a702d830a6c6c5e41b5fd68a4efc6dcdbc629556c1ed296675",
+    "CMakeLists.txt": "e8950d486b417d36506458b492e35f036a1e1b4f733abad74c3cc197038f561a",
+    "src/blackboard_implementation.hpp": "34e9afb2026944702cca1253c2b26b919bb0548004fac370ece5c6d52ed435dd",
+    "src/blackboard_transfers.inc": "8b0ec0dba6ecb53466b3c6d48db79bd519412d46e48687794150dc2a5c5a1af7",
+    "src/main.cpp": "63ac4053ed34a81d4eecf80e6d80d86dce5dc5418f956273da1860e9720ff9f3",
+    "src/spdlog_cache_sites.hpp": "8a27084156ce9450ec14491c0ff896068572fd02d80279e2e0d0a9bf2a75d15e",
+    "src/spdlog_cache_state.inc": "e760ce8b10e85abd8b727406062682e44cc28c3ab99afb1911882f7c9efc523f",
+    "src/spdlog_schedule.hpp": "1430234b741ca0409220f463f8e2f6e52e4a5430d453a408e0dd4549574a9280",
+    "src/spdlog_transfers.inc": "42522adf12ba7932851ef247fdb6b136036cadd48cb6a7042cb6bdb23150bfa3",
+    "tests/bt_cache_regression.py": "4daadc97a160b10a46005fa741ae2c70878ff21418985f2a1ce75b30f8b50065",
+    "tests/spdlog_caches.py": "216829f2dd6c07d547eaf1c09309139909b577ad6fe89574d91854fe07579cf0",
+    "tests/spdlog_shutdown.py": "c4b9b1e0c2e3425ab2208718f1a81ef03f04b36a45c7426795d13bf25d23a727"
+  }
+}

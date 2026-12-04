@@ -1,0 +1,76 @@
+{
+  "stats": {
+    "positive": {
+      "n": 3,
+      "hits": 0,
+      "repairs": 0,
+      "misses": 0,
+      "unknown": 3
+    },
+    "controls": {
+      "n": 3,
+      "legal": 0,
+      "false_positives": 0,
+      "unknown": 3
+    },
+    "all_cases": {
+      "n": 6,
+      "unknown": 6,
+      "physical_attempts": 0
+    }
+  },
+  "cases": {
+    "self_strong": {
+      "positive": true,
+      "verdict": "unknown",
+      "reason": "unsupported nested connection",
+      "attempted": false,
+      "repaired": false
+    },
+    "self_weak": {
+      "positive": false,
+      "verdict": "unknown",
+      "reason": "unsupported nested connection",
+      "attempted": false,
+      "repaired": false
+    },
+    "later_strong": {
+      "positive": true,
+      "verdict": "unknown",
+      "reason": "unsupported nested connection",
+      "attempted": false,
+      "repaired": false
+    },
+    "later_weak": {
+      "positive": false,
+      "verdict": "unknown",
+      "reason": "unsupported nested connection",
+      "attempted": false,
+      "repaired": false
+    },
+    "add_strong": {
+      "positive": true,
+      "verdict": "unknown",
+      "reason": "unsupported nested callback binding",
+      "attempted": false,
+      "repaired": false
+    },
+    "add_weak": {
+      "positive": false,
+      "verdict": "unknown",
+      "reason": "unsupported nested callback binding",
+      "attempted": false,
+      "repaired": false
+    }
+  },
+  "unknown_reasons": {
+    "unsupported nested connection": 4,
+    "unsupported nested callback binding": 2
+  },
+  "evidence": {
+    "baseline.json": "e786304b27838c4f6e8aa528aded17018b2879ee42f5709679a86ac04fc9b8ba",
+    "registration.json": "8321b441edb26d915fbe60621a3d9e37b1d3e3eeafcc6308cf1825a925824455",
+    "native-truth.json": "0f79938ea022ecd8f2563e0ee8174329f4655c70a46e198ff09e47491afbd928",
+    "evaluation.json": "0bb44c651824a504278701951d2794b49ce75a3fcf44bc8fc60a30809e639476"
+  }
+}

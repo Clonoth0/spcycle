@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Linux-c++"
+	tests="22"
+	failures="0"
+	disabled="0"
+	skipped="0"
+	hostname="DESKTOP-GF20E1U"
+	time="192"
+	timestamp="2026-12-02T04:03:34"
+	>
+	<testcase name="symbolic_runtime" classname="symbolic_runtime" time="0.0124843" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="runtime_lifetime" classname="runtime_lifetime" time="0.0196242" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="original_contracts" classname="original_contracts" time="0.019399" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="weak_contracts" classname="weak_contracts" time="0.0125589" status="run">
+		<properties/>
+		<system-out></system-out>
+	</testcase>
+	<testcase name="field_usage_regression" classname="field_usage_regression" time="2.25589" status="run">
+		<properties/>
+		<system-out>Declaration-use classifications, evidence locations and escape veto passed
+</system-out>
+	</testcase>
+	<testcase name="blackboard_regression" classname="blackboard_regression" time="11.9294" status="run">
+		<properties/>
+		<system-out>Blackboard key ownership and Tree aggregate lifetime passed
+</system-out>
+	</testcase>
+	<testcase name="symbolic_regression" classname="symbolic_regression" time="4.322" status="run">
+		<properties/>
+		<system-out>[{"suite": "symbolic_cases", "backend": "interval", "engine": "symbolic", "TP": 6, "TN": 7, "FP": 0, "FN": 0, "unknown": 2, "ms": 3820}]
+</system-out>
+	</testcase>
+	<testcase name="maxsmt_regression" classname="maxsmt_regression" time="20.5543" status="run">
+		<properties/>
+		<system-out>30 fixed-trace optima/UNSAT/empty cases checked with all 8 native variants; guarded and incomplete controls passed
+</system-out>
+	</testcase>
+	<testcase name="cegis_regression" classname="cegis_regression" time="16.5351" status="run">
+		<properties/>
+		<system-out>11 native-oracle CEGIS tasks and 7 termination/feedback controls passed
+</system-out>
+	</testcase>
+	<testcase name="repair_verification_regression" classname="repair_verification_regression" time="6.52955" status="run">
+		<properties/>
+		<system-out>7 paired entries, 6 native counterexample replays, 9 controls passed
+</system-out>
+	</testcase>
+	<testcase name="recovery_contract_regression" classname="recovery_contract_regression" time="6.17706" status="run">
+		<properties/>
+		<system-out>24 declared contracts checked in both modes; native replays and boundary controls passed
+</system-out>
+	</testcase>
+	<testcase name="spdlog_shutdown_regression" classname="spdlog_shutdown_regression" time="25.695" status="run">
+		<properties/>
+		<system-out>Default spdlog entry, both ownership mutations, FIFO/destructor drains, cutoff and unsupported schedule passed.
+</system-out>
+	</testcase>
+	<testcase name="spdlog_cache_regression" classname="spdlog_cache_regression" time="86.1122" status="run">
+		<properties/>
+		<system-out>Four cache repairs and lifetime, naming, composition, budget and executor-retention controls passed.
+</system-out>
+	</testcase>
+	<testcase name="bt_cache_regression" classname="bt_cache_regression" time="133.128" status="run">
+		<properties/>
+		<system-out>cycle_release complete None []
+cycle_release complete None []
+cycle_release complete None []
+review_release complete None []
+cycle_release complete None []
+cycle_release complete None []
+cycle_release complete None []
+cycle_release complete None []
+cycle_release complete None []
+cycle_release complete None []
+cycle_release inconclusive max_states []
+navigation_release complete None [(1, [None])]
+navigation_release complete None [(0, ['last_navigation'])]
+navigation_release complete None [(1, [None])]
+root_release complete None [(1, [None])]
+root_release complete None [(0, ['last_anchor'])]
+root_release complete None [(1, [None])]
+lookup_release complete None [(1, [None])]
+lookup_release complete None [(0, ['last_lookup'])]
+lookup_release complete None [(1, [None])]
+locked_release complete None [(1, [None])]
+locked_release complete None [(0, ['last_lock'])]
+locked_release complete None [(1, [None])]
+creation_release complete None [(1, [None])]
+creation_release complete None [(0, ['last_created'])]
+creation_rel...
+[This part of the test output was removed since it exceeds the threshold of 1024 bytes.]
+</system-out>
+	</testcase>
+	<testcase name="constructor_regression" classname="constructor_regression" time="7.49767" status="run">
+		<properties/>
+		<system-out>Mixed constructor arguments, move/copy, shared/weak fields, aliases, unsupported effects and overloads passed.
+</system-out>
+	</testcase>
+	<testcase name="factory_contract_regression" classname="factory_contract_regression" time="1.76719" status="run">
+		<properties/>
+		<system-out>File-qualified and factory call targets passed, including same-line calls, repeated allocations and repair re-execution.
+</system-out>
+	</testcase>
+	<testcase name="owner_group_regression" classname="owner_group_regression" time="9.59832" status="run">
+		<properties/>
+		<system-out>9 native lifetimes, 23 checkpoints in both modes, alias cutoff passed
+</system-out>
+	</testcase>
+	<testcase name="ssa_regression" classname="ssa_regression" time="6.71745" status="run">
+		<properties/>
+		<system-out>Validated 17 paired SSA entries, native replays, UB witnesses and recursive depth cutoff
+</system-out>
+	</testcase>
+	<testcase name="smt_regression" classname="smt_regression" time="1.21925" status="run">
+		<properties/>
+		<system-out>Exclusive path UNSAT, native SAT replay and Z3 timeout passed
+</system-out>
+	</testcase>
+	<testcase name="frontend_regression" classname="frontend_regression" time="2.33234" status="run">
+		<properties/>
+		<system-out>Inclusive loops, mixed parameter binding and header factory summaries passed
+</system-out>
+	</testcase>
+	<testcase name="protocol_regression" classname="protocol_regression" time="1.65684" status="run">
+		<properties/>
+		<system-out>Queue lifetime and explicit-error regressions passed
+</system-out>
+	</testcase>
+	<testcase name="analysis_regression" classname="analysis_regression" time="13.7014" status="run">
+		<properties/>
+		<system-out>Explicit stack, limits, CFG, call, multi-cycle ranking and JSON regressions passed
+</system-out>
+	</testcase>
+</testsuite>

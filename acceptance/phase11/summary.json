@@ -1,0 +1,122 @@
+{
+  "tool_sha256": {
+    "linux": "a7673ab08835d1d4168dd700ebbf12571d358a7ff26ceaa8f595a01f862099f2",
+    "windows": "677f1596d23367ba952eff11d62a93016215d00a393edc123968228e07835d50"
+  },
+  "frozen_archive": "5262d0606c474eafaf98e6c0196e41c71f05573703109a3a5fd25004852c318a",
+  "upstream": {
+    "bt": {
+      "cycle_release": {
+        "status": "complete",
+        "limitation": null,
+        "violations": []
+      },
+      "navigation_release": {
+        "status": "inconclusive",
+        "limitation": "unsupported pointer expression on line 22",
+        "violations": []
+      },
+      "root_release": {
+        "status": "inconclusive",
+        "limitation": "unsupported_owner_aliasing on line 31",
+        "violations": []
+      },
+      "lookup_release": {
+        "status": "inconclusive",
+        "limitation": "unsupported pointer expression on line 37",
+        "violations": []
+      },
+      "locked_release": {
+        "status": "inconclusive",
+        "limitation": "unsupported pointer expression on line 43",
+        "violations": []
+      },
+      "creation_release": {
+        "status": "inconclusive",
+        "limitation": "unsupported pointer expression on line 50",
+        "violations": []
+      }
+    },
+    "spd": {
+      "pool_owner": {
+        "status": "complete",
+        "limitation": null,
+        "violations": [
+          "pool_expired_at_release"
+        ]
+      },
+      "queued_borrow": {
+        "status": "complete",
+        "limitation": null,
+        "violations": [
+          "queued_logger_alive"
+        ]
+      },
+      "producer_cache": {
+        "status": "inconclusive",
+        "limitation": "make_shared spdlog::details::thread_pool on line 17: unreviewed spdlog ownership effect in details/thread_pool-inl.h",
+        "violations": []
+      },
+      "worker_cache": {
+        "status": "inconclusive",
+        "limitation": "make_shared spdlog::details::thread_pool on line 17: unreviewed spdlog ownership effect in details/thread_pool-inl.h",
+        "violations": []
+      },
+      "flush_cache": {
+        "status": "inconclusive",
+        "limitation": "make_shared spdlog::details::thread_pool on line 17: unreviewed spdlog ownership effect in async_logger-inl.h",
+        "violations": []
+      },
+      "sink_cache": {
+        "status": "inconclusive",
+        "limitation": "make_shared spdlog::details::thread_pool on line 17: unreviewed spdlog ownership effect in async_logger-inl.h",
+        "violations": []
+      }
+    }
+  },
+  "original47": {
+    "interval": {
+      "TP": 19,
+      "TN": 25,
+      "FP": 0,
+      "FN": 0,
+      "unknown": 3
+    },
+    "smt": {
+      "TP": 19,
+      "TN": 25,
+      "FP": 0,
+      "FN": 0,
+      "unknown": 3
+    }
+  },
+  "ctest": {
+    "windows": 19,
+    "linux": 20
+  },
+  "native_reproduced": 12,
+  "default_protocol_hits": 2,
+  "default_retained_cycle_hits": 0,
+  "hits_including_bt_checkpoint": 3,
+  "applied_repairs": 1,
+  "denominator": 12,
+  "required": 11,
+  "files": {
+    "acceptance/phase11/ctest-linux.xml": "4dab7e7e787c9a204bbbf8dc8c48f96bc6a86d338e4c355b78da94b2bd801224",
+    "acceptance/phase11/ctest.xml": "1ebbe216bb8e167ccd2470e19f22f4e5e65f7a5b4ee0c0d0dc734a5097ffab2f",
+    "acceptance/phase11/original47-interval.json": "10d65959fa97f325bd817d39fcd32fba5c99fffb565b71b5ea23567c05f41843",
+    "acceptance/phase11/original47-smt.json": "b6615cc3f90f007ca582f9b1e475c62d3a44d0da76aeba935e1ffa3b8482da63",
+    "acceptance/phase11/rerun.py": "f722c8785a09e1dd0eec70b4781f83fbca831ea8f993fecc4fbfaf1aed07bea7",
+    "acceptance/phase11/shutdown.json": "e7bc75d00ebeda0c47ea080f268f175e0728af2ef2210c1a648a133e83f51d63",
+    "acceptance/phase11/upstream-bt.json": "d50396e1bda2d38571e179c13a0d1da8f8dc8c88a601f467458dbb0a3392a7bc",
+    "acceptance/phase11/upstream-spd.json": "ba11f42ece4ffdb1a2c4fb080b28a0388644ee743908fb42df401f97332d788c",
+    "acceptance/phase11/verify.py": "fbe228dcde27d074f4b6d6bb3bcb74922255ce4b342a0c425dda821b73509ab0",
+    "acceptance/phase11/\u590d\u9a8c.md": "82b6454db4b644d4095f88071ca8585dd17759938fc1c245ac45a3ea036c4bdc",
+    "CMakeLists.txt": "640deaa8af08ce0fd8eddc112f6bbc7649ca354e194c3bdee430fbf641c985ba",
+    "src/joint_repair.hpp": "2dbc63c3322ce1d4518ee7226e76e34961743fe003335079abef890605b6e245",
+    "src/main.cpp": "3e5a93f0cb85a22aa689d6dd458cbb6668d40b77b748830e6aabcf192e3a55ae",
+    "src/spdlog_schedule.hpp": "be76bcb6983148ad5d2466f909a52b9bd387b9ddeca7df7dc17b66011c75482e",
+    "src/spdlog_transfers.inc": "084cc8f9fb2279e9de444e951da767ef44d412af8aba622be9293b82c1c4d88e",
+    "tests/spdlog_shutdown.py": "f0a2bba4525f5fc05e3738b95b64df906695245be996441da93b595b23555e96"
+  }
+}

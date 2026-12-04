@@ -1,0 +1,236 @@
+{
+  "design": "ba7bed3e60836955ab058454738c8f5e9690071ffe94ee8eb351805d055694a9",
+  "freeze": "b668087084dfae92c0179e79075c71d40f703af6e3d62287363be8e36bca4f06",
+  "database": "a2cfa408cc2b2c4ba9ba33a8142604c97cd6972f0cbe82cd277e195192824397",
+  "probe": "f6048358db55e23fa6c5c911d3fde3b1aa772f4ea29ab24193a880ab4c688b43",
+  "archive": "b0e7e53b27feae894e2df3f3faadfdd49f2108ebccfb1bd7cc0d405ffc56cecd",
+  "controls": {
+    "creation_release": [
+      {
+        "released_at_return": 1,
+        "business": {
+          "identity": 1,
+          "read": 1,
+          "write": 1,
+          "live_before": 1,
+          "released_at_deadline": 1,
+          "destructors_at_deadline": 1
+        }
+      },
+      {
+        "released_at_return": 1,
+        "business": {
+          "identity": 1,
+          "read": 1,
+          "write": 1,
+          "live_before": 1,
+          "released_at_deadline": 1,
+          "destructors_at_deadline": 1
+        }
+      },
+      {
+        "released_at_return": 1,
+        "business": {
+          "identity": 1,
+          "read": 1,
+          "write": 1,
+          "live_before": 1,
+          "released_at_deadline": 1,
+          "destructors_at_deadline": 1
+        }
+      }
+    ],
+    "locked_release": [
+      {
+        "released_at_return": 1,
+        "business": {
+          "identity": 1,
+          "read": 1,
+          "write": 1,
+          "live_before": 1,
+          "released_at_deadline": 1,
+          "destructors_at_deadline": 1
+        }
+      },
+      {
+        "released_at_return": 1,
+        "business": {
+          "identity": 1,
+          "read": 1,
+          "write": 1,
+          "live_before": 1,
+          "released_at_deadline": 1,
+          "destructors_at_deadline": 1
+        }
+      },
+      {
+        "released_at_return": 1,
+        "business": {
+          "identity": 1,
+          "read": 1,
+          "write": 1,
+          "live_before": 1,
+          "released_at_deadline": 1,
+          "destructors_at_deadline": 1
+        }
+      }
+    ],
+    "lookup_release": [
+      {
+        "released_at_return": 1,
+        "business": {
+          "identity": 1,
+          "read": 1,
+          "write": 1,
+          "live_before": 1,
+          "released_at_deadline": 1,
+          "destructors_at_deadline": 1
+        }
+      },
+      {
+        "released_at_return": 1,
+        "business": {
+          "identity": 1,
+          "read": 1,
+          "write": 1,
+          "live_before": 1,
+          "released_at_deadline": 1,
+          "destructors_at_deadline": 1
+        }
+      },
+      {
+        "released_at_return": 1,
+        "business": {
+          "identity": 1,
+          "read": 1,
+          "write": 1,
+          "live_before": 1,
+          "released_at_deadline": 1,
+          "destructors_at_deadline": 1
+        }
+      }
+    ]
+  },
+  "cases": {
+    "lookup_and_lock": {
+      "inputs": {
+        "src/blackboard.cpp": "9701efcd762970037cddfe71a3dbcf8b4cf58f47f685a040a4f6d4a082b33157"
+      },
+      "native": [
+        {
+          "released_at_return": 0,
+          "business": {
+            "identity": 1,
+            "read": 1,
+            "write": 1,
+            "live_before": 1,
+            "released_at_deadline": 0,
+            "destructors_at_deadline": 0
+          }
+        },
+        {
+          "released_at_return": 0,
+          "business": {
+            "identity": 1,
+            "read": 1,
+            "write": 1,
+            "live_before": 1,
+            "released_at_deadline": 0,
+            "destructors_at_deadline": 0
+          }
+        },
+        {
+          "released_at_return": 0,
+          "business": {
+            "identity": 1,
+            "read": 1,
+            "write": 1,
+            "live_before": 1,
+            "released_at_deadline": 0,
+            "destructors_at_deadline": 0
+          }
+        }
+      ]
+    },
+    "mutable_lookup": {
+      "inputs": {
+        "src/blackboard.cpp": "f3bc74d97482b8f9022a0f8051a1abbe5473a3dd6dc3036b8d79b4a747d7496a"
+      },
+      "native": [
+        {
+          "released_at_return": 0,
+          "business": {
+            "identity": 1,
+            "read": 1,
+            "write": 1,
+            "live_before": 1,
+            "released_at_deadline": 0,
+            "destructors_at_deadline": 0
+          }
+        },
+        {
+          "released_at_return": 0,
+          "business": {
+            "identity": 1,
+            "read": 1,
+            "write": 1,
+            "live_before": 1,
+            "released_at_deadline": 0,
+            "destructors_at_deadline": 0
+          }
+        },
+        {
+          "released_at_return": 0,
+          "business": {
+            "identity": 1,
+            "read": 1,
+            "write": 1,
+            "live_before": 1,
+            "released_at_deadline": 0,
+            "destructors_at_deadline": 0
+          }
+        }
+      ]
+    },
+    "creation_history": {
+      "inputs": {
+        "src/blackboard.cpp": "03a002e0583ab2e03c5ffa90dc0bad2515d9d41986d401a5e90b49b7d822c51a"
+      },
+      "native": [
+        {
+          "released_at_return": 0,
+          "business": {
+            "identity": 1,
+            "read": 1,
+            "write": 1,
+            "live_before": 1,
+            "released_at_deadline": 0,
+            "destructors_at_deadline": 0
+          }
+        },
+        {
+          "released_at_return": 0,
+          "business": {
+            "identity": 1,
+            "read": 1,
+            "write": 1,
+            "live_before": 1,
+            "released_at_deadline": 0,
+            "destructors_at_deadline": 0
+          }
+        },
+        {
+          "released_at_return": 0,
+          "business": {
+            "identity": 1,
+            "read": 1,
+            "write": 1,
+            "live_before": 1,
+            "released_at_deadline": 0,
+            "destructors_at_deadline": 0
+          }
+        }
+      ]
+    }
+  }
+}

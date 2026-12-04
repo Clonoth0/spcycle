@@ -1,0 +1,1632 @@
+{
+  "archive_sha256": "1586508029a7d0670dfcb2d97575dcdc242d3868a259742b69f100801ab4e16b",
+  "database_sha256": "f711d289d4865b350572ee941d7a4f910095a9cffccf71ae7f8345a433402cef",
+  "runs": {
+    "original": [
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":1,\"worker_stopped_at_release\":1,\"worker_stopped_final\":1,\"accepted\":1,\"late\":0,\"shutdown_errors\":1,\"queued_logger_alive\":1,\"queued_delivered\":1,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 1,
+          "worker_stopped_at_release": 1,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 0,
+          "shutdown_errors": 1,
+          "queued_logger_alive": 1,
+          "queued_delivered": 1,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":1,\"worker_stopped_at_release\":1,\"worker_stopped_final\":1,\"accepted\":1,\"late\":0,\"shutdown_errors\":1,\"queued_logger_alive\":1,\"queued_delivered\":1,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 1,
+          "worker_stopped_at_release": 1,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 0,
+          "shutdown_errors": 1,
+          "queued_logger_alive": 1,
+          "queued_delivered": 1,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":1,\"worker_stopped_at_release\":1,\"worker_stopped_final\":1,\"accepted\":1,\"late\":0,\"shutdown_errors\":1,\"queued_logger_alive\":1,\"queued_delivered\":1,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 1,
+          "worker_stopped_at_release": 1,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 0,
+          "shutdown_errors": 1,
+          "queued_logger_alive": 1,
+          "queued_delivered": 1,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":1,\"worker_stopped_at_release\":1,\"worker_stopped_final\":1,\"accepted\":1,\"late\":0,\"shutdown_errors\":1,\"queued_logger_alive\":1,\"queued_delivered\":1,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 1,
+          "worker_stopped_at_release": 1,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 0,
+          "shutdown_errors": 1,
+          "queued_logger_alive": 1,
+          "queued_delivered": 1,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":1,\"worker_stopped_at_release\":1,\"worker_stopped_final\":1,\"accepted\":1,\"late\":0,\"shutdown_errors\":1,\"queued_logger_alive\":1,\"queued_delivered\":1,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 1,
+          "worker_stopped_at_release": 1,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 0,
+          "shutdown_errors": 1,
+          "queued_logger_alive": 1,
+          "queued_delivered": 1,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":1,\"worker_stopped_at_release\":1,\"worker_stopped_final\":1,\"accepted\":1,\"late\":0,\"shutdown_errors\":1,\"queued_logger_alive\":1,\"queued_delivered\":1,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 1,
+          "worker_stopped_at_release": 1,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 0,
+          "shutdown_errors": 1,
+          "queued_logger_alive": 1,
+          "queued_delivered": 1,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":1,\"worker_stopped_at_release\":1,\"worker_stopped_final\":1,\"accepted\":1,\"late\":0,\"shutdown_errors\":1,\"queued_logger_alive\":1,\"queued_delivered\":1,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 1,
+          "worker_stopped_at_release": 1,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 0,
+          "shutdown_errors": 1,
+          "queued_logger_alive": 1,
+          "queued_delivered": 1,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":1,\"worker_stopped_at_release\":1,\"worker_stopped_final\":1,\"accepted\":1,\"late\":0,\"shutdown_errors\":1,\"queued_logger_alive\":1,\"queued_delivered\":1,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 1,
+          "worker_stopped_at_release": 1,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 0,
+          "shutdown_errors": 1,
+          "queued_logger_alive": 1,
+          "queued_delivered": 1,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":1,\"worker_stopped_at_release\":1,\"worker_stopped_final\":1,\"accepted\":1,\"late\":0,\"shutdown_errors\":1,\"queued_logger_alive\":1,\"queued_delivered\":1,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 1,
+          "worker_stopped_at_release": 1,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 0,
+          "shutdown_errors": 1,
+          "queued_logger_alive": 1,
+          "queued_delivered": 1,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":1,\"worker_stopped_at_release\":1,\"worker_stopped_final\":1,\"accepted\":1,\"late\":0,\"shutdown_errors\":1,\"queued_logger_alive\":1,\"queued_delivered\":1,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 1,
+          "worker_stopped_at_release": 1,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 0,
+          "shutdown_errors": 1,
+          "queued_logger_alive": 1,
+          "queued_delivered": 1,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":1,\"worker_stopped_at_release\":1,\"worker_stopped_final\":1,\"accepted\":1,\"late\":0,\"shutdown_errors\":1,\"queued_logger_alive\":1,\"queued_delivered\":1,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 1,
+          "worker_stopped_at_release": 1,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 0,
+          "shutdown_errors": 1,
+          "queued_logger_alive": 1,
+          "queued_delivered": 1,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":1,\"worker_stopped_at_release\":1,\"worker_stopped_final\":1,\"accepted\":1,\"late\":0,\"shutdown_errors\":1,\"queued_logger_alive\":1,\"queued_delivered\":1,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 1,
+          "worker_stopped_at_release": 1,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 0,
+          "shutdown_errors": 1,
+          "queued_logger_alive": 1,
+          "queued_delivered": 1,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":1,\"worker_stopped_at_release\":1,\"worker_stopped_final\":1,\"accepted\":1,\"late\":0,\"shutdown_errors\":1,\"queued_logger_alive\":1,\"queued_delivered\":1,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 1,
+          "worker_stopped_at_release": 1,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 0,
+          "shutdown_errors": 1,
+          "queued_logger_alive": 1,
+          "queued_delivered": 1,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":1,\"worker_stopped_at_release\":1,\"worker_stopped_final\":1,\"accepted\":1,\"late\":0,\"shutdown_errors\":1,\"queued_logger_alive\":1,\"queued_delivered\":1,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 1,
+          "worker_stopped_at_release": 1,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 0,
+          "shutdown_errors": 1,
+          "queued_logger_alive": 1,
+          "queued_delivered": 1,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":1,\"worker_stopped_at_release\":1,\"worker_stopped_final\":1,\"accepted\":1,\"late\":0,\"shutdown_errors\":1,\"queued_logger_alive\":1,\"queued_delivered\":1,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 1,
+          "worker_stopped_at_release": 1,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 0,
+          "shutdown_errors": 1,
+          "queued_logger_alive": 1,
+          "queued_delivered": 1,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":1,\"worker_stopped_at_release\":1,\"worker_stopped_final\":1,\"accepted\":1,\"late\":0,\"shutdown_errors\":1,\"queued_logger_alive\":1,\"queued_delivered\":1,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 1,
+          "worker_stopped_at_release": 1,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 0,
+          "shutdown_errors": 1,
+          "queued_logger_alive": 1,
+          "queued_delivered": 1,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":1,\"worker_stopped_at_release\":1,\"worker_stopped_final\":1,\"accepted\":1,\"late\":0,\"shutdown_errors\":1,\"queued_logger_alive\":1,\"queued_delivered\":1,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 1,
+          "worker_stopped_at_release": 1,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 0,
+          "shutdown_errors": 1,
+          "queued_logger_alive": 1,
+          "queued_delivered": 1,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":1,\"worker_stopped_at_release\":1,\"worker_stopped_final\":1,\"accepted\":1,\"late\":0,\"shutdown_errors\":1,\"queued_logger_alive\":1,\"queued_delivered\":1,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 1,
+          "worker_stopped_at_release": 1,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 0,
+          "shutdown_errors": 1,
+          "queued_logger_alive": 1,
+          "queued_delivered": 1,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":1,\"worker_stopped_at_release\":1,\"worker_stopped_final\":1,\"accepted\":1,\"late\":0,\"shutdown_errors\":1,\"queued_logger_alive\":1,\"queued_delivered\":1,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 1,
+          "worker_stopped_at_release": 1,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 0,
+          "shutdown_errors": 1,
+          "queued_logger_alive": 1,
+          "queued_delivered": 1,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":1,\"worker_stopped_at_release\":1,\"worker_stopped_final\":1,\"accepted\":1,\"late\":0,\"shutdown_errors\":1,\"queued_logger_alive\":1,\"queued_delivered\":1,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 1,
+          "worker_stopped_at_release": 1,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 0,
+          "shutdown_errors": 1,
+          "queued_logger_alive": 1,
+          "queued_delivered": 1,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":1,\"worker_stopped_at_release\":1,\"worker_stopped_final\":1,\"accepted\":1,\"late\":0,\"shutdown_errors\":1,\"queued_logger_alive\":1,\"queued_delivered\":1,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 1,
+          "worker_stopped_at_release": 1,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 0,
+          "shutdown_errors": 1,
+          "queued_logger_alive": 1,
+          "queued_delivered": 1,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":1,\"worker_stopped_at_release\":1,\"worker_stopped_final\":1,\"accepted\":1,\"late\":0,\"shutdown_errors\":1,\"queued_logger_alive\":1,\"queued_delivered\":1,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 1,
+          "worker_stopped_at_release": 1,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 0,
+          "shutdown_errors": 1,
+          "queued_logger_alive": 1,
+          "queued_delivered": 1,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":1,\"worker_stopped_at_release\":1,\"worker_stopped_final\":1,\"accepted\":1,\"late\":0,\"shutdown_errors\":1,\"queued_logger_alive\":1,\"queued_delivered\":1,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 1,
+          "worker_stopped_at_release": 1,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 0,
+          "shutdown_errors": 1,
+          "queued_logger_alive": 1,
+          "queued_delivered": 1,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":1,\"worker_stopped_at_release\":1,\"worker_stopped_final\":1,\"accepted\":1,\"late\":0,\"shutdown_errors\":1,\"queued_logger_alive\":1,\"queued_delivered\":1,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 1,
+          "worker_stopped_at_release": 1,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 0,
+          "shutdown_errors": 1,
+          "queued_logger_alive": 1,
+          "queued_delivered": 1,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":1,\"worker_stopped_at_release\":1,\"worker_stopped_final\":1,\"accepted\":1,\"late\":0,\"shutdown_errors\":1,\"queued_logger_alive\":1,\"queued_delivered\":1,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 1,
+          "worker_stopped_at_release": 1,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 0,
+          "shutdown_errors": 1,
+          "queued_logger_alive": 1,
+          "queued_delivered": 1,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":1,\"worker_stopped_at_release\":1,\"worker_stopped_final\":1,\"accepted\":1,\"late\":0,\"shutdown_errors\":1,\"queued_logger_alive\":1,\"queued_delivered\":1,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 1,
+          "worker_stopped_at_release": 1,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 0,
+          "shutdown_errors": 1,
+          "queued_logger_alive": 1,
+          "queued_delivered": 1,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":1,\"worker_stopped_at_release\":1,\"worker_stopped_final\":1,\"accepted\":1,\"late\":0,\"shutdown_errors\":1,\"queued_logger_alive\":1,\"queued_delivered\":1,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 1,
+          "worker_stopped_at_release": 1,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 0,
+          "shutdown_errors": 1,
+          "queued_logger_alive": 1,
+          "queued_delivered": 1,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":1,\"worker_stopped_at_release\":1,\"worker_stopped_final\":1,\"accepted\":1,\"late\":0,\"shutdown_errors\":1,\"queued_logger_alive\":1,\"queued_delivered\":1,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 1,
+          "worker_stopped_at_release": 1,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 0,
+          "shutdown_errors": 1,
+          "queued_logger_alive": 1,
+          "queued_delivered": 1,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":1,\"worker_stopped_at_release\":1,\"worker_stopped_final\":1,\"accepted\":1,\"late\":0,\"shutdown_errors\":1,\"queued_logger_alive\":1,\"queued_delivered\":1,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 1,
+          "worker_stopped_at_release": 1,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 0,
+          "shutdown_errors": 1,
+          "queued_logger_alive": 1,
+          "queued_delivered": 1,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":1,\"worker_stopped_at_release\":1,\"worker_stopped_final\":1,\"accepted\":1,\"late\":0,\"shutdown_errors\":1,\"queued_logger_alive\":1,\"queued_delivered\":1,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 1,
+          "worker_stopped_at_release": 1,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 0,
+          "shutdown_errors": 1,
+          "queued_logger_alive": 1,
+          "queued_delivered": 1,
+          "queued_logger_expired_final": 1
+        }
+      }
+    ],
+    "pool_owner": [
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":0,\"worker_stopped_at_release\":0,\"worker_stopped_final\":1,\"accepted\":1,\"late\":1,\"shutdown_errors\":0,\"queued_logger_alive\":1,\"queued_delivered\":1,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 0,
+          "worker_stopped_at_release": 0,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 1,
+          "shutdown_errors": 0,
+          "queued_logger_alive": 1,
+          "queued_delivered": 1,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":0,\"worker_stopped_at_release\":0,\"worker_stopped_final\":1,\"accepted\":1,\"late\":1,\"shutdown_errors\":0,\"queued_logger_alive\":1,\"queued_delivered\":1,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 0,
+          "worker_stopped_at_release": 0,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 1,
+          "shutdown_errors": 0,
+          "queued_logger_alive": 1,
+          "queued_delivered": 1,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":0,\"worker_stopped_at_release\":0,\"worker_stopped_final\":1,\"accepted\":1,\"late\":1,\"shutdown_errors\":0,\"queued_logger_alive\":1,\"queued_delivered\":1,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 0,
+          "worker_stopped_at_release": 0,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 1,
+          "shutdown_errors": 0,
+          "queued_logger_alive": 1,
+          "queued_delivered": 1,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":0,\"worker_stopped_at_release\":0,\"worker_stopped_final\":1,\"accepted\":1,\"late\":1,\"shutdown_errors\":0,\"queued_logger_alive\":1,\"queued_delivered\":1,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 0,
+          "worker_stopped_at_release": 0,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 1,
+          "shutdown_errors": 0,
+          "queued_logger_alive": 1,
+          "queued_delivered": 1,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":0,\"worker_stopped_at_release\":0,\"worker_stopped_final\":1,\"accepted\":1,\"late\":1,\"shutdown_errors\":0,\"queued_logger_alive\":1,\"queued_delivered\":1,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 0,
+          "worker_stopped_at_release": 0,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 1,
+          "shutdown_errors": 0,
+          "queued_logger_alive": 1,
+          "queued_delivered": 1,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":0,\"worker_stopped_at_release\":0,\"worker_stopped_final\":1,\"accepted\":1,\"late\":1,\"shutdown_errors\":0,\"queued_logger_alive\":1,\"queued_delivered\":1,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 0,
+          "worker_stopped_at_release": 0,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 1,
+          "shutdown_errors": 0,
+          "queued_logger_alive": 1,
+          "queued_delivered": 1,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":0,\"worker_stopped_at_release\":0,\"worker_stopped_final\":1,\"accepted\":1,\"late\":1,\"shutdown_errors\":0,\"queued_logger_alive\":1,\"queued_delivered\":1,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 0,
+          "worker_stopped_at_release": 0,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 1,
+          "shutdown_errors": 0,
+          "queued_logger_alive": 1,
+          "queued_delivered": 1,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":0,\"worker_stopped_at_release\":0,\"worker_stopped_final\":1,\"accepted\":1,\"late\":1,\"shutdown_errors\":0,\"queued_logger_alive\":1,\"queued_delivered\":1,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 0,
+          "worker_stopped_at_release": 0,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 1,
+          "shutdown_errors": 0,
+          "queued_logger_alive": 1,
+          "queued_delivered": 1,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":0,\"worker_stopped_at_release\":0,\"worker_stopped_final\":1,\"accepted\":1,\"late\":1,\"shutdown_errors\":0,\"queued_logger_alive\":1,\"queued_delivered\":1,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 0,
+          "worker_stopped_at_release": 0,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 1,
+          "shutdown_errors": 0,
+          "queued_logger_alive": 1,
+          "queued_delivered": 1,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":0,\"worker_stopped_at_release\":0,\"worker_stopped_final\":1,\"accepted\":1,\"late\":1,\"shutdown_errors\":0,\"queued_logger_alive\":1,\"queued_delivered\":1,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 0,
+          "worker_stopped_at_release": 0,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 1,
+          "shutdown_errors": 0,
+          "queued_logger_alive": 1,
+          "queued_delivered": 1,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":0,\"worker_stopped_at_release\":0,\"worker_stopped_final\":1,\"accepted\":1,\"late\":1,\"shutdown_errors\":0,\"queued_logger_alive\":1,\"queued_delivered\":1,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 0,
+          "worker_stopped_at_release": 0,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 1,
+          "shutdown_errors": 0,
+          "queued_logger_alive": 1,
+          "queued_delivered": 1,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":0,\"worker_stopped_at_release\":0,\"worker_stopped_final\":1,\"accepted\":1,\"late\":1,\"shutdown_errors\":0,\"queued_logger_alive\":1,\"queued_delivered\":1,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 0,
+          "worker_stopped_at_release": 0,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 1,
+          "shutdown_errors": 0,
+          "queued_logger_alive": 1,
+          "queued_delivered": 1,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":0,\"worker_stopped_at_release\":0,\"worker_stopped_final\":1,\"accepted\":1,\"late\":1,\"shutdown_errors\":0,\"queued_logger_alive\":1,\"queued_delivered\":1,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 0,
+          "worker_stopped_at_release": 0,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 1,
+          "shutdown_errors": 0,
+          "queued_logger_alive": 1,
+          "queued_delivered": 1,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":0,\"worker_stopped_at_release\":0,\"worker_stopped_final\":1,\"accepted\":1,\"late\":1,\"shutdown_errors\":0,\"queued_logger_alive\":1,\"queued_delivered\":1,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 0,
+          "worker_stopped_at_release": 0,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 1,
+          "shutdown_errors": 0,
+          "queued_logger_alive": 1,
+          "queued_delivered": 1,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":0,\"worker_stopped_at_release\":0,\"worker_stopped_final\":1,\"accepted\":1,\"late\":1,\"shutdown_errors\":0,\"queued_logger_alive\":1,\"queued_delivered\":1,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 0,
+          "worker_stopped_at_release": 0,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 1,
+          "shutdown_errors": 0,
+          "queued_logger_alive": 1,
+          "queued_delivered": 1,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":0,\"worker_stopped_at_release\":0,\"worker_stopped_final\":1,\"accepted\":1,\"late\":1,\"shutdown_errors\":0,\"queued_logger_alive\":1,\"queued_delivered\":1,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 0,
+          "worker_stopped_at_release": 0,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 1,
+          "shutdown_errors": 0,
+          "queued_logger_alive": 1,
+          "queued_delivered": 1,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":0,\"worker_stopped_at_release\":0,\"worker_stopped_final\":1,\"accepted\":1,\"late\":1,\"shutdown_errors\":0,\"queued_logger_alive\":1,\"queued_delivered\":1,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 0,
+          "worker_stopped_at_release": 0,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 1,
+          "shutdown_errors": 0,
+          "queued_logger_alive": 1,
+          "queued_delivered": 1,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":0,\"worker_stopped_at_release\":0,\"worker_stopped_final\":1,\"accepted\":1,\"late\":1,\"shutdown_errors\":0,\"queued_logger_alive\":1,\"queued_delivered\":1,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 0,
+          "worker_stopped_at_release": 0,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 1,
+          "shutdown_errors": 0,
+          "queued_logger_alive": 1,
+          "queued_delivered": 1,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":0,\"worker_stopped_at_release\":0,\"worker_stopped_final\":1,\"accepted\":1,\"late\":1,\"shutdown_errors\":0,\"queued_logger_alive\":1,\"queued_delivered\":1,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 0,
+          "worker_stopped_at_release": 0,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 1,
+          "shutdown_errors": 0,
+          "queued_logger_alive": 1,
+          "queued_delivered": 1,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":0,\"worker_stopped_at_release\":0,\"worker_stopped_final\":1,\"accepted\":1,\"late\":1,\"shutdown_errors\":0,\"queued_logger_alive\":1,\"queued_delivered\":1,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 0,
+          "worker_stopped_at_release": 0,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 1,
+          "shutdown_errors": 0,
+          "queued_logger_alive": 1,
+          "queued_delivered": 1,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":0,\"worker_stopped_at_release\":0,\"worker_stopped_final\":1,\"accepted\":1,\"late\":1,\"shutdown_errors\":0,\"queued_logger_alive\":1,\"queued_delivered\":1,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 0,
+          "worker_stopped_at_release": 0,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 1,
+          "shutdown_errors": 0,
+          "queued_logger_alive": 1,
+          "queued_delivered": 1,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":0,\"worker_stopped_at_release\":0,\"worker_stopped_final\":1,\"accepted\":1,\"late\":1,\"shutdown_errors\":0,\"queued_logger_alive\":1,\"queued_delivered\":1,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 0,
+          "worker_stopped_at_release": 0,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 1,
+          "shutdown_errors": 0,
+          "queued_logger_alive": 1,
+          "queued_delivered": 1,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":0,\"worker_stopped_at_release\":0,\"worker_stopped_final\":1,\"accepted\":1,\"late\":1,\"shutdown_errors\":0,\"queued_logger_alive\":1,\"queued_delivered\":1,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 0,
+          "worker_stopped_at_release": 0,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 1,
+          "shutdown_errors": 0,
+          "queued_logger_alive": 1,
+          "queued_delivered": 1,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":0,\"worker_stopped_at_release\":0,\"worker_stopped_final\":1,\"accepted\":1,\"late\":1,\"shutdown_errors\":0,\"queued_logger_alive\":1,\"queued_delivered\":1,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 0,
+          "worker_stopped_at_release": 0,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 1,
+          "shutdown_errors": 0,
+          "queued_logger_alive": 1,
+          "queued_delivered": 1,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":0,\"worker_stopped_at_release\":0,\"worker_stopped_final\":1,\"accepted\":1,\"late\":1,\"shutdown_errors\":0,\"queued_logger_alive\":1,\"queued_delivered\":1,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 0,
+          "worker_stopped_at_release": 0,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 1,
+          "shutdown_errors": 0,
+          "queued_logger_alive": 1,
+          "queued_delivered": 1,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":0,\"worker_stopped_at_release\":0,\"worker_stopped_final\":1,\"accepted\":1,\"late\":1,\"shutdown_errors\":0,\"queued_logger_alive\":1,\"queued_delivered\":1,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 0,
+          "worker_stopped_at_release": 0,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 1,
+          "shutdown_errors": 0,
+          "queued_logger_alive": 1,
+          "queued_delivered": 1,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":0,\"worker_stopped_at_release\":0,\"worker_stopped_final\":1,\"accepted\":1,\"late\":1,\"shutdown_errors\":0,\"queued_logger_alive\":1,\"queued_delivered\":1,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 0,
+          "worker_stopped_at_release": 0,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 1,
+          "shutdown_errors": 0,
+          "queued_logger_alive": 1,
+          "queued_delivered": 1,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":0,\"worker_stopped_at_release\":0,\"worker_stopped_final\":1,\"accepted\":1,\"late\":1,\"shutdown_errors\":0,\"queued_logger_alive\":1,\"queued_delivered\":1,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 0,
+          "worker_stopped_at_release": 0,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 1,
+          "shutdown_errors": 0,
+          "queued_logger_alive": 1,
+          "queued_delivered": 1,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":0,\"worker_stopped_at_release\":0,\"worker_stopped_final\":1,\"accepted\":1,\"late\":1,\"shutdown_errors\":0,\"queued_logger_alive\":1,\"queued_delivered\":1,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 0,
+          "worker_stopped_at_release": 0,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 1,
+          "shutdown_errors": 0,
+          "queued_logger_alive": 1,
+          "queued_delivered": 1,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":0,\"worker_stopped_at_release\":0,\"worker_stopped_final\":1,\"accepted\":1,\"late\":1,\"shutdown_errors\":0,\"queued_logger_alive\":1,\"queued_delivered\":1,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 0,
+          "worker_stopped_at_release": 0,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 1,
+          "shutdown_errors": 0,
+          "queued_logger_alive": 1,
+          "queued_delivered": 1,
+          "queued_logger_expired_final": 1
+        }
+      }
+    ],
+    "queued_borrow": [
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":1,\"worker_stopped_at_release\":1,\"worker_stopped_final\":1,\"accepted\":1,\"late\":0,\"shutdown_errors\":1,\"queued_logger_alive\":0,\"queued_delivered\":0,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 1,
+          "worker_stopped_at_release": 1,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 0,
+          "shutdown_errors": 1,
+          "queued_logger_alive": 0,
+          "queued_delivered": 0,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":1,\"worker_stopped_at_release\":1,\"worker_stopped_final\":1,\"accepted\":1,\"late\":0,\"shutdown_errors\":1,\"queued_logger_alive\":0,\"queued_delivered\":0,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 1,
+          "worker_stopped_at_release": 1,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 0,
+          "shutdown_errors": 1,
+          "queued_logger_alive": 0,
+          "queued_delivered": 0,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":1,\"worker_stopped_at_release\":1,\"worker_stopped_final\":1,\"accepted\":1,\"late\":0,\"shutdown_errors\":1,\"queued_logger_alive\":0,\"queued_delivered\":0,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 1,
+          "worker_stopped_at_release": 1,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 0,
+          "shutdown_errors": 1,
+          "queued_logger_alive": 0,
+          "queued_delivered": 0,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":1,\"worker_stopped_at_release\":1,\"worker_stopped_final\":1,\"accepted\":1,\"late\":0,\"shutdown_errors\":1,\"queued_logger_alive\":0,\"queued_delivered\":0,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 1,
+          "worker_stopped_at_release": 1,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 0,
+          "shutdown_errors": 1,
+          "queued_logger_alive": 0,
+          "queued_delivered": 0,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":1,\"worker_stopped_at_release\":1,\"worker_stopped_final\":1,\"accepted\":1,\"late\":0,\"shutdown_errors\":1,\"queued_logger_alive\":0,\"queued_delivered\":0,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 1,
+          "worker_stopped_at_release": 1,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 0,
+          "shutdown_errors": 1,
+          "queued_logger_alive": 0,
+          "queued_delivered": 0,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":1,\"worker_stopped_at_release\":1,\"worker_stopped_final\":1,\"accepted\":1,\"late\":0,\"shutdown_errors\":1,\"queued_logger_alive\":0,\"queued_delivered\":0,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 1,
+          "worker_stopped_at_release": 1,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 0,
+          "shutdown_errors": 1,
+          "queued_logger_alive": 0,
+          "queued_delivered": 0,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":1,\"worker_stopped_at_release\":1,\"worker_stopped_final\":1,\"accepted\":1,\"late\":0,\"shutdown_errors\":1,\"queued_logger_alive\":0,\"queued_delivered\":0,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 1,
+          "worker_stopped_at_release": 1,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 0,
+          "shutdown_errors": 1,
+          "queued_logger_alive": 0,
+          "queued_delivered": 0,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":1,\"worker_stopped_at_release\":1,\"worker_stopped_final\":1,\"accepted\":1,\"late\":0,\"shutdown_errors\":1,\"queued_logger_alive\":0,\"queued_delivered\":0,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 1,
+          "worker_stopped_at_release": 1,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 0,
+          "shutdown_errors": 1,
+          "queued_logger_alive": 0,
+          "queued_delivered": 0,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":1,\"worker_stopped_at_release\":1,\"worker_stopped_final\":1,\"accepted\":1,\"late\":0,\"shutdown_errors\":1,\"queued_logger_alive\":0,\"queued_delivered\":0,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 1,
+          "worker_stopped_at_release": 1,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 0,
+          "shutdown_errors": 1,
+          "queued_logger_alive": 0,
+          "queued_delivered": 0,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":1,\"worker_stopped_at_release\":1,\"worker_stopped_final\":1,\"accepted\":1,\"late\":0,\"shutdown_errors\":1,\"queued_logger_alive\":0,\"queued_delivered\":0,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 1,
+          "worker_stopped_at_release": 1,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 0,
+          "shutdown_errors": 1,
+          "queued_logger_alive": 0,
+          "queued_delivered": 0,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":1,\"worker_stopped_at_release\":1,\"worker_stopped_final\":1,\"accepted\":1,\"late\":0,\"shutdown_errors\":1,\"queued_logger_alive\":0,\"queued_delivered\":0,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 1,
+          "worker_stopped_at_release": 1,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 0,
+          "shutdown_errors": 1,
+          "queued_logger_alive": 0,
+          "queued_delivered": 0,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":1,\"worker_stopped_at_release\":1,\"worker_stopped_final\":1,\"accepted\":1,\"late\":0,\"shutdown_errors\":1,\"queued_logger_alive\":0,\"queued_delivered\":0,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 1,
+          "worker_stopped_at_release": 1,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 0,
+          "shutdown_errors": 1,
+          "queued_logger_alive": 0,
+          "queued_delivered": 0,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":1,\"worker_stopped_at_release\":1,\"worker_stopped_final\":1,\"accepted\":1,\"late\":0,\"shutdown_errors\":1,\"queued_logger_alive\":0,\"queued_delivered\":0,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 1,
+          "worker_stopped_at_release": 1,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 0,
+          "shutdown_errors": 1,
+          "queued_logger_alive": 0,
+          "queued_delivered": 0,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":1,\"worker_stopped_at_release\":1,\"worker_stopped_final\":1,\"accepted\":1,\"late\":0,\"shutdown_errors\":1,\"queued_logger_alive\":0,\"queued_delivered\":0,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 1,
+          "worker_stopped_at_release": 1,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 0,
+          "shutdown_errors": 1,
+          "queued_logger_alive": 0,
+          "queued_delivered": 0,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":1,\"worker_stopped_at_release\":1,\"worker_stopped_final\":1,\"accepted\":1,\"late\":0,\"shutdown_errors\":1,\"queued_logger_alive\":0,\"queued_delivered\":0,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 1,
+          "worker_stopped_at_release": 1,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 0,
+          "shutdown_errors": 1,
+          "queued_logger_alive": 0,
+          "queued_delivered": 0,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":1,\"worker_stopped_at_release\":1,\"worker_stopped_final\":1,\"accepted\":1,\"late\":0,\"shutdown_errors\":1,\"queued_logger_alive\":0,\"queued_delivered\":0,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 1,
+          "worker_stopped_at_release": 1,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 0,
+          "shutdown_errors": 1,
+          "queued_logger_alive": 0,
+          "queued_delivered": 0,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":1,\"worker_stopped_at_release\":1,\"worker_stopped_final\":1,\"accepted\":1,\"late\":0,\"shutdown_errors\":1,\"queued_logger_alive\":0,\"queued_delivered\":0,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 1,
+          "worker_stopped_at_release": 1,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 0,
+          "shutdown_errors": 1,
+          "queued_logger_alive": 0,
+          "queued_delivered": 0,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":1,\"worker_stopped_at_release\":1,\"worker_stopped_final\":1,\"accepted\":1,\"late\":0,\"shutdown_errors\":1,\"queued_logger_alive\":0,\"queued_delivered\":0,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 1,
+          "worker_stopped_at_release": 1,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 0,
+          "shutdown_errors": 1,
+          "queued_logger_alive": 0,
+          "queued_delivered": 0,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":1,\"worker_stopped_at_release\":1,\"worker_stopped_final\":1,\"accepted\":1,\"late\":0,\"shutdown_errors\":1,\"queued_logger_alive\":0,\"queued_delivered\":0,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 1,
+          "worker_stopped_at_release": 1,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 0,
+          "shutdown_errors": 1,
+          "queued_logger_alive": 0,
+          "queued_delivered": 0,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":1,\"worker_stopped_at_release\":1,\"worker_stopped_final\":1,\"accepted\":1,\"late\":0,\"shutdown_errors\":1,\"queued_logger_alive\":0,\"queued_delivered\":0,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 1,
+          "worker_stopped_at_release": 1,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 0,
+          "shutdown_errors": 1,
+          "queued_logger_alive": 0,
+          "queued_delivered": 0,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":1,\"worker_stopped_at_release\":1,\"worker_stopped_final\":1,\"accepted\":1,\"late\":0,\"shutdown_errors\":1,\"queued_logger_alive\":0,\"queued_delivered\":0,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 1,
+          "worker_stopped_at_release": 1,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 0,
+          "shutdown_errors": 1,
+          "queued_logger_alive": 0,
+          "queued_delivered": 0,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":1,\"worker_stopped_at_release\":1,\"worker_stopped_final\":1,\"accepted\":1,\"late\":0,\"shutdown_errors\":1,\"queued_logger_alive\":0,\"queued_delivered\":0,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 1,
+          "worker_stopped_at_release": 1,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 0,
+          "shutdown_errors": 1,
+          "queued_logger_alive": 0,
+          "queued_delivered": 0,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":1,\"worker_stopped_at_release\":1,\"worker_stopped_final\":1,\"accepted\":1,\"late\":0,\"shutdown_errors\":1,\"queued_logger_alive\":0,\"queued_delivered\":0,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 1,
+          "worker_stopped_at_release": 1,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 0,
+          "shutdown_errors": 1,
+          "queued_logger_alive": 0,
+          "queued_delivered": 0,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":1,\"worker_stopped_at_release\":1,\"worker_stopped_final\":1,\"accepted\":1,\"late\":0,\"shutdown_errors\":1,\"queued_logger_alive\":0,\"queued_delivered\":0,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 1,
+          "worker_stopped_at_release": 1,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 0,
+          "shutdown_errors": 1,
+          "queued_logger_alive": 0,
+          "queued_delivered": 0,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":1,\"worker_stopped_at_release\":1,\"worker_stopped_final\":1,\"accepted\":1,\"late\":0,\"shutdown_errors\":1,\"queued_logger_alive\":0,\"queued_delivered\":0,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 1,
+          "worker_stopped_at_release": 1,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 0,
+          "shutdown_errors": 1,
+          "queued_logger_alive": 0,
+          "queued_delivered": 0,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":1,\"worker_stopped_at_release\":1,\"worker_stopped_final\":1,\"accepted\":1,\"late\":0,\"shutdown_errors\":1,\"queued_logger_alive\":0,\"queued_delivered\":0,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 1,
+          "worker_stopped_at_release": 1,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 0,
+          "shutdown_errors": 1,
+          "queued_logger_alive": 0,
+          "queued_delivered": 0,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":1,\"worker_stopped_at_release\":1,\"worker_stopped_final\":1,\"accepted\":1,\"late\":0,\"shutdown_errors\":1,\"queued_logger_alive\":0,\"queued_delivered\":0,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 1,
+          "worker_stopped_at_release": 1,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 0,
+          "shutdown_errors": 1,
+          "queued_logger_alive": 0,
+          "queued_delivered": 0,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":1,\"worker_stopped_at_release\":1,\"worker_stopped_final\":1,\"accepted\":1,\"late\":0,\"shutdown_errors\":1,\"queued_logger_alive\":0,\"queued_delivered\":0,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 1,
+          "worker_stopped_at_release": 1,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 0,
+          "shutdown_errors": 1,
+          "queued_logger_alive": 0,
+          "queued_delivered": 0,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":1,\"worker_stopped_at_release\":1,\"worker_stopped_final\":1,\"accepted\":1,\"late\":0,\"shutdown_errors\":1,\"queued_logger_alive\":0,\"queued_delivered\":0,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 1,
+          "worker_stopped_at_release": 1,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 0,
+          "shutdown_errors": 1,
+          "queued_logger_alive": 0,
+          "queued_delivered": 0,
+          "queued_logger_expired_final": 1
+        }
+      },
+      {
+        "exit": 0,
+        "stdout": "{\"released_after_drain\":1,\"sink_released\":1,\"pool_expired_at_release\":1,\"worker_stopped_at_release\":1,\"worker_stopped_final\":1,\"accepted\":1,\"late\":0,\"shutdown_errors\":1,\"queued_logger_alive\":0,\"queued_delivered\":0,\"queued_logger_expired_final\":1}\n",
+        "stderr": "",
+        "metrics": {
+          "released_after_drain": 1,
+          "sink_released": 1,
+          "pool_expired_at_release": 1,
+          "worker_stopped_at_release": 1,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 0,
+          "shutdown_errors": 1,
+          "queued_logger_alive": 0,
+          "queued_delivered": 0,
+          "queued_logger_expired_final": 1
+        }
+      }
+    ]
+  }
+}

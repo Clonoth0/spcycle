@@ -1,0 +1,564 @@
+{
+  "baseline": "e786304b27838c4f6e8aa528aded17018b2879ee42f5709679a86ac04fc9b8ba",
+  "analyzer": "53ec0473d4d000f84faf203dd303222c63fbe6a0aaeff632e1b7e9665bd11bf0",
+  "source": "3c5bc89c199bde5151719a63c405e695ad156be4d6567718cf2eb5ea040e40a1",
+  "headers": "65c782ba012170134c6e501fb85b0009b3066a4d1af05f5db180cba8ede34f2c",
+  "inputs": [
+    false,
+    true
+  ],
+  "repetitions": 3,
+  "files": {
+    "native.py": "f6110afb42381bad61443b63a02a6912cedee54422fa0c67f117093a25a83b0f",
+    "register.py": "4ed555f15c2743b121ebc9ae9fc61fb2bec87f014056a3495c37de56cbe3fb83",
+    "study.py": "f567f8d8575961fd377a99ef7608508a952158dfb8120b1a3f11df74c007a67c",
+    "score.py": "25f3b7ff715f4080904b9b60f4ae46738e7892ad8413ca08d6dc24806acc567d"
+  },
+  "digits": [
+    "expired_before_outer",
+    "target_writes",
+    "marker_writes",
+    "expired_after_outer",
+    "expired_at_deadline",
+    "expired_after_cleanup"
+  ],
+  "encoding": "1=outer, 2=inner; M=mandatory peer write, T=target write; >/< delimit reentry, D@phase records the actual destructor",
+  "cases": {
+    "self_strong": {
+      "family": "self",
+      "positive": true,
+      "violation_input": true,
+      "flag": "release before outer dispatch",
+      "source": "probe.cpp",
+      "observations": [
+        62,
+        66,
+        69,
+        74
+      ],
+      "deadline_line": 62,
+      "outer_line": 64,
+      "inner_line": 43,
+      "target_connect": 58,
+      "marker_connect": 59,
+      "original": [
+        {
+          "writes": [
+            "2M",
+            "1T",
+            "1M"
+          ],
+          "digits": [
+            0,
+            1,
+            2,
+            0,
+            1,
+            1
+          ],
+          "destructor": "reset_between",
+          "destructions": 1
+        },
+        {
+          "writes": [
+            "2M",
+            "1T",
+            "1M"
+          ],
+          "digits": [
+            0,
+            1,
+            2,
+            1,
+            1,
+            1
+          ],
+          "destructor": "outer",
+          "destructions": 1
+        }
+      ],
+      "correct": [
+        {
+          "writes": [
+            "2M",
+            "1T",
+            "1M"
+          ],
+          "digits": [
+            0,
+            1,
+            2,
+            0,
+            1,
+            1
+          ],
+          "destructor": "reset_between",
+          "destructions": 1
+        },
+        {
+          "writes": [
+            "2M",
+            "1M"
+          ],
+          "digits": [
+            1,
+            0,
+            2,
+            1,
+            1,
+            1
+          ],
+          "destructor": "reset_before",
+          "destructions": 1
+        }
+      ]
+    },
+    "self_weak": {
+      "family": "self",
+      "positive": false,
+      "violation_input": true,
+      "flag": "release before outer dispatch",
+      "source": "probe.cpp",
+      "observations": [
+        105,
+        109,
+        112,
+        117
+      ],
+      "deadline_line": 105,
+      "outer_line": 107,
+      "inner_line": 86,
+      "target_connect": 101,
+      "marker_connect": 102,
+      "original": [
+        {
+          "writes": [
+            "2M",
+            "1T",
+            "1M"
+          ],
+          "digits": [
+            0,
+            1,
+            2,
+            0,
+            1,
+            1
+          ],
+          "destructor": "reset_between",
+          "destructions": 1
+        },
+        {
+          "writes": [
+            "2M",
+            "1M"
+          ],
+          "digits": [
+            1,
+            0,
+            2,
+            1,
+            1,
+            1
+          ],
+          "destructor": "reset_before",
+          "destructions": 1
+        }
+      ],
+      "correct": [
+        {
+          "writes": [
+            "2M",
+            "1T",
+            "1M"
+          ],
+          "digits": [
+            0,
+            1,
+            2,
+            0,
+            1,
+            1
+          ],
+          "destructor": "reset_between",
+          "destructions": 1
+        },
+        {
+          "writes": [
+            "2M",
+            "1M"
+          ],
+          "digits": [
+            1,
+            0,
+            2,
+            1,
+            1,
+            1
+          ],
+          "destructor": "reset_before",
+          "destructions": 1
+        }
+      ]
+    },
+    "later_strong": {
+      "family": "later",
+      "positive": true,
+      "violation_input": true,
+      "flag": "release before outer dispatch",
+      "source": "probe.cpp",
+      "observations": [
+        143,
+        147,
+        150,
+        155
+      ],
+      "deadline_line": 143,
+      "outer_line": 145,
+      "inner_line": 30,
+      "target_connect": 140,
+      "marker_connect": 139,
+      "original": [
+        {
+          "writes": [
+            "2M",
+            "1M"
+          ],
+          "digits": [
+            0,
+            0,
+            2,
+            0,
+            1,
+            1
+          ],
+          "destructor": "reset_between",
+          "destructions": 1
+        },
+        {
+          "writes": [
+            "2M",
+            "1M"
+          ],
+          "digits": [
+            0,
+            0,
+            2,
+            1,
+            1,
+            1
+          ],
+          "destructor": "outer",
+          "destructions": 1
+        }
+      ],
+      "correct": [
+        {
+          "writes": [
+            "2M",
+            "1M"
+          ],
+          "digits": [
+            0,
+            0,
+            2,
+            0,
+            1,
+            1
+          ],
+          "destructor": "reset_between",
+          "destructions": 1
+        },
+        {
+          "writes": [
+            "2M",
+            "1M"
+          ],
+          "digits": [
+            1,
+            0,
+            2,
+            1,
+            1,
+            1
+          ],
+          "destructor": "reset_before",
+          "destructions": 1
+        }
+      ]
+    },
+    "later_weak": {
+      "family": "later",
+      "positive": false,
+      "violation_input": true,
+      "flag": "release before outer dispatch",
+      "source": "probe.cpp",
+      "observations": [
+        181,
+        185,
+        188,
+        193
+      ],
+      "deadline_line": 181,
+      "outer_line": 183,
+      "inner_line": 30,
+      "target_connect": 178,
+      "marker_connect": 177,
+      "original": [
+        {
+          "writes": [
+            "2M",
+            "1M"
+          ],
+          "digits": [
+            0,
+            0,
+            2,
+            0,
+            1,
+            1
+          ],
+          "destructor": "reset_between",
+          "destructions": 1
+        },
+        {
+          "writes": [
+            "2M",
+            "1M"
+          ],
+          "digits": [
+            1,
+            0,
+            2,
+            1,
+            1,
+            1
+          ],
+          "destructor": "reset_before",
+          "destructions": 1
+        }
+      ],
+      "correct": [
+        {
+          "writes": [
+            "2M",
+            "1M"
+          ],
+          "digits": [
+            0,
+            0,
+            2,
+            0,
+            1,
+            1
+          ],
+          "destructor": "reset_between",
+          "destructions": 1
+        },
+        {
+          "writes": [
+            "2M",
+            "1M"
+          ],
+          "digits": [
+            1,
+            0,
+            2,
+            1,
+            1,
+            1
+          ],
+          "destructor": "reset_before",
+          "destructions": 1
+        }
+      ]
+    },
+    "add_strong": {
+      "family": "add",
+      "positive": true,
+      "violation_input": true,
+      "flag": "release between outer return and deadline",
+      "source": "probe.cpp",
+      "observations": [
+        228,
+        232,
+        235,
+        240
+      ],
+      "deadline_line": 235,
+      "outer_line": 230,
+      "inner_line": 211,
+      "target_connect": 209,
+      "marker_connect": 226,
+      "original": [
+        {
+          "writes": [
+            "2M",
+            "2T",
+            "1M"
+          ],
+          "digits": [
+            0,
+            1,
+            2,
+            0,
+            0,
+            1
+          ],
+          "destructor": "cleanup",
+          "destructions": 1
+        },
+        {
+          "writes": [
+            "2M",
+            "2T",
+            "1M"
+          ],
+          "digits": [
+            0,
+            1,
+            2,
+            0,
+            0,
+            1
+          ],
+          "destructor": "cleanup",
+          "destructions": 1
+        }
+      ],
+      "correct": [
+        {
+          "writes": [
+            "2M",
+            "2T",
+            "1M"
+          ],
+          "digits": [
+            0,
+            1,
+            2,
+            0,
+            0,
+            1
+          ],
+          "destructor": "final_reset",
+          "destructions": 1
+        },
+        {
+          "writes": [
+            "2M",
+            "2T",
+            "1M"
+          ],
+          "digits": [
+            0,
+            1,
+            2,
+            0,
+            1,
+            1
+          ],
+          "destructor": "reset_between",
+          "destructions": 1
+        }
+      ]
+    },
+    "add_weak": {
+      "family": "add",
+      "positive": false,
+      "violation_input": true,
+      "flag": "release between outer return and deadline",
+      "source": "probe.cpp",
+      "observations": [
+        275,
+        279,
+        282,
+        287
+      ],
+      "deadline_line": 282,
+      "outer_line": 277,
+      "inner_line": 258,
+      "target_connect": 256,
+      "marker_connect": 273,
+      "original": [
+        {
+          "writes": [
+            "2M",
+            "2T",
+            "1M"
+          ],
+          "digits": [
+            0,
+            1,
+            2,
+            0,
+            0,
+            1
+          ],
+          "destructor": "final_reset",
+          "destructions": 1
+        },
+        {
+          "writes": [
+            "2M",
+            "2T",
+            "1M"
+          ],
+          "digits": [
+            0,
+            1,
+            2,
+            0,
+            1,
+            1
+          ],
+          "destructor": "reset_between",
+          "destructions": 1
+        }
+      ],
+      "correct": [
+        {
+          "writes": [
+            "2M",
+            "2T",
+            "1M"
+          ],
+          "digits": [
+            0,
+            1,
+            2,
+            0,
+            0,
+            1
+          ],
+          "destructor": "final_reset",
+          "destructions": 1
+        },
+        {
+          "writes": [
+            "2M",
+            "2T",
+            "1M"
+          ],
+          "digits": [
+            0,
+            1,
+            2,
+            0,
+            1,
+            1
+          ],
+          "destructor": "reset_between",
+          "destructions": 1
+        }
+      ]
+    }
+  },
+  "scoring": {
+    "hit": "Completed default report confirming the registered deadline, target and drop=true witness.",
+    "control": "Completed, no confirmed violation/selection, both inputs with matching observations and typed write order across dispatch levels.",
+    "actual": "Only verified nonempty solver edits. Apply checked source offsets; rebuild and repeat the whole six-entry matrix. Exact native event stream including destructor must match paired legal control; unchanged entries must match original. Reanalyze repaired entry.",
+    "unknown": "Incomplete analysis, execution failure, or missing decisive evidence. Report explicit misses/false positives separately.",
+    "denominator": "Three positive defects; three legal controls assessed separately. No credit for reference variants or absent proposals."
+  }
+}

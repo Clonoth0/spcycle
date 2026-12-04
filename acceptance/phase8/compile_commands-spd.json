@@ -1,0 +1,50 @@
+[
+{
+  "directory": "/tmp/phase8-spd-5k4_ard_/build",
+  "command": "/usr/bin/c++ -DSPDLOG_COMPILED_LIB -I/tmp/phase8-spd-5k4_ard_/spdlog-1.14.1/include -O0 -g0 -std=c++11 -o CMakeFiles/spdlog.dir/src/spdlog.cpp.o -c /tmp/phase8-spd-5k4_ard_/spdlog-1.14.1/src/spdlog.cpp",
+  "file": "/tmp/phase8-spd-5k4_ard_/spdlog-1.14.1/src/spdlog.cpp",
+  "output": "CMakeFiles/spdlog.dir/src/spdlog.cpp.o"
+},
+{
+  "directory": "/tmp/phase8-spd-5k4_ard_/build",
+  "command": "/usr/bin/c++ -DSPDLOG_COMPILED_LIB -I/tmp/phase8-spd-5k4_ard_/spdlog-1.14.1/include -O0 -g0 -std=c++11 -o CMakeFiles/spdlog.dir/src/stdout_sinks.cpp.o -c /tmp/phase8-spd-5k4_ard_/spdlog-1.14.1/src/stdout_sinks.cpp",
+  "file": "/tmp/phase8-spd-5k4_ard_/spdlog-1.14.1/src/stdout_sinks.cpp",
+  "output": "CMakeFiles/spdlog.dir/src/stdout_sinks.cpp.o"
+},
+{
+  "directory": "/tmp/phase8-spd-5k4_ard_/build",
+  "command": "/usr/bin/c++ -DSPDLOG_COMPILED_LIB -I/tmp/phase8-spd-5k4_ard_/spdlog-1.14.1/include -O0 -g0 -std=c++11 -o CMakeFiles/spdlog.dir/src/color_sinks.cpp.o -c /tmp/phase8-spd-5k4_ard_/spdlog-1.14.1/src/color_sinks.cpp",
+  "file": "/tmp/phase8-spd-5k4_ard_/spdlog-1.14.1/src/color_sinks.cpp",
+  "output": "CMakeFiles/spdlog.dir/src/color_sinks.cpp.o"
+},
+{
+  "directory": "/tmp/phase8-spd-5k4_ard_/build",
+  "command": "/usr/bin/c++ -DSPDLOG_COMPILED_LIB -I/tmp/phase8-spd-5k4_ard_/spdlog-1.14.1/include -O0 -g0 -std=c++11 -o CMakeFiles/spdlog.dir/src/file_sinks.cpp.o -c /tmp/phase8-spd-5k4_ard_/spdlog-1.14.1/src/file_sinks.cpp",
+  "file": "/tmp/phase8-spd-5k4_ard_/spdlog-1.14.1/src/file_sinks.cpp",
+  "output": "CMakeFiles/spdlog.dir/src/file_sinks.cpp.o"
+},
+{
+  "directory": "/tmp/phase8-spd-5k4_ard_/build",
+  "command": "/usr/bin/c++ -DSPDLOG_COMPILED_LIB -I/tmp/phase8-spd-5k4_ard_/spdlog-1.14.1/include -O0 -g0 -std=c++11 -o CMakeFiles/spdlog.dir/src/async.cpp.o -c /tmp/phase8-spd-5k4_ard_/spdlog-1.14.1/src/async.cpp",
+  "file": "/tmp/phase8-spd-5k4_ard_/spdlog-1.14.1/src/async.cpp",
+  "output": "CMakeFiles/spdlog.dir/src/async.cpp.o"
+},
+{
+  "directory": "/tmp/phase8-spd-5k4_ard_/build",
+  "command": "/usr/bin/c++ -DSPDLOG_COMPILED_LIB -I/tmp/phase8-spd-5k4_ard_/spdlog-1.14.1/include -O0 -g0 -std=c++11 -o CMakeFiles/spdlog.dir/src/cfg.cpp.o -c /tmp/phase8-spd-5k4_ard_/spdlog-1.14.1/src/cfg.cpp",
+  "file": "/tmp/phase8-spd-5k4_ard_/spdlog-1.14.1/src/cfg.cpp",
+  "output": "CMakeFiles/spdlog.dir/src/cfg.cpp.o"
+},
+{
+  "directory": "/tmp/phase8-spd-5k4_ard_/build",
+  "command": "/usr/bin/c++ -DSPDLOG_COMPILED_LIB -I/tmp/phase8-spd-5k4_ard_/spdlog-1.14.1/include -O0 -g0 -std=c++11 -o CMakeFiles/spdlog.dir/src/bundled_fmtlib_format.cpp.o -c /tmp/phase8-spd-5k4_ard_/spdlog-1.14.1/src/bundled_fmtlib_format.cpp",
+  "file": "/tmp/phase8-spd-5k4_ard_/spdlog-1.14.1/src/bundled_fmtlib_format.cpp",
+  "output": "CMakeFiles/spdlog.dir/src/bundled_fmtlib_format.cpp.o"
+},
+{
+  "directory": "/tmp/phase8-spd-5k4_ard_/build",
+  "command": "/usr/bin/c++  -I/tmp/phase8-spd-5k4_ard_/spdlog-1.14.1/include -O0 -g0 -std=c++11 -o CMakeFiles/final_probe.dir/final_probe.cpp.o -c /tmp/phase8-spd-5k4_ard_/spdlog-1.14.1/final_probe.cpp",
+  "file": "/tmp/phase8-spd-5k4_ard_/spdlog-1.14.1/final_probe.cpp",
+  "output": "CMakeFiles/final_probe.dir/final_probe.cpp.o"
+}
+]

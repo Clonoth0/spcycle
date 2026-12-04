@@ -1,0 +1,921 @@
+{
+  "runs": [
+    {
+      "entry": "stress_branch_1",
+      "mode": "B4",
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "mask": 1,
+      "fields": [
+        "S::f0"
+      ],
+      "inputs": 2,
+      "ok": true
+    },
+    {
+      "entry": "stress_branch_1",
+      "mode": "B5",
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "mask": 1,
+      "fields": [
+        "S::f0"
+      ],
+      "inputs": 2,
+      "ok": true
+    },
+    {
+      "entry": "stress_branch_2",
+      "mode": "B4",
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "mask": 3,
+      "fields": [
+        "S::f0",
+        "S::f1"
+      ],
+      "inputs": 4,
+      "ok": true
+    },
+    {
+      "entry": "stress_branch_2",
+      "mode": "B5",
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "mask": 3,
+      "fields": [
+        "S::f0",
+        "S::f1"
+      ],
+      "inputs": 4,
+      "ok": true
+    },
+    {
+      "entry": "stress_branch_3",
+      "mode": "B4",
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "mask": 7,
+      "fields": [
+        "S::f0",
+        "S::f1",
+        "S::f2"
+      ],
+      "inputs": 8,
+      "ok": true
+    },
+    {
+      "entry": "stress_branch_3",
+      "mode": "B5",
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "mask": 7,
+      "fields": [
+        "S::f0",
+        "S::f1",
+        "S::f2"
+      ],
+      "inputs": 8,
+      "ok": true
+    },
+    {
+      "entry": "stress_branch_4",
+      "mode": "B4",
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "mask": 15,
+      "fields": [
+        "S::f0",
+        "S::f1",
+        "S::f2",
+        "S::f3"
+      ],
+      "inputs": 16,
+      "ok": true
+    },
+    {
+      "entry": "stress_branch_4",
+      "mode": "B5",
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "mask": 15,
+      "fields": [
+        "S::f0",
+        "S::f1",
+        "S::f2",
+        "S::f3"
+      ],
+      "inputs": 16,
+      "ok": true
+    },
+    {
+      "entry": "stress_branch_5",
+      "mode": "B4",
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "mask": 31,
+      "fields": [
+        "S::f0",
+        "S::f1",
+        "S::f2",
+        "S::f3",
+        "S::f4"
+      ],
+      "inputs": 32,
+      "ok": true
+    },
+    {
+      "entry": "stress_branch_5",
+      "mode": "B5",
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "mask": 31,
+      "fields": [
+        "S::f0",
+        "S::f1",
+        "S::f2",
+        "S::f3",
+        "S::f4"
+      ],
+      "inputs": 32,
+      "ok": true
+    },
+    {
+      "entry": "stress_branch_6",
+      "mode": "B4",
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "mask": 63,
+      "fields": [
+        "S::f0",
+        "S::f1",
+        "S::f2",
+        "S::f3",
+        "S::f4",
+        "S::f5"
+      ],
+      "inputs": 64,
+      "ok": true
+    },
+    {
+      "entry": "stress_branch_6",
+      "mode": "B5",
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "mask": 63,
+      "fields": [
+        "S::f0",
+        "S::f1",
+        "S::f2",
+        "S::f3",
+        "S::f4",
+        "S::f5"
+      ],
+      "inputs": 64,
+      "ok": true
+    },
+    {
+      "entry": "stress_loop_0",
+      "mode": "B4",
+      "status": "NOT_APPLICABLE",
+      "mask": null
+    },
+    {
+      "entry": "stress_loop_0",
+      "mode": "B5",
+      "status": "NOT_APPLICABLE",
+      "mask": null
+    },
+    {
+      "entry": "stress_loop_1",
+      "mode": "B4",
+      "status": "UNVERIFIED",
+      "mask": null
+    },
+    {
+      "entry": "stress_loop_1",
+      "mode": "B5",
+      "status": "UNVERIFIED",
+      "mask": null
+    },
+    {
+      "entry": "stress_loop_3",
+      "mode": "B4",
+      "status": "UNVERIFIED",
+      "mask": null
+    },
+    {
+      "entry": "stress_loop_3",
+      "mode": "B5",
+      "status": "UNVERIFIED",
+      "mask": null
+    },
+    {
+      "entry": "stress_loop_5",
+      "mode": "B4",
+      "status": "UNVERIFIED",
+      "mask": null
+    },
+    {
+      "entry": "stress_loop_5",
+      "mode": "B5",
+      "status": "UNVERIFIED",
+      "mask": null
+    },
+    {
+      "entry": "stress_loop_6",
+      "mode": "B4",
+      "status": "UNVERIFIED",
+      "mask": null
+    },
+    {
+      "entry": "stress_loop_6",
+      "mode": "B5",
+      "status": "UNVERIFIED",
+      "mask": null
+    },
+    {
+      "entry": "stress_loop_9",
+      "mode": "B4",
+      "status": "UNVERIFIED",
+      "mask": null
+    },
+    {
+      "entry": "stress_loop_9",
+      "mode": "B5",
+      "status": "UNVERIFIED",
+      "mask": null
+    },
+    {
+      "entry": "stress_depth_2",
+      "mode": "B4",
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "mask": 1,
+      "fields": [
+        "S::f0"
+      ],
+      "inputs": 1,
+      "ok": true
+    },
+    {
+      "entry": "stress_depth_2",
+      "mode": "B5",
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "mask": 1,
+      "fields": [
+        "S::f0"
+      ],
+      "inputs": 1,
+      "ok": true
+    },
+    {
+      "entry": "stress_depth_4",
+      "mode": "B4",
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "mask": 1,
+      "fields": [
+        "S::f0"
+      ],
+      "inputs": 1,
+      "ok": true
+    },
+    {
+      "entry": "stress_depth_4",
+      "mode": "B5",
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "mask": 1,
+      "fields": [
+        "S::f0"
+      ],
+      "inputs": 1,
+      "ok": true
+    },
+    {
+      "entry": "stress_depth_8",
+      "mode": "B4",
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "mask": 1,
+      "fields": [
+        "S::f0"
+      ],
+      "inputs": 1,
+      "ok": true
+    },
+    {
+      "entry": "stress_depth_8",
+      "mode": "B5",
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "mask": 1,
+      "fields": [
+        "S::f0"
+      ],
+      "inputs": 1,
+      "ok": true
+    },
+    {
+      "entry": "stress_depth_12",
+      "mode": "B4",
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "mask": 1,
+      "fields": [
+        "S::f0"
+      ],
+      "inputs": 1,
+      "ok": true
+    },
+    {
+      "entry": "stress_depth_12",
+      "mode": "B5",
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "mask": 1,
+      "fields": [
+        "S::f0"
+      ],
+      "inputs": 1,
+      "ok": true
+    },
+    {
+      "entry": "stress_depth_16",
+      "mode": "B4",
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "mask": 1,
+      "fields": [
+        "S::f0"
+      ],
+      "inputs": 1,
+      "ok": true
+    },
+    {
+      "entry": "stress_depth_16",
+      "mode": "B5",
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "mask": 1,
+      "fields": [
+        "S::f0"
+      ],
+      "inputs": 1,
+      "ok": true
+    },
+    {
+      "entry": "stress_depth_20",
+      "mode": "B4",
+      "status": "UNVERIFIED",
+      "mask": null
+    },
+    {
+      "entry": "stress_depth_20",
+      "mode": "B5",
+      "status": "UNVERIFIED",
+      "mask": null
+    },
+    {
+      "entry": "stress_scc_2",
+      "mode": "B4",
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "mask": 1,
+      "fields": [
+        "S::f0"
+      ],
+      "inputs": 1,
+      "ok": true
+    },
+    {
+      "entry": "stress_scc_2",
+      "mode": "B5",
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "mask": 1,
+      "fields": [
+        "S::f0"
+      ],
+      "inputs": 1,
+      "ok": true
+    },
+    {
+      "entry": "stress_scc_3",
+      "mode": "B4",
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "mask": 1,
+      "fields": [
+        "S::f0"
+      ],
+      "inputs": 1,
+      "ok": true
+    },
+    {
+      "entry": "stress_scc_3",
+      "mode": "B5",
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "mask": 1,
+      "fields": [
+        "S::f0"
+      ],
+      "inputs": 1,
+      "ok": true
+    },
+    {
+      "entry": "stress_scc_5",
+      "mode": "B4",
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "mask": 1,
+      "fields": [
+        "S::f0"
+      ],
+      "inputs": 1,
+      "ok": true
+    },
+    {
+      "entry": "stress_scc_5",
+      "mode": "B5",
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "mask": 1,
+      "fields": [
+        "S::f0"
+      ],
+      "inputs": 1,
+      "ok": true
+    },
+    {
+      "entry": "stress_scc_7",
+      "mode": "B4",
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "mask": 1,
+      "fields": [
+        "S::f0"
+      ],
+      "inputs": 1,
+      "ok": true
+    },
+    {
+      "entry": "stress_scc_7",
+      "mode": "B5",
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "mask": 1,
+      "fields": [
+        "S::f0"
+      ],
+      "inputs": 1,
+      "ok": true
+    },
+    {
+      "entry": "stress_scc_9",
+      "mode": "B4",
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "mask": 1,
+      "fields": [
+        "S::f0"
+      ],
+      "inputs": 1,
+      "ok": true
+    },
+    {
+      "entry": "stress_scc_9",
+      "mode": "B5",
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "mask": 1,
+      "fields": [
+        "S::f0"
+      ],
+      "inputs": 1,
+      "ok": true
+    },
+    {
+      "entry": "stress_scc_12",
+      "mode": "B4",
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "mask": 1,
+      "fields": [
+        "S::f0"
+      ],
+      "inputs": 1,
+      "ok": true
+    },
+    {
+      "entry": "stress_scc_12",
+      "mode": "B5",
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "mask": 1,
+      "fields": [
+        "S::f0"
+      ],
+      "inputs": 1,
+      "ok": true
+    },
+    {
+      "entry": "stress_fields_1",
+      "mode": "B4",
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "mask": 1,
+      "fields": [
+        "S::f0"
+      ],
+      "inputs": 1,
+      "ok": true
+    },
+    {
+      "entry": "stress_fields_1",
+      "mode": "B5",
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "mask": 1,
+      "fields": [
+        "S::f0"
+      ],
+      "inputs": 1,
+      "ok": true
+    },
+    {
+      "entry": "stress_fields_2",
+      "mode": "B4",
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "mask": 3,
+      "fields": [
+        "S::f0",
+        "S::f1"
+      ],
+      "inputs": 1,
+      "ok": true
+    },
+    {
+      "entry": "stress_fields_2",
+      "mode": "B5",
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "mask": 3,
+      "fields": [
+        "S::f0",
+        "S::f1"
+      ],
+      "inputs": 1,
+      "ok": true
+    },
+    {
+      "entry": "stress_fields_3",
+      "mode": "B4",
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "mask": 7,
+      "fields": [
+        "S::f0",
+        "S::f1",
+        "S::f2"
+      ],
+      "inputs": 1,
+      "ok": true
+    },
+    {
+      "entry": "stress_fields_3",
+      "mode": "B5",
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "mask": 7,
+      "fields": [
+        "S::f0",
+        "S::f1",
+        "S::f2"
+      ],
+      "inputs": 1,
+      "ok": true
+    },
+    {
+      "entry": "stress_fields_4",
+      "mode": "B4",
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "mask": 15,
+      "fields": [
+        "S::f0",
+        "S::f1",
+        "S::f2",
+        "S::f3"
+      ],
+      "inputs": 1,
+      "ok": true
+    },
+    {
+      "entry": "stress_fields_4",
+      "mode": "B5",
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "mask": 15,
+      "fields": [
+        "S::f0",
+        "S::f1",
+        "S::f2",
+        "S::f3"
+      ],
+      "inputs": 1,
+      "ok": true
+    },
+    {
+      "entry": "stress_fields_5",
+      "mode": "B4",
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "mask": 31,
+      "fields": [
+        "S::f0",
+        "S::f1",
+        "S::f2",
+        "S::f3",
+        "S::f4"
+      ],
+      "inputs": 1,
+      "ok": true
+    },
+    {
+      "entry": "stress_fields_5",
+      "mode": "B5",
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "mask": 31,
+      "fields": [
+        "S::f0",
+        "S::f1",
+        "S::f2",
+        "S::f3",
+        "S::f4"
+      ],
+      "inputs": 1,
+      "ok": true
+    },
+    {
+      "entry": "stress_fields_6",
+      "mode": "B4",
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "mask": 63,
+      "fields": [
+        "S::f0",
+        "S::f1",
+        "S::f2",
+        "S::f3",
+        "S::f4",
+        "S::f5"
+      ],
+      "inputs": 1,
+      "ok": true
+    },
+    {
+      "entry": "stress_fields_6",
+      "mode": "B5",
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "mask": 63,
+      "fields": [
+        "S::f0",
+        "S::f1",
+        "S::f2",
+        "S::f3",
+        "S::f4",
+        "S::f5"
+      ],
+      "inputs": 1,
+      "ok": true
+    }
+  ],
+  "native": [
+    {
+      "entry": "stress_branch_1",
+      "mask": 0,
+      "domain_live": "01"
+    },
+    {
+      "entry": "stress_branch_1",
+      "mask": 1,
+      "domain_live": "00"
+    },
+    {
+      "entry": "stress_branch_2",
+      "mask": 0,
+      "domain_live": "0111"
+    },
+    {
+      "entry": "stress_branch_2",
+      "mask": 3,
+      "domain_live": "0000"
+    },
+    {
+      "entry": "stress_branch_3",
+      "mask": 0,
+      "domain_live": "01111111"
+    },
+    {
+      "entry": "stress_branch_3",
+      "mask": 7,
+      "domain_live": "00000000"
+    },
+    {
+      "entry": "stress_branch_4",
+      "mask": 0,
+      "domain_live": "0111111111111111"
+    },
+    {
+      "entry": "stress_branch_4",
+      "mask": 15,
+      "domain_live": "0000000000000000"
+    },
+    {
+      "entry": "stress_branch_5",
+      "mask": 0,
+      "domain_live": "01111111111111111111111111111111"
+    },
+    {
+      "entry": "stress_branch_5",
+      "mask": 31,
+      "domain_live": "00000000000000000000000000000000"
+    },
+    {
+      "entry": "stress_branch_6",
+      "mask": 0,
+      "domain_live": "0111111111111111111111111111111111111111111111111111111111111111"
+    },
+    {
+      "entry": "stress_branch_6",
+      "mask": 63,
+      "domain_live": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "entry": "stress_depth_12",
+      "mask": 0,
+      "domain_live": "1"
+    },
+    {
+      "entry": "stress_depth_12",
+      "mask": 1,
+      "domain_live": "0"
+    },
+    {
+      "entry": "stress_depth_16",
+      "mask": 0,
+      "domain_live": "1"
+    },
+    {
+      "entry": "stress_depth_16",
+      "mask": 1,
+      "domain_live": "0"
+    },
+    {
+      "entry": "stress_depth_2",
+      "mask": 0,
+      "domain_live": "1"
+    },
+    {
+      "entry": "stress_depth_2",
+      "mask": 1,
+      "domain_live": "0"
+    },
+    {
+      "entry": "stress_depth_20",
+      "mask": 0,
+      "domain_live": "1"
+    },
+    {
+      "entry": "stress_depth_4",
+      "mask": 0,
+      "domain_live": "1"
+    },
+    {
+      "entry": "stress_depth_4",
+      "mask": 1,
+      "domain_live": "0"
+    },
+    {
+      "entry": "stress_depth_8",
+      "mask": 0,
+      "domain_live": "1"
+    },
+    {
+      "entry": "stress_depth_8",
+      "mask": 1,
+      "domain_live": "0"
+    },
+    {
+      "entry": "stress_fields_1",
+      "mask": 0,
+      "domain_live": "1"
+    },
+    {
+      "entry": "stress_fields_1",
+      "mask": 1,
+      "domain_live": "0"
+    },
+    {
+      "entry": "stress_fields_2",
+      "mask": 0,
+      "domain_live": "1"
+    },
+    {
+      "entry": "stress_fields_2",
+      "mask": 3,
+      "domain_live": "0"
+    },
+    {
+      "entry": "stress_fields_3",
+      "mask": 0,
+      "domain_live": "1"
+    },
+    {
+      "entry": "stress_fields_3",
+      "mask": 7,
+      "domain_live": "0"
+    },
+    {
+      "entry": "stress_fields_4",
+      "mask": 0,
+      "domain_live": "1"
+    },
+    {
+      "entry": "stress_fields_4",
+      "mask": 15,
+      "domain_live": "0"
+    },
+    {
+      "entry": "stress_fields_5",
+      "mask": 0,
+      "domain_live": "1"
+    },
+    {
+      "entry": "stress_fields_5",
+      "mask": 31,
+      "domain_live": "0"
+    },
+    {
+      "entry": "stress_fields_6",
+      "mask": 0,
+      "domain_live": "1"
+    },
+    {
+      "entry": "stress_fields_6",
+      "mask": 63,
+      "domain_live": "0"
+    },
+    {
+      "entry": "stress_loop_0",
+      "mask": 0,
+      "domain_live": "0"
+    },
+    {
+      "entry": "stress_loop_1",
+      "mask": 0,
+      "domain_live": "1"
+    },
+    {
+      "entry": "stress_loop_3",
+      "mask": 0,
+      "domain_live": "1"
+    },
+    {
+      "entry": "stress_loop_5",
+      "mask": 0,
+      "domain_live": "1"
+    },
+    {
+      "entry": "stress_loop_6",
+      "mask": 0,
+      "domain_live": "1"
+    },
+    {
+      "entry": "stress_loop_9",
+      "mask": 0,
+      "domain_live": "1"
+    },
+    {
+      "entry": "stress_scc_12",
+      "mask": 0,
+      "domain_live": "1"
+    },
+    {
+      "entry": "stress_scc_12",
+      "mask": 1,
+      "domain_live": "0"
+    },
+    {
+      "entry": "stress_scc_2",
+      "mask": 0,
+      "domain_live": "1"
+    },
+    {
+      "entry": "stress_scc_2",
+      "mask": 1,
+      "domain_live": "0"
+    },
+    {
+      "entry": "stress_scc_3",
+      "mask": 0,
+      "domain_live": "1"
+    },
+    {
+      "entry": "stress_scc_3",
+      "mask": 1,
+      "domain_live": "0"
+    },
+    {
+      "entry": "stress_scc_5",
+      "mask": 0,
+      "domain_live": "1"
+    },
+    {
+      "entry": "stress_scc_5",
+      "mask": 1,
+      "domain_live": "0"
+    },
+    {
+      "entry": "stress_scc_7",
+      "mask": 0,
+      "domain_live": "1"
+    },
+    {
+      "entry": "stress_scc_7",
+      "mask": 1,
+      "domain_live": "0"
+    },
+    {
+      "entry": "stress_scc_9",
+      "mask": 0,
+      "domain_live": "1"
+    },
+    {
+      "entry": "stress_scc_9",
+      "mask": 1,
+      "domain_live": "0"
+    }
+  ]
+}

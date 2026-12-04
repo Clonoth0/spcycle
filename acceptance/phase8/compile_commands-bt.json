@@ -1,0 +1,254 @@
+[
+{
+  "directory": "/tmp/phase8-bt-65goyewl/build",
+  "command": "/usr/bin/c++ -DMTR_ENABLED=True  -O0 -g0 -fPIC   -Wpedantic -fno-omit-frame-pointer -o CMakeFiles/minitrace.dir/3rdparty/minitrace/minitrace.cpp.o -c /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/minitrace/minitrace.cpp",
+  "file": "/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/minitrace/minitrace.cpp",
+  "output": "CMakeFiles/minitrace.dir/3rdparty/minitrace/minitrace.cpp.o"
+},
+{
+  "directory": "/tmp/phase8-bt-65goyewl/build",
+  "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/include -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/action_node.cpp.o -c /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/action_node.cpp",
+  "file": "/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/action_node.cpp",
+  "output": "CMakeFiles/behaviortree_cpp.dir/src/action_node.cpp.o"
+},
+{
+  "directory": "/tmp/phase8-bt-65goyewl/build",
+  "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/include -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/basic_types.cpp.o -c /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/basic_types.cpp",
+  "file": "/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/basic_types.cpp",
+  "output": "CMakeFiles/behaviortree_cpp.dir/src/basic_types.cpp.o"
+},
+{
+  "directory": "/tmp/phase8-bt-65goyewl/build",
+  "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/include -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/behavior_tree.cpp.o -c /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/behavior_tree.cpp",
+  "file": "/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/behavior_tree.cpp",
+  "output": "CMakeFiles/behaviortree_cpp.dir/src/behavior_tree.cpp.o"
+},
+{
+  "directory": "/tmp/phase8-bt-65goyewl/build",
+  "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/include -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/blackboard.cpp.o -c /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+  "file": "/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+  "output": "CMakeFiles/behaviortree_cpp.dir/src/blackboard.cpp.o"
+},
+{
+  "directory": "/tmp/phase8-bt-65goyewl/build",
+  "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/include -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/bt_factory.cpp.o -c /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/bt_factory.cpp",
+  "file": "/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/bt_factory.cpp",
+  "output": "CMakeFiles/behaviortree_cpp.dir/src/bt_factory.cpp.o"
+},
+{
+  "directory": "/tmp/phase8-bt-65goyewl/build",
+  "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/include -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/decorator_node.cpp.o -c /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/decorator_node.cpp",
+  "file": "/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/decorator_node.cpp",
+  "output": "CMakeFiles/behaviortree_cpp.dir/src/decorator_node.cpp.o"
+},
+{
+  "directory": "/tmp/phase8-bt-65goyewl/build",
+  "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/include -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/condition_node.cpp.o -c /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/condition_node.cpp",
+  "file": "/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/condition_node.cpp",
+  "output": "CMakeFiles/behaviortree_cpp.dir/src/condition_node.cpp.o"
+},
+{
+  "directory": "/tmp/phase8-bt-65goyewl/build",
+  "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/include -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/control_node.cpp.o -c /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/control_node.cpp",
+  "file": "/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/control_node.cpp",
+  "output": "CMakeFiles/behaviortree_cpp.dir/src/control_node.cpp.o"
+},
+{
+  "directory": "/tmp/phase8-bt-65goyewl/build",
+  "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/include -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/shared_library.cpp.o -c /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/shared_library.cpp",
+  "file": "/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/shared_library.cpp",
+  "output": "CMakeFiles/behaviortree_cpp.dir/src/shared_library.cpp.o"
+},
+{
+  "directory": "/tmp/phase8-bt-65goyewl/build",
+  "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/include -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/tree_node.cpp.o -c /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/tree_node.cpp",
+  "file": "/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/tree_node.cpp",
+  "output": "CMakeFiles/behaviortree_cpp.dir/src/tree_node.cpp.o"
+},
+{
+  "directory": "/tmp/phase8-bt-65goyewl/build",
+  "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/include -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/script_parser.cpp.o -c /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/script_parser.cpp",
+  "file": "/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/script_parser.cpp",
+  "output": "CMakeFiles/behaviortree_cpp.dir/src/script_parser.cpp.o"
+},
+{
+  "directory": "/tmp/phase8-bt-65goyewl/build",
+  "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/include -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/json_export.cpp.o -c /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/json_export.cpp",
+  "file": "/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/json_export.cpp",
+  "output": "CMakeFiles/behaviortree_cpp.dir/src/json_export.cpp.o"
+},
+{
+  "directory": "/tmp/phase8-bt-65goyewl/build",
+  "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/include -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/xml_parsing.cpp.o -c /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/xml_parsing.cpp",
+  "file": "/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/xml_parsing.cpp",
+  "output": "CMakeFiles/behaviortree_cpp.dir/src/xml_parsing.cpp.o"
+},
+{
+  "directory": "/tmp/phase8-bt-65goyewl/build",
+  "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/include -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/actions/test_node.cpp.o -c /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/actions/test_node.cpp",
+  "file": "/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/actions/test_node.cpp",
+  "output": "CMakeFiles/behaviortree_cpp.dir/src/actions/test_node.cpp.o"
+},
+{
+  "directory": "/tmp/phase8-bt-65goyewl/build",
+  "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/include -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/actions/sleep_node.cpp.o -c /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/actions/sleep_node.cpp",
+  "file": "/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/actions/sleep_node.cpp",
+  "output": "CMakeFiles/behaviortree_cpp.dir/src/actions/sleep_node.cpp.o"
+},
+{
+  "directory": "/tmp/phase8-bt-65goyewl/build",
+  "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/include -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/actions/updated_action.cpp.o -c /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/actions/updated_action.cpp",
+  "file": "/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/actions/updated_action.cpp",
+  "output": "CMakeFiles/behaviortree_cpp.dir/src/actions/updated_action.cpp.o"
+},
+{
+  "directory": "/tmp/phase8-bt-65goyewl/build",
+  "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/include -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/decorators/delay_node.cpp.o -c /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/decorators/delay_node.cpp",
+  "file": "/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/decorators/delay_node.cpp",
+  "output": "CMakeFiles/behaviortree_cpp.dir/src/decorators/delay_node.cpp.o"
+},
+{
+  "directory": "/tmp/phase8-bt-65goyewl/build",
+  "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/include -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/decorators/inverter_node.cpp.o -c /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/decorators/inverter_node.cpp",
+  "file": "/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/decorators/inverter_node.cpp",
+  "output": "CMakeFiles/behaviortree_cpp.dir/src/decorators/inverter_node.cpp.o"
+},
+{
+  "directory": "/tmp/phase8-bt-65goyewl/build",
+  "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/include -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/decorators/repeat_node.cpp.o -c /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/decorators/repeat_node.cpp",
+  "file": "/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/decorators/repeat_node.cpp",
+  "output": "CMakeFiles/behaviortree_cpp.dir/src/decorators/repeat_node.cpp.o"
+},
+{
+  "directory": "/tmp/phase8-bt-65goyewl/build",
+  "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/include -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/decorators/retry_node.cpp.o -c /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/decorators/retry_node.cpp",
+  "file": "/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/decorators/retry_node.cpp",
+  "output": "CMakeFiles/behaviortree_cpp.dir/src/decorators/retry_node.cpp.o"
+},
+{
+  "directory": "/tmp/phase8-bt-65goyewl/build",
+  "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/include -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/decorators/subtree_node.cpp.o -c /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/decorators/subtree_node.cpp",
+  "file": "/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/decorators/subtree_node.cpp",
+  "output": "CMakeFiles/behaviortree_cpp.dir/src/decorators/subtree_node.cpp.o"
+},
+{
+  "directory": "/tmp/phase8-bt-65goyewl/build",
+  "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/include -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/decorators/timeout_node.cpp.o -c /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/decorators/timeout_node.cpp",
+  "file": "/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/decorators/timeout_node.cpp",
+  "output": "CMakeFiles/behaviortree_cpp.dir/src/decorators/timeout_node.cpp.o"
+},
+{
+  "directory": "/tmp/phase8-bt-65goyewl/build",
+  "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/include -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/decorators/updated_decorator.cpp.o -c /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/decorators/updated_decorator.cpp",
+  "file": "/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/decorators/updated_decorator.cpp",
+  "output": "CMakeFiles/behaviortree_cpp.dir/src/decorators/updated_decorator.cpp.o"
+},
+{
+  "directory": "/tmp/phase8-bt-65goyewl/build",
+  "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/include -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/controls/if_then_else_node.cpp.o -c /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/controls/if_then_else_node.cpp",
+  "file": "/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/controls/if_then_else_node.cpp",
+  "output": "CMakeFiles/behaviortree_cpp.dir/src/controls/if_then_else_node.cpp.o"
+},
+{
+  "directory": "/tmp/phase8-bt-65goyewl/build",
+  "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/include -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/controls/fallback_node.cpp.o -c /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/controls/fallback_node.cpp",
+  "file": "/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/controls/fallback_node.cpp",
+  "output": "CMakeFiles/behaviortree_cpp.dir/src/controls/fallback_node.cpp.o"
+},
+{
+  "directory": "/tmp/phase8-bt-65goyewl/build",
+  "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/include -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/controls/parallel_node.cpp.o -c /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/controls/parallel_node.cpp",
+  "file": "/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/controls/parallel_node.cpp",
+  "output": "CMakeFiles/behaviortree_cpp.dir/src/controls/parallel_node.cpp.o"
+},
+{
+  "directory": "/tmp/phase8-bt-65goyewl/build",
+  "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/include -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/controls/parallel_all_node.cpp.o -c /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/controls/parallel_all_node.cpp",
+  "file": "/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/controls/parallel_all_node.cpp",
+  "output": "CMakeFiles/behaviortree_cpp.dir/src/controls/parallel_all_node.cpp.o"
+},
+{
+  "directory": "/tmp/phase8-bt-65goyewl/build",
+  "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/include -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/controls/reactive_sequence.cpp.o -c /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/controls/reactive_sequence.cpp",
+  "file": "/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/controls/reactive_sequence.cpp",
+  "output": "CMakeFiles/behaviortree_cpp.dir/src/controls/reactive_sequence.cpp.o"
+},
+{
+  "directory": "/tmp/phase8-bt-65goyewl/build",
+  "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/include -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/controls/reactive_fallback.cpp.o -c /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/controls/reactive_fallback.cpp",
+  "file": "/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/controls/reactive_fallback.cpp",
+  "output": "CMakeFiles/behaviortree_cpp.dir/src/controls/reactive_fallback.cpp.o"
+},
+{
+  "directory": "/tmp/phase8-bt-65goyewl/build",
+  "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/include -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/controls/sequence_node.cpp.o -c /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/controls/sequence_node.cpp",
+  "file": "/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/controls/sequence_node.cpp",
+  "output": "CMakeFiles/behaviortree_cpp.dir/src/controls/sequence_node.cpp.o"
+},
+{
+  "directory": "/tmp/phase8-bt-65goyewl/build",
+  "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/include -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/controls/sequence_with_memory_node.cpp.o -c /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/controls/sequence_with_memory_node.cpp",
+  "file": "/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/controls/sequence_with_memory_node.cpp",
+  "output": "CMakeFiles/behaviortree_cpp.dir/src/controls/sequence_with_memory_node.cpp.o"
+},
+{
+  "directory": "/tmp/phase8-bt-65goyewl/build",
+  "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/include -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/controls/switch_node.cpp.o -c /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/controls/switch_node.cpp",
+  "file": "/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/controls/switch_node.cpp",
+  "output": "CMakeFiles/behaviortree_cpp.dir/src/controls/switch_node.cpp.o"
+},
+{
+  "directory": "/tmp/phase8-bt-65goyewl/build",
+  "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/include -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/controls/while_do_else_node.cpp.o -c /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/controls/while_do_else_node.cpp",
+  "file": "/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/controls/while_do_else_node.cpp",
+  "output": "CMakeFiles/behaviortree_cpp.dir/src/controls/while_do_else_node.cpp.o"
+},
+{
+  "directory": "/tmp/phase8-bt-65goyewl/build",
+  "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/include -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/loggers/bt_cout_logger.cpp.o -c /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/loggers/bt_cout_logger.cpp",
+  "file": "/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/loggers/bt_cout_logger.cpp",
+  "output": "CMakeFiles/behaviortree_cpp.dir/src/loggers/bt_cout_logger.cpp.o"
+},
+{
+  "directory": "/tmp/phase8-bt-65goyewl/build",
+  "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/include -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/loggers/bt_file_logger_v2.cpp.o -c /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/loggers/bt_file_logger_v2.cpp",
+  "file": "/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/loggers/bt_file_logger_v2.cpp",
+  "output": "CMakeFiles/behaviortree_cpp.dir/src/loggers/bt_file_logger_v2.cpp.o"
+},
+{
+  "directory": "/tmp/phase8-bt-65goyewl/build",
+  "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/include -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/loggers/bt_minitrace_logger.cpp.o -c /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/loggers/bt_minitrace_logger.cpp",
+  "file": "/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/loggers/bt_minitrace_logger.cpp",
+  "output": "CMakeFiles/behaviortree_cpp.dir/src/loggers/bt_minitrace_logger.cpp.o"
+},
+{
+  "directory": "/tmp/phase8-bt-65goyewl/build",
+  "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/include -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/loggers/bt_observer.cpp.o -c /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/loggers/bt_observer.cpp",
+  "file": "/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/loggers/bt_observer.cpp",
+  "output": "CMakeFiles/behaviortree_cpp.dir/src/loggers/bt_observer.cpp.o"
+},
+{
+  "directory": "/tmp/phase8-bt-65goyewl/build",
+  "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/include -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/3rdparty/tinyxml2/tinyxml2.cpp.o -c /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/tinyxml2/tinyxml2.cpp",
+  "file": "/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/tinyxml2/tinyxml2.cpp",
+  "output": "CMakeFiles/behaviortree_cpp.dir/3rdparty/tinyxml2/tinyxml2.cpp.o"
+},
+{
+  "directory": "/tmp/phase8-bt-65goyewl/build",
+  "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/include -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/shared_library_UNIX.cpp.o -c /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/shared_library_UNIX.cpp",
+  "file": "/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/src/shared_library_UNIX.cpp",
+  "output": "CMakeFiles/behaviortree_cpp.dir/src/shared_library_UNIX.cpp.o"
+},
+{
+  "directory": "/tmp/phase8-bt-65goyewl/build",
+  "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/include -O0 -g0   -Wpedantic -fno-omit-frame-pointer -o CMakeFiles/final_probe.dir/final_probe.cpp.o -c /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+  "file": "/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+  "output": "CMakeFiles/final_probe.dir/final_probe.cpp.o"
+},
+{
+  "directory": "/tmp/phase8-bt-65goyewl/build/3rdparty/lexy/src",
+  "command": "/usr/bin/c++  -I/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20   -Wpedantic -fno-omit-frame-pointer -pedantic-errors -Werror -Wall -Wextra -Wconversion -Wsign-conversion -Wno-parentheses -Wno-unused-local-typedefs -Wno-array-bounds -Wno-maybe-uninitialized -Wno-restrict -o CMakeFiles/lexy_file.dir/input/file.cpp.o -c /tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/input/file.cpp",
+  "file": "/tmp/phase8-bt-65goyewl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/input/file.cpp",
+  "output": "3rdparty/lexy/src/CMakeFiles/lexy_file.dir/input/file.cpp.o"
+}
+]

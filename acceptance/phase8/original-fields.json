@@ -1,0 +1,245 @@
+{
+  "summary": {
+    "A": {
+      "top1": [
+        2,
+        3
+      ],
+      "top3": [
+        3,
+        3
+      ],
+      "coverage": [
+        8,
+        8
+      ],
+      "wrong": [
+        4,
+        7
+      ],
+      "abstained_feasible": [
+        0,
+        3
+      ],
+      "no_correct_fix": [
+        0,
+        3
+      ],
+      "recommended_unknown": 4
+    },
+    "B": {
+      "top1": [
+        3,
+        3
+      ],
+      "top3": [
+        3,
+        3
+      ],
+      "coverage": [
+        3,
+        8
+      ],
+      "wrong": [
+        0,
+        3
+      ],
+      "abstained_feasible": [
+        0,
+        3
+      ],
+      "no_correct_fix": [
+        0,
+        3
+      ],
+      "recommended_unknown": 0
+    }
+  },
+  "runs": [
+    {
+      "entry": "refresh_cycle",
+      "truth": {
+        "Refresh::peer": "safe"
+      },
+      "candidates": [
+        {
+          "field": "Refresh::peer",
+          "rank": 1,
+          "coverage": "all",
+          "ownership_class": "LikelyBorrow",
+          "recommend_weak_ptr": true
+        }
+      ],
+      "A": [
+        "Refresh::peer"
+      ],
+      "B": [
+        "Refresh::peer"
+      ]
+    },
+    {
+      "entry": "write_cycle",
+      "truth": {
+        "Write::peer": "unsafe"
+      },
+      "candidates": [
+        {
+          "field": "Write::peer",
+          "rank": 1,
+          "coverage": "all",
+          "ownership_class": "MustOwn",
+          "recommend_weak_ptr": false
+        }
+      ],
+      "A": [
+        "Write::peer"
+      ],
+      "B": []
+    },
+    {
+      "entry": "return_cycle",
+      "truth": {
+        "Returned::peer": "unknown"
+      },
+      "candidates": [
+        {
+          "field": "Returned::peer",
+          "rank": 1,
+          "coverage": "all",
+          "ownership_class": "MayOwn",
+          "recommend_weak_ptr": false
+        }
+      ],
+      "A": [
+        "Returned::peer"
+      ],
+      "B": []
+    },
+    {
+      "entry": "escape_cycle",
+      "truth": {
+        "Escaped::peer": "unknown"
+      },
+      "candidates": [
+        {
+          "field": "Escaped::peer",
+          "rank": 1,
+          "coverage": "all",
+          "ownership_class": "Unknown",
+          "recommend_weak_ptr": false
+        }
+      ],
+      "A": [
+        "Escaped::peer"
+      ],
+      "B": []
+    },
+    {
+      "entry": "indirect_escape_cycle",
+      "truth": {
+        "Indirect::peer": "unknown"
+      },
+      "candidates": [
+        {
+          "field": "Indirect::peer",
+          "rank": 1,
+          "coverage": "all",
+          "ownership_class": "Unknown",
+          "recommend_weak_ptr": false
+        }
+      ],
+      "A": [
+        "Indirect::peer"
+      ],
+      "B": []
+    },
+    {
+      "entry": "returned_escape_cycle",
+      "truth": {
+        "Forward::peer": "unknown"
+      },
+      "candidates": [
+        {
+          "field": "Forward::peer",
+          "rank": 1,
+          "coverage": "all",
+          "ownership_class": "Unknown",
+          "recommend_weak_ptr": false
+        }
+      ],
+      "A": [
+        "Forward::peer"
+      ],
+      "B": []
+    },
+    {
+      "entry": "observer_cycle",
+      "truth": {
+        "Board::child": "unsafe",
+        "Observer::parent": "safe"
+      },
+      "candidates": [
+        {
+          "field": "Board::child",
+          "rank": 1,
+          "coverage": "all",
+          "ownership_class": "Unknown",
+          "recommend_weak_ptr": false
+        },
+        {
+          "field": "Observer::parent",
+          "rank": 1,
+          "coverage": "all",
+          "ownership_class": "LikelyBorrow",
+          "recommend_weak_ptr": true
+        }
+      ],
+      "A": [
+        "Board::child",
+        "Observer::parent"
+      ],
+      "B": [
+        "Observer::parent"
+      ]
+    },
+    {
+      "entry": "spdlog_pending",
+      "truth": {
+        "Logger::pool": "safe",
+        "Pool::pending": "unsafe",
+        "Message::worker": "unsafe"
+      },
+      "candidates": [
+        {
+          "field": "Logger::pool",
+          "rank": 1,
+          "coverage": "all",
+          "ownership_class": "LikelyBorrow",
+          "recommend_weak_ptr": true
+        },
+        {
+          "field": "Message::worker",
+          "rank": 1,
+          "coverage": "all",
+          "ownership_class": "MustOwn",
+          "recommend_weak_ptr": false
+        },
+        {
+          "field": "Pool::pending",
+          "rank": 1,
+          "coverage": "all",
+          "ownership_class": "Unknown",
+          "recommend_weak_ptr": false
+        }
+      ],
+      "A": [
+        "Logger::pool",
+        "Message::worker",
+        "Pool::pending"
+      ],
+      "B": [
+        "Logger::pool"
+      ]
+    }
+  ]
+}

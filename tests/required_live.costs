@@ -1,0 +1,3 @@
+allow Node::a 1
+allow Node::b 5
+forbid Node::c

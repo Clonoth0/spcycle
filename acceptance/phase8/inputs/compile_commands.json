@@ -1,0 +1,42 @@
+[
+  {
+    "directory": "E:\\tjm\\软分\\project\\acceptance\\phase8\\inputs",
+    "file": "E:\\tjm\\软分\\project\\acceptance\\phase8\\inputs\\lifetime.cpp",
+    "arguments": [
+      "D:\\mingw64\\bin\\g++.exe",
+      "-std=c++17",
+      "-c",
+      "E:\\tjm\\软分\\project\\acceptance\\phase8\\inputs\\lifetime.cpp"
+    ]
+  },
+  {
+    "directory": "E:\\tjm\\软分\\project\\acceptance\\phase8\\inputs",
+    "file": "E:\\tjm\\软分\\project\\acceptance\\phase8\\inputs\\paths.cpp",
+    "arguments": [
+      "D:\\mingw64\\bin\\g++.exe",
+      "-std=c++17",
+      "-c",
+      "E:\\tjm\\软分\\project\\acceptance\\phase8\\inputs\\paths.cpp"
+    ]
+  },
+  {
+    "directory": "E:\\tjm\\软分\\project\\acceptance\\phase8\\inputs",
+    "file": "E:\\tjm\\软分\\project\\acceptance\\phase8\\inputs\\repairs.cpp",
+    "arguments": [
+      "D:\\mingw64\\bin\\g++.exe",
+      "-std=c++17",
+      "-c",
+      "E:\\tjm\\软分\\project\\acceptance\\phase8\\inputs\\repairs.cpp"
+    ]
+  },
+  {
+    "directory": "E:\\tjm\\软分\\project\\acceptance\\phase8\\inputs",
+    "file": "E:\\tjm\\软分\\project\\acceptance\\phase8\\inputs\\stress.cpp",
+    "arguments": [
+      "D:\\mingw64\\bin\\g++.exe",
+      "-std=c++17",
+      "-c",
+      "E:\\tjm\\软分\\project\\acceptance\\phase8\\inputs\\stress.cpp"
+    ]
+  }
+]

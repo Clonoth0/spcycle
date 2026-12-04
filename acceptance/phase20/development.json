@@ -1,0 +1,3343 @@
+{
+  "business": {
+    "rejection": {
+      "entry": "guarded_commit",
+      "source": "/mnt/e/tjm/\u8f6f\u5206/project/tests/guarded_cases.cpp",
+      "engine": "symbolic",
+      "explored_states": 21,
+      "predicate_queries": 4,
+      "analysis_status": "complete",
+      "limitation": null,
+      "solver_profile": {
+        "path_queries": 6,
+        "optimization_queries": 1,
+        "solver_us": 10194
+      },
+      "execution_model": "explicit_stack",
+      "constraint_backend": "smt",
+      "undefined_behavior": [],
+      "smt_statistics": {
+        "sat": 2,
+        "unsat": 0,
+        "unknown": 0,
+        "timeout": 0,
+        "last_reason_unknown": "",
+        "version": "4.8.12.0"
+      },
+      "limits": {
+        "max_call_depth": 16,
+        "max_loop_iterations": 5,
+        "max_states": 10000,
+        "solver_timeout_ms": 1000,
+        "analysis_timeout_s": 60
+      },
+      "cutoffs": [],
+      "peak_call_depth": 2,
+      "analysis_scope": "entry",
+      "requested_boundary_line": null,
+      "constructor_bindings": [],
+      "degradations": [],
+      "boundary_reached": true,
+      "diagnostics": [
+        {
+          "witness": {
+            "keep": true
+          },
+          "smt_conditions": [
+            "(= ssa_431_1 #x00000000)",
+            "input_415",
+            "(= ssa_371_4 ssa_431_1)",
+            "(= ssa_371_5 #x00000001)"
+          ],
+          "boundary_line": 36,
+          "confidence": "strong",
+          "ownership": "retained",
+          "roots": [],
+          "uncertainty": [],
+          "conditions": [],
+          "objects": [
+            {
+              "id": 0,
+              "allocation": {
+                "file": "/mnt/e/tjm/\u8f6f\u5206/project/tests/guarded_cases.cpp",
+                "line": 24,
+                "column": 17
+              },
+              "instance": 1,
+              "context": []
+            },
+            {
+              "id": 1,
+              "allocation": {
+                "file": "/mnt/e/tjm/\u8f6f\u5206/project/tests/guarded_cases.cpp",
+                "line": 25,
+                "column": 17
+              },
+              "instance": 2,
+              "context": []
+            }
+          ],
+          "edges": [
+            {
+              "from": 0,
+              "to": 1,
+              "field_id": "c:@S@Task@FI@cached",
+              "source_subobject": [],
+              "stored_pointer": {
+                "allocation_instance": 2,
+                "offset_bytes": 0,
+                "subobject": []
+              },
+              "write": {
+                "file": "/mnt/e/tjm/\u8f6f\u5206/project/tests/guarded_cases.cpp",
+                "line": 27,
+                "column": 9
+              },
+              "call_lines": []
+            },
+            {
+              "from": 1,
+              "to": 0,
+              "field_id": "c:@S@Task@FI@back",
+              "source_subobject": [],
+              "stored_pointer": {
+                "allocation_instance": 1,
+                "offset_bytes": 0,
+                "subobject": []
+              },
+              "write": {
+                "file": "/mnt/e/tjm/\u8f6f\u5206/project/tests/guarded_cases.cpp",
+                "line": 28,
+                "column": 9
+              },
+              "call_lines": []
+            }
+          ],
+          "candidates": [
+            {
+              "rank": 1,
+              "field_id": "c:@S@Task@FI@back",
+              "field": "Task::back",
+              "declaration": {
+                "file": "/mnt/e/tjm/\u8f6f\u5206/project/tests/guarded_cases.cpp",
+                "line": 16,
+                "column": 27
+              },
+              "uses": [
+                {
+                  "file": "/mnt/e/tjm/\u8f6f\u5206/project/tests/guarded_cases.cpp",
+                  "line": 28,
+                  "column": 17
+                },
+                {
+                  "file": "/mnt/e/tjm/\u8f6f\u5206/project/tests/guarded_cases.cpp",
+                  "line": 41,
+                  "column": 19
+                }
+              ],
+              "coverage": "all",
+              "remaining_cyclic_objects": 0,
+              "reason": "weakening this declaration leaves the component acyclic",
+              "ownership_class": "Unknown",
+              "use_evidence": [
+                {
+                  "kind": "unknown",
+                  "reason": "field uses may exist outside this translation unit",
+                  "location": {
+                    "file": "/mnt/e/tjm/\u8f6f\u5206/project/tests/guarded_cases.cpp",
+                    "line": 16,
+                    "column": 27
+                  }
+                },
+                {
+                  "kind": "write",
+                  "reason": "owner slot assigned",
+                  "location": {
+                    "file": "/mnt/e/tjm/\u8f6f\u5206/project/tests/guarded_cases.cpp",
+                    "line": 28,
+                    "column": 17
+                  }
+                },
+                {
+                  "kind": "write",
+                  "reason": "owner slot assigned",
+                  "location": {
+                    "file": "/mnt/e/tjm/\u8f6f\u5206/project/tests/guarded_cases.cpp",
+                    "line": 41,
+                    "column": 19
+                  }
+                }
+              ],
+              "recommend_weak_ptr": false,
+              "decision_reason": "ownership evidence: Unknown",
+              "released_at_boundary": [],
+              "edit_guidance": null,
+              "requires_review": true
+            },
+            {
+              "rank": 1,
+              "field_id": "c:@S@Task@FI@cached",
+              "field": "Task::cached",
+              "declaration": {
+                "file": "/mnt/e/tjm/\u8f6f\u5206/project/tests/guarded_cases.cpp",
+                "line": 15,
+                "column": 11
+              },
+              "uses": [
+                {
+                  "file": "/mnt/e/tjm/\u8f6f\u5206/project/tests/guarded_cases.cpp",
+                  "line": 27,
+                  "column": 17
+                },
+                {
+                  "file": "/mnt/e/tjm/\u8f6f\u5206/project/tests/guarded_cases.cpp",
+                  "line": 30,
+                  "column": 31
+                },
+                {
+                  "file": "/mnt/e/tjm/\u8f6f\u5206/project/tests/guarded_cases.cpp",
+                  "line": 40,
+                  "column": 18
+                }
+              ],
+              "coverage": "all",
+              "remaining_cyclic_objects": 0,
+              "reason": "weakening this declaration leaves the component acyclic",
+              "ownership_class": "Unknown",
+              "use_evidence": [
+                {
+                  "kind": "copy",
+                  "reason": "copied into local job",
+                  "location": {
+                    "file": "/mnt/e/tjm/\u8f6f\u5206/project/tests/guarded_cases.cpp",
+                    "line": 30,
+                    "column": 14
+                  }
+                },
+                {
+                  "kind": "copy",
+                  "reason": "shared owner constructed from this value",
+                  "location": {
+                    "file": "/mnt/e/tjm/\u8f6f\u5206/project/tests/guarded_cases.cpp",
+                    "line": 30,
+                    "column": 18
+                  }
+                },
+                {
+                  "kind": "read",
+                  "reason": "value loaded from candidate field",
+                  "location": {
+                    "file": "/mnt/e/tjm/\u8f6f\u5206/project/tests/guarded_cases.cpp",
+                    "line": 30,
+                    "column": 18
+                  }
+                },
+                {
+                  "kind": "unknown",
+                  "reason": "field uses may exist outside this translation unit",
+                  "location": {
+                    "file": "/mnt/e/tjm/\u8f6f\u5206/project/tests/guarded_cases.cpp",
+                    "line": 15,
+                    "column": 11
+                  }
+                },
+                {
+                  "kind": "unknown",
+                  "reason": "unmodeled expression consuming the value",
+                  "location": {
+                    "file": "/mnt/e/tjm/\u8f6f\u5206/project/tests/guarded_cases.cpp",
+                    "line": 31,
+                    "column": 13
+                  }
+                },
+                {
+                  "kind": "write",
+                  "reason": "owner slot assigned",
+                  "location": {
+                    "file": "/mnt/e/tjm/\u8f6f\u5206/project/tests/guarded_cases.cpp",
+                    "line": 27,
+                    "column": 17
+                  }
+                },
+                {
+                  "kind": "write",
+                  "reason": "owner slot assigned",
+                  "location": {
+                    "file": "/mnt/e/tjm/\u8f6f\u5206/project/tests/guarded_cases.cpp",
+                    "line": 40,
+                    "column": 18
+                  }
+                }
+              ],
+              "recommend_weak_ptr": false,
+              "decision_reason": "ownership evidence: Unknown",
+              "released_at_boundary": [],
+              "edit_guidance": null,
+              "requires_review": true
+            }
+          ],
+          "suppressed_candidates": []
+        }
+      ],
+      "spdlog_protocol": [],
+      "blackboard_protocol": [],
+      "joint_repair": {
+        "engine": "maxsmt",
+        "scope": "observed_rootless_cycles",
+        "status": "proposal_for_reexecution",
+        "fixed_trace": false,
+        "trace_limitation": "ownership read or unsupported expression on line 30",
+        "reason": "ownership read or unsupported expression on line 30",
+        "minimum_cost": null,
+        "selected": [
+          "c:@S@Task@FI@cached"
+        ],
+        "fields": [
+          {
+            "type_edit": null,
+            "action": "weaken",
+            "use_edits": [],
+            "field_id": "c:@S@Task@FI@back",
+            "field": "Task::back",
+            "declaration": {
+              "file": "/mnt/e/tjm/\u8f6f\u5206/project/tests/guarded_cases.cpp",
+              "line": 16,
+              "column": 27
+            },
+            "allowed": false,
+            "cost": null
+          },
+          {
+            "type_edit": null,
+            "action": "weaken",
+            "use_edits": [],
+            "field_id": "c:@S@Task@FI@cached",
+            "field": "Task::cached",
+            "declaration": {
+              "file": "/mnt/e/tjm/\u8f6f\u5206/project/tests/guarded_cases.cpp",
+              "line": 15,
+              "column": 11
+            },
+            "allowed": true,
+            "cost": 1
+          }
+        ],
+        "required_protocol_ids": [],
+        "required_cache_ids": [],
+        "graph_obligations": 1,
+        "evidence": [
+          {
+            "event": "exit",
+            "line": 36,
+            "witness": {
+              "keep": true
+            },
+            "rooted": false,
+            "instances": [
+              1,
+              2
+            ],
+            "edges": [
+              {
+                "from": 1,
+                "to": 2,
+                "field_id": "c:@S@Task@FI@cached",
+                "write": {
+                  "file": "/mnt/e/tjm/\u8f6f\u5206/project/tests/guarded_cases.cpp",
+                  "line": 27,
+                  "column": 9
+                }
+              },
+              {
+                "from": 2,
+                "to": 1,
+                "field_id": "c:@S@Task@FI@back",
+                "write": {
+                  "file": "/mnt/e/tjm/\u8f6f\u5206/project/tests/guarded_cases.cpp",
+                  "line": 28,
+                  "column": 9
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "cegis": null,
+      "repair_verification": {
+        "status": "REJECTED",
+        "reason": null,
+        "origin": "maxsmt",
+        "selected": [
+          "c:@S@Task@FI@cached"
+        ],
+        "behavior_contracts": [
+          "completed"
+        ],
+        "states": 18,
+        "predicate_queries": 4,
+        "cutoffs": [],
+        "exit_paths": 2,
+        "counterexamples": [
+          {
+            "kind": "return_in",
+            "contract": "completed",
+            "line": 36,
+            "witness": {
+              "keep": true
+            },
+            "detail": "return outside allowed set"
+          }
+        ],
+        "lock_reads": [
+          {
+            "field_id": "c:@S@Task@FI@cached",
+            "line": 30,
+            "acquired": false,
+            "witness": {
+              "keep": true
+            }
+          }
+        ],
+        "automatic_release_points": [],
+        "spdlog_reexecution": [],
+        "blackboard_reexecution": [],
+        "paths": [
+          {
+            "witness": {
+              "keep": false
+            },
+            "events": [],
+            "lifetime": {
+              "line": 36,
+              "live_instances": [],
+              "released_instances": [
+                1,
+                2
+              ]
+            }
+          },
+          {
+            "witness": {
+              "keep": true
+            },
+            "events": [],
+            "lifetime": {
+              "line": 36,
+              "live_instances": [],
+              "released_instances": [
+                1,
+                2
+              ]
+            }
+          }
+        ],
+        "release_boundaries": [
+          {
+            "event": "exit",
+            "line": 36,
+            "witness": {
+              "keep": false
+            },
+            "opaque": false,
+            "cycle_cores": [],
+            "objects": [
+              {
+                "instance": 1,
+                "allocation": {
+                  "file": "/mnt/e/tjm/\u8f6f\u5206/project/tests/guarded_cases.cpp",
+                  "line": 24,
+                  "column": 17
+                },
+                "factory_call": null,
+                "ownership": "released",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": []
+              },
+              {
+                "instance": 2,
+                "allocation": {
+                  "file": "/mnt/e/tjm/\u8f6f\u5206/project/tests/guarded_cases.cpp",
+                  "line": 25,
+                  "column": 17
+                },
+                "factory_call": null,
+                "ownership": "released",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": []
+              }
+            ],
+            "strong_edges": [],
+            "checks": [
+              {
+                "id": "local_exit",
+                "released": [
+                  1,
+                  2
+                ],
+                "live_at_deadline": [],
+                "permitted_root": [],
+                "uncertain": []
+              }
+            ]
+          },
+          {
+            "event": "exit",
+            "line": 36,
+            "witness": {
+              "keep": true
+            },
+            "opaque": false,
+            "cycle_cores": [],
+            "objects": [
+              {
+                "instance": 1,
+                "allocation": {
+                  "file": "/mnt/e/tjm/\u8f6f\u5206/project/tests/guarded_cases.cpp",
+                  "line": 24,
+                  "column": 17
+                },
+                "factory_call": null,
+                "ownership": "released",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": []
+              },
+              {
+                "instance": 2,
+                "allocation": {
+                  "file": "/mnt/e/tjm/\u8f6f\u5206/project/tests/guarded_cases.cpp",
+                  "line": 25,
+                  "column": 17
+                },
+                "factory_call": null,
+                "ownership": "released",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": []
+              }
+            ],
+            "strong_edges": [],
+            "checks": [
+              {
+                "id": "local_exit",
+                "released": [
+                  1,
+                  2
+                ],
+                "live_at_deadline": [],
+                "permitted_root": [],
+                "uncertain": []
+              }
+            ]
+          }
+        ],
+        "recovery_contracts": [
+          {
+            "id": "local_exit",
+            "basis": "non_escaping_local_exit",
+            "allocation_line": null,
+            "selector_kind": "inferred",
+            "allocation_file": null,
+            "allocation_column": null,
+            "deadline": "exit",
+            "deadline_line": null,
+            "deadline_reached": true,
+            "target_matched": true,
+            "complete": true,
+            "verdict": "satisfied"
+          }
+        ]
+      },
+      "recovery_contracts": [
+        {
+          "id": "local_exit",
+          "basis": "non_escaping_local_exit",
+          "allocation_line": null,
+          "selector_kind": "inferred",
+          "allocation_file": null,
+          "allocation_column": null,
+          "deadline": "exit",
+          "deadline_line": null,
+          "deadline_reached": true,
+          "target_matched": true,
+          "complete": true,
+          "verdict": "confirmed"
+        }
+      ],
+      "automatic_release_points": [],
+      "release_boundaries": [
+        {
+          "event": "exit",
+          "line": 36,
+          "witness": {
+            "keep": false
+          },
+          "opaque": false,
+          "cycle_cores": [],
+          "objects": [
+            {
+              "instance": 1,
+              "allocation": {
+                "file": "/mnt/e/tjm/\u8f6f\u5206/project/tests/guarded_cases.cpp",
+                "line": 24,
+                "column": 17
+              },
+              "factory_call": null,
+              "ownership": "released",
+              "cycle_member": false,
+              "roots": [],
+              "retaining_cycles": []
+            },
+            {
+              "instance": 2,
+              "allocation": {
+                "file": "/mnt/e/tjm/\u8f6f\u5206/project/tests/guarded_cases.cpp",
+                "line": 25,
+                "column": 17
+              },
+              "factory_call": null,
+              "ownership": "released",
+              "cycle_member": false,
+              "roots": [],
+              "retaining_cycles": []
+            }
+          ],
+          "strong_edges": [],
+          "checks": [
+            {
+              "id": "local_exit",
+              "released": [
+                1,
+                2
+              ],
+              "live_at_deadline": [],
+              "permitted_root": [],
+              "uncertain": []
+            }
+          ]
+        },
+        {
+          "event": "exit",
+          "line": 36,
+          "witness": {
+            "keep": true
+          },
+          "opaque": false,
+          "cycle_cores": [
+            [
+              1,
+              2
+            ]
+          ],
+          "objects": [
+            {
+              "instance": 1,
+              "allocation": {
+                "file": "/mnt/e/tjm/\u8f6f\u5206/project/tests/guarded_cases.cpp",
+                "line": 24,
+                "column": 17
+              },
+              "factory_call": null,
+              "ownership": "rootless_cycle",
+              "cycle_member": true,
+              "roots": [],
+              "retaining_cycles": [
+                {
+                  "core": [
+                    1,
+                    2
+                  ],
+                  "path": [
+                    1
+                  ]
+                }
+              ]
+            },
+            {
+              "instance": 2,
+              "allocation": {
+                "file": "/mnt/e/tjm/\u8f6f\u5206/project/tests/guarded_cases.cpp",
+                "line": 25,
+                "column": 17
+              },
+              "factory_call": null,
+              "ownership": "rootless_cycle",
+              "cycle_member": true,
+              "roots": [],
+              "retaining_cycles": [
+                {
+                  "core": [
+                    1,
+                    2
+                  ],
+                  "path": [
+                    2
+                  ]
+                }
+              ]
+            }
+          ],
+          "strong_edges": [
+            {
+              "from": 1,
+              "to": 2,
+              "field": "cached",
+              "field_id": "c:@S@Task@FI@cached",
+              "write": {
+                "file": "/mnt/e/tjm/\u8f6f\u5206/project/tests/guarded_cases.cpp",
+                "line": 27,
+                "column": 9
+              }
+            },
+            {
+              "from": 2,
+              "to": 1,
+              "field": "back",
+              "field_id": "c:@S@Task@FI@back",
+              "write": {
+                "file": "/mnt/e/tjm/\u8f6f\u5206/project/tests/guarded_cases.cpp",
+                "line": 28,
+                "column": 9
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "local_exit",
+              "released": [],
+              "live_at_deadline": [
+                1,
+                2
+              ],
+              "permitted_root": [],
+              "uncertain": []
+            }
+          ]
+        }
+      ],
+      "lifetime_snapshots": [
+        {
+          "line": 36,
+          "live_instances": [
+            1,
+            2
+          ],
+          "released_instances": []
+        },
+        {
+          "line": 36,
+          "live_instances": [],
+          "released_instances": [
+            1,
+            2
+          ]
+        }
+      ],
+      "live_groups": [
+        0,
+        2
+      ],
+      "objects": 2,
+      "witnesses": 1,
+      "frame_pushes": 2,
+      "frame_returns": 2
+    },
+    "exclusive": {
+      "entry": "exclusive",
+      "source": "/mnt/e/tjm/\u8f6f\u5206/project/tests/guarded_cases.cpp",
+      "engine": "symbolic",
+      "explored_states": 11,
+      "predicate_queries": 6,
+      "analysis_status": "complete",
+      "limitation": null,
+      "solver_profile": {
+        "path_queries": 6,
+        "optimization_queries": 0,
+        "solver_us": 747
+      },
+      "execution_model": "explicit_stack",
+      "constraint_backend": "smt",
+      "undefined_behavior": [],
+      "smt_statistics": {
+        "sat": 4,
+        "unsat": 2,
+        "unknown": 0,
+        "timeout": 0,
+        "last_reason_unknown": "",
+        "version": "4.8.12.0"
+      },
+      "limits": {
+        "max_call_depth": 16,
+        "max_loop_iterations": 5,
+        "max_states": 10000,
+        "solver_timeout_ms": 1000,
+        "analysis_timeout_s": 60
+      },
+      "cutoffs": [],
+      "peak_call_depth": 1,
+      "analysis_scope": "entry",
+      "requested_boundary_line": null,
+      "constructor_bindings": [],
+      "degradations": [],
+      "boundary_reached": true,
+      "diagnostics": [],
+      "spdlog_protocol": [],
+      "blackboard_protocol": [],
+      "joint_repair": {
+        "engine": "maxsmt",
+        "scope": "observed_rootless_cycles",
+        "status": "no_observed_cycles",
+        "fixed_trace": true,
+        "trace_limitation": null,
+        "reason": null,
+        "minimum_cost": 0,
+        "selected": [],
+        "fields": [
+          {
+            "type_edit": null,
+            "action": "weaken",
+            "use_edits": [],
+            "field_id": "c:@S@Task@FI@back",
+            "field": "Task::back",
+            "declaration": {
+              "file": "/mnt/e/tjm/\u8f6f\u5206/project/tests/guarded_cases.cpp",
+              "line": 16,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 1
+          },
+          {
+            "type_edit": null,
+            "action": "weaken",
+            "use_edits": [],
+            "field_id": "c:@S@Task@FI@cached",
+            "field": "Task::cached",
+            "declaration": {
+              "file": "/mnt/e/tjm/\u8f6f\u5206/project/tests/guarded_cases.cpp",
+              "line": 15,
+              "column": 11
+            },
+            "allowed": true,
+            "cost": 1
+          }
+        ],
+        "required_protocol_ids": [],
+        "required_cache_ids": [],
+        "graph_obligations": 0,
+        "evidence": []
+      },
+      "cegis": {
+        "status": "NOT_APPLICABLE",
+        "reason": "no_observed_cycles",
+        "selected": [],
+        "minimum_verified_cost": null,
+        "blocking_clauses": 0,
+        "solver_checks": [
+          {
+            "round": 1,
+            "status": "no_observed_cycles",
+            "reason": ""
+          }
+        ],
+        "iterations": []
+      },
+      "repair_verification": {
+        "status": "NOT_APPLICABLE",
+        "reason": "no_observed_cycles",
+        "origin": "maxsmt-cegis",
+        "selected": [],
+        "behavior_contracts": [],
+        "states": 0,
+        "predicate_queries": 0,
+        "cutoffs": [],
+        "exit_paths": 0,
+        "counterexamples": [],
+        "lock_reads": [],
+        "automatic_release_points": [],
+        "spdlog_reexecution": [],
+        "blackboard_reexecution": [],
+        "paths": [],
+        "release_boundaries": [],
+        "recovery_contracts": []
+      },
+      "recovery_contracts": [
+        {
+          "id": "local_exit",
+          "basis": "non_escaping_local_exit",
+          "allocation_line": null,
+          "selector_kind": "inferred",
+          "allocation_file": null,
+          "allocation_column": null,
+          "deadline": "exit",
+          "deadline_line": null,
+          "deadline_reached": true,
+          "target_matched": true,
+          "complete": true,
+          "verdict": "satisfied"
+        }
+      ],
+      "automatic_release_points": [],
+      "release_boundaries": [
+        {
+          "event": "exit",
+          "line": 43,
+          "witness": {
+            "keep": false
+          },
+          "opaque": false,
+          "cycle_cores": [],
+          "objects": [
+            {
+              "instance": 1,
+              "allocation": {
+                "file": "/mnt/e/tjm/\u8f6f\u5206/project/tests/guarded_cases.cpp",
+                "line": 38,
+                "column": 12
+              },
+              "factory_call": null,
+              "ownership": "released",
+              "cycle_member": false,
+              "roots": [],
+              "retaining_cycles": []
+            },
+            {
+              "instance": 2,
+              "allocation": {
+                "file": "/mnt/e/tjm/\u8f6f\u5206/project/tests/guarded_cases.cpp",
+                "line": 39,
+                "column": 12
+              },
+              "factory_call": null,
+              "ownership": "released",
+              "cycle_member": false,
+              "roots": [],
+              "retaining_cycles": []
+            }
+          ],
+          "strong_edges": [],
+          "checks": [
+            {
+              "id": "local_exit",
+              "released": [
+                1,
+                2
+              ],
+              "live_at_deadline": [],
+              "permitted_root": [],
+              "uncertain": []
+            }
+          ]
+        },
+        {
+          "event": "exit",
+          "line": 43,
+          "witness": {
+            "keep": true
+          },
+          "opaque": false,
+          "cycle_cores": [],
+          "objects": [
+            {
+              "instance": 1,
+              "allocation": {
+                "file": "/mnt/e/tjm/\u8f6f\u5206/project/tests/guarded_cases.cpp",
+                "line": 38,
+                "column": 12
+              },
+              "factory_call": null,
+              "ownership": "released",
+              "cycle_member": false,
+              "roots": [],
+              "retaining_cycles": []
+            },
+            {
+              "instance": 2,
+              "allocation": {
+                "file": "/mnt/e/tjm/\u8f6f\u5206/project/tests/guarded_cases.cpp",
+                "line": 39,
+                "column": 12
+              },
+              "factory_call": null,
+              "ownership": "released",
+              "cycle_member": false,
+              "roots": [],
+              "retaining_cycles": []
+            }
+          ],
+          "strong_edges": [],
+          "checks": [
+            {
+              "id": "local_exit",
+              "released": [
+                1,
+                2
+              ],
+              "live_at_deadline": [],
+              "permitted_root": [],
+              "uncertain": []
+            }
+          ]
+        }
+      ],
+      "lifetime_snapshots": [
+        {
+          "line": 43,
+          "live_instances": [],
+          "released_instances": [
+            1,
+            2
+          ]
+        }
+      ],
+      "live_groups": [
+        0
+      ],
+      "objects": 2,
+      "witnesses": 0,
+      "frame_pushes": 0,
+      "frame_returns": 0
+    },
+    "native": {
+      "original": {
+        "exclusive": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "guarded_commit": [
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            0
+          ]
+        ]
+      },
+      "trial": {
+        "exclusive": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ],
+        "guarded_commit": [
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            2
+          ]
+        ]
+      }
+    }
+  },
+  "retention": {
+    "before": {
+      "report": {
+        "entry": "retention",
+        "source": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+        "engine": "symbolic",
+        "explored_states": 13,
+        "predicate_queries": 2,
+        "analysis_status": "complete",
+        "limitation": null,
+        "solver_profile": {
+          "path_queries": 4,
+          "optimization_queries": 1,
+          "solver_us": 1732
+        },
+        "execution_model": "explicit_stack",
+        "constraint_backend": "smt",
+        "undefined_behavior": [],
+        "smt_statistics": {
+          "sat": 2,
+          "unsat": 0,
+          "unknown": 0,
+          "timeout": 0,
+          "last_reason_unknown": "",
+          "version": "4.8.12.0"
+        },
+        "limits": {
+          "max_call_depth": 16,
+          "max_loop_iterations": 5,
+          "max_states": 10000,
+          "solver_timeout_ms": 1000,
+          "analysis_timeout_s": 60
+        },
+        "cutoffs": [],
+        "peak_call_depth": 2,
+        "analysis_scope": "entry",
+        "requested_boundary_line": null,
+        "constructor_bindings": [],
+        "degradations": [],
+        "boundary_reached": true,
+        "diagnostics": [],
+        "spdlog_protocol": [],
+        "blackboard_protocol": [
+          {
+            "scope": "reviewed_blackboard_release",
+            "implementation": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+            "return_value": 0,
+            "contracts": [
+              {
+                "contract": "released_at_return",
+                "line": 10,
+                "object_instance": 2,
+                "field": "history",
+                "field_kind": "",
+                "declaration": {
+                  "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                  "line": 260,
+                  "column": 46
+                },
+                "cache_paths": [
+                  {
+                    "cache": {
+                      "name": "history",
+                      "storage": "thread_local",
+                      "strength": "strong",
+                      "owner_instance": 0,
+                      "slot": 0,
+                      "source_slot": null,
+                      "input": "operation",
+                      "writer_thread": "main",
+                      "writer_pool": 0,
+                      "target": 2,
+                      "declaration": {
+                        "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                        "line": 260,
+                        "column": 46
+                      },
+                      "write": {
+                        "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                        "line": 264,
+                        "column": 5
+                      }
+                    },
+                    "strong_path": []
+                  }
+                ],
+                "verdict": "violated"
+              }
+            ],
+            "input": {
+              "keep": true
+            },
+            "cache_decisions": [
+              {
+                "key": "held",
+                "equals": "held",
+                "equal_test": true,
+                "taken": true,
+                "guard": {
+                  "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                  "line": 262,
+                  "column": 7
+                },
+                "write": {
+                  "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                  "line": 263,
+                  "column": 5
+                }
+              },
+              {
+                "key": "held",
+                "equals": "held",
+                "equal_test": true,
+                "taken": true,
+                "guard": {
+                  "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                  "line": 262,
+                  "column": 7
+                },
+                "write": {
+                  "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                  "line": 264,
+                  "column": 5
+                }
+              },
+              {
+                "key": "held",
+                "equals": "held",
+                "equal_test": false,
+                "taken": false,
+                "guard": {
+                  "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                  "line": 262,
+                  "column": 7
+                },
+                "write": {
+                  "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                  "line": 266,
+                  "column": 5
+                }
+              }
+            ],
+            "aliases": [
+              {
+                "operation": "set",
+                "kind": "entry",
+                "line": 7,
+                "instance": 2,
+                "offset_bytes": 0
+              },
+              {
+                "operation": "getEntry",
+                "kind": "shared",
+                "line": 8,
+                "instance": 2,
+                "offset_bytes": 0
+              }
+            ],
+            "cache_events": [
+              {
+                "action": "store",
+                "probe_line": 7,
+                "cache": {
+                  "name": "history",
+                  "storage": "thread_local",
+                  "strength": "strong",
+                  "owner_instance": 0,
+                  "slot": 1,
+                  "source_slot": 0,
+                  "input": "slot",
+                  "writer_thread": "main",
+                  "writer_pool": 0,
+                  "target": null,
+                  "declaration": {
+                    "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                    "line": 260,
+                    "column": 46
+                  },
+                  "write": {
+                    "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                    "line": 263,
+                    "column": 5
+                  }
+                }
+              },
+              {
+                "action": "store",
+                "probe_line": 7,
+                "cache": {
+                  "name": "history",
+                  "storage": "thread_local",
+                  "strength": "strong",
+                  "owner_instance": 0,
+                  "slot": 0,
+                  "source_slot": null,
+                  "input": "operation",
+                  "writer_thread": "main",
+                  "writer_pool": 0,
+                  "target": 2,
+                  "declaration": {
+                    "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                    "line": 260,
+                    "column": 46
+                  },
+                  "write": {
+                    "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                    "line": 264,
+                    "column": 5
+                  }
+                }
+              },
+              {
+                "action": "main_thread_exit",
+                "probe_line": 16,
+                "cache": {
+                  "name": "history",
+                  "storage": "thread_local",
+                  "strength": "strong",
+                  "owner_instance": 0,
+                  "slot": 1,
+                  "source_slot": 0,
+                  "input": "slot",
+                  "writer_thread": "main",
+                  "writer_pool": 0,
+                  "target": null,
+                  "declaration": {
+                    "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                    "line": 260,
+                    "column": 46
+                  },
+                  "write": {
+                    "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                    "line": 263,
+                    "column": 5
+                  }
+                }
+              },
+              {
+                "action": "main_thread_exit",
+                "probe_line": 16,
+                "cache": {
+                  "name": "history",
+                  "storage": "thread_local",
+                  "strength": "strong",
+                  "owner_instance": 0,
+                  "slot": 0,
+                  "source_slot": null,
+                  "input": "operation",
+                  "writer_thread": "main",
+                  "writer_pool": 0,
+                  "target": 2,
+                  "declaration": {
+                    "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                    "line": 260,
+                    "column": 46
+                  },
+                  "write": {
+                    "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                    "line": 264,
+                    "column": 5
+                  }
+                }
+              }
+            ],
+            "live_after_entry_locals": 1,
+            "live_after_termination": 0
+          },
+          {
+            "scope": "reviewed_blackboard_release",
+            "implementation": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+            "return_value": 1,
+            "contracts": [
+              {
+                "contract": "released_at_return",
+                "line": 15,
+                "object_instance": 2,
+                "field": null,
+                "field_kind": null,
+                "declaration": null,
+                "cache_paths": [],
+                "verdict": "satisfied"
+              }
+            ],
+            "input": {
+              "keep": false
+            },
+            "cache_decisions": [
+              {
+                "key": "free",
+                "equals": "held",
+                "equal_test": true,
+                "taken": false,
+                "guard": {
+                  "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                  "line": 262,
+                  "column": 7
+                },
+                "write": {
+                  "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                  "line": 263,
+                  "column": 5
+                }
+              },
+              {
+                "key": "free",
+                "equals": "held",
+                "equal_test": true,
+                "taken": false,
+                "guard": {
+                  "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                  "line": 262,
+                  "column": 7
+                },
+                "write": {
+                  "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                  "line": 264,
+                  "column": 5
+                }
+              },
+              {
+                "key": "free",
+                "equals": "held",
+                "equal_test": false,
+                "taken": true,
+                "guard": {
+                  "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                  "line": 262,
+                  "column": 7
+                },
+                "write": {
+                  "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                  "line": 266,
+                  "column": 5
+                }
+              }
+            ],
+            "aliases": [
+              {
+                "operation": "set",
+                "kind": "entry",
+                "line": 12,
+                "instance": 2,
+                "offset_bytes": 0
+              },
+              {
+                "operation": "getEntry",
+                "kind": "shared",
+                "line": 13,
+                "instance": 2,
+                "offset_bytes": 0
+              }
+            ],
+            "cache_events": [
+              {
+                "action": "store",
+                "probe_line": 12,
+                "cache": {
+                  "name": "history",
+                  "storage": "thread_local",
+                  "strength": "strong",
+                  "owner_instance": 0,
+                  "slot": 0,
+                  "source_slot": null,
+                  "input": "empty",
+                  "writer_thread": "main",
+                  "writer_pool": 0,
+                  "target": null,
+                  "declaration": {
+                    "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                    "line": 260,
+                    "column": 46
+                  },
+                  "write": {
+                    "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                    "line": 266,
+                    "column": 5
+                  }
+                }
+              },
+              {
+                "action": "main_thread_exit",
+                "probe_line": 16,
+                "cache": {
+                  "name": "history",
+                  "storage": "thread_local",
+                  "strength": "strong",
+                  "owner_instance": 0,
+                  "slot": 0,
+                  "source_slot": null,
+                  "input": "empty",
+                  "writer_thread": "main",
+                  "writer_pool": 0,
+                  "target": null,
+                  "declaration": {
+                    "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                    "line": 260,
+                    "column": 46
+                  },
+                  "write": {
+                    "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                    "line": 266,
+                    "column": 5
+                  }
+                }
+              }
+            ],
+            "live_after_entry_locals": 0,
+            "live_after_termination": 0
+          }
+        ],
+        "joint_repair": {
+          "engine": "maxsmt",
+          "scope": "blackboard_cache_release",
+          "status": "proposal_for_reexecution",
+          "fixed_trace": false,
+          "trace_limitation": "ownership read or unsupported expression on line 5",
+          "reason": "ownership read or unsupported expression on line 5",
+          "minimum_cost": null,
+          "selected": [
+            "c:blackboard.cpp@6532@N@BT@S@Blackboard@F@createEntryImpl#&1$@N@std@N@__cxx11@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#&1$@N@BT@S@TypeInfo#@history"
+          ],
+          "fields": [
+            {
+              "type_edit": {
+                "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                "byte_offset": 6552,
+                "old": "std::shared_ptr<Entry>",
+                "new": "std::weak_ptr<BT::Blackboard::Entry>"
+              },
+              "action": "weaken",
+              "use_edits": [],
+              "field_id": "c:blackboard.cpp@6532@N@BT@S@Blackboard@F@createEntryImpl#&1$@N@std@N@__cxx11@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#&1$@N@BT@S@TypeInfo#@history",
+              "field": "BT::Blackboard::createEntryImpl::history",
+              "declaration": {
+                "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                "line": 260,
+                "column": 46
+              },
+              "allowed": true,
+              "cost": 1
+            }
+          ],
+          "required_protocol_ids": [],
+          "required_cache_ids": [
+            "c:blackboard.cpp@6532@N@BT@S@Blackboard@F@createEntryImpl#&1$@N@std@N@__cxx11@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#&1$@N@BT@S@TypeInfo#@history"
+          ],
+          "graph_obligations": 0,
+          "evidence": []
+        },
+        "cegis": {
+          "status": "VERIFIED_WITHIN_BOUNDS",
+          "reason": null,
+          "selected": [
+            "c:blackboard.cpp@6532@N@BT@S@Blackboard@F@createEntryImpl#&1$@N@std@N@__cxx11@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#&1$@N@BT@S@TypeInfo#@history"
+          ],
+          "minimum_verified_cost": 1,
+          "blocking_clauses": 0,
+          "solver_checks": [
+            {
+              "round": 1,
+              "status": "proposal_for_reexecution",
+              "reason": "ownership read or unsupported expression on line 5"
+            }
+          ],
+          "iterations": [
+            {
+              "round": 1,
+              "selected": [
+                "c:blackboard.cpp@6532@N@BT@S@Blackboard@F@createEntryImpl#&1$@N@std@N@__cxx11@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#&1$@N@BT@S@TypeInfo#@history"
+              ],
+              "fields": [
+                "BT::Blackboard::createEntryImpl::history"
+              ],
+              "cost": 1,
+              "verification": {
+                "status": "VERIFIED_WITHIN_BOUNDS",
+                "reason": null,
+                "origin": "maxsmt-cegis",
+                "selected": [
+                  "c:blackboard.cpp@6532@N@BT@S@Blackboard@F@createEntryImpl#&1$@N@std@N@__cxx11@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#&1$@N@BT@S@TypeInfo#@history"
+                ],
+                "behavior_contracts": [],
+                "states": 13,
+                "predicate_queries": 2,
+                "cutoffs": [],
+                "exit_paths": 2,
+                "counterexamples": [],
+                "lock_reads": [],
+                "automatic_release_points": [],
+                "spdlog_reexecution": [],
+                "blackboard_reexecution": [
+                  {
+                    "scope": "reviewed_blackboard_release",
+                    "implementation": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                    "return_value": 1,
+                    "contracts": [
+                      {
+                        "contract": "released_at_return",
+                        "line": 10,
+                        "object_instance": 2,
+                        "field": null,
+                        "field_kind": null,
+                        "declaration": null,
+                        "cache_paths": [],
+                        "verdict": "satisfied"
+                      }
+                    ],
+                    "input": {
+                      "keep": true
+                    },
+                    "cache_decisions": [
+                      {
+                        "key": "held",
+                        "equals": "held",
+                        "equal_test": true,
+                        "taken": true,
+                        "guard": {
+                          "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                          "line": 262,
+                          "column": 7
+                        },
+                        "write": {
+                          "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                          "line": 263,
+                          "column": 5
+                        }
+                      },
+                      {
+                        "key": "held",
+                        "equals": "held",
+                        "equal_test": true,
+                        "taken": true,
+                        "guard": {
+                          "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                          "line": 262,
+                          "column": 7
+                        },
+                        "write": {
+                          "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                          "line": 264,
+                          "column": 5
+                        }
+                      },
+                      {
+                        "key": "held",
+                        "equals": "held",
+                        "equal_test": false,
+                        "taken": false,
+                        "guard": {
+                          "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                          "line": 262,
+                          "column": 7
+                        },
+                        "write": {
+                          "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                          "line": 266,
+                          "column": 5
+                        }
+                      }
+                    ],
+                    "aliases": [
+                      {
+                        "operation": "set",
+                        "kind": "entry",
+                        "line": 7,
+                        "instance": 2,
+                        "offset_bytes": 0
+                      },
+                      {
+                        "operation": "getEntry",
+                        "kind": "shared",
+                        "line": 8,
+                        "instance": 2,
+                        "offset_bytes": 0
+                      }
+                    ],
+                    "cache_events": [
+                      {
+                        "action": "store",
+                        "probe_line": 7,
+                        "cache": {
+                          "name": "history",
+                          "storage": "thread_local",
+                          "strength": "weak",
+                          "owner_instance": 0,
+                          "slot": 1,
+                          "source_slot": 0,
+                          "input": "slot",
+                          "writer_thread": "main",
+                          "writer_pool": 0,
+                          "target": null,
+                          "declaration": {
+                            "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                            "line": 260,
+                            "column": 46
+                          },
+                          "write": {
+                            "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                            "line": 263,
+                            "column": 5
+                          }
+                        }
+                      },
+                      {
+                        "action": "store",
+                        "probe_line": 7,
+                        "cache": {
+                          "name": "history",
+                          "storage": "thread_local",
+                          "strength": "weak",
+                          "owner_instance": 0,
+                          "slot": 0,
+                          "source_slot": null,
+                          "input": "operation",
+                          "writer_thread": "main",
+                          "writer_pool": 0,
+                          "target": 2,
+                          "declaration": {
+                            "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                            "line": 260,
+                            "column": 46
+                          },
+                          "write": {
+                            "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                            "line": 264,
+                            "column": 5
+                          }
+                        }
+                      },
+                      {
+                        "action": "main_thread_exit",
+                        "probe_line": 16,
+                        "cache": {
+                          "name": "history",
+                          "storage": "thread_local",
+                          "strength": "weak",
+                          "owner_instance": 0,
+                          "slot": 1,
+                          "source_slot": 0,
+                          "input": "slot",
+                          "writer_thread": "main",
+                          "writer_pool": 0,
+                          "target": null,
+                          "declaration": {
+                            "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                            "line": 260,
+                            "column": 46
+                          },
+                          "write": {
+                            "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                            "line": 263,
+                            "column": 5
+                          }
+                        }
+                      },
+                      {
+                        "action": "main_thread_exit",
+                        "probe_line": 16,
+                        "cache": {
+                          "name": "history",
+                          "storage": "thread_local",
+                          "strength": "weak",
+                          "owner_instance": 0,
+                          "slot": 0,
+                          "source_slot": null,
+                          "input": "operation",
+                          "writer_thread": "main",
+                          "writer_pool": 0,
+                          "target": 2,
+                          "declaration": {
+                            "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                            "line": 260,
+                            "column": 46
+                          },
+                          "write": {
+                            "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                            "line": 264,
+                            "column": 5
+                          }
+                        }
+                      }
+                    ],
+                    "live_after_entry_locals": 0,
+                    "live_after_termination": 0
+                  },
+                  {
+                    "scope": "reviewed_blackboard_release",
+                    "implementation": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                    "return_value": 1,
+                    "contracts": [
+                      {
+                        "contract": "released_at_return",
+                        "line": 15,
+                        "object_instance": 2,
+                        "field": null,
+                        "field_kind": null,
+                        "declaration": null,
+                        "cache_paths": [],
+                        "verdict": "satisfied"
+                      }
+                    ],
+                    "input": {
+                      "keep": false
+                    },
+                    "cache_decisions": [
+                      {
+                        "key": "free",
+                        "equals": "held",
+                        "equal_test": true,
+                        "taken": false,
+                        "guard": {
+                          "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                          "line": 262,
+                          "column": 7
+                        },
+                        "write": {
+                          "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                          "line": 263,
+                          "column": 5
+                        }
+                      },
+                      {
+                        "key": "free",
+                        "equals": "held",
+                        "equal_test": true,
+                        "taken": false,
+                        "guard": {
+                          "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                          "line": 262,
+                          "column": 7
+                        },
+                        "write": {
+                          "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                          "line": 264,
+                          "column": 5
+                        }
+                      },
+                      {
+                        "key": "free",
+                        "equals": "held",
+                        "equal_test": false,
+                        "taken": true,
+                        "guard": {
+                          "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                          "line": 262,
+                          "column": 7
+                        },
+                        "write": {
+                          "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                          "line": 266,
+                          "column": 5
+                        }
+                      }
+                    ],
+                    "aliases": [
+                      {
+                        "operation": "set",
+                        "kind": "entry",
+                        "line": 12,
+                        "instance": 2,
+                        "offset_bytes": 0
+                      },
+                      {
+                        "operation": "getEntry",
+                        "kind": "shared",
+                        "line": 13,
+                        "instance": 2,
+                        "offset_bytes": 0
+                      }
+                    ],
+                    "cache_events": [
+                      {
+                        "action": "store",
+                        "probe_line": 12,
+                        "cache": {
+                          "name": "history",
+                          "storage": "thread_local",
+                          "strength": "weak",
+                          "owner_instance": 0,
+                          "slot": 0,
+                          "source_slot": null,
+                          "input": "empty",
+                          "writer_thread": "main",
+                          "writer_pool": 0,
+                          "target": null,
+                          "declaration": {
+                            "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                            "line": 260,
+                            "column": 46
+                          },
+                          "write": {
+                            "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                            "line": 266,
+                            "column": 5
+                          }
+                        }
+                      },
+                      {
+                        "action": "main_thread_exit",
+                        "probe_line": 16,
+                        "cache": {
+                          "name": "history",
+                          "storage": "thread_local",
+                          "strength": "weak",
+                          "owner_instance": 0,
+                          "slot": 0,
+                          "source_slot": null,
+                          "input": "empty",
+                          "writer_thread": "main",
+                          "writer_pool": 0,
+                          "target": null,
+                          "declaration": {
+                            "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                            "line": 260,
+                            "column": 46
+                          },
+                          "write": {
+                            "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                            "line": 266,
+                            "column": 5
+                          }
+                        }
+                      }
+                    ],
+                    "live_after_entry_locals": 0,
+                    "live_after_termination": 0
+                  }
+                ],
+                "paths": [
+                  {
+                    "witness": {
+                      "keep": false
+                    },
+                    "events": [],
+                    "lifetime": {
+                      "line": 16,
+                      "live_instances": [],
+                      "released_instances": [
+                        1,
+                        2
+                      ]
+                    }
+                  },
+                  {
+                    "witness": {
+                      "keep": true
+                    },
+                    "events": [],
+                    "lifetime": {
+                      "line": 16,
+                      "live_instances": [],
+                      "released_instances": [
+                        1,
+                        2
+                      ]
+                    }
+                  }
+                ],
+                "release_boundaries": [
+                  {
+                    "event": "exit",
+                    "line": 16,
+                    "witness": {
+                      "keep": false
+                    },
+                    "opaque": false,
+                    "cycle_cores": [],
+                    "objects": [
+                      {
+                        "instance": 1,
+                        "allocation": {
+                          "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                          "line": 65,
+                          "column": 40
+                        },
+                        "factory_call": {
+                          "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                          "line": 5,
+                          "column": 16
+                        },
+                        "ownership": "released",
+                        "cycle_member": false,
+                        "roots": [],
+                        "retaining_cycles": []
+                      },
+                      {
+                        "instance": 2,
+                        "allocation": {
+                          "file": "",
+                          "line": 171,
+                          "column": 25
+                        },
+                        "factory_call": null,
+                        "ownership": "released",
+                        "cycle_member": false,
+                        "roots": [],
+                        "retaining_cycles": []
+                      }
+                    ],
+                    "strong_edges": [],
+                    "checks": [
+                      {
+                        "id": "local_exit",
+                        "released": [
+                          1,
+                          2
+                        ],
+                        "live_at_deadline": [],
+                        "permitted_root": [],
+                        "uncertain": []
+                      }
+                    ]
+                  },
+                  {
+                    "event": "exit",
+                    "line": 16,
+                    "witness": {
+                      "keep": true
+                    },
+                    "opaque": false,
+                    "cycle_cores": [],
+                    "objects": [
+                      {
+                        "instance": 1,
+                        "allocation": {
+                          "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                          "line": 65,
+                          "column": 40
+                        },
+                        "factory_call": {
+                          "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                          "line": 5,
+                          "column": 16
+                        },
+                        "ownership": "released",
+                        "cycle_member": false,
+                        "roots": [],
+                        "retaining_cycles": []
+                      },
+                      {
+                        "instance": 2,
+                        "allocation": {
+                          "file": "",
+                          "line": 171,
+                          "column": 25
+                        },
+                        "factory_call": null,
+                        "ownership": "released",
+                        "cycle_member": false,
+                        "roots": [],
+                        "retaining_cycles": []
+                      }
+                    ],
+                    "strong_edges": [],
+                    "checks": [
+                      {
+                        "id": "local_exit",
+                        "released": [
+                          1,
+                          2
+                        ],
+                        "live_at_deadline": [],
+                        "permitted_root": [],
+                        "uncertain": []
+                      }
+                    ]
+                  }
+                ],
+                "recovery_contracts": [
+                  {
+                    "id": "local_exit",
+                    "basis": "non_escaping_local_exit",
+                    "allocation_line": null,
+                    "selector_kind": "inferred",
+                    "allocation_file": null,
+                    "allocation_column": null,
+                    "deadline": "exit",
+                    "deadline_line": null,
+                    "deadline_reached": true,
+                    "target_matched": true,
+                    "complete": true,
+                    "verdict": "satisfied"
+                  }
+                ]
+              },
+              "feedback": [],
+              "blocked": false
+            }
+          ]
+        },
+        "repair_verification": {
+          "status": "VERIFIED_WITHIN_BOUNDS",
+          "reason": null,
+          "origin": "maxsmt-cegis",
+          "selected": [
+            "c:blackboard.cpp@6532@N@BT@S@Blackboard@F@createEntryImpl#&1$@N@std@N@__cxx11@S@basic_string>#C#$@N@std@S@char_traits>#C#$@N@std@S@allocator>#C#&1$@N@BT@S@TypeInfo#@history"
+          ],
+          "behavior_contracts": [],
+          "states": 13,
+          "predicate_queries": 2,
+          "cutoffs": [],
+          "exit_paths": 2,
+          "counterexamples": [],
+          "lock_reads": [],
+          "automatic_release_points": [],
+          "spdlog_reexecution": [],
+          "blackboard_reexecution": [
+            {
+              "scope": "reviewed_blackboard_release",
+              "implementation": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+              "return_value": 1,
+              "contracts": [
+                {
+                  "contract": "released_at_return",
+                  "line": 10,
+                  "object_instance": 2,
+                  "field": null,
+                  "field_kind": null,
+                  "declaration": null,
+                  "cache_paths": [],
+                  "verdict": "satisfied"
+                }
+              ],
+              "input": {
+                "keep": true
+              },
+              "cache_decisions": [
+                {
+                  "key": "held",
+                  "equals": "held",
+                  "equal_test": true,
+                  "taken": true,
+                  "guard": {
+                    "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                    "line": 262,
+                    "column": 7
+                  },
+                  "write": {
+                    "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                    "line": 263,
+                    "column": 5
+                  }
+                },
+                {
+                  "key": "held",
+                  "equals": "held",
+                  "equal_test": true,
+                  "taken": true,
+                  "guard": {
+                    "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                    "line": 262,
+                    "column": 7
+                  },
+                  "write": {
+                    "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                    "line": 264,
+                    "column": 5
+                  }
+                },
+                {
+                  "key": "held",
+                  "equals": "held",
+                  "equal_test": false,
+                  "taken": false,
+                  "guard": {
+                    "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                    "line": 262,
+                    "column": 7
+                  },
+                  "write": {
+                    "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                    "line": 266,
+                    "column": 5
+                  }
+                }
+              ],
+              "aliases": [
+                {
+                  "operation": "set",
+                  "kind": "entry",
+                  "line": 7,
+                  "instance": 2,
+                  "offset_bytes": 0
+                },
+                {
+                  "operation": "getEntry",
+                  "kind": "shared",
+                  "line": 8,
+                  "instance": 2,
+                  "offset_bytes": 0
+                }
+              ],
+              "cache_events": [
+                {
+                  "action": "store",
+                  "probe_line": 7,
+                  "cache": {
+                    "name": "history",
+                    "storage": "thread_local",
+                    "strength": "weak",
+                    "owner_instance": 0,
+                    "slot": 1,
+                    "source_slot": 0,
+                    "input": "slot",
+                    "writer_thread": "main",
+                    "writer_pool": 0,
+                    "target": null,
+                    "declaration": {
+                      "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                      "line": 260,
+                      "column": 46
+                    },
+                    "write": {
+                      "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                      "line": 263,
+                      "column": 5
+                    }
+                  }
+                },
+                {
+                  "action": "store",
+                  "probe_line": 7,
+                  "cache": {
+                    "name": "history",
+                    "storage": "thread_local",
+                    "strength": "weak",
+                    "owner_instance": 0,
+                    "slot": 0,
+                    "source_slot": null,
+                    "input": "operation",
+                    "writer_thread": "main",
+                    "writer_pool": 0,
+                    "target": 2,
+                    "declaration": {
+                      "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                      "line": 260,
+                      "column": 46
+                    },
+                    "write": {
+                      "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                      "line": 264,
+                      "column": 5
+                    }
+                  }
+                },
+                {
+                  "action": "main_thread_exit",
+                  "probe_line": 16,
+                  "cache": {
+                    "name": "history",
+                    "storage": "thread_local",
+                    "strength": "weak",
+                    "owner_instance": 0,
+                    "slot": 1,
+                    "source_slot": 0,
+                    "input": "slot",
+                    "writer_thread": "main",
+                    "writer_pool": 0,
+                    "target": null,
+                    "declaration": {
+                      "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                      "line": 260,
+                      "column": 46
+                    },
+                    "write": {
+                      "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                      "line": 263,
+                      "column": 5
+                    }
+                  }
+                },
+                {
+                  "action": "main_thread_exit",
+                  "probe_line": 16,
+                  "cache": {
+                    "name": "history",
+                    "storage": "thread_local",
+                    "strength": "weak",
+                    "owner_instance": 0,
+                    "slot": 0,
+                    "source_slot": null,
+                    "input": "operation",
+                    "writer_thread": "main",
+                    "writer_pool": 0,
+                    "target": 2,
+                    "declaration": {
+                      "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                      "line": 260,
+                      "column": 46
+                    },
+                    "write": {
+                      "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                      "line": 264,
+                      "column": 5
+                    }
+                  }
+                }
+              ],
+              "live_after_entry_locals": 0,
+              "live_after_termination": 0
+            },
+            {
+              "scope": "reviewed_blackboard_release",
+              "implementation": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+              "return_value": 1,
+              "contracts": [
+                {
+                  "contract": "released_at_return",
+                  "line": 15,
+                  "object_instance": 2,
+                  "field": null,
+                  "field_kind": null,
+                  "declaration": null,
+                  "cache_paths": [],
+                  "verdict": "satisfied"
+                }
+              ],
+              "input": {
+                "keep": false
+              },
+              "cache_decisions": [
+                {
+                  "key": "free",
+                  "equals": "held",
+                  "equal_test": true,
+                  "taken": false,
+                  "guard": {
+                    "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                    "line": 262,
+                    "column": 7
+                  },
+                  "write": {
+                    "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                    "line": 263,
+                    "column": 5
+                  }
+                },
+                {
+                  "key": "free",
+                  "equals": "held",
+                  "equal_test": true,
+                  "taken": false,
+                  "guard": {
+                    "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                    "line": 262,
+                    "column": 7
+                  },
+                  "write": {
+                    "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                    "line": 264,
+                    "column": 5
+                  }
+                },
+                {
+                  "key": "free",
+                  "equals": "held",
+                  "equal_test": false,
+                  "taken": true,
+                  "guard": {
+                    "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                    "line": 262,
+                    "column": 7
+                  },
+                  "write": {
+                    "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                    "line": 266,
+                    "column": 5
+                  }
+                }
+              ],
+              "aliases": [
+                {
+                  "operation": "set",
+                  "kind": "entry",
+                  "line": 12,
+                  "instance": 2,
+                  "offset_bytes": 0
+                },
+                {
+                  "operation": "getEntry",
+                  "kind": "shared",
+                  "line": 13,
+                  "instance": 2,
+                  "offset_bytes": 0
+                }
+              ],
+              "cache_events": [
+                {
+                  "action": "store",
+                  "probe_line": 12,
+                  "cache": {
+                    "name": "history",
+                    "storage": "thread_local",
+                    "strength": "weak",
+                    "owner_instance": 0,
+                    "slot": 0,
+                    "source_slot": null,
+                    "input": "empty",
+                    "writer_thread": "main",
+                    "writer_pool": 0,
+                    "target": null,
+                    "declaration": {
+                      "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                      "line": 260,
+                      "column": 46
+                    },
+                    "write": {
+                      "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                      "line": 266,
+                      "column": 5
+                    }
+                  }
+                },
+                {
+                  "action": "main_thread_exit",
+                  "probe_line": 16,
+                  "cache": {
+                    "name": "history",
+                    "storage": "thread_local",
+                    "strength": "weak",
+                    "owner_instance": 0,
+                    "slot": 0,
+                    "source_slot": null,
+                    "input": "empty",
+                    "writer_thread": "main",
+                    "writer_pool": 0,
+                    "target": null,
+                    "declaration": {
+                      "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                      "line": 260,
+                      "column": 46
+                    },
+                    "write": {
+                      "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                      "line": 266,
+                      "column": 5
+                    }
+                  }
+                }
+              ],
+              "live_after_entry_locals": 0,
+              "live_after_termination": 0
+            }
+          ],
+          "paths": [
+            {
+              "witness": {
+                "keep": false
+              },
+              "events": [],
+              "lifetime": {
+                "line": 16,
+                "live_instances": [],
+                "released_instances": [
+                  1,
+                  2
+                ]
+              }
+            },
+            {
+              "witness": {
+                "keep": true
+              },
+              "events": [],
+              "lifetime": {
+                "line": 16,
+                "live_instances": [],
+                "released_instances": [
+                  1,
+                  2
+                ]
+              }
+            }
+          ],
+          "release_boundaries": [
+            {
+              "event": "exit",
+              "line": 16,
+              "witness": {
+                "keep": false
+              },
+              "opaque": false,
+              "cycle_cores": [],
+              "objects": [
+                {
+                  "instance": 1,
+                  "allocation": {
+                    "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                    "line": 65,
+                    "column": 40
+                  },
+                  "factory_call": {
+                    "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                    "line": 5,
+                    "column": 16
+                  },
+                  "ownership": "released",
+                  "cycle_member": false,
+                  "roots": [],
+                  "retaining_cycles": []
+                },
+                {
+                  "instance": 2,
+                  "allocation": {
+                    "file": "",
+                    "line": 171,
+                    "column": 25
+                  },
+                  "factory_call": null,
+                  "ownership": "released",
+                  "cycle_member": false,
+                  "roots": [],
+                  "retaining_cycles": []
+                }
+              ],
+              "strong_edges": [],
+              "checks": [
+                {
+                  "id": "local_exit",
+                  "released": [
+                    1,
+                    2
+                  ],
+                  "live_at_deadline": [],
+                  "permitted_root": [],
+                  "uncertain": []
+                }
+              ]
+            },
+            {
+              "event": "exit",
+              "line": 16,
+              "witness": {
+                "keep": true
+              },
+              "opaque": false,
+              "cycle_cores": [],
+              "objects": [
+                {
+                  "instance": 1,
+                  "allocation": {
+                    "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                    "line": 65,
+                    "column": 40
+                  },
+                  "factory_call": {
+                    "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                    "line": 5,
+                    "column": 16
+                  },
+                  "ownership": "released",
+                  "cycle_member": false,
+                  "roots": [],
+                  "retaining_cycles": []
+                },
+                {
+                  "instance": 2,
+                  "allocation": {
+                    "file": "",
+                    "line": 171,
+                    "column": 25
+                  },
+                  "factory_call": null,
+                  "ownership": "released",
+                  "cycle_member": false,
+                  "roots": [],
+                  "retaining_cycles": []
+                }
+              ],
+              "strong_edges": [],
+              "checks": [
+                {
+                  "id": "local_exit",
+                  "released": [
+                    1,
+                    2
+                  ],
+                  "live_at_deadline": [],
+                  "permitted_root": [],
+                  "uncertain": []
+                }
+              ]
+            }
+          ],
+          "recovery_contracts": [
+            {
+              "id": "local_exit",
+              "basis": "non_escaping_local_exit",
+              "allocation_line": null,
+              "selector_kind": "inferred",
+              "allocation_file": null,
+              "allocation_column": null,
+              "deadline": "exit",
+              "deadline_line": null,
+              "deadline_reached": true,
+              "target_matched": true,
+              "complete": true,
+              "verdict": "satisfied"
+            }
+          ]
+        },
+        "recovery_contracts": [
+          {
+            "id": "local_exit",
+            "basis": "non_escaping_local_exit",
+            "allocation_line": null,
+            "selector_kind": "inferred",
+            "allocation_file": null,
+            "allocation_column": null,
+            "deadline": "exit",
+            "deadline_line": null,
+            "deadline_reached": true,
+            "target_matched": true,
+            "complete": true,
+            "verdict": "satisfied"
+          }
+        ],
+        "automatic_release_points": [],
+        "release_boundaries": [
+          {
+            "event": "exit",
+            "line": 16,
+            "witness": {
+              "keep": false
+            },
+            "opaque": false,
+            "cycle_cores": [],
+            "objects": [
+              {
+                "instance": 1,
+                "allocation": {
+                  "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                  "line": 65,
+                  "column": 40
+                },
+                "factory_call": {
+                  "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                  "line": 5,
+                  "column": 16
+                },
+                "ownership": "released",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": []
+              },
+              {
+                "instance": 2,
+                "allocation": {
+                  "file": "",
+                  "line": 171,
+                  "column": 25
+                },
+                "factory_call": null,
+                "ownership": "released",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": []
+              }
+            ],
+            "strong_edges": [],
+            "checks": [
+              {
+                "id": "local_exit",
+                "released": [
+                  1,
+                  2
+                ],
+                "live_at_deadline": [],
+                "permitted_root": [],
+                "uncertain": []
+              }
+            ]
+          },
+          {
+            "event": "exit",
+            "line": 16,
+            "witness": {
+              "keep": true
+            },
+            "opaque": false,
+            "cycle_cores": [],
+            "objects": [
+              {
+                "instance": 1,
+                "allocation": {
+                  "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                  "line": 65,
+                  "column": 40
+                },
+                "factory_call": {
+                  "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                  "line": 5,
+                  "column": 16
+                },
+                "ownership": "released",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": []
+              },
+              {
+                "instance": 2,
+                "allocation": {
+                  "file": "",
+                  "line": 171,
+                  "column": 25
+                },
+                "factory_call": null,
+                "ownership": "rooted",
+                "cycle_member": false,
+                "roots": [
+                  {
+                    "kind": "caller",
+                    "location": {
+                      "file": "",
+                      "line": 171,
+                      "column": 25
+                    },
+                    "path": [
+                      2
+                    ]
+                  }
+                ],
+                "retaining_cycles": []
+              }
+            ],
+            "strong_edges": [],
+            "checks": [
+              {
+                "id": "local_exit",
+                "released": [
+                  1
+                ],
+                "live_at_deadline": [],
+                "permitted_root": [
+                  2
+                ],
+                "uncertain": []
+              }
+            ]
+          }
+        ],
+        "lifetime_snapshots": [
+          {
+            "line": 16,
+            "live_instances": [
+              2
+            ],
+            "released_instances": [
+              1
+            ]
+          },
+          {
+            "line": 16,
+            "live_instances": [],
+            "released_instances": [
+              1,
+              2
+            ]
+          }
+        ],
+        "live_groups": [
+          0,
+          1
+        ],
+        "objects": 3,
+        "witnesses": 0,
+        "frame_pushes": 0,
+        "frame_returns": 0
+      },
+      "native": [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    "patch": {
+      "fields": [
+        "BT::Blackboard::createEntryImpl::history"
+      ],
+      "patch": [
+        "--- a/src/blackboard.cpp",
+        "+++ b/src/blackboard.cpp",
+        "@@ -257,7 +257,7 @@",
+        "   // even if empty, let's assign to it a default type",
+        "   entry->value = Any(info.type());",
+        "   storage_.insert({ key, entry });",
+        "-  static thread_local std::shared_ptr<Entry> history[2];",
+        "+  static thread_local std::weak_ptr<BT::Blackboard::Entry> history[2];",
+        "   const bool keep = key == \"held\";",
+        "   if (keep) {",
+        "     history[1] = history[0];"
+      ],
+      "injected_sha256": "d6d8ca927a882029f33dcbe622995fd01f780332224a605f67c0011f9c8ffc32",
+      "repaired_sha256": "7a2070bb4c6069eca4120b403654fe71600374fafced01002b39af52f678e1fa"
+    },
+    "after": {
+      "report": {
+        "entry": "retention",
+        "source": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+        "engine": "symbolic",
+        "explored_states": 13,
+        "predicate_queries": 2,
+        "analysis_status": "complete",
+        "limitation": null,
+        "solver_profile": {
+          "path_queries": 2,
+          "optimization_queries": 0,
+          "solver_us": 511
+        },
+        "execution_model": "explicit_stack",
+        "constraint_backend": "smt",
+        "undefined_behavior": [],
+        "smt_statistics": {
+          "sat": 2,
+          "unsat": 0,
+          "unknown": 0,
+          "timeout": 0,
+          "last_reason_unknown": "",
+          "version": "4.8.12.0"
+        },
+        "limits": {
+          "max_call_depth": 16,
+          "max_loop_iterations": 5,
+          "max_states": 10000,
+          "solver_timeout_ms": 1000,
+          "analysis_timeout_s": 60
+        },
+        "cutoffs": [],
+        "peak_call_depth": 2,
+        "analysis_scope": "entry",
+        "requested_boundary_line": null,
+        "constructor_bindings": [],
+        "degradations": [],
+        "boundary_reached": true,
+        "diagnostics": [],
+        "spdlog_protocol": [],
+        "blackboard_protocol": [
+          {
+            "scope": "reviewed_blackboard_release",
+            "implementation": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+            "return_value": 1,
+            "contracts": [
+              {
+                "contract": "released_at_return",
+                "line": 10,
+                "object_instance": 2,
+                "field": null,
+                "field_kind": null,
+                "declaration": null,
+                "cache_paths": [],
+                "verdict": "satisfied"
+              }
+            ],
+            "input": {
+              "keep": true
+            },
+            "cache_decisions": [
+              {
+                "key": "held",
+                "equals": "held",
+                "equal_test": true,
+                "taken": true,
+                "guard": {
+                  "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                  "line": 262,
+                  "column": 7
+                },
+                "write": {
+                  "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                  "line": 263,
+                  "column": 5
+                }
+              },
+              {
+                "key": "held",
+                "equals": "held",
+                "equal_test": true,
+                "taken": true,
+                "guard": {
+                  "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                  "line": 262,
+                  "column": 7
+                },
+                "write": {
+                  "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                  "line": 264,
+                  "column": 5
+                }
+              },
+              {
+                "key": "held",
+                "equals": "held",
+                "equal_test": false,
+                "taken": false,
+                "guard": {
+                  "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                  "line": 262,
+                  "column": 7
+                },
+                "write": {
+                  "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                  "line": 266,
+                  "column": 5
+                }
+              }
+            ],
+            "aliases": [
+              {
+                "operation": "set",
+                "kind": "entry",
+                "line": 7,
+                "instance": 2,
+                "offset_bytes": 0
+              },
+              {
+                "operation": "getEntry",
+                "kind": "shared",
+                "line": 8,
+                "instance": 2,
+                "offset_bytes": 0
+              }
+            ],
+            "cache_events": [
+              {
+                "action": "store",
+                "probe_line": 7,
+                "cache": {
+                  "name": "history",
+                  "storage": "thread_local",
+                  "strength": "weak",
+                  "owner_instance": 0,
+                  "slot": 1,
+                  "source_slot": 0,
+                  "input": "slot",
+                  "writer_thread": "main",
+                  "writer_pool": 0,
+                  "target": null,
+                  "declaration": {
+                    "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                    "line": 260,
+                    "column": 60
+                  },
+                  "write": {
+                    "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                    "line": 263,
+                    "column": 5
+                  }
+                }
+              },
+              {
+                "action": "store",
+                "probe_line": 7,
+                "cache": {
+                  "name": "history",
+                  "storage": "thread_local",
+                  "strength": "weak",
+                  "owner_instance": 0,
+                  "slot": 0,
+                  "source_slot": null,
+                  "input": "operation",
+                  "writer_thread": "main",
+                  "writer_pool": 0,
+                  "target": 2,
+                  "declaration": {
+                    "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                    "line": 260,
+                    "column": 60
+                  },
+                  "write": {
+                    "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                    "line": 264,
+                    "column": 5
+                  }
+                }
+              },
+              {
+                "action": "main_thread_exit",
+                "probe_line": 16,
+                "cache": {
+                  "name": "history",
+                  "storage": "thread_local",
+                  "strength": "weak",
+                  "owner_instance": 0,
+                  "slot": 1,
+                  "source_slot": 0,
+                  "input": "slot",
+                  "writer_thread": "main",
+                  "writer_pool": 0,
+                  "target": null,
+                  "declaration": {
+                    "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                    "line": 260,
+                    "column": 60
+                  },
+                  "write": {
+                    "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                    "line": 263,
+                    "column": 5
+                  }
+                }
+              },
+              {
+                "action": "main_thread_exit",
+                "probe_line": 16,
+                "cache": {
+                  "name": "history",
+                  "storage": "thread_local",
+                  "strength": "weak",
+                  "owner_instance": 0,
+                  "slot": 0,
+                  "source_slot": null,
+                  "input": "operation",
+                  "writer_thread": "main",
+                  "writer_pool": 0,
+                  "target": 2,
+                  "declaration": {
+                    "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                    "line": 260,
+                    "column": 60
+                  },
+                  "write": {
+                    "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                    "line": 264,
+                    "column": 5
+                  }
+                }
+              }
+            ],
+            "live_after_entry_locals": 0,
+            "live_after_termination": 0
+          },
+          {
+            "scope": "reviewed_blackboard_release",
+            "implementation": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+            "return_value": 1,
+            "contracts": [
+              {
+                "contract": "released_at_return",
+                "line": 15,
+                "object_instance": 2,
+                "field": null,
+                "field_kind": null,
+                "declaration": null,
+                "cache_paths": [],
+                "verdict": "satisfied"
+              }
+            ],
+            "input": {
+              "keep": false
+            },
+            "cache_decisions": [
+              {
+                "key": "free",
+                "equals": "held",
+                "equal_test": true,
+                "taken": false,
+                "guard": {
+                  "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                  "line": 262,
+                  "column": 7
+                },
+                "write": {
+                  "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                  "line": 263,
+                  "column": 5
+                }
+              },
+              {
+                "key": "free",
+                "equals": "held",
+                "equal_test": true,
+                "taken": false,
+                "guard": {
+                  "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                  "line": 262,
+                  "column": 7
+                },
+                "write": {
+                  "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                  "line": 264,
+                  "column": 5
+                }
+              },
+              {
+                "key": "free",
+                "equals": "held",
+                "equal_test": false,
+                "taken": true,
+                "guard": {
+                  "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                  "line": 262,
+                  "column": 7
+                },
+                "write": {
+                  "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                  "line": 266,
+                  "column": 5
+                }
+              }
+            ],
+            "aliases": [
+              {
+                "operation": "set",
+                "kind": "entry",
+                "line": 12,
+                "instance": 2,
+                "offset_bytes": 0
+              },
+              {
+                "operation": "getEntry",
+                "kind": "shared",
+                "line": 13,
+                "instance": 2,
+                "offset_bytes": 0
+              }
+            ],
+            "cache_events": [
+              {
+                "action": "store",
+                "probe_line": 12,
+                "cache": {
+                  "name": "history",
+                  "storage": "thread_local",
+                  "strength": "weak",
+                  "owner_instance": 0,
+                  "slot": 0,
+                  "source_slot": null,
+                  "input": "empty",
+                  "writer_thread": "main",
+                  "writer_pool": 0,
+                  "target": null,
+                  "declaration": {
+                    "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                    "line": 260,
+                    "column": 60
+                  },
+                  "write": {
+                    "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                    "line": 266,
+                    "column": 5
+                  }
+                }
+              },
+              {
+                "action": "main_thread_exit",
+                "probe_line": 16,
+                "cache": {
+                  "name": "history",
+                  "storage": "thread_local",
+                  "strength": "weak",
+                  "owner_instance": 0,
+                  "slot": 0,
+                  "source_slot": null,
+                  "input": "empty",
+                  "writer_thread": "main",
+                  "writer_pool": 0,
+                  "target": null,
+                  "declaration": {
+                    "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                    "line": 260,
+                    "column": 60
+                  },
+                  "write": {
+                    "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+                    "line": 266,
+                    "column": 5
+                  }
+                }
+              }
+            ],
+            "live_after_entry_locals": 0,
+            "live_after_termination": 0
+          }
+        ],
+        "joint_repair": {
+          "engine": "maxsmt",
+          "scope": "blackboard_cache_release",
+          "status": "no_observed_cycles",
+          "fixed_trace": false,
+          "trace_limitation": "ownership read or unsupported expression on line 5",
+          "reason": null,
+          "minimum_cost": 0,
+          "selected": [],
+          "fields": [],
+          "required_protocol_ids": [],
+          "required_cache_ids": [],
+          "graph_obligations": 0,
+          "evidence": []
+        },
+        "cegis": {
+          "status": "NOT_APPLICABLE",
+          "reason": "no_observed_cycles",
+          "selected": [],
+          "minimum_verified_cost": null,
+          "blocking_clauses": 0,
+          "solver_checks": [
+            {
+              "round": 1,
+              "status": "no_observed_cycles",
+              "reason": ""
+            }
+          ],
+          "iterations": []
+        },
+        "repair_verification": {
+          "status": "NOT_APPLICABLE",
+          "reason": "no_observed_cycles",
+          "origin": "maxsmt-cegis",
+          "selected": [],
+          "behavior_contracts": [],
+          "states": 0,
+          "predicate_queries": 0,
+          "cutoffs": [],
+          "exit_paths": 0,
+          "counterexamples": [],
+          "lock_reads": [],
+          "automatic_release_points": [],
+          "spdlog_reexecution": [],
+          "blackboard_reexecution": [],
+          "paths": [],
+          "release_boundaries": [],
+          "recovery_contracts": []
+        },
+        "recovery_contracts": [
+          {
+            "id": "local_exit",
+            "basis": "non_escaping_local_exit",
+            "allocation_line": null,
+            "selector_kind": "inferred",
+            "allocation_file": null,
+            "allocation_column": null,
+            "deadline": "exit",
+            "deadline_line": null,
+            "deadline_reached": true,
+            "target_matched": true,
+            "complete": true,
+            "verdict": "satisfied"
+          }
+        ],
+        "automatic_release_points": [],
+        "release_boundaries": [
+          {
+            "event": "exit",
+            "line": 16,
+            "witness": {
+              "keep": false
+            },
+            "opaque": false,
+            "cycle_cores": [],
+            "objects": [
+              {
+                "instance": 1,
+                "allocation": {
+                  "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                  "line": 65,
+                  "column": 40
+                },
+                "factory_call": {
+                  "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                  "line": 5,
+                  "column": 16
+                },
+                "ownership": "released",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": []
+              },
+              {
+                "instance": 2,
+                "allocation": {
+                  "file": "",
+                  "line": 171,
+                  "column": 25
+                },
+                "factory_call": null,
+                "ownership": "released",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": []
+              }
+            ],
+            "strong_edges": [],
+            "checks": [
+              {
+                "id": "local_exit",
+                "released": [
+                  1,
+                  2
+                ],
+                "live_at_deadline": [],
+                "permitted_root": [],
+                "uncertain": []
+              }
+            ]
+          },
+          {
+            "event": "exit",
+            "line": 16,
+            "witness": {
+              "keep": true
+            },
+            "opaque": false,
+            "cycle_cores": [],
+            "objects": [
+              {
+                "instance": 1,
+                "allocation": {
+                  "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                  "line": 65,
+                  "column": 40
+                },
+                "factory_call": {
+                  "file": "/tmp/conditional-uesbn_er/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                  "line": 5,
+                  "column": 16
+                },
+                "ownership": "released",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": []
+              },
+              {
+                "instance": 2,
+                "allocation": {
+                  "file": "",
+                  "line": 171,
+                  "column": 25
+                },
+                "factory_call": null,
+                "ownership": "released",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": []
+              }
+            ],
+            "strong_edges": [],
+            "checks": [
+              {
+                "id": "local_exit",
+                "released": [
+                  1,
+                  2
+                ],
+                "live_at_deadline": [],
+                "permitted_root": [],
+                "uncertain": []
+              }
+            ]
+          }
+        ],
+        "lifetime_snapshots": [
+          {
+            "line": 16,
+            "live_instances": [],
+            "released_instances": [
+              1,
+              2
+            ]
+          }
+        ],
+        "live_groups": [
+          0
+        ],
+        "objects": 3,
+        "witnesses": 0,
+        "frame_pushes": 0,
+        "frame_returns": 0
+      },
+      "native": [
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,1001 @@
+{
+  "registration": "8321b441edb26d915fbe60621a3d9e37b1d3e3eeafcc6308cf1825a925824455",
+  "source": "3c5bc89c199bde5151719a63c405e695ad156be4d6567718cf2eb5ea040e40a1",
+  "headers": "65c782ba012170134c6e501fb85b0009b3066a4d1af05f5db180cba8ede34f2c",
+  "header_count": 689,
+  "compiler": "13.3.0",
+  "target": "x86_64-linux-gnu",
+  "native": {
+    "self_strong": [
+      [
+        {
+          "digits": [
+            0,
+            1,
+            2,
+            0,
+            1,
+            1
+          ],
+          "events": [
+            ">",
+            "2M",
+            "<",
+            "1T",
+            "1M",
+            "D@reset_between"
+          ],
+          "writes": [
+            "2M",
+            "1T",
+            "1M"
+          ],
+          "inner": 1,
+          "outer": 2,
+          "destructor": "reset_between",
+          "destructions": 1
+        },
+        {
+          "digits": [
+            0,
+            1,
+            2,
+            1,
+            1,
+            1
+          ],
+          "events": [
+            ">",
+            "2M",
+            "<",
+            "1T",
+            "D@outer",
+            "1M"
+          ],
+          "writes": [
+            "2M",
+            "1T",
+            "1M"
+          ],
+          "inner": 1,
+          "outer": 2,
+          "destructor": "outer",
+          "destructions": 1
+        }
+      ],
+      [
+        {
+          "digits": [
+            0,
+            1,
+            2,
+            0,
+            1,
+            1
+          ],
+          "events": [
+            ">",
+            "2M",
+            "<",
+            "1T",
+            "1M",
+            "D@reset_between"
+          ],
+          "writes": [
+            "2M",
+            "1T",
+            "1M"
+          ],
+          "inner": 1,
+          "outer": 2,
+          "destructor": "reset_between",
+          "destructions": 1
+        },
+        {
+          "digits": [
+            0,
+            1,
+            2,
+            1,
+            1,
+            1
+          ],
+          "events": [
+            ">",
+            "2M",
+            "<",
+            "1T",
+            "D@outer",
+            "1M"
+          ],
+          "writes": [
+            "2M",
+            "1T",
+            "1M"
+          ],
+          "inner": 1,
+          "outer": 2,
+          "destructor": "outer",
+          "destructions": 1
+        }
+      ],
+      [
+        {
+          "digits": [
+            0,
+            1,
+            2,
+            0,
+            1,
+            1
+          ],
+          "events": [
+            ">",
+            "2M",
+            "<",
+            "1T",
+            "1M",
+            "D@reset_between"
+          ],
+          "writes": [
+            "2M",
+            "1T",
+            "1M"
+          ],
+          "inner": 1,
+          "outer": 2,
+          "destructor": "reset_between",
+          "destructions": 1
+        },
+        {
+          "digits": [
+            0,
+            1,
+            2,
+            1,
+            1,
+            1
+          ],
+          "events": [
+            ">",
+            "2M",
+            "<",
+            "1T",
+            "D@outer",
+            "1M"
+          ],
+          "writes": [
+            "2M",
+            "1T",
+            "1M"
+          ],
+          "inner": 1,
+          "outer": 2,
+          "destructor": "outer",
+          "destructions": 1
+        }
+      ]
+    ],
+    "self_weak": [
+      [
+        {
+          "digits": [
+            0,
+            1,
+            2,
+            0,
+            1,
+            1
+          ],
+          "events": [
+            ">",
+            "2M",
+            "<",
+            "1T",
+            "1M",
+            "D@reset_between"
+          ],
+          "writes": [
+            "2M",
+            "1T",
+            "1M"
+          ],
+          "inner": 1,
+          "outer": 2,
+          "destructor": "reset_between",
+          "destructions": 1
+        },
+        {
+          "digits": [
+            1,
+            0,
+            2,
+            1,
+            1,
+            1
+          ],
+          "events": [
+            "D@reset_before",
+            ">",
+            "2M",
+            "<",
+            "1M"
+          ],
+          "writes": [
+            "2M",
+            "1M"
+          ],
+          "inner": 1,
+          "outer": 1,
+          "destructor": "reset_before",
+          "destructions": 1
+        }
+      ],
+      [
+        {
+          "digits": [
+            0,
+            1,
+            2,
+            0,
+            1,
+            1
+          ],
+          "events": [
+            ">",
+            "2M",
+            "<",
+            "1T",
+            "1M",
+            "D@reset_between"
+          ],
+          "writes": [
+            "2M",
+            "1T",
+            "1M"
+          ],
+          "inner": 1,
+          "outer": 2,
+          "destructor": "reset_between",
+          "destructions": 1
+        },
+        {
+          "digits": [
+            1,
+            0,
+            2,
+            1,
+            1,
+            1
+          ],
+          "events": [
+            "D@reset_before",
+            ">",
+            "2M",
+            "<",
+            "1M"
+          ],
+          "writes": [
+            "2M",
+            "1M"
+          ],
+          "inner": 1,
+          "outer": 1,
+          "destructor": "reset_before",
+          "destructions": 1
+        }
+      ],
+      [
+        {
+          "digits": [
+            0,
+            1,
+            2,
+            0,
+            1,
+            1
+          ],
+          "events": [
+            ">",
+            "2M",
+            "<",
+            "1T",
+            "1M",
+            "D@reset_between"
+          ],
+          "writes": [
+            "2M",
+            "1T",
+            "1M"
+          ],
+          "inner": 1,
+          "outer": 2,
+          "destructor": "reset_between",
+          "destructions": 1
+        },
+        {
+          "digits": [
+            1,
+            0,
+            2,
+            1,
+            1,
+            1
+          ],
+          "events": [
+            "D@reset_before",
+            ">",
+            "2M",
+            "<",
+            "1M"
+          ],
+          "writes": [
+            "2M",
+            "1M"
+          ],
+          "inner": 1,
+          "outer": 1,
+          "destructor": "reset_before",
+          "destructions": 1
+        }
+      ]
+    ],
+    "later_strong": [
+      [
+        {
+          "digits": [
+            0,
+            0,
+            2,
+            0,
+            1,
+            1
+          ],
+          "events": [
+            ">",
+            "2M",
+            "<",
+            "1M",
+            "D@reset_between"
+          ],
+          "writes": [
+            "2M",
+            "1M"
+          ],
+          "inner": 1,
+          "outer": 1,
+          "destructor": "reset_between",
+          "destructions": 1
+        },
+        {
+          "digits": [
+            0,
+            0,
+            2,
+            1,
+            1,
+            1
+          ],
+          "events": [
+            "D@outer",
+            ">",
+            "2M",
+            "<",
+            "1M"
+          ],
+          "writes": [
+            "2M",
+            "1M"
+          ],
+          "inner": 1,
+          "outer": 1,
+          "destructor": "outer",
+          "destructions": 1
+        }
+      ],
+      [
+        {
+          "digits": [
+            0,
+            0,
+            2,
+            0,
+            1,
+            1
+          ],
+          "events": [
+            ">",
+            "2M",
+            "<",
+            "1M",
+            "D@reset_between"
+          ],
+          "writes": [
+            "2M",
+            "1M"
+          ],
+          "inner": 1,
+          "outer": 1,
+          "destructor": "reset_between",
+          "destructions": 1
+        },
+        {
+          "digits": [
+            0,
+            0,
+            2,
+            1,
+            1,
+            1
+          ],
+          "events": [
+            "D@outer",
+            ">",
+            "2M",
+            "<",
+            "1M"
+          ],
+          "writes": [
+            "2M",
+            "1M"
+          ],
+          "inner": 1,
+          "outer": 1,
+          "destructor": "outer",
+          "destructions": 1
+        }
+      ],
+      [
+        {
+          "digits": [
+            0,
+            0,
+            2,
+            0,
+            1,
+            1
+          ],
+          "events": [
+            ">",
+            "2M",
+            "<",
+            "1M",
+            "D@reset_between"
+          ],
+          "writes": [
+            "2M",
+            "1M"
+          ],
+          "inner": 1,
+          "outer": 1,
+          "destructor": "reset_between",
+          "destructions": 1
+        },
+        {
+          "digits": [
+            0,
+            0,
+            2,
+            1,
+            1,
+            1
+          ],
+          "events": [
+            "D@outer",
+            ">",
+            "2M",
+            "<",
+            "1M"
+          ],
+          "writes": [
+            "2M",
+            "1M"
+          ],
+          "inner": 1,
+          "outer": 1,
+          "destructor": "outer",
+          "destructions": 1
+        }
+      ]
+    ],
+    "later_weak": [
+      [
+        {
+          "digits": [
+            0,
+            0,
+            2,
+            0,
+            1,
+            1
+          ],
+          "events": [
+            ">",
+            "2M",
+            "<",
+            "1M",
+            "D@reset_between"
+          ],
+          "writes": [
+            "2M",
+            "1M"
+          ],
+          "inner": 1,
+          "outer": 1,
+          "destructor": "reset_between",
+          "destructions": 1
+        },
+        {
+          "digits": [
+            1,
+            0,
+            2,
+            1,
+            1,
+            1
+          ],
+          "events": [
+            "D@reset_before",
+            ">",
+            "2M",
+            "<",
+            "1M"
+          ],
+          "writes": [
+            "2M",
+            "1M"
+          ],
+          "inner": 1,
+          "outer": 1,
+          "destructor": "reset_before",
+          "destructions": 1
+        }
+      ],
+      [
+        {
+          "digits": [
+            0,
+            0,
+            2,
+            0,
+            1,
+            1
+          ],
+          "events": [
+            ">",
+            "2M",
+            "<",
+            "1M",
+            "D@reset_between"
+          ],
+          "writes": [
+            "2M",
+            "1M"
+          ],
+          "inner": 1,
+          "outer": 1,
+          "destructor": "reset_between",
+          "destructions": 1
+        },
+        {
+          "digits": [
+            1,
+            0,
+            2,
+            1,
+            1,
+            1
+          ],
+          "events": [
+            "D@reset_before",
+            ">",
+            "2M",
+            "<",
+            "1M"
+          ],
+          "writes": [
+            "2M",
+            "1M"
+          ],
+          "inner": 1,
+          "outer": 1,
+          "destructor": "reset_before",
+          "destructions": 1
+        }
+      ],
+      [
+        {
+          "digits": [
+            0,
+            0,
+            2,
+            0,
+            1,
+            1
+          ],
+          "events": [
+            ">",
+            "2M",
+            "<",
+            "1M",
+            "D@reset_between"
+          ],
+          "writes": [
+            "2M",
+            "1M"
+          ],
+          "inner": 1,
+          "outer": 1,
+          "destructor": "reset_between",
+          "destructions": 1
+        },
+        {
+          "digits": [
+            1,
+            0,
+            2,
+            1,
+            1,
+            1
+          ],
+          "events": [
+            "D@reset_before",
+            ">",
+            "2M",
+            "<",
+            "1M"
+          ],
+          "writes": [
+            "2M",
+            "1M"
+          ],
+          "inner": 1,
+          "outer": 1,
+          "destructor": "reset_before",
+          "destructions": 1
+        }
+      ]
+    ],
+    "add_strong": [
+      [
+        {
+          "digits": [
+            0,
+            1,
+            2,
+            0,
+            0,
+            1
+          ],
+          "events": [
+            ">",
+            "2M",
+            "2T",
+            "<",
+            "1M",
+            "D@cleanup"
+          ],
+          "writes": [
+            "2M",
+            "2T",
+            "1M"
+          ],
+          "inner": 2,
+          "outer": 1,
+          "destructor": "cleanup",
+          "destructions": 1
+        },
+        {
+          "digits": [
+            0,
+            1,
+            2,
+            0,
+            0,
+            1
+          ],
+          "events": [
+            ">",
+            "2M",
+            "2T",
+            "<",
+            "1M",
+            "D@cleanup"
+          ],
+          "writes": [
+            "2M",
+            "2T",
+            "1M"
+          ],
+          "inner": 2,
+          "outer": 1,
+          "destructor": "cleanup",
+          "destructions": 1
+        }
+      ],
+      [
+        {
+          "digits": [
+            0,
+            1,
+            2,
+            0,
+            0,
+            1
+          ],
+          "events": [
+            ">",
+            "2M",
+            "2T",
+            "<",
+            "1M",
+            "D@cleanup"
+          ],
+          "writes": [
+            "2M",
+            "2T",
+            "1M"
+          ],
+          "inner": 2,
+          "outer": 1,
+          "destructor": "cleanup",
+          "destructions": 1
+        },
+        {
+          "digits": [
+            0,
+            1,
+            2,
+            0,
+            0,
+            1
+          ],
+          "events": [
+            ">",
+            "2M",
+            "2T",
+            "<",
+            "1M",
+            "D@cleanup"
+          ],
+          "writes": [
+            "2M",
+            "2T",
+            "1M"
+          ],
+          "inner": 2,
+          "outer": 1,
+          "destructor": "cleanup",
+          "destructions": 1
+        }
+      ],
+      [
+        {
+          "digits": [
+            0,
+            1,
+            2,
+            0,
+            0,
+            1
+          ],
+          "events": [
+            ">",
+            "2M",
+            "2T",
+            "<",
+            "1M",
+            "D@cleanup"
+          ],
+          "writes": [
+            "2M",
+            "2T",
+            "1M"
+          ],
+          "inner": 2,
+          "outer": 1,
+          "destructor": "cleanup",
+          "destructions": 1
+        },
+        {
+          "digits": [
+            0,
+            1,
+            2,
+            0,
+            0,
+            1
+          ],
+          "events": [
+            ">",
+            "2M",
+            "2T",
+            "<",
+            "1M",
+            "D@cleanup"
+          ],
+          "writes": [
+            "2M",
+            "2T",
+            "1M"
+          ],
+          "inner": 2,
+          "outer": 1,
+          "destructor": "cleanup",
+          "destructions": 1
+        }
+      ]
+    ],
+    "add_weak": [
+      [
+        {
+          "digits": [
+            0,
+            1,
+            2,
+            0,
+            0,
+            1
+          ],
+          "events": [
+            ">",
+            "2M",
+            "2T",
+            "<",
+            "1M",
+            "D@final_reset"
+          ],
+          "writes": [
+            "2M",
+            "2T",
+            "1M"
+          ],
+          "inner": 2,
+          "outer": 1,
+          "destructor": "final_reset",
+          "destructions": 1
+        },
+        {
+          "digits": [
+            0,
+            1,
+            2,
+            0,
+            1,
+            1
+          ],
+          "events": [
+            ">",
+            "2M",
+            "2T",
+            "<",
+            "1M",
+            "D@reset_between"
+          ],
+          "writes": [
+            "2M",
+            "2T",
+            "1M"
+          ],
+          "inner": 2,
+          "outer": 1,
+          "destructor": "reset_between",
+          "destructions": 1
+        }
+      ],
+      [
+        {
+          "digits": [
+            0,
+            1,
+            2,
+            0,
+            0,
+            1
+          ],
+          "events": [
+            ">",
+            "2M",
+            "2T",
+            "<",
+            "1M",
+            "D@final_reset"
+          ],
+          "writes": [
+            "2M",
+            "2T",
+            "1M"
+          ],
+          "inner": 2,
+          "outer": 1,
+          "destructor": "final_reset",
+          "destructions": 1
+        },
+        {
+          "digits": [
+            0,
+            1,
+            2,
+            0,
+            1,
+            1
+          ],
+          "events": [
+            ">",
+            "2M",
+            "2T",
+            "<",
+            "1M",
+            "D@reset_between"
+          ],
+          "writes": [
+            "2M",
+            "2T",
+            "1M"
+          ],
+          "inner": 2,
+          "outer": 1,
+          "destructor": "reset_between",
+          "destructions": 1
+        }
+      ],
+      [
+        {
+          "digits": [
+            0,
+            1,
+            2,
+            0,
+            0,
+            1
+          ],
+          "events": [
+            ">",
+            "2M",
+            "2T",
+            "<",
+            "1M",
+            "D@final_reset"
+          ],
+          "writes": [
+            "2M",
+            "2T",
+            "1M"
+          ],
+          "inner": 2,
+          "outer": 1,
+          "destructor": "final_reset",
+          "destructions": 1
+        },
+        {
+          "digits": [
+            0,
+            1,
+            2,
+            0,
+            1,
+            1
+          ],
+          "events": [
+            ">",
+            "2M",
+            "2T",
+            "<",
+            "1M",
+            "D@reset_between"
+          ],
+          "writes": [
+            "2M",
+            "2T",
+            "1M"
+          ],
+          "inner": 2,
+          "outer": 1,
+          "destructor": "reset_between",
+          "destructions": 1
+        }
+      ]
+    ]
+  },
+  "deviations": []
+}

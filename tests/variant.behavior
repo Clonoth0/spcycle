@@ -1,0 +1,15 @@
+refresh_result optional_refresh return_in 0 1
+refresh_or_skip optional_refresh event_any 58 61
+delivery_result explicit_error return_in -1 1
+success_code explicit_error return_after 71 1
+error_code explicit_error return_after 74 -1
+delivery_or_error explicit_error event_any 71 74
+write_result must_write return_in 1
+commit_required must_write event_any 87
+target_required required_live live_before 94 98
+opaque_result variant_opaque return_in 0 1
+overflow_result variant_overflow return_in 1
+value_expired argument_lifetime return_after 152 0
+ref_retained argument_lifetime return_after 155 1
+guard_result guard_observer return_in 0
+pin_lifetime pinned live_before 118 124

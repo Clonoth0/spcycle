@@ -1,0 +1,26 @@
+# id entry release_by allocation_line[:column] exit|after:line|scope:line
+# Expected verdicts are fixed independently of the analyzer.
+A_deadline cleanup_pair release_by 18 after:33  # confirmed
+B_deadline cleanup_pair release_by 19 after:33  # confirmed
+T_deadline cleanup_pair release_by 20 after:33  # confirmed
+U_deadline cleanup_pair release_by 21 after:33  # confirmed
+B_detached cleanup_pair release_by 19 after:31  # satisfied
+T_detached cleanup_pair release_by 20 after:31  # satisfied
+U_detached cleanup_pair release_by 21 after:31  # satisfied
+A_exit cleanup_pair release_by 18 exit  # confirmed
+T_exit cleanup_pair release_by 20 exit  # confirmed
+P_independent shared_tail release_by 37 after:46  # confirmed
+Q_independent shared_tail release_by 38 after:46  # confirmed
+V_joined shared_tail release_by 39 after:47  # confirmed
+L_scope_end scope_cleanup release_by 61 scope:66  # satisfied
+M_scope_end scope_cleanup release_by 62 scope:66  # satisfied
+L_exit scope_cleanup release_by 61 exit  # satisfied
+M_exit scope_cleanup release_by 62 exit  # satisfied
+R_exit transfer release_by 51 exit  # confirmed
+S_exit transfer release_by 52 exit  # confirmed
+F_exit repeated_site release_by 69 exit  # confirmed
+O_exit unknown_root release_by 86 exit  # inconclusive
+X_exit absent release_by 94 exit  # no_target
+X_never absent release_by 94 after:95  # unreached
+C0_exit columns release_by 79:12 exit  # satisfied
+C1_exit columns release_by 79:40 exit  # confirmed

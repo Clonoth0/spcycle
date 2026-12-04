@@ -1,0 +1,411 @@
+{
+  "baseline": "04070e2e7146155b384964f1ae3ff0ef75e1c0cddaa6fa8e66249324d947a5d6",
+  "analyzer": "52e0cf60940d56d34dfba2e32fa9f8d0e81785f21c7d8bb400066ac82a0c95e3",
+  "source": "004ed841171c2a0d0e6e965513080896e8d7e9eb951a5c29c5fe200889207677",
+  "boost_headers_truth": "65c782ba012170134c6e501fb85b0009b3066a4d1af05f5db180cba8ede34f2c",
+  "compiler": "g++",
+  "arguments": [
+    "-std=c++17",
+    "-pthread"
+  ],
+  "inputs": [
+    false,
+    true
+  ],
+  "repetitions": 3,
+  "metrics": [
+    "expired_before_first",
+    "current_writes",
+    "expired_after_first",
+    "expired_before_second",
+    "next_writes",
+    "expired_after_second",
+    "expired_after_cleanup",
+    "destructor_phase",
+    "destructions"
+  ],
+  "phase": {
+    "1": "before current dispatch",
+    "2": "current dispatch",
+    "3": "between dispatches",
+    "4": "next dispatch",
+    "5": "final external reset",
+    "6": "disconnect all",
+    "7": "scope exit"
+  },
+  "cases": {
+    "self_strong": {
+      "family": "self",
+      "positive": true,
+      "flag_meaning": "release external owner before current dispatch",
+      "violation_flag": true,
+      "deadline": "before_first",
+      "line": 47,
+      "source": "probe.cpp",
+      "dispatch_lines": [
+        49,
+        56
+      ],
+      "original": [
+        [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          3,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          2,
+          1
+        ]
+      ],
+      "correct": [
+        [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          3,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    "self_weak": {
+      "family": "self",
+      "positive": false,
+      "flag_meaning": "release external owner before current dispatch",
+      "violation_flag": true,
+      "deadline": "before_first",
+      "line": 88,
+      "source": "probe.cpp",
+      "dispatch_lines": [
+        90,
+        97
+      ],
+      "original": [
+        [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          3,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "correct": [
+        [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          3,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    "later_strong": {
+      "family": "later",
+      "positive": true,
+      "flag_meaning": "first callback disconnects later connection",
+      "violation_flag": false,
+      "deadline": "before_second",
+      "line": 132,
+      "source": "probe.cpp",
+      "dispatch_lines": [
+        127,
+        134
+      ],
+      "original": [
+        [
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          6,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          3,
+          1
+        ]
+      ],
+      "correct": [
+        [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          3,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          3,
+          1
+        ]
+      ]
+    },
+    "later_weak": {
+      "family": "later",
+      "positive": false,
+      "flag_meaning": "first callback disconnects later connection",
+      "violation_flag": false,
+      "deadline": "before_second",
+      "line": 169,
+      "source": "probe.cpp",
+      "dispatch_lines": [
+        164,
+        171
+      ],
+      "original": [
+        [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          3,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          3,
+          1
+        ]
+      ],
+      "correct": [
+        [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          3,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          3,
+          1
+        ]
+      ]
+    },
+    "add_strong": {
+      "family": "add",
+      "positive": true,
+      "flag_meaning": "release external owner between current and next dispatch",
+      "violation_flag": true,
+      "deadline": "before_second",
+      "line": 211,
+      "source": "probe.cpp",
+      "dispatch_lines": [
+        206,
+        213
+      ],
+      "original": [
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          6,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          6,
+          1
+        ]
+      ],
+      "correct": [
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          5,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          3,
+          1
+        ]
+      ]
+    },
+    "add_weak": {
+      "family": "add",
+      "positive": false,
+      "flag_meaning": "release external owner between current and next dispatch",
+      "violation_flag": true,
+      "deadline": "before_second",
+      "line": 253,
+      "source": "probe.cpp",
+      "dispatch_lines": [
+        248,
+        255
+      ],
+      "original": [
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          5,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          3,
+          1
+        ]
+      ],
+      "correct": [
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          5,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          3,
+          1
+        ]
+      ]
+    }
+  },
+  "scoring": {
+    "hit": "Completed default report, confirmed registered expiration site and violating flag. All three positives in denominator.",
+    "legal": "Completed report, both inputs satisfy the registered release observation for the violating flag of the paired positive; observed current/next deliveries agree at the two dispatch lines, no confirmed violation or selection.",
+    "repair": "Use only nonempty verified solver selections and their source edits. Rebuild and replay all cases for both flags, three independent processes per input, plain and destructor-traced. Only targeted row changes to its registered correct matrix; all others match original. Reanalyze changed entry.",
+    "unknown": "Incomplete/failed analysis, or insufficient evidence for the decisive registered observation or control trace. A completed contradictory verdict is recorded as a miss or false positive.",
+    "scope": "Three positive defects and three legal weak controls. A reference control is not a tool repair."
+  }
+}

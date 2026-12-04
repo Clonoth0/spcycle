@@ -1,0 +1,34 @@
+# Frozen before measurement. Oracle: rootless cycles on at least one feasible path at function exit.
+# group  entry  expected directed declaration rings (one ring per space; comma separates edges)
+local self_cycle next
+local weak_self -
+local cleared -
+local weak_back -
+local three_cycle next,next,next
+local three_chain -
+local no_field_write -
+local exclusive -
+local branch_cycle next,next
+local return_owner -
+local field_alias -
+local sibling_field next,next
+local overwritten -
+local no_single_cut next other next,other
+local separate_components next other
+local shared_return_field Hub::link,Leaf::link Hub::alternate,Leaf::link
+factory direct -
+factory mutual next,next
+factory linked_calls next,next
+factory unlinked_calls -
+factory self_argument next
+factory aliased_slots next
+factory copied_slots -
+factory reset_field_ref -
+factory reset_field_copy next
+factory shared_exit_direct -
+wrapper nested -
+wrapper nested_mutual next,next
+wrapper allocated_in_helper -
+wrapper shared_exit_nested -
+repeat repeated_site -
+external opaque_escape -

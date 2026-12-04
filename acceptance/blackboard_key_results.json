@@ -1,0 +1,1835 @@
+{
+  "project": "BehaviorTree.CPP",
+  "tag": "4.6.2",
+  "sha256": "b0e7e53b27feae894e2df3f3faadfdd49f2108ebccfb1bd7cc0d405ffc56cecd",
+  "analyzer_sha256": "183b6702c3f5ad24d283e6ec84e60aa8245b185f33226bd243844704a968b264",
+  "variants": {
+    "upstream": {
+      "pristine_db_sha256": "40ab2c5ec6600fd1dbe95b2d6525a2570f04bf5e8f93a4607dba191cb0ae6c2c",
+      "pristine_entries": 69,
+      "extended_db_sha256": "83e8cf882ec3bbce4bf60898b058de0af6c2ef0506c410d86c125dcab0704bbb",
+      "extended_entries": 70,
+      "runtime": {
+        "lookup": 1,
+        "stored_alive": 1,
+        "parent_released": 1,
+        "child_is_root": 1,
+        "old_value_visible": 0,
+        "child_released": 1
+      },
+      "tutorial_stdout": "[main_print] val: 1\n[sub_print] val: 1\n[While loop] value: 1 value_sqr: 1\n\n[main_print] val: 2\n[sub_print] val: 2\n[While loop] value: 2 value_sqr: 4\n\n[main_print] val: 3\n[sub_print] val: 3\n[While loop] value: 3 value_sqr: 9\n\n",
+      "backup_tutorial_stdout": "Robot says: john\nRobot says: hello world\nRobot says: john\nRobot says: 42\nRobot says: done\nRobot says: john\nRobot says: hello world\nRobot says: john\nRobot says: 42\nRobot says: done\n--- blackboard serialized as JSON: ----\n{\n  \"MainTree\": {\n    \"reply\": \"done\",\n    \"val_A\": \"john\",\n    \"val_B\": 42\n  },\n  \"Sub::6\": null\n}\n"
+    },
+    "strong_parent": {
+      "pristine_db_sha256": "cb337aba56e1553b1d923d567b8624f85594b5fc31ef88fabc62db37253c08a6",
+      "pristine_entries": 69,
+      "extended_db_sha256": "49c712e99939afbb8d245ec32964f093a70d4b03bcc8e4337becd08746bfbf96",
+      "extended_entries": 70,
+      "runtime": {
+        "lookup": 1,
+        "stored_alive": 1,
+        "parent_released": 0,
+        "child_is_root": 0,
+        "old_value_visible": 1,
+        "child_released": 0
+      }
+    }
+  },
+  "runs": [
+    {
+      "variant": "upstream",
+      "source": "examples/t16_global_blackboard.cpp",
+      "entry": "main",
+      "scope": "upstream tutorial",
+      "k": 0,
+      "compile_command": {
+        "directory": "/tmp/btcpp-holdout-ib4ahhtg/upstream/build/examples",
+        "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -I/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/examples/../sample_nodes -I/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/include -O0 -g0   -Wpedantic -fno-omit-frame-pointer -o CMakeFiles/t16_global_blackboard.dir/t16_global_blackboard.cpp.o -c /tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/examples/t16_global_blackboard.cpp",
+        "file": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/examples/t16_global_blackboard.cpp",
+        "output": "examples/CMakeFiles/t16_global_blackboard.dir/t16_global_blackboard.cpp.o"
+      },
+      "safe": [],
+      "exit_code": 0,
+      "stderr": "",
+      "status": "completed",
+      "diagnostic": {
+        "entry": "main",
+        "source": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/examples/t16_global_blackboard.cpp",
+        "context_depth": 0,
+        "requested_boundary_line": null,
+        "degradations": [
+          {
+            "reason": "opaque_call",
+            "callee": "factory",
+            "location": {
+              "file": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/examples/t16_global_blackboard.cpp",
+              "line": 76,
+              "column": 23
+            },
+            "detail": "unknown callee may retain owners or change reachable state"
+          },
+          {
+            "reason": "opaque_call",
+            "callee": "factory",
+            "location": {
+              "file": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/examples/t16_global_blackboard.cpp",
+              "line": 78,
+              "column": 3
+            },
+            "detail": "unknown callee may retain owners or change reachable state"
+          },
+          {
+            "reason": "opaque_call",
+            "callee": "factory",
+            "location": {
+              "file": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/examples/t16_global_blackboard.cpp",
+              "line": 79,
+              "column": 3
+            },
+            "detail": "unknown callee may retain owners or change reachable state"
+          },
+          {
+            "reason": "opaque_call",
+            "callee": "tree",
+            "location": {
+              "file": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/examples/t16_global_blackboard.cpp",
+              "line": 92,
+              "column": 5
+            },
+            "detail": "unknown callee may retain owners or change reachable state"
+          },
+          {
+            "reason": "opaque_call",
+            "callee": "std",
+            "location": {
+              "file": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/examples/t16_global_blackboard.cpp",
+              "line": 94,
+              "column": 5
+            },
+            "detail": "unknown callee may retain owners or change reachable state"
+          }
+        ],
+        "boundary_reached": true,
+        "diagnostics": [],
+        "live_groups": [
+          1
+        ],
+        "objects": 1,
+        "witnesses": 0,
+        "helper_contexts": 0,
+        "entry_facts": 0,
+        "exit_facts": 0,
+        "late_cross_returns": 0
+      },
+      "recommendations": []
+    },
+    {
+      "variant": "upstream",
+      "source": "examples/t16_global_blackboard.cpp",
+      "entry": "main",
+      "scope": "upstream tutorial",
+      "k": 1,
+      "compile_command": {
+        "directory": "/tmp/btcpp-holdout-ib4ahhtg/upstream/build/examples",
+        "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -I/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/examples/../sample_nodes -I/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/include -O0 -g0   -Wpedantic -fno-omit-frame-pointer -o CMakeFiles/t16_global_blackboard.dir/t16_global_blackboard.cpp.o -c /tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/examples/t16_global_blackboard.cpp",
+        "file": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/examples/t16_global_blackboard.cpp",
+        "output": "examples/CMakeFiles/t16_global_blackboard.dir/t16_global_blackboard.cpp.o"
+      },
+      "safe": [],
+      "exit_code": 0,
+      "stderr": "",
+      "status": "completed",
+      "diagnostic": {
+        "entry": "main",
+        "source": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/examples/t16_global_blackboard.cpp",
+        "context_depth": 1,
+        "requested_boundary_line": null,
+        "degradations": [
+          {
+            "reason": "opaque_call",
+            "callee": "factory",
+            "location": {
+              "file": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/examples/t16_global_blackboard.cpp",
+              "line": 76,
+              "column": 23
+            },
+            "detail": "unknown callee may retain owners or change reachable state"
+          },
+          {
+            "reason": "opaque_call",
+            "callee": "factory",
+            "location": {
+              "file": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/examples/t16_global_blackboard.cpp",
+              "line": 78,
+              "column": 3
+            },
+            "detail": "unknown callee may retain owners or change reachable state"
+          },
+          {
+            "reason": "opaque_call",
+            "callee": "factory",
+            "location": {
+              "file": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/examples/t16_global_blackboard.cpp",
+              "line": 79,
+              "column": 3
+            },
+            "detail": "unknown callee may retain owners or change reachable state"
+          },
+          {
+            "reason": "opaque_call",
+            "callee": "tree",
+            "location": {
+              "file": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/examples/t16_global_blackboard.cpp",
+              "line": 92,
+              "column": 5
+            },
+            "detail": "unknown callee may retain owners or change reachable state"
+          },
+          {
+            "reason": "opaque_call",
+            "callee": "std",
+            "location": {
+              "file": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/examples/t16_global_blackboard.cpp",
+              "line": 94,
+              "column": 5
+            },
+            "detail": "unknown callee may retain owners or change reachable state"
+          }
+        ],
+        "boundary_reached": true,
+        "diagnostics": [],
+        "live_groups": [
+          1
+        ],
+        "objects": 2,
+        "witnesses": 0,
+        "helper_contexts": 0,
+        "entry_facts": 0,
+        "exit_facts": 0,
+        "late_cross_returns": 0
+      },
+      "recommendations": []
+    },
+    {
+      "variant": "upstream",
+      "source": "examples/t16_global_blackboard.cpp",
+      "entry": "main",
+      "scope": "upstream tutorial",
+      "k": 2,
+      "compile_command": {
+        "directory": "/tmp/btcpp-holdout-ib4ahhtg/upstream/build/examples",
+        "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -I/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/examples/../sample_nodes -I/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/include -O0 -g0   -Wpedantic -fno-omit-frame-pointer -o CMakeFiles/t16_global_blackboard.dir/t16_global_blackboard.cpp.o -c /tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/examples/t16_global_blackboard.cpp",
+        "file": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/examples/t16_global_blackboard.cpp",
+        "output": "examples/CMakeFiles/t16_global_blackboard.dir/t16_global_blackboard.cpp.o"
+      },
+      "safe": [],
+      "exit_code": 0,
+      "stderr": "",
+      "status": "completed",
+      "diagnostic": {
+        "entry": "main",
+        "source": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/examples/t16_global_blackboard.cpp",
+        "context_depth": 2,
+        "requested_boundary_line": null,
+        "degradations": [
+          {
+            "reason": "opaque_call",
+            "callee": "factory",
+            "location": {
+              "file": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/examples/t16_global_blackboard.cpp",
+              "line": 76,
+              "column": 23
+            },
+            "detail": "unknown callee may retain owners or change reachable state"
+          },
+          {
+            "reason": "opaque_call",
+            "callee": "factory",
+            "location": {
+              "file": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/examples/t16_global_blackboard.cpp",
+              "line": 78,
+              "column": 3
+            },
+            "detail": "unknown callee may retain owners or change reachable state"
+          },
+          {
+            "reason": "opaque_call",
+            "callee": "factory",
+            "location": {
+              "file": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/examples/t16_global_blackboard.cpp",
+              "line": 79,
+              "column": 3
+            },
+            "detail": "unknown callee may retain owners or change reachable state"
+          },
+          {
+            "reason": "opaque_call",
+            "callee": "tree",
+            "location": {
+              "file": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/examples/t16_global_blackboard.cpp",
+              "line": 92,
+              "column": 5
+            },
+            "detail": "unknown callee may retain owners or change reachable state"
+          },
+          {
+            "reason": "opaque_call",
+            "callee": "std",
+            "location": {
+              "file": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/examples/t16_global_blackboard.cpp",
+              "line": 94,
+              "column": 5
+            },
+            "detail": "unknown callee may retain owners or change reachable state"
+          }
+        ],
+        "boundary_reached": true,
+        "diagnostics": [],
+        "live_groups": [
+          1
+        ],
+        "objects": 2,
+        "witnesses": 0,
+        "helper_contexts": 0,
+        "entry_facts": 0,
+        "exit_facts": 0,
+        "late_cross_returns": 0
+      },
+      "recommendations": []
+    },
+    {
+      "variant": "upstream",
+      "source": "examples/t17_blackboard_backup.cpp",
+      "entry": "main",
+      "scope": "supplementary upstream tutorial (added after t16 diagnosis)",
+      "k": 0,
+      "compile_command": {
+        "directory": "/tmp/btcpp-holdout-ib4ahhtg/upstream/build/examples",
+        "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -I/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/examples/../sample_nodes -I/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/include -O0 -g0   -Wpedantic -fno-omit-frame-pointer -o CMakeFiles/t17_blackboard_backup.dir/t17_blackboard_backup.cpp.o -c /tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/examples/t17_blackboard_backup.cpp",
+        "file": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/examples/t17_blackboard_backup.cpp",
+        "output": "examples/CMakeFiles/t17_blackboard_backup.dir/t17_blackboard_backup.cpp.o"
+      },
+      "safe": [],
+      "exit_code": 0,
+      "stderr": "",
+      "status": "completed",
+      "diagnostic": {
+        "entry": "main",
+        "source": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/examples/t17_blackboard_backup.cpp",
+        "context_depth": 0,
+        "requested_boundary_line": null,
+        "degradations": [
+          {
+            "reason": "opaque_call",
+            "callee": "factory",
+            "location": {
+              "file": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/examples/t17_blackboard_backup.cpp",
+              "line": 33,
+              "column": 23
+            },
+            "detail": "unknown callee may retain owners or change reachable state"
+          },
+          {
+            "reason": "opaque_call",
+            "callee": "factory",
+            "location": {
+              "file": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/examples/t17_blackboard_backup.cpp",
+              "line": 34,
+              "column": 3
+            },
+            "detail": "unknown callee may retain owners or change reachable state"
+          },
+          {
+            "reason": "opaque_call",
+            "callee": "factory",
+            "location": {
+              "file": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/examples/t17_blackboard_backup.cpp",
+              "line": 35,
+              "column": 3
+            },
+            "detail": "unknown callee may retain owners or change reachable state"
+          },
+          {
+            "reason": "opaque_call",
+            "callee": "BlackboardBackup",
+            "location": {
+              "file": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/examples/t17_blackboard_backup.cpp",
+              "line": 45,
+              "column": 35
+            },
+            "detail": "unknown callee may retain owners or change reachable state"
+          },
+          {
+            "reason": "opaque_call",
+            "callee": "tree",
+            "location": {
+              "file": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/examples/t17_blackboard_backup.cpp",
+              "line": 46,
+              "column": 3
+            },
+            "detail": "unknown callee may retain owners or change reachable state"
+          },
+          {
+            "reason": "opaque_call",
+            "callee": "BlackboardRestore",
+            "location": {
+              "file": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/examples/t17_blackboard_backup.cpp",
+              "line": 49,
+              "column": 3
+            },
+            "detail": "unknown callee may retain owners or change reachable state"
+          },
+          {
+            "reason": "opaque_call",
+            "callee": "tree",
+            "location": {
+              "file": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/examples/t17_blackboard_backup.cpp",
+              "line": 50,
+              "column": 3
+            },
+            "detail": "unknown callee may retain owners or change reachable state"
+          },
+          {
+            "reason": "opaque_call",
+            "callee": "ExportTreeToJSON",
+            "location": {
+              "file": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/examples/t17_blackboard_backup.cpp",
+              "line": 54,
+              "column": 36
+            },
+            "detail": "unknown callee may retain owners or change reachable state"
+          },
+          {
+            "reason": "opaque_call",
+            "callee": "std",
+            "location": {
+              "file": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/examples/t17_blackboard_backup.cpp",
+              "line": 59,
+              "column": 3
+            },
+            "detail": "unknown callee may retain owners or change reachable state"
+          },
+          {
+            "reason": "opaque_call",
+            "callee": "ImportTreeFromJSON",
+            "location": {
+              "file": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/examples/t17_blackboard_backup.cpp",
+              "line": 63,
+              "column": 3
+            },
+            "detail": "unknown callee may retain owners or change reachable state"
+          }
+        ],
+        "boundary_reached": true,
+        "diagnostics": [],
+        "live_groups": [
+          1
+        ],
+        "objects": 1,
+        "witnesses": 0,
+        "helper_contexts": 0,
+        "entry_facts": 0,
+        "exit_facts": 0,
+        "late_cross_returns": 0
+      },
+      "recommendations": []
+    },
+    {
+      "variant": "upstream",
+      "source": "examples/t17_blackboard_backup.cpp",
+      "entry": "main",
+      "scope": "supplementary upstream tutorial (added after t16 diagnosis)",
+      "k": 1,
+      "compile_command": {
+        "directory": "/tmp/btcpp-holdout-ib4ahhtg/upstream/build/examples",
+        "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -I/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/examples/../sample_nodes -I/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/include -O0 -g0   -Wpedantic -fno-omit-frame-pointer -o CMakeFiles/t17_blackboard_backup.dir/t17_blackboard_backup.cpp.o -c /tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/examples/t17_blackboard_backup.cpp",
+        "file": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/examples/t17_blackboard_backup.cpp",
+        "output": "examples/CMakeFiles/t17_blackboard_backup.dir/t17_blackboard_backup.cpp.o"
+      },
+      "safe": [],
+      "exit_code": 0,
+      "stderr": "",
+      "status": "completed",
+      "diagnostic": {
+        "entry": "main",
+        "source": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/examples/t17_blackboard_backup.cpp",
+        "context_depth": 1,
+        "requested_boundary_line": null,
+        "degradations": [
+          {
+            "reason": "opaque_call",
+            "callee": "factory",
+            "location": {
+              "file": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/examples/t17_blackboard_backup.cpp",
+              "line": 33,
+              "column": 23
+            },
+            "detail": "unknown callee may retain owners or change reachable state"
+          },
+          {
+            "reason": "opaque_call",
+            "callee": "factory",
+            "location": {
+              "file": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/examples/t17_blackboard_backup.cpp",
+              "line": 34,
+              "column": 3
+            },
+            "detail": "unknown callee may retain owners or change reachable state"
+          },
+          {
+            "reason": "opaque_call",
+            "callee": "factory",
+            "location": {
+              "file": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/examples/t17_blackboard_backup.cpp",
+              "line": 35,
+              "column": 3
+            },
+            "detail": "unknown callee may retain owners or change reachable state"
+          },
+          {
+            "reason": "opaque_call",
+            "callee": "BlackboardBackup",
+            "location": {
+              "file": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/examples/t17_blackboard_backup.cpp",
+              "line": 45,
+              "column": 35
+            },
+            "detail": "unknown callee may retain owners or change reachable state"
+          },
+          {
+            "reason": "opaque_call",
+            "callee": "tree",
+            "location": {
+              "file": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/examples/t17_blackboard_backup.cpp",
+              "line": 46,
+              "column": 3
+            },
+            "detail": "unknown callee may retain owners or change reachable state"
+          },
+          {
+            "reason": "opaque_call",
+            "callee": "BlackboardRestore",
+            "location": {
+              "file": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/examples/t17_blackboard_backup.cpp",
+              "line": 49,
+              "column": 3
+            },
+            "detail": "unknown callee may retain owners or change reachable state"
+          },
+          {
+            "reason": "opaque_call",
+            "callee": "tree",
+            "location": {
+              "file": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/examples/t17_blackboard_backup.cpp",
+              "line": 50,
+              "column": 3
+            },
+            "detail": "unknown callee may retain owners or change reachable state"
+          },
+          {
+            "reason": "opaque_call",
+            "callee": "ExportTreeToJSON",
+            "location": {
+              "file": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/examples/t17_blackboard_backup.cpp",
+              "line": 54,
+              "column": 36
+            },
+            "detail": "unknown callee may retain owners or change reachable state"
+          },
+          {
+            "reason": "opaque_call",
+            "callee": "std",
+            "location": {
+              "file": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/examples/t17_blackboard_backup.cpp",
+              "line": 59,
+              "column": 3
+            },
+            "detail": "unknown callee may retain owners or change reachable state"
+          },
+          {
+            "reason": "opaque_call",
+            "callee": "ImportTreeFromJSON",
+            "location": {
+              "file": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/examples/t17_blackboard_backup.cpp",
+              "line": 63,
+              "column": 3
+            },
+            "detail": "unknown callee may retain owners or change reachable state"
+          }
+        ],
+        "boundary_reached": true,
+        "diagnostics": [],
+        "live_groups": [
+          1
+        ],
+        "objects": 1,
+        "witnesses": 0,
+        "helper_contexts": 0,
+        "entry_facts": 0,
+        "exit_facts": 0,
+        "late_cross_returns": 0
+      },
+      "recommendations": []
+    },
+    {
+      "variant": "upstream",
+      "source": "examples/t17_blackboard_backup.cpp",
+      "entry": "main",
+      "scope": "supplementary upstream tutorial (added after t16 diagnosis)",
+      "k": 2,
+      "compile_command": {
+        "directory": "/tmp/btcpp-holdout-ib4ahhtg/upstream/build/examples",
+        "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -I/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/examples/../sample_nodes -I/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/include -O0 -g0   -Wpedantic -fno-omit-frame-pointer -o CMakeFiles/t17_blackboard_backup.dir/t17_blackboard_backup.cpp.o -c /tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/examples/t17_blackboard_backup.cpp",
+        "file": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/examples/t17_blackboard_backup.cpp",
+        "output": "examples/CMakeFiles/t17_blackboard_backup.dir/t17_blackboard_backup.cpp.o"
+      },
+      "safe": [],
+      "exit_code": 0,
+      "stderr": "",
+      "status": "completed",
+      "diagnostic": {
+        "entry": "main",
+        "source": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/examples/t17_blackboard_backup.cpp",
+        "context_depth": 2,
+        "requested_boundary_line": null,
+        "degradations": [
+          {
+            "reason": "opaque_call",
+            "callee": "factory",
+            "location": {
+              "file": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/examples/t17_blackboard_backup.cpp",
+              "line": 33,
+              "column": 23
+            },
+            "detail": "unknown callee may retain owners or change reachable state"
+          },
+          {
+            "reason": "opaque_call",
+            "callee": "factory",
+            "location": {
+              "file": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/examples/t17_blackboard_backup.cpp",
+              "line": 34,
+              "column": 3
+            },
+            "detail": "unknown callee may retain owners or change reachable state"
+          },
+          {
+            "reason": "opaque_call",
+            "callee": "factory",
+            "location": {
+              "file": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/examples/t17_blackboard_backup.cpp",
+              "line": 35,
+              "column": 3
+            },
+            "detail": "unknown callee may retain owners or change reachable state"
+          },
+          {
+            "reason": "opaque_call",
+            "callee": "BlackboardBackup",
+            "location": {
+              "file": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/examples/t17_blackboard_backup.cpp",
+              "line": 45,
+              "column": 35
+            },
+            "detail": "unknown callee may retain owners or change reachable state"
+          },
+          {
+            "reason": "opaque_call",
+            "callee": "tree",
+            "location": {
+              "file": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/examples/t17_blackboard_backup.cpp",
+              "line": 46,
+              "column": 3
+            },
+            "detail": "unknown callee may retain owners or change reachable state"
+          },
+          {
+            "reason": "opaque_call",
+            "callee": "BlackboardRestore",
+            "location": {
+              "file": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/examples/t17_blackboard_backup.cpp",
+              "line": 49,
+              "column": 3
+            },
+            "detail": "unknown callee may retain owners or change reachable state"
+          },
+          {
+            "reason": "opaque_call",
+            "callee": "tree",
+            "location": {
+              "file": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/examples/t17_blackboard_backup.cpp",
+              "line": 50,
+              "column": 3
+            },
+            "detail": "unknown callee may retain owners or change reachable state"
+          },
+          {
+            "reason": "opaque_call",
+            "callee": "ExportTreeToJSON",
+            "location": {
+              "file": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/examples/t17_blackboard_backup.cpp",
+              "line": 54,
+              "column": 36
+            },
+            "detail": "unknown callee may retain owners or change reachable state"
+          },
+          {
+            "reason": "opaque_call",
+            "callee": "std",
+            "location": {
+              "file": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/examples/t17_blackboard_backup.cpp",
+              "line": 59,
+              "column": 3
+            },
+            "detail": "unknown callee may retain owners or change reachable state"
+          },
+          {
+            "reason": "opaque_call",
+            "callee": "ImportTreeFromJSON",
+            "location": {
+              "file": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/examples/t17_blackboard_backup.cpp",
+              "line": 63,
+              "column": 3
+            },
+            "detail": "unknown callee may retain owners or change reachable state"
+          }
+        ],
+        "boundary_reached": true,
+        "diagnostics": [],
+        "live_groups": [
+          1
+        ],
+        "objects": 1,
+        "witnesses": 0,
+        "helper_contexts": 0,
+        "entry_facts": 0,
+        "exit_facts": 0,
+        "late_cross_returns": 0
+      },
+      "recommendations": []
+    },
+    {
+      "variant": "upstream",
+      "source": "holdout_probe.cpp",
+      "entry": "ownership_case",
+      "scope": "public API probe",
+      "k": 0,
+      "compile_command": {
+        "directory": "/tmp/btcpp-holdout-ib4ahhtg/upstream/build",
+        "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -I/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/include -O0 -g0   -Wpedantic -fno-omit-frame-pointer -o CMakeFiles/holdout_probe.dir/holdout_probe.cpp.o -c /tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/holdout_probe.cpp",
+        "file": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/holdout_probe.cpp",
+        "output": "CMakeFiles/holdout_probe.dir/holdout_probe.cpp.o"
+      },
+      "safe": [],
+      "exit_code": 0,
+      "stderr": "",
+      "status": "completed",
+      "diagnostic": {
+        "entry": "ownership_case",
+        "source": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/holdout_probe.cpp",
+        "context_depth": 0,
+        "requested_boundary_line": null,
+        "degradations": [
+          {
+            "reason": "opaque_call",
+            "callee": "std",
+            "location": {
+              "file": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/holdout_probe.cpp",
+              "line": 27,
+              "column": 5
+            },
+            "detail": "unknown callee may retain owners or change reachable state"
+          }
+        ],
+        "boundary_reached": true,
+        "diagnostics": [
+          {
+            "boundary_line": 33,
+            "confidence": "possible",
+            "ownership": "retained",
+            "roots": [],
+            "uncertainty": [
+              "summary_read",
+              "summary_object"
+            ],
+            "conditions": [],
+            "objects": [
+              {
+                "id": 0,
+                "allocation": {
+                  "file": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                  "line": 65,
+                  "column": 40
+                },
+                "context": []
+              }
+            ],
+            "edges": [
+              {
+                "from": 0,
+                "to": 0,
+                "field_id": "key:child",
+                "write": {
+                  "file": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/holdout_probe.cpp",
+                  "line": 13,
+                  "column": 5
+                },
+                "call_lines": []
+              }
+            ],
+            "candidates": [],
+            "suppressed_candidates": []
+          }
+        ],
+        "live_groups": [
+          1
+        ],
+        "objects": 1,
+        "witnesses": 1,
+        "helper_contexts": 0,
+        "entry_facts": 0,
+        "exit_facts": 0,
+        "late_cross_returns": 0
+      },
+      "recommendations": []
+    },
+    {
+      "variant": "upstream",
+      "source": "holdout_probe.cpp",
+      "entry": "ownership_case",
+      "scope": "public API probe",
+      "k": 1,
+      "compile_command": {
+        "directory": "/tmp/btcpp-holdout-ib4ahhtg/upstream/build",
+        "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -I/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/include -O0 -g0   -Wpedantic -fno-omit-frame-pointer -o CMakeFiles/holdout_probe.dir/holdout_probe.cpp.o -c /tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/holdout_probe.cpp",
+        "file": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/holdout_probe.cpp",
+        "output": "CMakeFiles/holdout_probe.dir/holdout_probe.cpp.o"
+      },
+      "safe": [],
+      "exit_code": 0,
+      "stderr": "",
+      "status": "completed",
+      "diagnostic": {
+        "entry": "ownership_case",
+        "source": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/holdout_probe.cpp",
+        "context_depth": 1,
+        "requested_boundary_line": null,
+        "degradations": [
+          {
+            "reason": "opaque_call",
+            "callee": "std",
+            "location": {
+              "file": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/holdout_probe.cpp",
+              "line": 27,
+              "column": 5
+            },
+            "detail": "unknown callee may retain owners or change reachable state"
+          }
+        ],
+        "boundary_reached": true,
+        "diagnostics": [],
+        "live_groups": [
+          0
+        ],
+        "objects": 2,
+        "witnesses": 0,
+        "helper_contexts": 0,
+        "entry_facts": 0,
+        "exit_facts": 0,
+        "late_cross_returns": 0
+      },
+      "recommendations": []
+    },
+    {
+      "variant": "upstream",
+      "source": "holdout_probe.cpp",
+      "entry": "ownership_case",
+      "scope": "public API probe",
+      "k": 2,
+      "compile_command": {
+        "directory": "/tmp/btcpp-holdout-ib4ahhtg/upstream/build",
+        "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -I/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/include -O0 -g0   -Wpedantic -fno-omit-frame-pointer -o CMakeFiles/holdout_probe.dir/holdout_probe.cpp.o -c /tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/holdout_probe.cpp",
+        "file": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/holdout_probe.cpp",
+        "output": "CMakeFiles/holdout_probe.dir/holdout_probe.cpp.o"
+      },
+      "safe": [],
+      "exit_code": 0,
+      "stderr": "",
+      "status": "completed",
+      "diagnostic": {
+        "entry": "ownership_case",
+        "source": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/holdout_probe.cpp",
+        "context_depth": 2,
+        "requested_boundary_line": null,
+        "degradations": [
+          {
+            "reason": "opaque_call",
+            "callee": "std",
+            "location": {
+              "file": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/holdout_probe.cpp",
+              "line": 27,
+              "column": 5
+            },
+            "detail": "unknown callee may retain owners or change reachable state"
+          }
+        ],
+        "boundary_reached": true,
+        "diagnostics": [],
+        "live_groups": [
+          0
+        ],
+        "objects": 2,
+        "witnesses": 0,
+        "helper_contexts": 0,
+        "entry_facts": 0,
+        "exit_facts": 0,
+        "late_cross_returns": 0
+      },
+      "recommendations": []
+    },
+    {
+      "variant": "strong_parent",
+      "source": "holdout_probe.cpp",
+      "entry": "ownership_case",
+      "scope": "seeded repair",
+      "k": 0,
+      "compile_command": {
+        "directory": "/tmp/btcpp-holdout-ib4ahhtg/strong_parent/build",
+        "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -I/tmp/btcpp-holdout-ib4ahhtg/strong_parent/BehaviorTree.CPP-4.6.2/include -O0 -g0   -Wpedantic -fno-omit-frame-pointer -o CMakeFiles/holdout_probe.dir/holdout_probe.cpp.o -c /tmp/btcpp-holdout-ib4ahhtg/strong_parent/BehaviorTree.CPP-4.6.2/holdout_probe.cpp",
+        "file": "/tmp/btcpp-holdout-ib4ahhtg/strong_parent/BehaviorTree.CPP-4.6.2/holdout_probe.cpp",
+        "output": "CMakeFiles/holdout_probe.dir/holdout_probe.cpp.o"
+      },
+      "safe": [
+        "BT::Blackboard::parent_bb_"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "status": "completed",
+      "diagnostic": {
+        "entry": "ownership_case",
+        "source": "/tmp/btcpp-holdout-ib4ahhtg/strong_parent/BehaviorTree.CPP-4.6.2/holdout_probe.cpp",
+        "context_depth": 0,
+        "requested_boundary_line": null,
+        "degradations": [
+          {
+            "reason": "opaque_call",
+            "callee": "std",
+            "location": {
+              "file": "/tmp/btcpp-holdout-ib4ahhtg/strong_parent/BehaviorTree.CPP-4.6.2/holdout_probe.cpp",
+              "line": 27,
+              "column": 5
+            },
+            "detail": "unknown callee may retain owners or change reachable state"
+          }
+        ],
+        "boundary_reached": true,
+        "diagnostics": [
+          {
+            "boundary_line": 33,
+            "confidence": "possible",
+            "ownership": "retained",
+            "roots": [],
+            "uncertainty": [
+              "summary_read",
+              "summary_object"
+            ],
+            "conditions": [],
+            "objects": [
+              {
+                "id": 0,
+                "allocation": {
+                  "file": "/tmp/btcpp-holdout-ib4ahhtg/strong_parent/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                  "line": 65,
+                  "column": 40
+                },
+                "context": []
+              }
+            ],
+            "edges": [
+              {
+                "from": 0,
+                "to": 0,
+                "field_id": "c:@N@BT@S@Blackboard@FI@parent_bb_",
+                "write": {
+                  "file": "/tmp/btcpp-holdout-ib4ahhtg/strong_parent/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                  "line": 39,
+                  "column": 40
+                },
+                "call_lines": []
+              },
+              {
+                "from": 0,
+                "to": 0,
+                "field_id": "key:child",
+                "write": {
+                  "file": "/tmp/btcpp-holdout-ib4ahhtg/strong_parent/BehaviorTree.CPP-4.6.2/holdout_probe.cpp",
+                  "line": 13,
+                  "column": 5
+                },
+                "call_lines": []
+              }
+            ],
+            "candidates": [
+              {
+                "rank": 1,
+                "field_id": "c:@N@BT@S@Blackboard@FI@parent_bb_",
+                "field": "BT::Blackboard::parent_bb_",
+                "declaration": {
+                  "file": "/tmp/btcpp-holdout-ib4ahhtg/strong_parent/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                  "line": 147,
+                  "column": 31
+                },
+                "uses": [],
+                "coverage": "partial",
+                "remaining_cyclic_objects": 1,
+                "reason": "cycles remain after weakening this declaration",
+                "ownership_class": "Unknown",
+                "use_evidence": [
+                  {
+                    "kind": "unknown",
+                    "reason": "enclosing object passed to an opaque call",
+                    "location": {
+                      "file": "/tmp/btcpp-holdout-ib4ahhtg/strong_parent/BehaviorTree.CPP-4.6.2/holdout_probe.cpp",
+                      "line": 10,
+                      "column": 19
+                    }
+                  },
+                  {
+                    "kind": "unknown",
+                    "reason": "enclosing object passed to an opaque call",
+                    "location": {
+                      "file": "/tmp/btcpp-holdout-ib4ahhtg/strong_parent/BehaviorTree.CPP-4.6.2/holdout_probe.cpp",
+                      "line": 11,
+                      "column": 18
+                    }
+                  },
+                  {
+                    "kind": "unknown",
+                    "reason": "enclosing object passed to an opaque call",
+                    "location": {
+                      "file": "/tmp/btcpp-holdout-ib4ahhtg/strong_parent/BehaviorTree.CPP-4.6.2/holdout_probe.cpp",
+                      "line": 13,
+                      "column": 5
+                    }
+                  },
+                  {
+                    "kind": "unknown",
+                    "reason": "field uses may exist outside this translation unit",
+                    "location": {
+                      "file": "/tmp/btcpp-holdout-ib4ahhtg/strong_parent/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                      "line": 147,
+                      "column": 31
+                    }
+                  }
+                ],
+                "recommend_weak_ptr": false,
+                "decision_reason": "ownership evidence: Unknown",
+                "released_at_boundary": [],
+                "edit_guidance": null,
+                "requires_review": true
+              }
+            ],
+            "suppressed_candidates": []
+          }
+        ],
+        "live_groups": [
+          1
+        ],
+        "objects": 1,
+        "witnesses": 2,
+        "helper_contexts": 0,
+        "entry_facts": 0,
+        "exit_facts": 0,
+        "late_cross_returns": 0
+      },
+      "recommendations": []
+    },
+    {
+      "variant": "strong_parent",
+      "source": "holdout_probe.cpp",
+      "entry": "ownership_case",
+      "scope": "seeded repair",
+      "k": 1,
+      "compile_command": {
+        "directory": "/tmp/btcpp-holdout-ib4ahhtg/strong_parent/build",
+        "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -I/tmp/btcpp-holdout-ib4ahhtg/strong_parent/BehaviorTree.CPP-4.6.2/include -O0 -g0   -Wpedantic -fno-omit-frame-pointer -o CMakeFiles/holdout_probe.dir/holdout_probe.cpp.o -c /tmp/btcpp-holdout-ib4ahhtg/strong_parent/BehaviorTree.CPP-4.6.2/holdout_probe.cpp",
+        "file": "/tmp/btcpp-holdout-ib4ahhtg/strong_parent/BehaviorTree.CPP-4.6.2/holdout_probe.cpp",
+        "output": "CMakeFiles/holdout_probe.dir/holdout_probe.cpp.o"
+      },
+      "safe": [
+        "BT::Blackboard::parent_bb_"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "status": "completed",
+      "diagnostic": {
+        "entry": "ownership_case",
+        "source": "/tmp/btcpp-holdout-ib4ahhtg/strong_parent/BehaviorTree.CPP-4.6.2/holdout_probe.cpp",
+        "context_depth": 1,
+        "requested_boundary_line": null,
+        "degradations": [
+          {
+            "reason": "opaque_call",
+            "callee": "std",
+            "location": {
+              "file": "/tmp/btcpp-holdout-ib4ahhtg/strong_parent/BehaviorTree.CPP-4.6.2/holdout_probe.cpp",
+              "line": 27,
+              "column": 5
+            },
+            "detail": "unknown callee may retain owners or change reachable state"
+          }
+        ],
+        "boundary_reached": true,
+        "diagnostics": [],
+        "live_groups": [
+          0
+        ],
+        "objects": 2,
+        "witnesses": 0,
+        "helper_contexts": 0,
+        "entry_facts": 0,
+        "exit_facts": 0,
+        "late_cross_returns": 0
+      },
+      "recommendations": []
+    },
+    {
+      "variant": "strong_parent",
+      "source": "holdout_probe.cpp",
+      "entry": "ownership_case",
+      "scope": "seeded repair",
+      "k": 2,
+      "compile_command": {
+        "directory": "/tmp/btcpp-holdout-ib4ahhtg/strong_parent/build",
+        "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -I/tmp/btcpp-holdout-ib4ahhtg/strong_parent/BehaviorTree.CPP-4.6.2/include -O0 -g0   -Wpedantic -fno-omit-frame-pointer -o CMakeFiles/holdout_probe.dir/holdout_probe.cpp.o -c /tmp/btcpp-holdout-ib4ahhtg/strong_parent/BehaviorTree.CPP-4.6.2/holdout_probe.cpp",
+        "file": "/tmp/btcpp-holdout-ib4ahhtg/strong_parent/BehaviorTree.CPP-4.6.2/holdout_probe.cpp",
+        "output": "CMakeFiles/holdout_probe.dir/holdout_probe.cpp.o"
+      },
+      "safe": [
+        "BT::Blackboard::parent_bb_"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "status": "completed",
+      "diagnostic": {
+        "entry": "ownership_case",
+        "source": "/tmp/btcpp-holdout-ib4ahhtg/strong_parent/BehaviorTree.CPP-4.6.2/holdout_probe.cpp",
+        "context_depth": 2,
+        "requested_boundary_line": null,
+        "degradations": [
+          {
+            "reason": "opaque_call",
+            "callee": "std",
+            "location": {
+              "file": "/tmp/btcpp-holdout-ib4ahhtg/strong_parent/BehaviorTree.CPP-4.6.2/holdout_probe.cpp",
+              "line": 27,
+              "column": 5
+            },
+            "detail": "unknown callee may retain owners or change reachable state"
+          }
+        ],
+        "boundary_reached": true,
+        "diagnostics": [],
+        "live_groups": [
+          0
+        ],
+        "objects": 2,
+        "witnesses": 0,
+        "helper_contexts": 0,
+        "entry_facts": 0,
+        "exit_facts": 0,
+        "late_cross_returns": 0
+      },
+      "recommendations": []
+    }
+  ],
+  "summary": {
+    "0": {
+      "cases": 4,
+      "completed": 4,
+      "hits": 0,
+      "false_positive": 0,
+      "end_to_end_missed": 1,
+      "missed_on_completed": 1
+    },
+    "1": {
+      "cases": 4,
+      "completed": 4,
+      "hits": 0,
+      "false_positive": 0,
+      "end_to_end_missed": 1,
+      "missed_on_completed": 1
+    },
+    "2": {
+      "cases": 4,
+      "completed": 4,
+      "hits": 0,
+      "false_positive": 0,
+      "end_to_end_missed": 1,
+      "missed_on_completed": 1
+    }
+  },
+  "precleanup": [
+    {
+      "variant": "upstream",
+      "source": "holdout_probe.cpp",
+      "entry": "ownership_case",
+      "scope": "public API probe",
+      "k": 0,
+      "compile_command": {
+        "directory": "/tmp/btcpp-holdout-ib4ahhtg/upstream/build",
+        "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -I/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/include -O0 -g0   -Wpedantic -fno-omit-frame-pointer -o CMakeFiles/holdout_probe.dir/holdout_probe.cpp.o -c /tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/holdout_probe.cpp",
+        "file": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/holdout_probe.cpp",
+        "output": "CMakeFiles/holdout_probe.dir/holdout_probe.cpp.o"
+      },
+      "safe": [],
+      "requested_line": 25,
+      "exit_code": 0,
+      "stderr": "",
+      "status": "completed",
+      "diagnostic": {
+        "entry": "ownership_case",
+        "source": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/holdout_probe.cpp",
+        "context_depth": 0,
+        "requested_boundary_line": 25,
+        "degradations": [],
+        "boundary_reached": true,
+        "diagnostics": [
+          {
+            "boundary_line": 25,
+            "confidence": "possible",
+            "ownership": "retained",
+            "roots": [],
+            "uncertainty": [
+              "summary_read",
+              "summary_object"
+            ],
+            "conditions": [],
+            "objects": [
+              {
+                "id": 0,
+                "allocation": {
+                  "file": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                  "line": 65,
+                  "column": 40
+                },
+                "context": []
+              }
+            ],
+            "edges": [
+              {
+                "from": 0,
+                "to": 0,
+                "field_id": "key:child",
+                "write": {
+                  "file": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/holdout_probe.cpp",
+                  "line": 13,
+                  "column": 5
+                },
+                "call_lines": []
+              }
+            ],
+            "candidates": [],
+            "suppressed_candidates": []
+          }
+        ],
+        "live_groups": [
+          1
+        ],
+        "objects": 1,
+        "witnesses": 1,
+        "helper_contexts": 0,
+        "entry_facts": 0,
+        "exit_facts": 0,
+        "late_cross_returns": 0
+      },
+      "recommendations": []
+    },
+    {
+      "variant": "upstream",
+      "source": "holdout_probe.cpp",
+      "entry": "ownership_case",
+      "scope": "public API probe",
+      "k": 1,
+      "compile_command": {
+        "directory": "/tmp/btcpp-holdout-ib4ahhtg/upstream/build",
+        "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -I/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/include -O0 -g0   -Wpedantic -fno-omit-frame-pointer -o CMakeFiles/holdout_probe.dir/holdout_probe.cpp.o -c /tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/holdout_probe.cpp",
+        "file": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/holdout_probe.cpp",
+        "output": "CMakeFiles/holdout_probe.dir/holdout_probe.cpp.o"
+      },
+      "safe": [],
+      "requested_line": 25,
+      "exit_code": 0,
+      "stderr": "",
+      "status": "completed",
+      "diagnostic": {
+        "entry": "ownership_case",
+        "source": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/holdout_probe.cpp",
+        "context_depth": 1,
+        "requested_boundary_line": 25,
+        "degradations": [],
+        "boundary_reached": true,
+        "diagnostics": [],
+        "live_groups": [
+          0
+        ],
+        "objects": 2,
+        "witnesses": 0,
+        "helper_contexts": 0,
+        "entry_facts": 0,
+        "exit_facts": 0,
+        "late_cross_returns": 0
+      },
+      "recommendations": []
+    },
+    {
+      "variant": "upstream",
+      "source": "holdout_probe.cpp",
+      "entry": "ownership_case",
+      "scope": "public API probe",
+      "k": 2,
+      "compile_command": {
+        "directory": "/tmp/btcpp-holdout-ib4ahhtg/upstream/build",
+        "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -I/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/include -O0 -g0   -Wpedantic -fno-omit-frame-pointer -o CMakeFiles/holdout_probe.dir/holdout_probe.cpp.o -c /tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/holdout_probe.cpp",
+        "file": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/holdout_probe.cpp",
+        "output": "CMakeFiles/holdout_probe.dir/holdout_probe.cpp.o"
+      },
+      "safe": [],
+      "requested_line": 25,
+      "exit_code": 0,
+      "stderr": "",
+      "status": "completed",
+      "diagnostic": {
+        "entry": "ownership_case",
+        "source": "/tmp/btcpp-holdout-ib4ahhtg/upstream/BehaviorTree.CPP-4.6.2/holdout_probe.cpp",
+        "context_depth": 2,
+        "requested_boundary_line": 25,
+        "degradations": [],
+        "boundary_reached": true,
+        "diagnostics": [],
+        "live_groups": [
+          0
+        ],
+        "objects": 2,
+        "witnesses": 0,
+        "helper_contexts": 0,
+        "entry_facts": 0,
+        "exit_facts": 0,
+        "late_cross_returns": 0
+      },
+      "recommendations": []
+    },
+    {
+      "variant": "strong_parent",
+      "source": "holdout_probe.cpp",
+      "entry": "ownership_case",
+      "scope": "seeded repair",
+      "k": 0,
+      "compile_command": {
+        "directory": "/tmp/btcpp-holdout-ib4ahhtg/strong_parent/build",
+        "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -I/tmp/btcpp-holdout-ib4ahhtg/strong_parent/BehaviorTree.CPP-4.6.2/include -O0 -g0   -Wpedantic -fno-omit-frame-pointer -o CMakeFiles/holdout_probe.dir/holdout_probe.cpp.o -c /tmp/btcpp-holdout-ib4ahhtg/strong_parent/BehaviorTree.CPP-4.6.2/holdout_probe.cpp",
+        "file": "/tmp/btcpp-holdout-ib4ahhtg/strong_parent/BehaviorTree.CPP-4.6.2/holdout_probe.cpp",
+        "output": "CMakeFiles/holdout_probe.dir/holdout_probe.cpp.o"
+      },
+      "safe": [
+        "BT::Blackboard::parent_bb_"
+      ],
+      "requested_line": 25,
+      "exit_code": 0,
+      "stderr": "",
+      "status": "completed",
+      "diagnostic": {
+        "entry": "ownership_case",
+        "source": "/tmp/btcpp-holdout-ib4ahhtg/strong_parent/BehaviorTree.CPP-4.6.2/holdout_probe.cpp",
+        "context_depth": 0,
+        "requested_boundary_line": 25,
+        "degradations": [],
+        "boundary_reached": true,
+        "diagnostics": [
+          {
+            "boundary_line": 25,
+            "confidence": "possible",
+            "ownership": "retained",
+            "roots": [],
+            "uncertainty": [
+              "summary_read",
+              "summary_object"
+            ],
+            "conditions": [],
+            "objects": [
+              {
+                "id": 0,
+                "allocation": {
+                  "file": "/tmp/btcpp-holdout-ib4ahhtg/strong_parent/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                  "line": 65,
+                  "column": 40
+                },
+                "context": []
+              }
+            ],
+            "edges": [
+              {
+                "from": 0,
+                "to": 0,
+                "field_id": "c:@N@BT@S@Blackboard@FI@parent_bb_",
+                "write": {
+                  "file": "/tmp/btcpp-holdout-ib4ahhtg/strong_parent/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                  "line": 39,
+                  "column": 40
+                },
+                "call_lines": []
+              },
+              {
+                "from": 0,
+                "to": 0,
+                "field_id": "key:child",
+                "write": {
+                  "file": "/tmp/btcpp-holdout-ib4ahhtg/strong_parent/BehaviorTree.CPP-4.6.2/holdout_probe.cpp",
+                  "line": 13,
+                  "column": 5
+                },
+                "call_lines": []
+              }
+            ],
+            "candidates": [
+              {
+                "rank": 1,
+                "field_id": "c:@N@BT@S@Blackboard@FI@parent_bb_",
+                "field": "BT::Blackboard::parent_bb_",
+                "declaration": {
+                  "file": "/tmp/btcpp-holdout-ib4ahhtg/strong_parent/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                  "line": 147,
+                  "column": 31
+                },
+                "uses": [],
+                "coverage": "partial",
+                "remaining_cyclic_objects": 1,
+                "reason": "cycles remain after weakening this declaration",
+                "ownership_class": "Unknown",
+                "use_evidence": [
+                  {
+                    "kind": "unknown",
+                    "reason": "enclosing object passed to an opaque call",
+                    "location": {
+                      "file": "/tmp/btcpp-holdout-ib4ahhtg/strong_parent/BehaviorTree.CPP-4.6.2/holdout_probe.cpp",
+                      "line": 10,
+                      "column": 19
+                    }
+                  },
+                  {
+                    "kind": "unknown",
+                    "reason": "enclosing object passed to an opaque call",
+                    "location": {
+                      "file": "/tmp/btcpp-holdout-ib4ahhtg/strong_parent/BehaviorTree.CPP-4.6.2/holdout_probe.cpp",
+                      "line": 11,
+                      "column": 18
+                    }
+                  },
+                  {
+                    "kind": "unknown",
+                    "reason": "enclosing object passed to an opaque call",
+                    "location": {
+                      "file": "/tmp/btcpp-holdout-ib4ahhtg/strong_parent/BehaviorTree.CPP-4.6.2/holdout_probe.cpp",
+                      "line": 13,
+                      "column": 5
+                    }
+                  },
+                  {
+                    "kind": "unknown",
+                    "reason": "field uses may exist outside this translation unit",
+                    "location": {
+                      "file": "/tmp/btcpp-holdout-ib4ahhtg/strong_parent/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                      "line": 147,
+                      "column": 31
+                    }
+                  }
+                ],
+                "recommend_weak_ptr": false,
+                "decision_reason": "ownership evidence: Unknown",
+                "released_at_boundary": [],
+                "edit_guidance": null,
+                "requires_review": true
+              }
+            ],
+            "suppressed_candidates": []
+          }
+        ],
+        "live_groups": [
+          1
+        ],
+        "objects": 1,
+        "witnesses": 2,
+        "helper_contexts": 0,
+        "entry_facts": 0,
+        "exit_facts": 0,
+        "late_cross_returns": 0
+      },
+      "recommendations": []
+    },
+    {
+      "variant": "strong_parent",
+      "source": "holdout_probe.cpp",
+      "entry": "ownership_case",
+      "scope": "seeded repair",
+      "k": 1,
+      "compile_command": {
+        "directory": "/tmp/btcpp-holdout-ib4ahhtg/strong_parent/build",
+        "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -I/tmp/btcpp-holdout-ib4ahhtg/strong_parent/BehaviorTree.CPP-4.6.2/include -O0 -g0   -Wpedantic -fno-omit-frame-pointer -o CMakeFiles/holdout_probe.dir/holdout_probe.cpp.o -c /tmp/btcpp-holdout-ib4ahhtg/strong_parent/BehaviorTree.CPP-4.6.2/holdout_probe.cpp",
+        "file": "/tmp/btcpp-holdout-ib4ahhtg/strong_parent/BehaviorTree.CPP-4.6.2/holdout_probe.cpp",
+        "output": "CMakeFiles/holdout_probe.dir/holdout_probe.cpp.o"
+      },
+      "safe": [
+        "BT::Blackboard::parent_bb_"
+      ],
+      "requested_line": 25,
+      "exit_code": 0,
+      "stderr": "",
+      "status": "completed",
+      "diagnostic": {
+        "entry": "ownership_case",
+        "source": "/tmp/btcpp-holdout-ib4ahhtg/strong_parent/BehaviorTree.CPP-4.6.2/holdout_probe.cpp",
+        "context_depth": 1,
+        "requested_boundary_line": 25,
+        "degradations": [],
+        "boundary_reached": true,
+        "diagnostics": [
+          {
+            "boundary_line": 25,
+            "confidence": "strong",
+            "ownership": "retained",
+            "roots": [],
+            "uncertainty": [],
+            "conditions": [],
+            "objects": [
+              {
+                "id": 0,
+                "allocation": {
+                  "file": "/tmp/btcpp-holdout-ib4ahhtg/strong_parent/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                  "line": 65,
+                  "column": 40
+                },
+                "context": [
+                  {
+                    "file": "/tmp/btcpp-holdout-ib4ahhtg/strong_parent/BehaviorTree.CPP-4.6.2/holdout_probe.cpp",
+                    "line": 10,
+                    "column": 19
+                  }
+                ]
+              },
+              {
+                "id": 1,
+                "allocation": {
+                  "file": "/tmp/btcpp-holdout-ib4ahhtg/strong_parent/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                  "line": 65,
+                  "column": 40
+                },
+                "context": [
+                  {
+                    "file": "/tmp/btcpp-holdout-ib4ahhtg/strong_parent/BehaviorTree.CPP-4.6.2/holdout_probe.cpp",
+                    "line": 11,
+                    "column": 18
+                  }
+                ]
+              }
+            ],
+            "edges": [
+              {
+                "from": 0,
+                "to": 1,
+                "field_id": "key:child",
+                "write": {
+                  "file": "/tmp/btcpp-holdout-ib4ahhtg/strong_parent/BehaviorTree.CPP-4.6.2/holdout_probe.cpp",
+                  "line": 13,
+                  "column": 5
+                },
+                "call_lines": []
+              },
+              {
+                "from": 1,
+                "to": 0,
+                "field_id": "c:@N@BT@S@Blackboard@FI@parent_bb_",
+                "write": {
+                  "file": "/tmp/btcpp-holdout-ib4ahhtg/strong_parent/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                  "line": 39,
+                  "column": 40
+                },
+                "call_lines": []
+              }
+            ],
+            "candidates": [
+              {
+                "rank": 1,
+                "field_id": "c:@N@BT@S@Blackboard@FI@parent_bb_",
+                "field": "BT::Blackboard::parent_bb_",
+                "declaration": {
+                  "file": "/tmp/btcpp-holdout-ib4ahhtg/strong_parent/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                  "line": 147,
+                  "column": 31
+                },
+                "uses": [],
+                "coverage": "all",
+                "remaining_cyclic_objects": 0,
+                "reason": "weakening this declaration leaves the component acyclic",
+                "ownership_class": "Unknown",
+                "use_evidence": [
+                  {
+                    "kind": "unknown",
+                    "reason": "enclosing object passed to an opaque call",
+                    "location": {
+                      "file": "/tmp/btcpp-holdout-ib4ahhtg/strong_parent/BehaviorTree.CPP-4.6.2/holdout_probe.cpp",
+                      "line": 10,
+                      "column": 19
+                    }
+                  },
+                  {
+                    "kind": "unknown",
+                    "reason": "enclosing object passed to an opaque call",
+                    "location": {
+                      "file": "/tmp/btcpp-holdout-ib4ahhtg/strong_parent/BehaviorTree.CPP-4.6.2/holdout_probe.cpp",
+                      "line": 11,
+                      "column": 18
+                    }
+                  },
+                  {
+                    "kind": "unknown",
+                    "reason": "enclosing object passed to an opaque call",
+                    "location": {
+                      "file": "/tmp/btcpp-holdout-ib4ahhtg/strong_parent/BehaviorTree.CPP-4.6.2/holdout_probe.cpp",
+                      "line": 13,
+                      "column": 5
+                    }
+                  },
+                  {
+                    "kind": "unknown",
+                    "reason": "field uses may exist outside this translation unit",
+                    "location": {
+                      "file": "/tmp/btcpp-holdout-ib4ahhtg/strong_parent/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                      "line": 147,
+                      "column": 31
+                    }
+                  }
+                ],
+                "recommend_weak_ptr": false,
+                "decision_reason": "ownership evidence: Unknown",
+                "released_at_boundary": [],
+                "edit_guidance": null,
+                "requires_review": true
+              }
+            ],
+            "suppressed_candidates": []
+          }
+        ],
+        "live_groups": [
+          2
+        ],
+        "objects": 2,
+        "witnesses": 1,
+        "helper_contexts": 0,
+        "entry_facts": 0,
+        "exit_facts": 0,
+        "late_cross_returns": 0
+      },
+      "recommendations": []
+    },
+    {
+      "variant": "strong_parent",
+      "source": "holdout_probe.cpp",
+      "entry": "ownership_case",
+      "scope": "seeded repair",
+      "k": 2,
+      "compile_command": {
+        "directory": "/tmp/btcpp-holdout-ib4ahhtg/strong_parent/build",
+        "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -I/tmp/btcpp-holdout-ib4ahhtg/strong_parent/BehaviorTree.CPP-4.6.2/include -O0 -g0   -Wpedantic -fno-omit-frame-pointer -o CMakeFiles/holdout_probe.dir/holdout_probe.cpp.o -c /tmp/btcpp-holdout-ib4ahhtg/strong_parent/BehaviorTree.CPP-4.6.2/holdout_probe.cpp",
+        "file": "/tmp/btcpp-holdout-ib4ahhtg/strong_parent/BehaviorTree.CPP-4.6.2/holdout_probe.cpp",
+        "output": "CMakeFiles/holdout_probe.dir/holdout_probe.cpp.o"
+      },
+      "safe": [
+        "BT::Blackboard::parent_bb_"
+      ],
+      "requested_line": 25,
+      "exit_code": 0,
+      "stderr": "",
+      "status": "completed",
+      "diagnostic": {
+        "entry": "ownership_case",
+        "source": "/tmp/btcpp-holdout-ib4ahhtg/strong_parent/BehaviorTree.CPP-4.6.2/holdout_probe.cpp",
+        "context_depth": 2,
+        "requested_boundary_line": 25,
+        "degradations": [],
+        "boundary_reached": true,
+        "diagnostics": [
+          {
+            "boundary_line": 25,
+            "confidence": "strong",
+            "ownership": "retained",
+            "roots": [],
+            "uncertainty": [],
+            "conditions": [],
+            "objects": [
+              {
+                "id": 0,
+                "allocation": {
+                  "file": "/tmp/btcpp-holdout-ib4ahhtg/strong_parent/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                  "line": 65,
+                  "column": 40
+                },
+                "context": [
+                  {
+                    "file": "/tmp/btcpp-holdout-ib4ahhtg/strong_parent/BehaviorTree.CPP-4.6.2/holdout_probe.cpp",
+                    "line": 10,
+                    "column": 19
+                  }
+                ]
+              },
+              {
+                "id": 1,
+                "allocation": {
+                  "file": "/tmp/btcpp-holdout-ib4ahhtg/strong_parent/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                  "line": 65,
+                  "column": 40
+                },
+                "context": [
+                  {
+                    "file": "/tmp/btcpp-holdout-ib4ahhtg/strong_parent/BehaviorTree.CPP-4.6.2/holdout_probe.cpp",
+                    "line": 11,
+                    "column": 18
+                  }
+                ]
+              }
+            ],
+            "edges": [
+              {
+                "from": 0,
+                "to": 1,
+                "field_id": "key:child",
+                "write": {
+                  "file": "/tmp/btcpp-holdout-ib4ahhtg/strong_parent/BehaviorTree.CPP-4.6.2/holdout_probe.cpp",
+                  "line": 13,
+                  "column": 5
+                },
+                "call_lines": []
+              },
+              {
+                "from": 1,
+                "to": 0,
+                "field_id": "c:@N@BT@S@Blackboard@FI@parent_bb_",
+                "write": {
+                  "file": "/tmp/btcpp-holdout-ib4ahhtg/strong_parent/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                  "line": 39,
+                  "column": 40
+                },
+                "call_lines": []
+              }
+            ],
+            "candidates": [
+              {
+                "rank": 1,
+                "field_id": "c:@N@BT@S@Blackboard@FI@parent_bb_",
+                "field": "BT::Blackboard::parent_bb_",
+                "declaration": {
+                  "file": "/tmp/btcpp-holdout-ib4ahhtg/strong_parent/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                  "line": 147,
+                  "column": 31
+                },
+                "uses": [],
+                "coverage": "all",
+                "remaining_cyclic_objects": 0,
+                "reason": "weakening this declaration leaves the component acyclic",
+                "ownership_class": "Unknown",
+                "use_evidence": [
+                  {
+                    "kind": "unknown",
+                    "reason": "enclosing object passed to an opaque call",
+                    "location": {
+                      "file": "/tmp/btcpp-holdout-ib4ahhtg/strong_parent/BehaviorTree.CPP-4.6.2/holdout_probe.cpp",
+                      "line": 10,
+                      "column": 19
+                    }
+                  },
+                  {
+                    "kind": "unknown",
+                    "reason": "enclosing object passed to an opaque call",
+                    "location": {
+                      "file": "/tmp/btcpp-holdout-ib4ahhtg/strong_parent/BehaviorTree.CPP-4.6.2/holdout_probe.cpp",
+                      "line": 11,
+                      "column": 18
+                    }
+                  },
+                  {
+                    "kind": "unknown",
+                    "reason": "enclosing object passed to an opaque call",
+                    "location": {
+                      "file": "/tmp/btcpp-holdout-ib4ahhtg/strong_parent/BehaviorTree.CPP-4.6.2/holdout_probe.cpp",
+                      "line": 13,
+                      "column": 5
+                    }
+                  },
+                  {
+                    "kind": "unknown",
+                    "reason": "field uses may exist outside this translation unit",
+                    "location": {
+                      "file": "/tmp/btcpp-holdout-ib4ahhtg/strong_parent/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                      "line": 147,
+                      "column": 31
+                    }
+                  }
+                ],
+                "recommend_weak_ptr": false,
+                "decision_reason": "ownership evidence: Unknown",
+                "released_at_boundary": [],
+                "edit_guidance": null,
+                "requires_review": true
+              }
+            ],
+            "suppressed_candidates": []
+          }
+        ],
+        "live_groups": [
+          2
+        ],
+        "objects": 2,
+        "witnesses": 1,
+        "helper_contexts": 0,
+        "entry_facts": 0,
+        "exit_facts": 0,
+        "late_cross_returns": 0
+      },
+      "recommendations": []
+    }
+  ],
+  "precleanup_summary": {
+    "0": {
+      "completed": 2,
+      "structural_field_hit": 1,
+      "upstream_cycle_count": 1,
+      "classifications": [
+        "Unknown"
+      ],
+      "hits": 0,
+      "missed": 1,
+      "false_positive": 0
+    },
+    "1": {
+      "completed": 2,
+      "structural_field_hit": 1,
+      "upstream_cycle_count": 0,
+      "classifications": [
+        "Unknown"
+      ],
+      "hits": 0,
+      "missed": 1,
+      "false_positive": 0
+    },
+    "2": {
+      "completed": 2,
+      "structural_field_hit": 1,
+      "upstream_cycle_count": 0,
+      "classifications": [
+        "Unknown"
+      ],
+      "hits": 0,
+      "missed": 1,
+      "false_positive": 0
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "empty_forwarded_result": [
+    1,
+    1,
+    1
+  ],
+  "after_second_creation": [
+    0,
+    0,
+    0
+  ],
+  "after_third_creation": [
+    1,
+    1,
+    1
+  ],
+  "explicit_slot_reset": [
+    1,
+    1,
+    1
+  ]
+}

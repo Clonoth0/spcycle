@@ -1,0 +1,2974 @@
+{
+  "tool_sha256": "fbd7fd8546bf0881852f0e1c77e6bf61bf663e518a6fbbdaf943cca95059e154",
+  "archive_sha256": "b0e7e53b27feae894e2df3f3faadfdd49f2108ebccfb1bd7cc0d405ffc56cecd",
+  "baseline_database": "a2cfa408cc2b2c4ba9ba33a8142604c97cd6972f0cbe82cd277e195192824397",
+  "database_sha256": "f11550b8eda06b1200effe2aacaca4b0c8917d9c4169fe01aa43dec54ce6d670",
+  "compile_commands": [
+    {
+      "directory": "/tmp/spcycle-upstream-5b2mydtl/build",
+      "command": "/usr/bin/c++ -DMTR_ENABLED=True  -O0 -g0 -fPIC   -Wpedantic -fno-omit-frame-pointer -o CMakeFiles/minitrace.dir/3rdparty/minitrace/minitrace.cpp.o -c /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/minitrace/minitrace.cpp",
+      "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/minitrace/minitrace.cpp",
+      "output": "CMakeFiles/minitrace.dir/3rdparty/minitrace/minitrace.cpp.o"
+    },
+    {
+      "directory": "/tmp/spcycle-upstream-5b2mydtl/build",
+      "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/include -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/action_node.cpp.o -c /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/action_node.cpp",
+      "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/action_node.cpp",
+      "output": "CMakeFiles/behaviortree_cpp.dir/src/action_node.cpp.o"
+    },
+    {
+      "directory": "/tmp/spcycle-upstream-5b2mydtl/build",
+      "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/include -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/basic_types.cpp.o -c /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/basic_types.cpp",
+      "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/basic_types.cpp",
+      "output": "CMakeFiles/behaviortree_cpp.dir/src/basic_types.cpp.o"
+    },
+    {
+      "directory": "/tmp/spcycle-upstream-5b2mydtl/build",
+      "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/include -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/behavior_tree.cpp.o -c /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/behavior_tree.cpp",
+      "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/behavior_tree.cpp",
+      "output": "CMakeFiles/behaviortree_cpp.dir/src/behavior_tree.cpp.o"
+    },
+    {
+      "directory": "/tmp/spcycle-upstream-5b2mydtl/build",
+      "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/include -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/blackboard.cpp.o -c /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+      "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/blackboard.cpp",
+      "output": "CMakeFiles/behaviortree_cpp.dir/src/blackboard.cpp.o"
+    },
+    {
+      "directory": "/tmp/spcycle-upstream-5b2mydtl/build",
+      "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/include -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/bt_factory.cpp.o -c /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/bt_factory.cpp",
+      "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/bt_factory.cpp",
+      "output": "CMakeFiles/behaviortree_cpp.dir/src/bt_factory.cpp.o"
+    },
+    {
+      "directory": "/tmp/spcycle-upstream-5b2mydtl/build",
+      "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/include -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/decorator_node.cpp.o -c /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/decorator_node.cpp",
+      "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/decorator_node.cpp",
+      "output": "CMakeFiles/behaviortree_cpp.dir/src/decorator_node.cpp.o"
+    },
+    {
+      "directory": "/tmp/spcycle-upstream-5b2mydtl/build",
+      "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/include -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/condition_node.cpp.o -c /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/condition_node.cpp",
+      "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/condition_node.cpp",
+      "output": "CMakeFiles/behaviortree_cpp.dir/src/condition_node.cpp.o"
+    },
+    {
+      "directory": "/tmp/spcycle-upstream-5b2mydtl/build",
+      "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/include -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/control_node.cpp.o -c /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/control_node.cpp",
+      "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/control_node.cpp",
+      "output": "CMakeFiles/behaviortree_cpp.dir/src/control_node.cpp.o"
+    },
+    {
+      "directory": "/tmp/spcycle-upstream-5b2mydtl/build",
+      "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/include -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/shared_library.cpp.o -c /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/shared_library.cpp",
+      "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/shared_library.cpp",
+      "output": "CMakeFiles/behaviortree_cpp.dir/src/shared_library.cpp.o"
+    },
+    {
+      "directory": "/tmp/spcycle-upstream-5b2mydtl/build",
+      "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/include -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/tree_node.cpp.o -c /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/tree_node.cpp",
+      "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/tree_node.cpp",
+      "output": "CMakeFiles/behaviortree_cpp.dir/src/tree_node.cpp.o"
+    },
+    {
+      "directory": "/tmp/spcycle-upstream-5b2mydtl/build",
+      "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/include -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/script_parser.cpp.o -c /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/script_parser.cpp",
+      "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/script_parser.cpp",
+      "output": "CMakeFiles/behaviortree_cpp.dir/src/script_parser.cpp.o"
+    },
+    {
+      "directory": "/tmp/spcycle-upstream-5b2mydtl/build",
+      "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/include -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/json_export.cpp.o -c /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/json_export.cpp",
+      "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/json_export.cpp",
+      "output": "CMakeFiles/behaviortree_cpp.dir/src/json_export.cpp.o"
+    },
+    {
+      "directory": "/tmp/spcycle-upstream-5b2mydtl/build",
+      "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/include -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/xml_parsing.cpp.o -c /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/xml_parsing.cpp",
+      "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/xml_parsing.cpp",
+      "output": "CMakeFiles/behaviortree_cpp.dir/src/xml_parsing.cpp.o"
+    },
+    {
+      "directory": "/tmp/spcycle-upstream-5b2mydtl/build",
+      "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/include -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/actions/test_node.cpp.o -c /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/actions/test_node.cpp",
+      "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/actions/test_node.cpp",
+      "output": "CMakeFiles/behaviortree_cpp.dir/src/actions/test_node.cpp.o"
+    },
+    {
+      "directory": "/tmp/spcycle-upstream-5b2mydtl/build",
+      "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/include -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/actions/sleep_node.cpp.o -c /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/actions/sleep_node.cpp",
+      "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/actions/sleep_node.cpp",
+      "output": "CMakeFiles/behaviortree_cpp.dir/src/actions/sleep_node.cpp.o"
+    },
+    {
+      "directory": "/tmp/spcycle-upstream-5b2mydtl/build",
+      "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/include -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/actions/updated_action.cpp.o -c /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/actions/updated_action.cpp",
+      "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/actions/updated_action.cpp",
+      "output": "CMakeFiles/behaviortree_cpp.dir/src/actions/updated_action.cpp.o"
+    },
+    {
+      "directory": "/tmp/spcycle-upstream-5b2mydtl/build",
+      "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/include -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/decorators/delay_node.cpp.o -c /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/decorators/delay_node.cpp",
+      "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/decorators/delay_node.cpp",
+      "output": "CMakeFiles/behaviortree_cpp.dir/src/decorators/delay_node.cpp.o"
+    },
+    {
+      "directory": "/tmp/spcycle-upstream-5b2mydtl/build",
+      "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/include -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/decorators/inverter_node.cpp.o -c /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/decorators/inverter_node.cpp",
+      "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/decorators/inverter_node.cpp",
+      "output": "CMakeFiles/behaviortree_cpp.dir/src/decorators/inverter_node.cpp.o"
+    },
+    {
+      "directory": "/tmp/spcycle-upstream-5b2mydtl/build",
+      "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/include -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/decorators/repeat_node.cpp.o -c /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/decorators/repeat_node.cpp",
+      "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/decorators/repeat_node.cpp",
+      "output": "CMakeFiles/behaviortree_cpp.dir/src/decorators/repeat_node.cpp.o"
+    },
+    {
+      "directory": "/tmp/spcycle-upstream-5b2mydtl/build",
+      "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/include -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/decorators/retry_node.cpp.o -c /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/decorators/retry_node.cpp",
+      "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/decorators/retry_node.cpp",
+      "output": "CMakeFiles/behaviortree_cpp.dir/src/decorators/retry_node.cpp.o"
+    },
+    {
+      "directory": "/tmp/spcycle-upstream-5b2mydtl/build",
+      "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/include -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/decorators/subtree_node.cpp.o -c /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/decorators/subtree_node.cpp",
+      "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/decorators/subtree_node.cpp",
+      "output": "CMakeFiles/behaviortree_cpp.dir/src/decorators/subtree_node.cpp.o"
+    },
+    {
+      "directory": "/tmp/spcycle-upstream-5b2mydtl/build",
+      "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/include -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/decorators/timeout_node.cpp.o -c /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/decorators/timeout_node.cpp",
+      "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/decorators/timeout_node.cpp",
+      "output": "CMakeFiles/behaviortree_cpp.dir/src/decorators/timeout_node.cpp.o"
+    },
+    {
+      "directory": "/tmp/spcycle-upstream-5b2mydtl/build",
+      "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/include -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/decorators/updated_decorator.cpp.o -c /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/decorators/updated_decorator.cpp",
+      "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/decorators/updated_decorator.cpp",
+      "output": "CMakeFiles/behaviortree_cpp.dir/src/decorators/updated_decorator.cpp.o"
+    },
+    {
+      "directory": "/tmp/spcycle-upstream-5b2mydtl/build",
+      "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/include -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/controls/if_then_else_node.cpp.o -c /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/controls/if_then_else_node.cpp",
+      "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/controls/if_then_else_node.cpp",
+      "output": "CMakeFiles/behaviortree_cpp.dir/src/controls/if_then_else_node.cpp.o"
+    },
+    {
+      "directory": "/tmp/spcycle-upstream-5b2mydtl/build",
+      "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/include -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/controls/fallback_node.cpp.o -c /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/controls/fallback_node.cpp",
+      "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/controls/fallback_node.cpp",
+      "output": "CMakeFiles/behaviortree_cpp.dir/src/controls/fallback_node.cpp.o"
+    },
+    {
+      "directory": "/tmp/spcycle-upstream-5b2mydtl/build",
+      "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/include -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/controls/parallel_node.cpp.o -c /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/controls/parallel_node.cpp",
+      "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/controls/parallel_node.cpp",
+      "output": "CMakeFiles/behaviortree_cpp.dir/src/controls/parallel_node.cpp.o"
+    },
+    {
+      "directory": "/tmp/spcycle-upstream-5b2mydtl/build",
+      "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/include -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/controls/parallel_all_node.cpp.o -c /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/controls/parallel_all_node.cpp",
+      "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/controls/parallel_all_node.cpp",
+      "output": "CMakeFiles/behaviortree_cpp.dir/src/controls/parallel_all_node.cpp.o"
+    },
+    {
+      "directory": "/tmp/spcycle-upstream-5b2mydtl/build",
+      "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/include -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/controls/reactive_sequence.cpp.o -c /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/controls/reactive_sequence.cpp",
+      "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/controls/reactive_sequence.cpp",
+      "output": "CMakeFiles/behaviortree_cpp.dir/src/controls/reactive_sequence.cpp.o"
+    },
+    {
+      "directory": "/tmp/spcycle-upstream-5b2mydtl/build",
+      "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/include -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/controls/reactive_fallback.cpp.o -c /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/controls/reactive_fallback.cpp",
+      "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/controls/reactive_fallback.cpp",
+      "output": "CMakeFiles/behaviortree_cpp.dir/src/controls/reactive_fallback.cpp.o"
+    },
+    {
+      "directory": "/tmp/spcycle-upstream-5b2mydtl/build",
+      "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/include -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/controls/sequence_node.cpp.o -c /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/controls/sequence_node.cpp",
+      "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/controls/sequence_node.cpp",
+      "output": "CMakeFiles/behaviortree_cpp.dir/src/controls/sequence_node.cpp.o"
+    },
+    {
+      "directory": "/tmp/spcycle-upstream-5b2mydtl/build",
+      "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/include -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/controls/sequence_with_memory_node.cpp.o -c /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/controls/sequence_with_memory_node.cpp",
+      "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/controls/sequence_with_memory_node.cpp",
+      "output": "CMakeFiles/behaviortree_cpp.dir/src/controls/sequence_with_memory_node.cpp.o"
+    },
+    {
+      "directory": "/tmp/spcycle-upstream-5b2mydtl/build",
+      "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/include -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/controls/switch_node.cpp.o -c /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/controls/switch_node.cpp",
+      "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/controls/switch_node.cpp",
+      "output": "CMakeFiles/behaviortree_cpp.dir/src/controls/switch_node.cpp.o"
+    },
+    {
+      "directory": "/tmp/spcycle-upstream-5b2mydtl/build",
+      "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/include -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/controls/while_do_else_node.cpp.o -c /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/controls/while_do_else_node.cpp",
+      "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/controls/while_do_else_node.cpp",
+      "output": "CMakeFiles/behaviortree_cpp.dir/src/controls/while_do_else_node.cpp.o"
+    },
+    {
+      "directory": "/tmp/spcycle-upstream-5b2mydtl/build",
+      "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/include -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/loggers/bt_cout_logger.cpp.o -c /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/loggers/bt_cout_logger.cpp",
+      "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/loggers/bt_cout_logger.cpp",
+      "output": "CMakeFiles/behaviortree_cpp.dir/src/loggers/bt_cout_logger.cpp.o"
+    },
+    {
+      "directory": "/tmp/spcycle-upstream-5b2mydtl/build",
+      "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/include -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/loggers/bt_file_logger_v2.cpp.o -c /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/loggers/bt_file_logger_v2.cpp",
+      "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/loggers/bt_file_logger_v2.cpp",
+      "output": "CMakeFiles/behaviortree_cpp.dir/src/loggers/bt_file_logger_v2.cpp.o"
+    },
+    {
+      "directory": "/tmp/spcycle-upstream-5b2mydtl/build",
+      "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/include -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/loggers/bt_minitrace_logger.cpp.o -c /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/loggers/bt_minitrace_logger.cpp",
+      "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/loggers/bt_minitrace_logger.cpp",
+      "output": "CMakeFiles/behaviortree_cpp.dir/src/loggers/bt_minitrace_logger.cpp.o"
+    },
+    {
+      "directory": "/tmp/spcycle-upstream-5b2mydtl/build",
+      "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/include -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/loggers/bt_observer.cpp.o -c /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/loggers/bt_observer.cpp",
+      "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/loggers/bt_observer.cpp",
+      "output": "CMakeFiles/behaviortree_cpp.dir/src/loggers/bt_observer.cpp.o"
+    },
+    {
+      "directory": "/tmp/spcycle-upstream-5b2mydtl/build",
+      "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/include -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/3rdparty/tinyxml2/tinyxml2.cpp.o -c /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/tinyxml2/tinyxml2.cpp",
+      "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/tinyxml2/tinyxml2.cpp",
+      "output": "CMakeFiles/behaviortree_cpp.dir/3rdparty/tinyxml2/tinyxml2.cpp.o"
+    },
+    {
+      "directory": "/tmp/spcycle-upstream-5b2mydtl/build",
+      "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -DLEXY_HAS_UNICODE_DATABASE=1 -Dbehaviortree_cpp_EXPORTS -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/include -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/include -isystem /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20 -fPIC   -Wpedantic -fno-omit-frame-pointer -Wall -Wextra -o CMakeFiles/behaviortree_cpp.dir/src/shared_library_UNIX.cpp.o -c /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/shared_library_UNIX.cpp",
+      "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/src/shared_library_UNIX.cpp",
+      "output": "CMakeFiles/behaviortree_cpp.dir/src/shared_library_UNIX.cpp.o"
+    },
+    {
+      "directory": "/tmp/spcycle-upstream-5b2mydtl/build",
+      "command": "/usr/bin/c++ -DBTCPP_LIBRARY_VERSION=\\\"4.6.2\\\" -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/include -O0 -g0   -Wpedantic -fno-omit-frame-pointer -o CMakeFiles/final_probe.dir/final_probe.cpp.o -c /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+      "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+      "output": "CMakeFiles/final_probe.dir/final_probe.cpp.o"
+    },
+    {
+      "directory": "/tmp/spcycle-upstream-5b2mydtl/build/3rdparty/lexy/src",
+      "command": "/usr/bin/c++  -I/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/../include -O0 -g0 -std=gnu++20   -Wpedantic -fno-omit-frame-pointer -pedantic-errors -Werror -Wall -Wextra -Wconversion -Wsign-conversion -Wno-parentheses -Wno-unused-local-typedefs -Wno-array-bounds -Wno-maybe-uninitialized -Wno-restrict -o CMakeFiles/lexy_file.dir/input/file.cpp.o -c /tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/input/file.cpp",
+      "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/3rdparty/lexy/src/input/file.cpp",
+      "output": "3rdparty/lexy/src/CMakeFiles/lexy_file.dir/input/file.cpp.o"
+    }
+  ],
+  "baseline_static": {
+    "cycle_release": {
+      "entry": "cycle_release",
+      "source": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+      "engine": "symbolic",
+      "explored_states": 12,
+      "predicate_queries": 2,
+      "analysis_status": "complete",
+      "limitation": null,
+      "solver_profile": {
+        "path_queries": 0,
+        "optimization_queries": 0,
+        "solver_us": 0
+      },
+      "execution_model": "explicit_stack",
+      "constraint_backend": "smt",
+      "undefined_behavior": [],
+      "smt_statistics": {
+        "sat": 0,
+        "unsat": 0,
+        "unknown": 0,
+        "timeout": 0,
+        "last_reason_unknown": "",
+        "version": "4.8.12.0"
+      },
+      "limits": {
+        "max_call_depth": 16,
+        "max_loop_iterations": 5,
+        "max_states": 10000,
+        "solver_timeout_ms": 1000,
+        "analysis_timeout_s": 60
+      },
+      "cutoffs": [],
+      "peak_call_depth": 2,
+      "requested_boundary_line": null,
+      "degradations": [],
+      "boundary_reached": true,
+      "diagnostics": [],
+      "joint_repair": {
+        "engine": "maxsmt",
+        "scope": "observed_rootless_cycles",
+        "status": "no_observed_cycles",
+        "fixed_trace": false,
+        "trace_limitation": "ownership read or unsupported expression on line 8",
+        "reason": null,
+        "minimum_cost": 0,
+        "selected": [],
+        "fields": [],
+        "graph_obligations": 0,
+        "evidence": []
+      },
+      "cegis": {
+        "status": "NOT_APPLICABLE",
+        "reason": "no_observed_cycles",
+        "selected": [],
+        "minimum_verified_cost": null,
+        "blocking_clauses": 0,
+        "solver_checks": [
+          {
+            "round": 1,
+            "status": "no_observed_cycles",
+            "reason": ""
+          }
+        ],
+        "iterations": []
+      },
+      "repair_verification": {
+        "status": "NOT_APPLICABLE",
+        "reason": "no_observed_cycles",
+        "origin": "maxsmt-cegis",
+        "selected": [],
+        "behavior_contracts": [],
+        "states": 0,
+        "predicate_queries": 0,
+        "cutoffs": [],
+        "exit_paths": 0,
+        "counterexamples": [],
+        "lock_reads": [],
+        "paths": [],
+        "release_boundaries": [],
+        "recovery_contracts": []
+      },
+      "recovery_contracts": [
+        {
+          "id": "local_exit",
+          "basis": "non_escaping_local_exit",
+          "allocation_line": null,
+          "selector_kind": "inferred",
+          "allocation_file": null,
+          "allocation_column": null,
+          "deadline": "exit",
+          "deadline_line": null,
+          "deadline_reached": true,
+          "target_matched": true,
+          "complete": true,
+          "verdict": "satisfied"
+        }
+      ],
+      "release_boundaries": [
+        {
+          "event": "exit",
+          "line": 17,
+          "witness": {},
+          "opaque": false,
+          "cycle_cores": [],
+          "objects": [
+            {
+              "instance": 1,
+              "allocation": {
+                "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                "line": 65,
+                "column": 40
+              },
+              "factory_call": {
+                "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                "line": 8,
+                "column": 17
+              },
+              "ownership": "released",
+              "cycle_member": false,
+              "roots": [],
+              "retaining_cycles": []
+            },
+            {
+              "instance": 2,
+              "allocation": {
+                "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                "line": 65,
+                "column": 40
+              },
+              "factory_call": {
+                "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                "line": 9,
+                "column": 16
+              },
+              "ownership": "released",
+              "cycle_member": false,
+              "roots": [],
+              "retaining_cycles": []
+            }
+          ],
+          "strong_edges": [],
+          "checks": [
+            {
+              "id": "local_exit",
+              "released": [
+                1,
+                2
+              ],
+              "live_at_deadline": [],
+              "permitted_root": [],
+              "uncertain": []
+            }
+          ]
+        }
+      ],
+      "lifetime_snapshots": [
+        {
+          "line": 17,
+          "live_instances": [],
+          "released_instances": [
+            1,
+            2
+          ]
+        }
+      ],
+      "live_groups": [
+        0
+      ],
+      "objects": 2,
+      "witnesses": 0,
+      "frame_pushes": 0,
+      "frame_returns": 0
+    },
+    "navigation_release": {
+      "entry": "navigation_release",
+      "source": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+      "engine": "symbolic",
+      "explored_states": 4,
+      "predicate_queries": 0,
+      "analysis_status": "inconclusive",
+      "limitation": "unsupported pointer expression on line 22",
+      "solver_profile": {
+        "path_queries": 0,
+        "optimization_queries": 0,
+        "solver_us": 0
+      },
+      "execution_model": "explicit_stack",
+      "constraint_backend": "smt",
+      "undefined_behavior": [],
+      "smt_statistics": {
+        "sat": 0,
+        "unsat": 0,
+        "unknown": 0,
+        "timeout": 0,
+        "last_reason_unknown": "",
+        "version": "4.8.12.0"
+      },
+      "limits": {
+        "max_call_depth": 16,
+        "max_loop_iterations": 5,
+        "max_states": 10000,
+        "solver_timeout_ms": 1000,
+        "analysis_timeout_s": 60
+      },
+      "cutoffs": [],
+      "peak_call_depth": 2,
+      "requested_boundary_line": null,
+      "degradations": [],
+      "boundary_reached": false,
+      "diagnostics": [],
+      "joint_repair": {
+        "engine": "maxsmt",
+        "scope": "observed_rootless_cycles",
+        "status": "inconclusive",
+        "fixed_trace": false,
+        "trace_limitation": "ownership read or unsupported expression on line 19",
+        "reason": "unsupported pointer expression on line 22",
+        "minimum_cost": null,
+        "selected": [],
+        "fields": [],
+        "graph_obligations": 0,
+        "evidence": []
+      },
+      "cegis": {
+        "status": "UNVERIFIED",
+        "reason": "unsupported pointer expression on line 22",
+        "selected": [],
+        "minimum_verified_cost": null,
+        "blocking_clauses": 0,
+        "solver_checks": [
+          {
+            "round": 1,
+            "status": "inconclusive",
+            "reason": "unsupported pointer expression on line 22"
+          }
+        ],
+        "iterations": []
+      },
+      "repair_verification": {
+        "status": "UNVERIFIED",
+        "reason": "unsupported pointer expression on line 22",
+        "origin": "maxsmt-cegis",
+        "selected": [],
+        "behavior_contracts": [],
+        "states": 0,
+        "predicate_queries": 0,
+        "cutoffs": [],
+        "exit_paths": 0,
+        "counterexamples": [],
+        "lock_reads": [],
+        "paths": [],
+        "release_boundaries": [],
+        "recovery_contracts": []
+      },
+      "recovery_contracts": [
+        {
+          "id": "local_exit",
+          "basis": "non_escaping_local_exit",
+          "allocation_line": null,
+          "selector_kind": "inferred",
+          "allocation_file": null,
+          "allocation_column": null,
+          "deadline": "exit",
+          "deadline_line": null,
+          "deadline_reached": false,
+          "target_matched": false,
+          "complete": false,
+          "verdict": "inconclusive"
+        }
+      ],
+      "release_boundaries": [],
+      "lifetime_snapshots": [],
+      "live_groups": [],
+      "objects": 0,
+      "witnesses": 0,
+      "frame_pushes": 0,
+      "frame_returns": 0
+    },
+    "root_release": {
+      "entry": "root_release",
+      "source": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+      "engine": "symbolic",
+      "explored_states": 5,
+      "predicate_queries": 1,
+      "analysis_status": "inconclusive",
+      "limitation": "unsupported_owner_aliasing on line 31",
+      "solver_profile": {
+        "path_queries": 0,
+        "optimization_queries": 0,
+        "solver_us": 0
+      },
+      "execution_model": "explicit_stack",
+      "constraint_backend": "smt",
+      "undefined_behavior": [],
+      "smt_statistics": {
+        "sat": 0,
+        "unsat": 0,
+        "unknown": 0,
+        "timeout": 0,
+        "last_reason_unknown": "",
+        "version": "4.8.12.0"
+      },
+      "limits": {
+        "max_call_depth": 16,
+        "max_loop_iterations": 5,
+        "max_states": 10000,
+        "solver_timeout_ms": 1000,
+        "analysis_timeout_s": 60
+      },
+      "cutoffs": [],
+      "peak_call_depth": 2,
+      "requested_boundary_line": null,
+      "degradations": [],
+      "boundary_reached": false,
+      "diagnostics": [],
+      "joint_repair": {
+        "engine": "maxsmt",
+        "scope": "observed_rootless_cycles",
+        "status": "inconclusive",
+        "fixed_trace": false,
+        "trace_limitation": "ownership read or unsupported expression on line 27",
+        "reason": "unsupported_owner_aliasing on line 31",
+        "minimum_cost": null,
+        "selected": [],
+        "fields": [],
+        "graph_obligations": 0,
+        "evidence": []
+      },
+      "cegis": {
+        "status": "UNVERIFIED",
+        "reason": "unsupported_owner_aliasing on line 31",
+        "selected": [],
+        "minimum_verified_cost": null,
+        "blocking_clauses": 0,
+        "solver_checks": [
+          {
+            "round": 1,
+            "status": "inconclusive",
+            "reason": "unsupported_owner_aliasing on line 31"
+          }
+        ],
+        "iterations": []
+      },
+      "repair_verification": {
+        "status": "UNVERIFIED",
+        "reason": "unsupported_owner_aliasing on line 31",
+        "origin": "maxsmt-cegis",
+        "selected": [],
+        "behavior_contracts": [],
+        "states": 0,
+        "predicate_queries": 0,
+        "cutoffs": [],
+        "exit_paths": 0,
+        "counterexamples": [],
+        "lock_reads": [],
+        "paths": [],
+        "release_boundaries": [],
+        "recovery_contracts": []
+      },
+      "recovery_contracts": [
+        {
+          "id": "local_exit",
+          "basis": "non_escaping_local_exit",
+          "allocation_line": null,
+          "selector_kind": "inferred",
+          "allocation_file": null,
+          "allocation_column": null,
+          "deadline": "exit",
+          "deadline_line": null,
+          "deadline_reached": false,
+          "target_matched": false,
+          "complete": false,
+          "verdict": "inconclusive"
+        }
+      ],
+      "release_boundaries": [],
+      "lifetime_snapshots": [],
+      "live_groups": [],
+      "objects": 0,
+      "witnesses": 0,
+      "frame_pushes": 0,
+      "frame_returns": 0
+    },
+    "lookup_release": {
+      "entry": "lookup_release",
+      "source": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+      "engine": "symbolic",
+      "explored_states": 3,
+      "predicate_queries": 0,
+      "analysis_status": "inconclusive",
+      "limitation": "unsupported pointer expression on line 37",
+      "solver_profile": {
+        "path_queries": 0,
+        "optimization_queries": 0,
+        "solver_us": 0
+      },
+      "execution_model": "explicit_stack",
+      "constraint_backend": "smt",
+      "undefined_behavior": [],
+      "smt_statistics": {
+        "sat": 0,
+        "unsat": 0,
+        "unknown": 0,
+        "timeout": 0,
+        "last_reason_unknown": "",
+        "version": "4.8.12.0"
+      },
+      "limits": {
+        "max_call_depth": 16,
+        "max_loop_iterations": 5,
+        "max_states": 10000,
+        "solver_timeout_ms": 1000,
+        "analysis_timeout_s": 60
+      },
+      "cutoffs": [],
+      "peak_call_depth": 2,
+      "requested_boundary_line": null,
+      "degradations": [],
+      "boundary_reached": false,
+      "diagnostics": [],
+      "joint_repair": {
+        "engine": "maxsmt",
+        "scope": "observed_rootless_cycles",
+        "status": "inconclusive",
+        "fixed_trace": false,
+        "trace_limitation": "ownership read or unsupported expression on line 36",
+        "reason": "unsupported pointer expression on line 37",
+        "minimum_cost": null,
+        "selected": [],
+        "fields": [],
+        "graph_obligations": 0,
+        "evidence": []
+      },
+      "cegis": {
+        "status": "UNVERIFIED",
+        "reason": "unsupported pointer expression on line 37",
+        "selected": [],
+        "minimum_verified_cost": null,
+        "blocking_clauses": 0,
+        "solver_checks": [
+          {
+            "round": 1,
+            "status": "inconclusive",
+            "reason": "unsupported pointer expression on line 37"
+          }
+        ],
+        "iterations": []
+      },
+      "repair_verification": {
+        "status": "UNVERIFIED",
+        "reason": "unsupported pointer expression on line 37",
+        "origin": "maxsmt-cegis",
+        "selected": [],
+        "behavior_contracts": [],
+        "states": 0,
+        "predicate_queries": 0,
+        "cutoffs": [],
+        "exit_paths": 0,
+        "counterexamples": [],
+        "lock_reads": [],
+        "paths": [],
+        "release_boundaries": [],
+        "recovery_contracts": []
+      },
+      "recovery_contracts": [
+        {
+          "id": "local_exit",
+          "basis": "non_escaping_local_exit",
+          "allocation_line": null,
+          "selector_kind": "inferred",
+          "allocation_file": null,
+          "allocation_column": null,
+          "deadline": "exit",
+          "deadline_line": null,
+          "deadline_reached": false,
+          "target_matched": false,
+          "complete": false,
+          "verdict": "inconclusive"
+        }
+      ],
+      "release_boundaries": [],
+      "lifetime_snapshots": [],
+      "live_groups": [],
+      "objects": 0,
+      "witnesses": 0,
+      "frame_pushes": 0,
+      "frame_returns": 0
+    },
+    "locked_release": {
+      "entry": "locked_release",
+      "source": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+      "engine": "symbolic",
+      "explored_states": 3,
+      "predicate_queries": 0,
+      "analysis_status": "inconclusive",
+      "limitation": "unsupported pointer expression on line 43",
+      "solver_profile": {
+        "path_queries": 0,
+        "optimization_queries": 0,
+        "solver_us": 0
+      },
+      "execution_model": "explicit_stack",
+      "constraint_backend": "smt",
+      "undefined_behavior": [],
+      "smt_statistics": {
+        "sat": 0,
+        "unsat": 0,
+        "unknown": 0,
+        "timeout": 0,
+        "last_reason_unknown": "",
+        "version": "4.8.12.0"
+      },
+      "limits": {
+        "max_call_depth": 16,
+        "max_loop_iterations": 5,
+        "max_states": 10000,
+        "solver_timeout_ms": 1000,
+        "analysis_timeout_s": 60
+      },
+      "cutoffs": [],
+      "peak_call_depth": 2,
+      "requested_boundary_line": null,
+      "degradations": [],
+      "boundary_reached": false,
+      "diagnostics": [],
+      "joint_repair": {
+        "engine": "maxsmt",
+        "scope": "observed_rootless_cycles",
+        "status": "inconclusive",
+        "fixed_trace": false,
+        "trace_limitation": "ownership read or unsupported expression on line 42",
+        "reason": "unsupported pointer expression on line 43",
+        "minimum_cost": null,
+        "selected": [],
+        "fields": [],
+        "graph_obligations": 0,
+        "evidence": []
+      },
+      "cegis": {
+        "status": "UNVERIFIED",
+        "reason": "unsupported pointer expression on line 43",
+        "selected": [],
+        "minimum_verified_cost": null,
+        "blocking_clauses": 0,
+        "solver_checks": [
+          {
+            "round": 1,
+            "status": "inconclusive",
+            "reason": "unsupported pointer expression on line 43"
+          }
+        ],
+        "iterations": []
+      },
+      "repair_verification": {
+        "status": "UNVERIFIED",
+        "reason": "unsupported pointer expression on line 43",
+        "origin": "maxsmt-cegis",
+        "selected": [],
+        "behavior_contracts": [],
+        "states": 0,
+        "predicate_queries": 0,
+        "cutoffs": [],
+        "exit_paths": 0,
+        "counterexamples": [],
+        "lock_reads": [],
+        "paths": [],
+        "release_boundaries": [],
+        "recovery_contracts": []
+      },
+      "recovery_contracts": [
+        {
+          "id": "local_exit",
+          "basis": "non_escaping_local_exit",
+          "allocation_line": null,
+          "selector_kind": "inferred",
+          "allocation_file": null,
+          "allocation_column": null,
+          "deadline": "exit",
+          "deadline_line": null,
+          "deadline_reached": false,
+          "target_matched": false,
+          "complete": false,
+          "verdict": "inconclusive"
+        }
+      ],
+      "release_boundaries": [],
+      "lifetime_snapshots": [],
+      "live_groups": [],
+      "objects": 0,
+      "witnesses": 0,
+      "frame_pushes": 0,
+      "frame_returns": 0
+    },
+    "creation_release": {
+      "entry": "creation_release",
+      "source": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+      "engine": "symbolic",
+      "explored_states": 3,
+      "predicate_queries": 0,
+      "analysis_status": "inconclusive",
+      "limitation": "unsupported pointer expression on line 50",
+      "solver_profile": {
+        "path_queries": 0,
+        "optimization_queries": 0,
+        "solver_us": 0
+      },
+      "execution_model": "explicit_stack",
+      "constraint_backend": "smt",
+      "undefined_behavior": [],
+      "smt_statistics": {
+        "sat": 0,
+        "unsat": 0,
+        "unknown": 0,
+        "timeout": 0,
+        "last_reason_unknown": "",
+        "version": "4.8.12.0"
+      },
+      "limits": {
+        "max_call_depth": 16,
+        "max_loop_iterations": 5,
+        "max_states": 10000,
+        "solver_timeout_ms": 1000,
+        "analysis_timeout_s": 60
+      },
+      "cutoffs": [],
+      "peak_call_depth": 2,
+      "requested_boundary_line": null,
+      "degradations": [],
+      "boundary_reached": false,
+      "diagnostics": [],
+      "joint_repair": {
+        "engine": "maxsmt",
+        "scope": "observed_rootless_cycles",
+        "status": "inconclusive",
+        "fixed_trace": false,
+        "trace_limitation": "ownership read or unsupported expression on line 49",
+        "reason": "unsupported pointer expression on line 50",
+        "minimum_cost": null,
+        "selected": [],
+        "fields": [],
+        "graph_obligations": 0,
+        "evidence": []
+      },
+      "cegis": {
+        "status": "UNVERIFIED",
+        "reason": "unsupported pointer expression on line 50",
+        "selected": [],
+        "minimum_verified_cost": null,
+        "blocking_clauses": 0,
+        "solver_checks": [
+          {
+            "round": 1,
+            "status": "inconclusive",
+            "reason": "unsupported pointer expression on line 50"
+          }
+        ],
+        "iterations": []
+      },
+      "repair_verification": {
+        "status": "UNVERIFIED",
+        "reason": "unsupported pointer expression on line 50",
+        "origin": "maxsmt-cegis",
+        "selected": [],
+        "behavior_contracts": [],
+        "states": 0,
+        "predicate_queries": 0,
+        "cutoffs": [],
+        "exit_paths": 0,
+        "counterexamples": [],
+        "lock_reads": [],
+        "paths": [],
+        "release_boundaries": [],
+        "recovery_contracts": []
+      },
+      "recovery_contracts": [
+        {
+          "id": "local_exit",
+          "basis": "non_escaping_local_exit",
+          "allocation_line": null,
+          "selector_kind": "inferred",
+          "allocation_file": null,
+          "allocation_column": null,
+          "deadline": "exit",
+          "deadline_line": null,
+          "deadline_reached": false,
+          "target_matched": false,
+          "complete": false,
+          "verdict": "inconclusive"
+        }
+      ],
+      "release_boundaries": [],
+      "lifetime_snapshots": [],
+      "live_groups": [],
+      "objects": 0,
+      "witnesses": 0,
+      "frame_pushes": 0,
+      "frame_returns": 0
+    }
+  },
+  "runs": [
+    {
+      "id": "cycle_release",
+      "metric": "cycle_release",
+      "original": 1,
+      "variant": 0,
+      "reproduced": true,
+      "report": {
+        "entry": "cycle_release",
+        "source": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+        "engine": "symbolic",
+        "explored_states": 13,
+        "predicate_queries": 2,
+        "analysis_status": "complete",
+        "limitation": null,
+        "solver_profile": {
+          "path_queries": 0,
+          "optimization_queries": 0,
+          "solver_us": 0
+        },
+        "execution_model": "explicit_stack",
+        "constraint_backend": "smt",
+        "undefined_behavior": [],
+        "smt_statistics": {
+          "sat": 0,
+          "unsat": 0,
+          "unknown": 0,
+          "timeout": 0,
+          "last_reason_unknown": "",
+          "version": "4.8.12.0"
+        },
+        "limits": {
+          "max_call_depth": 16,
+          "max_loop_iterations": 5,
+          "max_states": 10000,
+          "solver_timeout_ms": 1000,
+          "analysis_timeout_s": 60
+        },
+        "cutoffs": [],
+        "peak_call_depth": 2,
+        "requested_boundary_line": null,
+        "degradations": [],
+        "boundary_reached": true,
+        "diagnostics": [],
+        "joint_repair": {
+          "engine": "maxsmt",
+          "scope": "observed_rootless_cycles",
+          "status": "no_observed_cycles",
+          "fixed_trace": false,
+          "trace_limitation": "ownership read or unsupported expression on line 8",
+          "reason": null,
+          "minimum_cost": 0,
+          "selected": [],
+          "fields": [],
+          "graph_obligations": 0,
+          "evidence": []
+        },
+        "cegis": {
+          "status": "NOT_APPLICABLE",
+          "reason": "no_observed_cycles",
+          "selected": [],
+          "minimum_verified_cost": null,
+          "blocking_clauses": 0,
+          "solver_checks": [
+            {
+              "round": 1,
+              "status": "no_observed_cycles",
+              "reason": ""
+            }
+          ],
+          "iterations": []
+        },
+        "repair_verification": {
+          "status": "NOT_APPLICABLE",
+          "reason": "no_observed_cycles",
+          "origin": "maxsmt-cegis",
+          "selected": [],
+          "behavior_contracts": [],
+          "states": 0,
+          "predicate_queries": 0,
+          "cutoffs": [],
+          "exit_paths": 0,
+          "counterexamples": [],
+          "lock_reads": [],
+          "paths": [],
+          "release_boundaries": [],
+          "recovery_contracts": []
+        },
+        "recovery_contracts": [
+          {
+            "id": "local_exit",
+            "basis": "non_escaping_local_exit",
+            "allocation_line": null,
+            "selector_kind": "inferred",
+            "allocation_file": null,
+            "allocation_column": null,
+            "deadline": "exit",
+            "deadline_line": null,
+            "deadline_reached": true,
+            "target_matched": true,
+            "complete": true,
+            "verdict": "satisfied"
+          }
+        ],
+        "release_boundaries": [
+          {
+            "event": "exit",
+            "line": 17,
+            "witness": {},
+            "opaque": false,
+            "cycle_cores": [],
+            "objects": [
+              {
+                "instance": 1,
+                "allocation": {
+                  "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                  "line": 65,
+                  "column": 40
+                },
+                "factory_call": {
+                  "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                  "line": 8,
+                  "column": 17
+                },
+                "ownership": "released",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": []
+              },
+              {
+                "instance": 2,
+                "allocation": {
+                  "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                  "line": 65,
+                  "column": 40
+                },
+                "factory_call": {
+                  "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                  "line": 9,
+                  "column": 16
+                },
+                "ownership": "released",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": []
+              }
+            ],
+            "strong_edges": [],
+            "checks": [
+              {
+                "id": "local_exit",
+                "released": [
+                  1,
+                  2
+                ],
+                "live_at_deadline": [],
+                "permitted_root": [],
+                "uncertain": []
+              }
+            ]
+          }
+        ],
+        "lifetime_snapshots": [
+          {
+            "line": 17,
+            "live_instances": [],
+            "released_instances": [
+              1,
+              2
+            ]
+          }
+        ],
+        "live_groups": [
+          0
+        ],
+        "objects": 2,
+        "witnesses": 0,
+        "frame_pushes": 0,
+        "frame_returns": 0
+      },
+      "restored": 1
+    },
+    {
+      "id": "navigation_release",
+      "metric": "navigation_release",
+      "original": 1,
+      "variant": 0,
+      "reproduced": true,
+      "report": {
+        "entry": "navigation_release",
+        "source": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+        "engine": "symbolic",
+        "explored_states": 4,
+        "predicate_queries": 0,
+        "analysis_status": "inconclusive",
+        "limitation": "unsupported pointer expression on line 22",
+        "solver_profile": {
+          "path_queries": 0,
+          "optimization_queries": 0,
+          "solver_us": 0
+        },
+        "execution_model": "explicit_stack",
+        "constraint_backend": "smt",
+        "undefined_behavior": [],
+        "smt_statistics": {
+          "sat": 0,
+          "unsat": 0,
+          "unknown": 0,
+          "timeout": 0,
+          "last_reason_unknown": "",
+          "version": "4.8.12.0"
+        },
+        "limits": {
+          "max_call_depth": 16,
+          "max_loop_iterations": 5,
+          "max_states": 10000,
+          "solver_timeout_ms": 1000,
+          "analysis_timeout_s": 60
+        },
+        "cutoffs": [],
+        "peak_call_depth": 2,
+        "requested_boundary_line": null,
+        "degradations": [],
+        "boundary_reached": false,
+        "diagnostics": [],
+        "joint_repair": {
+          "engine": "maxsmt",
+          "scope": "observed_rootless_cycles",
+          "status": "inconclusive",
+          "fixed_trace": false,
+          "trace_limitation": "ownership read or unsupported expression on line 19",
+          "reason": "unsupported pointer expression on line 22",
+          "minimum_cost": null,
+          "selected": [],
+          "fields": [],
+          "graph_obligations": 0,
+          "evidence": []
+        },
+        "cegis": {
+          "status": "UNVERIFIED",
+          "reason": "unsupported pointer expression on line 22",
+          "selected": [],
+          "minimum_verified_cost": null,
+          "blocking_clauses": 0,
+          "solver_checks": [
+            {
+              "round": 1,
+              "status": "inconclusive",
+              "reason": "unsupported pointer expression on line 22"
+            }
+          ],
+          "iterations": []
+        },
+        "repair_verification": {
+          "status": "UNVERIFIED",
+          "reason": "unsupported pointer expression on line 22",
+          "origin": "maxsmt-cegis",
+          "selected": [],
+          "behavior_contracts": [],
+          "states": 0,
+          "predicate_queries": 0,
+          "cutoffs": [],
+          "exit_paths": 0,
+          "counterexamples": [],
+          "lock_reads": [],
+          "paths": [],
+          "release_boundaries": [],
+          "recovery_contracts": []
+        },
+        "recovery_contracts": [
+          {
+            "id": "local_exit",
+            "basis": "non_escaping_local_exit",
+            "allocation_line": null,
+            "selector_kind": "inferred",
+            "allocation_file": null,
+            "allocation_column": null,
+            "deadline": "exit",
+            "deadline_line": null,
+            "deadline_reached": false,
+            "target_matched": false,
+            "complete": false,
+            "verdict": "inconclusive"
+          }
+        ],
+        "release_boundaries": [],
+        "lifetime_snapshots": [],
+        "live_groups": [],
+        "objects": 0,
+        "witnesses": 0,
+        "frame_pushes": 0,
+        "frame_returns": 0
+      },
+      "restored": 1
+    },
+    {
+      "id": "root_release",
+      "metric": "root_release",
+      "original": 1,
+      "variant": 0,
+      "reproduced": true,
+      "report": {
+        "entry": "root_release",
+        "source": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+        "engine": "symbolic",
+        "explored_states": 5,
+        "predicate_queries": 1,
+        "analysis_status": "inconclusive",
+        "limitation": "unsupported_owner_aliasing on line 31",
+        "solver_profile": {
+          "path_queries": 0,
+          "optimization_queries": 0,
+          "solver_us": 0
+        },
+        "execution_model": "explicit_stack",
+        "constraint_backend": "smt",
+        "undefined_behavior": [],
+        "smt_statistics": {
+          "sat": 0,
+          "unsat": 0,
+          "unknown": 0,
+          "timeout": 0,
+          "last_reason_unknown": "",
+          "version": "4.8.12.0"
+        },
+        "limits": {
+          "max_call_depth": 16,
+          "max_loop_iterations": 5,
+          "max_states": 10000,
+          "solver_timeout_ms": 1000,
+          "analysis_timeout_s": 60
+        },
+        "cutoffs": [],
+        "peak_call_depth": 2,
+        "requested_boundary_line": null,
+        "degradations": [],
+        "boundary_reached": false,
+        "diagnostics": [],
+        "joint_repair": {
+          "engine": "maxsmt",
+          "scope": "observed_rootless_cycles",
+          "status": "inconclusive",
+          "fixed_trace": false,
+          "trace_limitation": "ownership read or unsupported expression on line 27",
+          "reason": "unsupported_owner_aliasing on line 31",
+          "minimum_cost": null,
+          "selected": [],
+          "fields": [],
+          "graph_obligations": 0,
+          "evidence": []
+        },
+        "cegis": {
+          "status": "UNVERIFIED",
+          "reason": "unsupported_owner_aliasing on line 31",
+          "selected": [],
+          "minimum_verified_cost": null,
+          "blocking_clauses": 0,
+          "solver_checks": [
+            {
+              "round": 1,
+              "status": "inconclusive",
+              "reason": "unsupported_owner_aliasing on line 31"
+            }
+          ],
+          "iterations": []
+        },
+        "repair_verification": {
+          "status": "UNVERIFIED",
+          "reason": "unsupported_owner_aliasing on line 31",
+          "origin": "maxsmt-cegis",
+          "selected": [],
+          "behavior_contracts": [],
+          "states": 0,
+          "predicate_queries": 0,
+          "cutoffs": [],
+          "exit_paths": 0,
+          "counterexamples": [],
+          "lock_reads": [],
+          "paths": [],
+          "release_boundaries": [],
+          "recovery_contracts": []
+        },
+        "recovery_contracts": [
+          {
+            "id": "local_exit",
+            "basis": "non_escaping_local_exit",
+            "allocation_line": null,
+            "selector_kind": "inferred",
+            "allocation_file": null,
+            "allocation_column": null,
+            "deadline": "exit",
+            "deadline_line": null,
+            "deadline_reached": false,
+            "target_matched": false,
+            "complete": false,
+            "verdict": "inconclusive"
+          }
+        ],
+        "release_boundaries": [],
+        "lifetime_snapshots": [],
+        "live_groups": [],
+        "objects": 0,
+        "witnesses": 0,
+        "frame_pushes": 0,
+        "frame_returns": 0
+      },
+      "restored": 1
+    },
+    {
+      "id": "lookup_release",
+      "metric": "lookup_release",
+      "original": 1,
+      "variant": 0,
+      "reproduced": true,
+      "report": {
+        "entry": "lookup_release",
+        "source": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+        "engine": "symbolic",
+        "explored_states": 3,
+        "predicate_queries": 0,
+        "analysis_status": "inconclusive",
+        "limitation": "unsupported pointer expression on line 37",
+        "solver_profile": {
+          "path_queries": 0,
+          "optimization_queries": 0,
+          "solver_us": 0
+        },
+        "execution_model": "explicit_stack",
+        "constraint_backend": "smt",
+        "undefined_behavior": [],
+        "smt_statistics": {
+          "sat": 0,
+          "unsat": 0,
+          "unknown": 0,
+          "timeout": 0,
+          "last_reason_unknown": "",
+          "version": "4.8.12.0"
+        },
+        "limits": {
+          "max_call_depth": 16,
+          "max_loop_iterations": 5,
+          "max_states": 10000,
+          "solver_timeout_ms": 1000,
+          "analysis_timeout_s": 60
+        },
+        "cutoffs": [],
+        "peak_call_depth": 2,
+        "requested_boundary_line": null,
+        "degradations": [],
+        "boundary_reached": false,
+        "diagnostics": [],
+        "joint_repair": {
+          "engine": "maxsmt",
+          "scope": "observed_rootless_cycles",
+          "status": "inconclusive",
+          "fixed_trace": false,
+          "trace_limitation": "ownership read or unsupported expression on line 36",
+          "reason": "unsupported pointer expression on line 37",
+          "minimum_cost": null,
+          "selected": [],
+          "fields": [],
+          "graph_obligations": 0,
+          "evidence": []
+        },
+        "cegis": {
+          "status": "UNVERIFIED",
+          "reason": "unsupported pointer expression on line 37",
+          "selected": [],
+          "minimum_verified_cost": null,
+          "blocking_clauses": 0,
+          "solver_checks": [
+            {
+              "round": 1,
+              "status": "inconclusive",
+              "reason": "unsupported pointer expression on line 37"
+            }
+          ],
+          "iterations": []
+        },
+        "repair_verification": {
+          "status": "UNVERIFIED",
+          "reason": "unsupported pointer expression on line 37",
+          "origin": "maxsmt-cegis",
+          "selected": [],
+          "behavior_contracts": [],
+          "states": 0,
+          "predicate_queries": 0,
+          "cutoffs": [],
+          "exit_paths": 0,
+          "counterexamples": [],
+          "lock_reads": [],
+          "paths": [],
+          "release_boundaries": [],
+          "recovery_contracts": []
+        },
+        "recovery_contracts": [
+          {
+            "id": "local_exit",
+            "basis": "non_escaping_local_exit",
+            "allocation_line": null,
+            "selector_kind": "inferred",
+            "allocation_file": null,
+            "allocation_column": null,
+            "deadline": "exit",
+            "deadline_line": null,
+            "deadline_reached": false,
+            "target_matched": false,
+            "complete": false,
+            "verdict": "inconclusive"
+          }
+        ],
+        "release_boundaries": [],
+        "lifetime_snapshots": [],
+        "live_groups": [],
+        "objects": 0,
+        "witnesses": 0,
+        "frame_pushes": 0,
+        "frame_returns": 0
+      },
+      "restored": 1
+    },
+    {
+      "id": "locked_release",
+      "metric": "locked_release",
+      "original": 1,
+      "variant": 0,
+      "reproduced": true,
+      "report": {
+        "entry": "locked_release",
+        "source": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+        "engine": "symbolic",
+        "explored_states": 3,
+        "predicate_queries": 0,
+        "analysis_status": "inconclusive",
+        "limitation": "unsupported pointer expression on line 43",
+        "solver_profile": {
+          "path_queries": 0,
+          "optimization_queries": 0,
+          "solver_us": 0
+        },
+        "execution_model": "explicit_stack",
+        "constraint_backend": "smt",
+        "undefined_behavior": [],
+        "smt_statistics": {
+          "sat": 0,
+          "unsat": 0,
+          "unknown": 0,
+          "timeout": 0,
+          "last_reason_unknown": "",
+          "version": "4.8.12.0"
+        },
+        "limits": {
+          "max_call_depth": 16,
+          "max_loop_iterations": 5,
+          "max_states": 10000,
+          "solver_timeout_ms": 1000,
+          "analysis_timeout_s": 60
+        },
+        "cutoffs": [],
+        "peak_call_depth": 2,
+        "requested_boundary_line": null,
+        "degradations": [],
+        "boundary_reached": false,
+        "diagnostics": [],
+        "joint_repair": {
+          "engine": "maxsmt",
+          "scope": "observed_rootless_cycles",
+          "status": "inconclusive",
+          "fixed_trace": false,
+          "trace_limitation": "ownership read or unsupported expression on line 42",
+          "reason": "unsupported pointer expression on line 43",
+          "minimum_cost": null,
+          "selected": [],
+          "fields": [],
+          "graph_obligations": 0,
+          "evidence": []
+        },
+        "cegis": {
+          "status": "UNVERIFIED",
+          "reason": "unsupported pointer expression on line 43",
+          "selected": [],
+          "minimum_verified_cost": null,
+          "blocking_clauses": 0,
+          "solver_checks": [
+            {
+              "round": 1,
+              "status": "inconclusive",
+              "reason": "unsupported pointer expression on line 43"
+            }
+          ],
+          "iterations": []
+        },
+        "repair_verification": {
+          "status": "UNVERIFIED",
+          "reason": "unsupported pointer expression on line 43",
+          "origin": "maxsmt-cegis",
+          "selected": [],
+          "behavior_contracts": [],
+          "states": 0,
+          "predicate_queries": 0,
+          "cutoffs": [],
+          "exit_paths": 0,
+          "counterexamples": [],
+          "lock_reads": [],
+          "paths": [],
+          "release_boundaries": [],
+          "recovery_contracts": []
+        },
+        "recovery_contracts": [
+          {
+            "id": "local_exit",
+            "basis": "non_escaping_local_exit",
+            "allocation_line": null,
+            "selector_kind": "inferred",
+            "allocation_file": null,
+            "allocation_column": null,
+            "deadline": "exit",
+            "deadline_line": null,
+            "deadline_reached": false,
+            "target_matched": false,
+            "complete": false,
+            "verdict": "inconclusive"
+          }
+        ],
+        "release_boundaries": [],
+        "lifetime_snapshots": [],
+        "live_groups": [],
+        "objects": 0,
+        "witnesses": 0,
+        "frame_pushes": 0,
+        "frame_returns": 0
+      },
+      "restored": 1
+    },
+    {
+      "id": "creation_release",
+      "metric": "creation_release",
+      "original": 1,
+      "variant": 0,
+      "reproduced": true,
+      "report": {
+        "entry": "creation_release",
+        "source": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+        "engine": "symbolic",
+        "explored_states": 3,
+        "predicate_queries": 0,
+        "analysis_status": "inconclusive",
+        "limitation": "unsupported pointer expression on line 50",
+        "solver_profile": {
+          "path_queries": 0,
+          "optimization_queries": 0,
+          "solver_us": 0
+        },
+        "execution_model": "explicit_stack",
+        "constraint_backend": "smt",
+        "undefined_behavior": [],
+        "smt_statistics": {
+          "sat": 0,
+          "unsat": 0,
+          "unknown": 0,
+          "timeout": 0,
+          "last_reason_unknown": "",
+          "version": "4.8.12.0"
+        },
+        "limits": {
+          "max_call_depth": 16,
+          "max_loop_iterations": 5,
+          "max_states": 10000,
+          "solver_timeout_ms": 1000,
+          "analysis_timeout_s": 60
+        },
+        "cutoffs": [],
+        "peak_call_depth": 2,
+        "requested_boundary_line": null,
+        "degradations": [],
+        "boundary_reached": false,
+        "diagnostics": [],
+        "joint_repair": {
+          "engine": "maxsmt",
+          "scope": "observed_rootless_cycles",
+          "status": "inconclusive",
+          "fixed_trace": false,
+          "trace_limitation": "ownership read or unsupported expression on line 49",
+          "reason": "unsupported pointer expression on line 50",
+          "minimum_cost": null,
+          "selected": [],
+          "fields": [],
+          "graph_obligations": 0,
+          "evidence": []
+        },
+        "cegis": {
+          "status": "UNVERIFIED",
+          "reason": "unsupported pointer expression on line 50",
+          "selected": [],
+          "minimum_verified_cost": null,
+          "blocking_clauses": 0,
+          "solver_checks": [
+            {
+              "round": 1,
+              "status": "inconclusive",
+              "reason": "unsupported pointer expression on line 50"
+            }
+          ],
+          "iterations": []
+        },
+        "repair_verification": {
+          "status": "UNVERIFIED",
+          "reason": "unsupported pointer expression on line 50",
+          "origin": "maxsmt-cegis",
+          "selected": [],
+          "behavior_contracts": [],
+          "states": 0,
+          "predicate_queries": 0,
+          "cutoffs": [],
+          "exit_paths": 0,
+          "counterexamples": [],
+          "lock_reads": [],
+          "paths": [],
+          "release_boundaries": [],
+          "recovery_contracts": []
+        },
+        "recovery_contracts": [
+          {
+            "id": "local_exit",
+            "basis": "non_escaping_local_exit",
+            "allocation_line": null,
+            "selector_kind": "inferred",
+            "allocation_file": null,
+            "allocation_column": null,
+            "deadline": "exit",
+            "deadline_line": null,
+            "deadline_reached": false,
+            "target_matched": false,
+            "complete": false,
+            "verdict": "inconclusive"
+          }
+        ],
+        "release_boundaries": [],
+        "lifetime_snapshots": [],
+        "live_groups": [],
+        "objects": 0,
+        "witnesses": 0,
+        "frame_pushes": 0,
+        "frame_returns": 0
+      },
+      "restored": 1
+    }
+  ],
+  "checkpoint": {
+    "upstream": {
+      "rules": "parent cycle_release release_by factory-call:8 after:13\nchild cycle_release release_by factory-call:9 after:13\n",
+      "business_rule": "released_before_cleanup cycle_release return_in 1\n",
+      "report": {
+        "entry": "cycle_release",
+        "source": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+        "engine": "symbolic",
+        "explored_states": 12,
+        "predicate_queries": 2,
+        "analysis_status": "complete",
+        "limitation": null,
+        "solver_profile": {
+          "path_queries": 0,
+          "optimization_queries": 0,
+          "solver_us": 0
+        },
+        "execution_model": "explicit_stack",
+        "constraint_backend": "smt",
+        "undefined_behavior": [],
+        "smt_statistics": {
+          "sat": 0,
+          "unsat": 0,
+          "unknown": 0,
+          "timeout": 0,
+          "last_reason_unknown": "",
+          "version": "4.8.12.0"
+        },
+        "limits": {
+          "max_call_depth": 16,
+          "max_loop_iterations": 5,
+          "max_states": 10000,
+          "solver_timeout_ms": 1000,
+          "analysis_timeout_s": 60
+        },
+        "cutoffs": [],
+        "peak_call_depth": 2,
+        "requested_boundary_line": 13,
+        "degradations": [],
+        "boundary_reached": true,
+        "diagnostics": [],
+        "joint_repair": {
+          "engine": "maxsmt",
+          "scope": "observed_rootless_cycles",
+          "status": "no_observed_cycles",
+          "fixed_trace": false,
+          "trace_limitation": "ownership read or unsupported expression on line 8",
+          "reason": null,
+          "minimum_cost": 0,
+          "selected": [],
+          "fields": [],
+          "graph_obligations": 0,
+          "evidence": []
+        },
+        "cegis": {
+          "status": "NOT_APPLICABLE",
+          "reason": "no_observed_cycles",
+          "selected": [],
+          "minimum_verified_cost": null,
+          "blocking_clauses": 0,
+          "solver_checks": [
+            {
+              "round": 1,
+              "status": "no_observed_cycles",
+              "reason": ""
+            }
+          ],
+          "iterations": []
+        },
+        "repair_verification": {
+          "status": "NOT_APPLICABLE",
+          "reason": "no_observed_cycles",
+          "origin": "maxsmt-cegis",
+          "selected": [],
+          "behavior_contracts": [
+            "released_before_cleanup"
+          ],
+          "states": 0,
+          "predicate_queries": 0,
+          "cutoffs": [],
+          "exit_paths": 0,
+          "counterexamples": [],
+          "lock_reads": [],
+          "paths": [],
+          "release_boundaries": [],
+          "recovery_contracts": []
+        },
+        "recovery_contracts": [
+          {
+            "id": "parent",
+            "basis": "explicit_release_by",
+            "allocation_line": 8,
+            "selector_kind": "factory_call",
+            "allocation_file": null,
+            "allocation_column": null,
+            "deadline": "after",
+            "deadline_line": 13,
+            "deadline_reached": true,
+            "target_matched": true,
+            "complete": true,
+            "verdict": "satisfied"
+          },
+          {
+            "id": "child",
+            "basis": "explicit_release_by",
+            "allocation_line": 9,
+            "selector_kind": "factory_call",
+            "allocation_file": null,
+            "allocation_column": null,
+            "deadline": "after",
+            "deadline_line": 13,
+            "deadline_reached": true,
+            "target_matched": true,
+            "complete": true,
+            "verdict": "satisfied"
+          }
+        ],
+        "release_boundaries": [
+          {
+            "event": "after",
+            "line": 13,
+            "witness": {},
+            "opaque": false,
+            "cycle_cores": [],
+            "objects": [
+              {
+                "instance": 1,
+                "allocation": {
+                  "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                  "line": 65,
+                  "column": 40
+                },
+                "factory_call": {
+                  "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                  "line": 8,
+                  "column": 17
+                },
+                "ownership": "released",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": []
+              },
+              {
+                "instance": 2,
+                "allocation": {
+                  "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                  "line": 65,
+                  "column": 40
+                },
+                "factory_call": {
+                  "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                  "line": 9,
+                  "column": 16
+                },
+                "ownership": "released",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": []
+              }
+            ],
+            "strong_edges": [],
+            "checks": [
+              {
+                "id": "parent",
+                "released": [
+                  1
+                ],
+                "live_at_deadline": [],
+                "permitted_root": [],
+                "uncertain": []
+              },
+              {
+                "id": "child",
+                "released": [
+                  2
+                ],
+                "live_at_deadline": [],
+                "permitted_root": [],
+                "uncertain": []
+              }
+            ]
+          }
+        ],
+        "lifetime_snapshots": [
+          {
+            "line": 13,
+            "live_instances": [],
+            "released_instances": [
+              1,
+              2
+            ]
+          }
+        ],
+        "live_groups": [
+          0
+        ],
+        "objects": 2,
+        "witnesses": 0,
+        "frame_pushes": 0,
+        "frame_returns": 0
+      },
+      "native": 1,
+      "business": {
+        "reads": 1,
+        "alive_before": 1,
+        "released_before_cleanup": 1,
+        "destroyed_at_deadline": 2,
+        "cleanup_ok": 1,
+        "live_lookup": 1,
+        "expired_parent_fallback": 1,
+        "local_lookup": 1
+      }
+    },
+    "injected": {
+      "rules": "parent cycle_release release_by factory-call:8 after:13\nchild cycle_release release_by factory-call:9 after:13\n",
+      "business_rule": "released_before_cleanup cycle_release return_in 1\n",
+      "report": {
+        "entry": "cycle_release",
+        "source": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+        "engine": "symbolic",
+        "explored_states": 13,
+        "predicate_queries": 2,
+        "analysis_status": "complete",
+        "limitation": null,
+        "solver_profile": {
+          "path_queries": 1,
+          "optimization_queries": 1,
+          "solver_us": 1886
+        },
+        "execution_model": "explicit_stack",
+        "constraint_backend": "smt",
+        "undefined_behavior": [],
+        "smt_statistics": {
+          "sat": 0,
+          "unsat": 0,
+          "unknown": 0,
+          "timeout": 0,
+          "last_reason_unknown": "",
+          "version": "4.8.12.0"
+        },
+        "limits": {
+          "max_call_depth": 16,
+          "max_loop_iterations": 5,
+          "max_states": 10000,
+          "solver_timeout_ms": 1000,
+          "analysis_timeout_s": 60
+        },
+        "cutoffs": [],
+        "peak_call_depth": 2,
+        "requested_boundary_line": 13,
+        "degradations": [],
+        "boundary_reached": true,
+        "diagnostics": [
+          {
+            "witness": {},
+            "smt_conditions": [],
+            "boundary_line": 13,
+            "confidence": "strong",
+            "ownership": "retained",
+            "roots": [],
+            "uncertainty": [],
+            "conditions": [],
+            "objects": [
+              {
+                "id": 0,
+                "allocation": {
+                  "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                  "line": 65,
+                  "column": 40
+                },
+                "instance": 1,
+                "context": [
+                  {
+                    "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                    "line": 8,
+                    "column": 17
+                  }
+                ]
+              },
+              {
+                "id": 1,
+                "allocation": {
+                  "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                  "line": 65,
+                  "column": 40
+                },
+                "instance": 2,
+                "context": [
+                  {
+                    "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                    "line": 9,
+                    "column": 16
+                  }
+                ]
+              }
+            ],
+            "edges": [
+              {
+                "from": 0,
+                "to": 1,
+                "field_id": "key:child",
+                "source_subobject": [],
+                "stored_pointer": {
+                  "allocation_instance": 2,
+                  "offset_bytes": 0,
+                  "subobject": []
+                },
+                "write": {
+                  "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                  "line": 11,
+                  "column": 5
+                },
+                "call_lines": []
+              },
+              {
+                "from": 1,
+                "to": 0,
+                "field_id": "c:@N@BT@S@Blackboard@FI@parent_bb_",
+                "source_subobject": [],
+                "stored_pointer": {
+                  "allocation_instance": 1,
+                  "offset_bytes": 0,
+                  "subobject": []
+                },
+                "write": {
+                  "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                  "line": 39,
+                  "column": 40
+                },
+                "call_lines": []
+              }
+            ],
+            "candidates": [
+              {
+                "rank": 1,
+                "field_id": "c:@N@BT@S@Blackboard@FI@parent_bb_",
+                "field": "BT::Blackboard::parent_bb_",
+                "declaration": {
+                  "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                  "line": 147,
+                  "column": 31
+                },
+                "uses": [],
+                "coverage": "all",
+                "remaining_cyclic_objects": 0,
+                "reason": "weakening this declaration leaves the component acyclic",
+                "ownership_class": "Unknown",
+                "use_evidence": [
+                  {
+                    "kind": "unknown",
+                    "reason": "enclosing object passed to an opaque call",
+                    "location": {
+                      "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                      "line": 11,
+                      "column": 5
+                    }
+                  },
+                  {
+                    "kind": "unknown",
+                    "reason": "enclosing object passed to an opaque call",
+                    "location": {
+                      "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                      "line": 19,
+                      "column": 17
+                    }
+                  },
+                  {
+                    "kind": "unknown",
+                    "reason": "enclosing object passed to an opaque call",
+                    "location": {
+                      "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                      "line": 20,
+                      "column": 16
+                    }
+                  },
+                  {
+                    "kind": "unknown",
+                    "reason": "enclosing object passed to an opaque call",
+                    "location": {
+                      "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                      "line": 27,
+                      "column": 17
+                    }
+                  },
+                  {
+                    "kind": "unknown",
+                    "reason": "enclosing object passed to an opaque call",
+                    "location": {
+                      "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                      "line": 28,
+                      "column": 17
+                    }
+                  },
+                  {
+                    "kind": "unknown",
+                    "reason": "enclosing object passed to an opaque call",
+                    "location": {
+                      "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                      "line": 29,
+                      "column": 16
+                    }
+                  },
+                  {
+                    "kind": "unknown",
+                    "reason": "enclosing object passed to an opaque call",
+                    "location": {
+                      "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                      "line": 36,
+                      "column": 12
+                    }
+                  },
+                  {
+                    "kind": "unknown",
+                    "reason": "enclosing object passed to an opaque call",
+                    "location": {
+                      "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                      "line": 42,
+                      "column": 12
+                    }
+                  },
+                  {
+                    "kind": "unknown",
+                    "reason": "enclosing object passed to an opaque call",
+                    "location": {
+                      "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                      "line": 49,
+                      "column": 12
+                    }
+                  },
+                  {
+                    "kind": "unknown",
+                    "reason": "enclosing object passed to an opaque call",
+                    "location": {
+                      "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                      "line": 8,
+                      "column": 17
+                    }
+                  },
+                  {
+                    "kind": "unknown",
+                    "reason": "enclosing object passed to an opaque call",
+                    "location": {
+                      "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                      "line": 9,
+                      "column": 16
+                    }
+                  },
+                  {
+                    "kind": "unknown",
+                    "reason": "field uses may exist outside this translation unit",
+                    "location": {
+                      "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                      "line": 147,
+                      "column": 31
+                    }
+                  }
+                ],
+                "recommend_weak_ptr": false,
+                "decision_reason": "ownership evidence: Unknown",
+                "released_at_boundary": [],
+                "edit_guidance": null,
+                "requires_review": true
+              }
+            ],
+            "suppressed_candidates": []
+          }
+        ],
+        "joint_repair": {
+          "engine": "maxsmt",
+          "scope": "observed_rootless_cycles",
+          "status": "proposal_for_reexecution",
+          "fixed_trace": false,
+          "trace_limitation": "ownership read or unsupported expression on line 8",
+          "reason": "ownership read or unsupported expression on line 8",
+          "minimum_cost": null,
+          "selected": [
+            "c:@N@BT@S@Blackboard@FI@parent_bb_"
+          ],
+          "fields": [
+            {
+              "field_id": "c:@N@BT@S@Blackboard@FI@parent_bb_",
+              "field": "BT::Blackboard::parent_bb_",
+              "declaration": {
+                "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                "line": 147,
+                "column": 31
+              },
+              "allowed": true,
+              "cost": 1
+            }
+          ],
+          "graph_obligations": 1,
+          "evidence": [
+            {
+              "event": "after",
+              "line": 13,
+              "witness": {},
+              "rooted": false,
+              "instances": [
+                1,
+                2
+              ],
+              "edges": [
+                {
+                  "from": 1,
+                  "to": 2,
+                  "field_id": null,
+                  "write": {
+                    "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                    "line": 11,
+                    "column": 5
+                  }
+                },
+                {
+                  "from": 2,
+                  "to": 1,
+                  "field_id": "c:@N@BT@S@Blackboard@FI@parent_bb_",
+                  "write": {
+                    "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                    "line": 39,
+                    "column": 40
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        "cegis": {
+          "status": "VERIFIED_WITHIN_BOUNDS",
+          "reason": null,
+          "selected": [
+            "c:@N@BT@S@Blackboard@FI@parent_bb_"
+          ],
+          "minimum_verified_cost": 1,
+          "blocking_clauses": 0,
+          "solver_checks": [
+            {
+              "round": 1,
+              "status": "proposal_for_reexecution",
+              "reason": "ownership read or unsupported expression on line 8"
+            }
+          ],
+          "iterations": [
+            {
+              "round": 1,
+              "selected": [
+                "c:@N@BT@S@Blackboard@FI@parent_bb_"
+              ],
+              "fields": [
+                "BT::Blackboard::parent_bb_"
+              ],
+              "cost": 1,
+              "verification": {
+                "status": "VERIFIED_WITHIN_BOUNDS",
+                "reason": null,
+                "origin": "maxsmt-cegis",
+                "selected": [
+                  "c:@N@BT@S@Blackboard@FI@parent_bb_"
+                ],
+                "behavior_contracts": [
+                  "released_before_cleanup"
+                ],
+                "states": 12,
+                "predicate_queries": 2,
+                "cutoffs": [],
+                "exit_paths": 1,
+                "counterexamples": [],
+                "lock_reads": [],
+                "paths": [
+                  {
+                    "witness": {},
+                    "events": [],
+                    "lifetime": {
+                      "line": 17,
+                      "live_instances": [],
+                      "released_instances": [
+                        1,
+                        2
+                      ]
+                    }
+                  }
+                ],
+                "release_boundaries": [
+                  {
+                    "event": "after",
+                    "line": 13,
+                    "witness": {},
+                    "opaque": false,
+                    "cycle_cores": [],
+                    "objects": [
+                      {
+                        "instance": 1,
+                        "allocation": {
+                          "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                          "line": 65,
+                          "column": 40
+                        },
+                        "factory_call": {
+                          "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                          "line": 8,
+                          "column": 17
+                        },
+                        "ownership": "released",
+                        "cycle_member": false,
+                        "roots": [],
+                        "retaining_cycles": []
+                      },
+                      {
+                        "instance": 2,
+                        "allocation": {
+                          "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                          "line": 65,
+                          "column": 40
+                        },
+                        "factory_call": {
+                          "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                          "line": 9,
+                          "column": 16
+                        },
+                        "ownership": "released",
+                        "cycle_member": false,
+                        "roots": [],
+                        "retaining_cycles": []
+                      }
+                    ],
+                    "strong_edges": [],
+                    "checks": [
+                      {
+                        "id": "parent",
+                        "released": [
+                          1
+                        ],
+                        "live_at_deadline": [],
+                        "permitted_root": [],
+                        "uncertain": []
+                      },
+                      {
+                        "id": "child",
+                        "released": [
+                          2
+                        ],
+                        "live_at_deadline": [],
+                        "permitted_root": [],
+                        "uncertain": []
+                      }
+                    ]
+                  }
+                ],
+                "recovery_contracts": [
+                  {
+                    "id": "parent",
+                    "basis": "explicit_release_by",
+                    "allocation_line": 8,
+                    "selector_kind": "factory_call",
+                    "allocation_file": null,
+                    "allocation_column": null,
+                    "deadline": "after",
+                    "deadline_line": 13,
+                    "deadline_reached": true,
+                    "target_matched": true,
+                    "complete": true,
+                    "verdict": "satisfied"
+                  },
+                  {
+                    "id": "child",
+                    "basis": "explicit_release_by",
+                    "allocation_line": 9,
+                    "selector_kind": "factory_call",
+                    "allocation_file": null,
+                    "allocation_column": null,
+                    "deadline": "after",
+                    "deadline_line": 13,
+                    "deadline_reached": true,
+                    "target_matched": true,
+                    "complete": true,
+                    "verdict": "satisfied"
+                  }
+                ]
+              },
+              "feedback": [],
+              "blocked": false
+            }
+          ]
+        },
+        "repair_verification": {
+          "status": "VERIFIED_WITHIN_BOUNDS",
+          "reason": null,
+          "origin": "maxsmt-cegis",
+          "selected": [
+            "c:@N@BT@S@Blackboard@FI@parent_bb_"
+          ],
+          "behavior_contracts": [
+            "released_before_cleanup"
+          ],
+          "states": 12,
+          "predicate_queries": 2,
+          "cutoffs": [],
+          "exit_paths": 1,
+          "counterexamples": [],
+          "lock_reads": [],
+          "paths": [
+            {
+              "witness": {},
+              "events": [],
+              "lifetime": {
+                "line": 17,
+                "live_instances": [],
+                "released_instances": [
+                  1,
+                  2
+                ]
+              }
+            }
+          ],
+          "release_boundaries": [
+            {
+              "event": "after",
+              "line": 13,
+              "witness": {},
+              "opaque": false,
+              "cycle_cores": [],
+              "objects": [
+                {
+                  "instance": 1,
+                  "allocation": {
+                    "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                    "line": 65,
+                    "column": 40
+                  },
+                  "factory_call": {
+                    "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                    "line": 8,
+                    "column": 17
+                  },
+                  "ownership": "released",
+                  "cycle_member": false,
+                  "roots": [],
+                  "retaining_cycles": []
+                },
+                {
+                  "instance": 2,
+                  "allocation": {
+                    "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                    "line": 65,
+                    "column": 40
+                  },
+                  "factory_call": {
+                    "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                    "line": 9,
+                    "column": 16
+                  },
+                  "ownership": "released",
+                  "cycle_member": false,
+                  "roots": [],
+                  "retaining_cycles": []
+                }
+              ],
+              "strong_edges": [],
+              "checks": [
+                {
+                  "id": "parent",
+                  "released": [
+                    1
+                  ],
+                  "live_at_deadline": [],
+                  "permitted_root": [],
+                  "uncertain": []
+                },
+                {
+                  "id": "child",
+                  "released": [
+                    2
+                  ],
+                  "live_at_deadline": [],
+                  "permitted_root": [],
+                  "uncertain": []
+                }
+              ]
+            }
+          ],
+          "recovery_contracts": [
+            {
+              "id": "parent",
+              "basis": "explicit_release_by",
+              "allocation_line": 8,
+              "selector_kind": "factory_call",
+              "allocation_file": null,
+              "allocation_column": null,
+              "deadline": "after",
+              "deadline_line": 13,
+              "deadline_reached": true,
+              "target_matched": true,
+              "complete": true,
+              "verdict": "satisfied"
+            },
+            {
+              "id": "child",
+              "basis": "explicit_release_by",
+              "allocation_line": 9,
+              "selector_kind": "factory_call",
+              "allocation_file": null,
+              "allocation_column": null,
+              "deadline": "after",
+              "deadline_line": 13,
+              "deadline_reached": true,
+              "target_matched": true,
+              "complete": true,
+              "verdict": "satisfied"
+            }
+          ]
+        },
+        "recovery_contracts": [
+          {
+            "id": "parent",
+            "basis": "explicit_release_by",
+            "allocation_line": 8,
+            "selector_kind": "factory_call",
+            "allocation_file": null,
+            "allocation_column": null,
+            "deadline": "after",
+            "deadline_line": 13,
+            "deadline_reached": true,
+            "target_matched": true,
+            "complete": true,
+            "verdict": "confirmed"
+          },
+          {
+            "id": "child",
+            "basis": "explicit_release_by",
+            "allocation_line": 9,
+            "selector_kind": "factory_call",
+            "allocation_file": null,
+            "allocation_column": null,
+            "deadline": "after",
+            "deadline_line": 13,
+            "deadline_reached": true,
+            "target_matched": true,
+            "complete": true,
+            "verdict": "confirmed"
+          }
+        ],
+        "release_boundaries": [
+          {
+            "event": "after",
+            "line": 13,
+            "witness": {},
+            "opaque": false,
+            "cycle_cores": [
+              [
+                1,
+                2
+              ]
+            ],
+            "objects": [
+              {
+                "instance": 1,
+                "allocation": {
+                  "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                  "line": 65,
+                  "column": 40
+                },
+                "factory_call": {
+                  "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                  "line": 8,
+                  "column": 17
+                },
+                "ownership": "rootless_cycle",
+                "cycle_member": true,
+                "roots": [],
+                "retaining_cycles": [
+                  {
+                    "core": [
+                      1,
+                      2
+                    ],
+                    "path": [
+                      1
+                    ]
+                  }
+                ]
+              },
+              {
+                "instance": 2,
+                "allocation": {
+                  "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                  "line": 65,
+                  "column": 40
+                },
+                "factory_call": {
+                  "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                  "line": 9,
+                  "column": 16
+                },
+                "ownership": "rootless_cycle",
+                "cycle_member": true,
+                "roots": [],
+                "retaining_cycles": [
+                  {
+                    "core": [
+                      1,
+                      2
+                    ],
+                    "path": [
+                      2
+                    ]
+                  }
+                ]
+              }
+            ],
+            "strong_edges": [
+              {
+                "from": 1,
+                "to": 2,
+                "field": "[child]",
+                "field_id": "key:child",
+                "write": {
+                  "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                  "line": 11,
+                  "column": 5
+                }
+              },
+              {
+                "from": 2,
+                "to": 1,
+                "field": "parent_bb_",
+                "field_id": "c:@N@BT@S@Blackboard@FI@parent_bb_",
+                "write": {
+                  "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                  "line": 39,
+                  "column": 40
+                }
+              }
+            ],
+            "checks": [
+              {
+                "id": "parent",
+                "released": [],
+                "live_at_deadline": [
+                  1
+                ],
+                "permitted_root": [],
+                "uncertain": []
+              },
+              {
+                "id": "child",
+                "released": [],
+                "live_at_deadline": [
+                  2
+                ],
+                "permitted_root": [],
+                "uncertain": []
+              }
+            ]
+          }
+        ],
+        "lifetime_snapshots": [
+          {
+            "line": 13,
+            "live_instances": [
+              1,
+              2
+            ],
+            "released_instances": []
+          }
+        ],
+        "live_groups": [
+          2
+        ],
+        "objects": 2,
+        "witnesses": 1,
+        "frame_pushes": 0,
+        "frame_returns": 0
+      },
+      "native": 0,
+      "business": {
+        "reads": 1,
+        "alive_before": 1,
+        "released_before_cleanup": 0,
+        "destroyed_at_deadline": 0,
+        "cleanup_ok": 1,
+        "live_lookup": 1,
+        "expired_parent_fallback": 0,
+        "local_lookup": 1
+      }
+    },
+    "repaired": {
+      "rules": "parent cycle_release release_by factory-call:8 after:13\nchild cycle_release release_by factory-call:9 after:13\n",
+      "business_rule": "released_before_cleanup cycle_release return_in 1\n",
+      "report": {
+        "entry": "cycle_release",
+        "source": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+        "engine": "symbolic",
+        "explored_states": 12,
+        "predicate_queries": 2,
+        "analysis_status": "complete",
+        "limitation": null,
+        "solver_profile": {
+          "path_queries": 0,
+          "optimization_queries": 0,
+          "solver_us": 0
+        },
+        "execution_model": "explicit_stack",
+        "constraint_backend": "smt",
+        "undefined_behavior": [],
+        "smt_statistics": {
+          "sat": 0,
+          "unsat": 0,
+          "unknown": 0,
+          "timeout": 0,
+          "last_reason_unknown": "",
+          "version": "4.8.12.0"
+        },
+        "limits": {
+          "max_call_depth": 16,
+          "max_loop_iterations": 5,
+          "max_states": 10000,
+          "solver_timeout_ms": 1000,
+          "analysis_timeout_s": 60
+        },
+        "cutoffs": [],
+        "peak_call_depth": 2,
+        "requested_boundary_line": 13,
+        "degradations": [],
+        "boundary_reached": true,
+        "diagnostics": [],
+        "joint_repair": {
+          "engine": "maxsmt",
+          "scope": "observed_rootless_cycles",
+          "status": "no_observed_cycles",
+          "fixed_trace": false,
+          "trace_limitation": "ownership read or unsupported expression on line 8",
+          "reason": null,
+          "minimum_cost": 0,
+          "selected": [],
+          "fields": [],
+          "graph_obligations": 0,
+          "evidence": []
+        },
+        "cegis": {
+          "status": "NOT_APPLICABLE",
+          "reason": "no_observed_cycles",
+          "selected": [],
+          "minimum_verified_cost": null,
+          "blocking_clauses": 0,
+          "solver_checks": [
+            {
+              "round": 1,
+              "status": "no_observed_cycles",
+              "reason": ""
+            }
+          ],
+          "iterations": []
+        },
+        "repair_verification": {
+          "status": "NOT_APPLICABLE",
+          "reason": "no_observed_cycles",
+          "origin": "maxsmt-cegis",
+          "selected": [],
+          "behavior_contracts": [
+            "released_before_cleanup"
+          ],
+          "states": 0,
+          "predicate_queries": 0,
+          "cutoffs": [],
+          "exit_paths": 0,
+          "counterexamples": [],
+          "lock_reads": [],
+          "paths": [],
+          "release_boundaries": [],
+          "recovery_contracts": []
+        },
+        "recovery_contracts": [
+          {
+            "id": "parent",
+            "basis": "explicit_release_by",
+            "allocation_line": 8,
+            "selector_kind": "factory_call",
+            "allocation_file": null,
+            "allocation_column": null,
+            "deadline": "after",
+            "deadline_line": 13,
+            "deadline_reached": true,
+            "target_matched": true,
+            "complete": true,
+            "verdict": "satisfied"
+          },
+          {
+            "id": "child",
+            "basis": "explicit_release_by",
+            "allocation_line": 9,
+            "selector_kind": "factory_call",
+            "allocation_file": null,
+            "allocation_column": null,
+            "deadline": "after",
+            "deadline_line": 13,
+            "deadline_reached": true,
+            "target_matched": true,
+            "complete": true,
+            "verdict": "satisfied"
+          }
+        ],
+        "release_boundaries": [
+          {
+            "event": "after",
+            "line": 13,
+            "witness": {},
+            "opaque": false,
+            "cycle_cores": [],
+            "objects": [
+              {
+                "instance": 1,
+                "allocation": {
+                  "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                  "line": 65,
+                  "column": 40
+                },
+                "factory_call": {
+                  "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                  "line": 8,
+                  "column": 17
+                },
+                "ownership": "released",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": []
+              },
+              {
+                "instance": 2,
+                "allocation": {
+                  "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                  "line": 65,
+                  "column": 40
+                },
+                "factory_call": {
+                  "file": "/tmp/spcycle-upstream-5b2mydtl/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                  "line": 9,
+                  "column": 16
+                },
+                "ownership": "released",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": []
+              }
+            ],
+            "strong_edges": [],
+            "checks": [
+              {
+                "id": "parent",
+                "released": [
+                  1
+                ],
+                "live_at_deadline": [],
+                "permitted_root": [],
+                "uncertain": []
+              },
+              {
+                "id": "child",
+                "released": [
+                  2
+                ],
+                "live_at_deadline": [],
+                "permitted_root": [],
+                "uncertain": []
+              }
+            ]
+          }
+        ],
+        "lifetime_snapshots": [
+          {
+            "line": 13,
+            "live_instances": [],
+            "released_instances": [
+              1,
+              2
+            ]
+          }
+        ],
+        "live_groups": [
+          0
+        ],
+        "objects": 2,
+        "witnesses": 0,
+        "frame_pushes": 0,
+        "frame_returns": 0
+      },
+      "native": 1,
+      "business": {
+        "reads": 1,
+        "alive_before": 1,
+        "released_before_cleanup": 1,
+        "destroyed_at_deadline": 2,
+        "cleanup_ok": 1,
+        "live_lookup": 1,
+        "expired_parent_fallback": 1,
+        "local_lookup": 1
+      },
+      "selected": [
+        "BT::Blackboard::parent_bb_"
+      ],
+      "patch": [
+        "--- include/behaviortree_cpp/blackboard.h",
+        "+++ include/behaviortree_cpp/blackboard.h",
+        "@@ -144,7 +144,7 @@",
+        "   mutable std::mutex mutex_;",
+        "   mutable std::recursive_mutex entry_mutex_;",
+        "   std::unordered_map<std::string, std::shared_ptr<Entry>> storage_;",
+        "-  std::shared_ptr<Blackboard> parent_bb_;",
+        "+  std::weak_ptr<Blackboard> parent_bb_;",
+        "   std::unordered_map<std::string, std::string> internal_to_external_;",
+        " ",
+        "   std::shared_ptr<Entry> createEntryImpl(const std::string& key, const TypeInfo& info);",
+        "--- src/blackboard.cpp",
+        "+++ src/blackboard.cpp",
+        "@@ -59,7 +59,7 @@",
+        "     return it->second;",
+        "   }",
+        "   // not found. Try autoremapping",
+        "-  if(auto parent = parent_bb_)",
+        "+  if(auto parent = parent_bb_.lock())",
+        "   {",
+        "     auto remap_it = internal_to_external_.find(key);",
+        "     if(remap_it != internal_to_external_.cend())",
+        "@@ -198,7 +198,7 @@",
+        " ",
+        " Blackboard::Ptr Blackboard::parent()",
+        " {",
+        "-  if(auto parent = parent_bb_)",
+        "+  if(auto parent = parent_bb_.lock())",
+        "   {",
+        "     return parent;",
+        "   }",
+        "@@ -236,7 +236,7 @@",
+        "   if(remapping_it != internal_to_external_.end())",
+        "   {",
+        "     const auto& remapped_key = remapping_it->second;",
+        "-    if(auto parent = parent_bb_)",
+        "+    if(auto parent = parent_bb_.lock())",
+        "     {",
+        "       return parent->createEntryImpl(remapped_key, info);",
+        "     }",
+        "@@ -245,7 +245,7 @@",
+        "   // autoremapping second (excluding private keys)",
+        "   if(autoremapping_ && !IsPrivateKey(key))",
+        "   {",
+        "-    if(auto parent = parent_bb_)",
+        "+    if(auto parent = parent_bb_.lock())",
+        "     {",
+        "       return parent->createEntryImpl(key, info);",
+        "     }",
+        "@@ -313,11 +313,11 @@",
+        " const Blackboard* BT::Blackboard::rootBlackboard() const",
+        " {",
+        "   const Blackboard* bb = this;",
+        "-  Blackboard::Ptr prev = parent_bb_;",
+        "+  Blackboard::Ptr prev = parent_bb_.lock();",
+        "   while(prev)",
+        "   {",
+        "     bb = prev.get();",
+        "-    prev = bb->parent_bb_;",
+        "+    prev = bb->parent_bb_.lock();",
+        "   }",
+        "   return bb;",
+        " }"
+      ]
+    }
+  }
+}

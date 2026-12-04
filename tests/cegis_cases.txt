@@ -1,0 +1,11 @@
+# entry             costs a,b,c   unconditional edges    edges if drop   reset if drop   required at access
+self_and_pair       1,4,1         0a1,1b0,2c2            -               1               1
+parallel_forward    1,5,1         0a1,0c1,1b0            -               1               1
+tail_from_core      1,4,3         0a1,1b0,1a2            -               12              2
+fork_cycles         1,1,5         0a1,0b2,1c0,2c0        -               12              1
+chain_ring          1,2,4         0a1,1b2,2c0            -               12              2
+alternative_owner   1,2,4         0a1,2b1,1c0            -               12              1
+guarded_back        1,4,2         0a1                    1b0             1               1
+fixed_back          1,X,2         0a1,1b0                -               1               1
+two_loops           1,2,X         0a0,1b1                -               -               0
+swapped_owner       1,4,2         1a0,0b1                -               0               0

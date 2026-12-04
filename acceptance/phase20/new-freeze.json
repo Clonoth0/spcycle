@@ -1,0 +1,22 @@
+{
+  "binary": "build-acceptance/spcycle-phase20-sealed-linux",
+  "sha256": "6fb01e2351d0ff7ae4404a11c8bfa46c6c735d3ac772a3cba4c44180d0c070ac",
+  "source_archive": "build-acceptance/phase20-source.zip",
+  "archive_sha256": "9b12d91158b883086675eab4825f444c9090f70d3e90f3c031590590086f7426",
+  "registration": "519592fbac30dbd3b7f02871dd33f849608e1176522247876d4b1c1469001c54",
+  "truth": "65c782ba012170134c6e501fb85b0009b3066a4d1af05f5db180cba8ede34f2c",
+  "evidence": {
+    "baseline.json": "cb080500e3bf26e2db7fe23221c3423ce5012ffc175c2473c0e9374e99d73632",
+    "development.json": "05850431137e22008354a4ffd3382680c3c2bf5c14cdad4174a9244ea4bd6fd3",
+    "evaluate-bt.json": "11fac2585e80dc668fb1b2b7d5b60bfb6787452db065a73e7d310c1e88e8abf7",
+    "evaluate-spd.json": "d02930ba7d880e0232d60660876049b38955cd7ecbd3ebb17f7c0ef81925bd9f",
+    "registration.json": "519592fbac30dbd3b7f02871dd33f849608e1176522247876d4b1c1469001c54",
+    "signals-truth.json": "65c782ba012170134c6e501fb85b0009b3066a4d1af05f5db180cba8ede34f2c",
+    "upstream-bt.json": "d869fa1d3f1c19a60f7ac1bf8f74533b5831cd5bb98845f5bd1a7ba8a720b6ea",
+    "upstream-spd.json": "14a7adedbc5d78ad0a39e99608ff253a554f0dae19ab9816db60310e515bba70"
+  },
+  "ctest": {
+    "ctest-linux.xml": "1ee6b22a1f1ff8e206aa839f02e29bb1c0a5c3a550b30099612477865c6d962a",
+    "ctest-windows.xml": "725c54130db0a651878363ce575679d53fbd6ca7c996dac67206a8699413872f"
+  }
+}

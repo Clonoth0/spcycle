@@ -1,0 +1,149 @@
+{
+  "phase8_archive": "5262d0606c474eafaf98e6c0196e41c71f05573703109a3a5fd25004852c318a",
+  "executables": {
+    "linux": "1908b2601134f1010ab4473be2987af07e33a6e4e72f4e6a5705c06a4513c903",
+    "windows": "d4705c4f44a0fb9b6fce33328af30f6af6e72040b8ff14a943ac230e4c05d0bf"
+  },
+  "ctest": 19,
+  "original47": {
+    "interval": {
+      "TP": 19,
+      "TN": 25,
+      "FP": 0,
+      "FN": 0,
+      "unknown": 3,
+      "ms": 9893
+    },
+    "smt": {
+      "TP": 19,
+      "TN": 25,
+      "FP": 0,
+      "FN": 0,
+      "unknown": 3,
+      "ms": 10174
+    }
+  },
+  "upstream": {
+    "bt": {
+      "reproduced": 6,
+      "default_hits": 0,
+      "default_inconclusive": 5
+    },
+    "spd": {
+      "reproduced": 6,
+      "default_hits": 0,
+      "default_inconclusive": 6
+    }
+  },
+  "pool_owner_exit_metric_changes": {
+    "sink_released": [
+      1,
+      0
+    ],
+    "worker_stopped_final": [
+      1,
+      0
+    ]
+  },
+  "spdlog_checkpoints": {
+    "original": {
+      "contract": "satisfied",
+      "worker_alive": true,
+      "native": {
+        "released_after_drain": 1,
+        "sink_released": 1,
+        "pool_expired_at_release": 1,
+        "worker_stopped_at_release": 1,
+        "worker_stopped_final": 1,
+        "accepted": 1,
+        "late": 0,
+        "shutdown_errors": 1,
+        "queued_logger_alive": 1,
+        "queued_delivered": 1,
+        "queued_logger_expired_final": 1
+      }
+    },
+    "pool_owner": {
+      "contract": "confirmed",
+      "worker_alive": true,
+      "native": {
+        "released_after_drain": 1,
+        "sink_released": 0,
+        "pool_expired_at_release": 0,
+        "worker_stopped_at_release": 0,
+        "worker_stopped_final": 0,
+        "accepted": 1,
+        "late": 1,
+        "shutdown_errors": 0,
+        "queued_logger_alive": 1,
+        "queued_delivered": 1,
+        "queued_logger_expired_final": 1
+      }
+    },
+    "queued_borrow": {
+      "contract": "satisfied",
+      "worker_alive": false,
+      "native": {
+        "released_after_drain": 1,
+        "sink_released": 1,
+        "pool_expired_at_release": 1,
+        "worker_stopped_at_release": 1,
+        "worker_stopped_final": 1,
+        "accepted": 1,
+        "late": 0,
+        "shutdown_errors": 1,
+        "queued_logger_alive": 0,
+        "queued_delivered": 0,
+        "queued_logger_expired_final": 1
+      }
+    }
+  },
+  "spdlog_unreviewed": {
+    "producer_cache": "unreviewed spdlog ownership effect in details/thread_pool-inl.h",
+    "worker_cache": "unreviewed spdlog ownership effect in details/thread_pool-inl.h",
+    "flush_cache": "unreviewed spdlog ownership effect in async_logger-inl.h",
+    "sink_cache": "unreviewed spdlog ownership effect in async_logger-inl.h"
+  },
+  "repeated_native": {
+    "original": {
+      "stopped_final=1,sink_released=1": 30
+    },
+    "pool_owner": {
+      "stopped_final=1,sink_released=1": 30
+    },
+    "queued_borrow": {
+      "stopped_final=1,sink_released=1": 30
+    }
+  },
+  "checkpoint_defects": [
+    "cycle_release",
+    "pool_owner",
+    "queued_borrow"
+  ],
+  "applied_and_verified": [
+    "cycle_release"
+  ],
+  "target": 11,
+  "denominator": 12,
+  "sha256": {
+    "acceptance/phase10/checkpoints.json": "8e12248c9b57f47c531289c314fcd5d9317845f819a95f48045163d278169eb3",
+    "acceptance/phase10/checkpoints.py": "549128aea6b0e566bd29cb1c72259da5525afd30c5ef5d9bdaf60f5133663201",
+    "acceptance/phase10/ctest.xml": "cd9e2a015d7f85541b02341830fd80772cde8235ebee7ab16758dd13bf4e5cab",
+    "acceptance/phase10/original47-interval.json": "bcc1fe42408da55bd59250a2696e9d95514ec0a0fa60bfd18c22b5e5e34ffdd8",
+    "acceptance/phase10/original47-smt.json": "7973dc3e1a1fad8d258d5ef9141ea21b38a865c4286e9e80908c801f5d478779",
+    "acceptance/phase10/repeat-native.json": "ba556c2d474d60a121c80de2aa715e3135ea96997dd275823dadb2aff8ee45b0",
+    "acceptance/phase10/repeat_native.py": "6743487b81b0b0c0f392203a4dd4e434d3e62c93e0f261f5a74698e31ac4c296",
+    "acceptance/phase10/rerun.py": "6c4021922a96451d6f0cbb514add51e48ef97a564baa934d5e25dfb0673f6735",
+    "acceptance/phase10/upstream-bt.json": "8ec997318e00090657b022a27bcc460d470cfb8accade310644a113f86c15871",
+    "acceptance/phase10/upstream-spd.json": "972f2e8001310ea3936bc3408b8be65976cfc230e982c1a9d6ff0d4c54612202",
+    "acceptance/phase10/verify.py": "8d8c381ec5728f4014ad417b4a3a99d2f350e0c50e7a1e0d4a25a14965cf0d5f",
+    "acceptance/phase10/\u590d\u9a8c.md": "7460cca2f474c923515d4d6880b0b77ecd9e982f19ee657f9ec2bfaa695928e9",
+    "CMakeLists.txt": "7993520271d583d5fa6d11ec021f8270e72a0c2685c156e73e84ce09f2a58225",
+    "src/constructor.hpp": "ecef670aaa68361201b85c05585ef0ed2a2bf897b5784f1b481ea8ac44945091",
+    "src/main.cpp": "753c220fc3d9eba2e7e006e66708bc716224bb12a95ba0fcbfa091cfed478371",
+    "src/repair_trace.hpp": "03092b038ba7649c4442f4f859be2576149c719137fcb914eb60c87b76c129fc",
+    "src/spdlog_schedule.hpp": "083684fc657bc2831ea41eac5f8e32854e1513fe305ddf4168657060ad3f2874",
+    "src/spdlog_transfers.inc": "79bd80965c714e1b9de9aed6d6f4d29fac17b2159f7878e9a8e85ccc725e0766",
+    "tests/constructor_regression.py": "ff5c8be53a26534609c13e0b7908880ede6fb497e8830621cd9a13b766687fce"
+  }
+}

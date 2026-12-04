@@ -1,0 +1,143 @@
+{
+  "stage8_archive": "5262d0606c474eafaf98e6c0196e41c71f05573703109a3a5fd25004852c318a",
+  "binaries": {
+    "linux": "17005558573d74e28ed2a660702f907eee877a57c07a8cb5cb576b62f47984f8",
+    "windows": "68bcc7aefabea5fb81096b97bb587003348ae243dec302bb2eda6f42c20b7a49"
+  },
+  "ctest": {
+    "linux": 22,
+    "windows": 19
+  },
+  "original47": {
+    "interval": {
+      "TP": 19,
+      "TN": 25,
+      "FP": 0,
+      "FN": 0,
+      "unknown": 3
+    },
+    "smt": {
+      "TP": 19,
+      "TN": 25,
+      "FP": 0,
+      "FN": 0,
+      "unknown": 3
+    }
+  },
+  "injections": {
+    "cycle_release": {
+      "project": "bt",
+      "default_hit": false,
+      "default_repair": false,
+      "checkpoint_repair": true
+    },
+    "navigation_release": {
+      "project": "bt",
+      "default_hit": true,
+      "default_repair": true,
+      "checkpoint_repair": false,
+      "selected": [
+        "BT::Blackboard::parent::last_navigation"
+      ]
+    },
+    "root_release": {
+      "project": "bt",
+      "default_hit": true,
+      "default_repair": true,
+      "checkpoint_repair": false,
+      "selected": [
+        "BT::Blackboard::rootBlackboard::last_anchor"
+      ]
+    },
+    "lookup_release": {
+      "project": "bt",
+      "default_hit": true,
+      "default_repair": true,
+      "checkpoint_repair": false,
+      "selected": [
+        "BT::Blackboard::getEntry::last_lookup"
+      ]
+    },
+    "locked_release": {
+      "project": "bt",
+      "default_hit": true,
+      "default_repair": true,
+      "checkpoint_repair": false,
+      "selected": [
+        "BT::Blackboard::getAnyLocked::last_lock"
+      ]
+    },
+    "creation_release": {
+      "project": "bt",
+      "default_hit": true,
+      "default_repair": true,
+      "checkpoint_repair": false,
+      "selected": [
+        "BT::Blackboard::createEntryImpl::last_created"
+      ]
+    },
+    "pool_owner": {
+      "project": "spd",
+      "default_hit": true,
+      "default_repair": false,
+      "checkpoint_repair": false
+    },
+    "queued_borrow": {
+      "project": "spd",
+      "default_hit": true,
+      "default_repair": false,
+      "checkpoint_repair": false
+    },
+    "producer_cache": {
+      "project": "spd",
+      "default_hit": true,
+      "default_repair": false,
+      "checkpoint_repair": false
+    },
+    "worker_cache": {
+      "project": "spd",
+      "default_hit": true,
+      "default_repair": false,
+      "checkpoint_repair": false
+    },
+    "flush_cache": {
+      "project": "spd",
+      "default_hit": true,
+      "default_repair": false,
+      "checkpoint_repair": false
+    },
+    "sink_cache": {
+      "project": "spd",
+      "default_hit": true,
+      "default_repair": false,
+      "checkpoint_repair": false
+    }
+  },
+  "counts": {
+    "denominator": 12,
+    "default_detection": 11,
+    "default_native_repair": 5,
+    "detection_with_checkpoint": 12,
+    "native_repair_with_checkpoint": 6
+  },
+  "source_sha256": {
+    "src/blackboard_implementation.hpp": "a7e7684d236134da2b3ff6d8b183407d297f0b7e5f7fd7fa5d194dd2cf671766",
+    "src/main.cpp": "9a80743b76c730603e597f6abb3f34708b812ddbd94491571f95ac008060e8a4",
+    "src/joint_repair.hpp": "3c5d8dedba6632ece2572d3c142ff2c97751114e8daad06a4be3574141abaf16",
+    "src/repair_verification.hpp": "8e16da821593769929d825df3a41ae0c83894de81b4cfb2ee503e70fea15b512",
+    "tests/bt_cache_regression.py": "5db0d1dfb57198b9a88f5f242849157f4ba3a959e3734b7c8b3657f060a2ed70",
+    "tests/bt_cache_repair.py": "6ac1e2bc06bb5a4b3ca33f025fdcdddafce47b13d1e4ae5fb3e0aa01bc19382f"
+  },
+  "files": {
+    "cache_behavior.cpp": "d196908851d0b60749e651afb9283f019f4a289d44ac1bd0f20adc085772c720",
+    "ctest-linux.xml": "767b7ac063306b703e2b353654663e9a0ac03b241b1ee3a683595bce1c82f44f",
+    "ctest.xml": "d51b2991c7abd7012a51d6179352e2b3771b9350d8cc7e830fcf15cd87a6f001",
+    "original47-interval.json": "6049a1ebc1359f9dd2a79b0582cba052ba7b7552eb7ad1f39fd7663594a206fa",
+    "original47-smt.json": "b4428ecf98205e1172fe0b0be39c8707e26557812ab70a8e78b27ca84e668302",
+    "rerun.py": "f0bfbecb3fcdb52d7e24a65f293f07e2703d02bd5b09696328527ea11a81859c",
+    "upstream-bt.json": "66c68d46454cf52b039321225fa538bfba5cb0bc1d896736cc58c7f282cde315",
+    "upstream-spd.json": "bf66f8785f05ab83b2dc5a91acd651ff76a6241f80013d0993729e5a03e06a83",
+    "verify.py": "1de85ceb42262d9958b400adbcb74a6d21aea371ea53af02ce8f043816a7f72d",
+    "\u590d\u9a8c.md": "ad1e5d870d7ef522a3141e90732265b340ee5bf158c626dc5345d7431515fe60"
+  }
+}

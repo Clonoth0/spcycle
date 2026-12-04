@@ -1,0 +1,125 @@
+{
+  "cases": [
+    {
+      "project": "bt",
+      "id": "lookup_and_lock",
+      "entry": "locked_release",
+      "edits": [
+        [
+          "src/blackboard.cpp",
+          "    return it->second;\n  }\n  // not found.",
+          "    static thread_local std::shared_ptr<Entry> last_lookup; last_lookup=it->second;\n    return it->second;\n  }\n  // not found.",
+          1
+        ],
+        [
+          "src/blackboard.cpp",
+          "AnyPtrLocked Blackboard::getAnyLocked(const std::string& key)\n{\n  if(auto entry = getEntry(key))\n  {",
+          "AnyPtrLocked Blackboard::getAnyLocked(const std::string& key)\n{\n  if(auto entry = getEntry(key))\n  {\n    static thread_local std::shared_ptr<Entry> last_lock; last_lock=entry;",
+          1
+        ]
+      ],
+      "metrics": [
+        "released_at_return"
+      ]
+    },
+    {
+      "project": "bt",
+      "id": "mutable_lookup",
+      "entry": "lookup_release",
+      "edits": [
+        [
+          "src/blackboard.cpp",
+          "  return static_cast<const Blackboard&>(*this).getEntry(key);",
+          "  auto found = static_cast<const Blackboard&>(*this).getEntry(key);\n  static thread_local std::shared_ptr<Entry> recent_mutable;\n  recent_mutable = found;\n  return found;",
+          1
+        ]
+      ],
+      "metrics": [
+        "released_at_return"
+      ]
+    },
+    {
+      "project": "bt",
+      "id": "creation_history",
+      "entry": "creation_release",
+      "edits": [
+        [
+          "src/blackboard.cpp",
+          "storage_.insert({ key, entry });",
+          "storage_.insert({ key, entry });\n  static thread_local std::shared_ptr<Entry> recent_creations[2];\n  recent_creations[1] = recent_creations[0];\n  recent_creations[0] = entry;",
+          1
+        ]
+      ],
+      "metrics": [
+        "released_at_return"
+      ]
+    },
+    {
+      "project": "spd",
+      "id": "delivery_and_sink",
+      "entry": "main",
+      "edits": [
+        [
+          "include/spdlog/details/thread_pool.h",
+          "    q_type q_;",
+          "    async_logger_ptr last_delivered_;\n    q_type q_;",
+          1
+        ],
+        [
+          "include/spdlog/details/thread_pool-inl.h",
+          "            incoming_async_msg.worker_ptr->backend_sink_it_",
+          "            last_delivered_=incoming_async_msg.worker_ptr;\n            incoming_async_msg.worker_ptr->backend_sink_it_",
+          1
+        ],
+        [
+          "include/spdlog/async_logger-inl.h",
+          "        if (sink->should_log(msg.level)) {",
+          "        static spdlog::sink_ptr last_sink; last_sink=sink;\n        if (sink->should_log(msg.level)) {",
+          1
+        ]
+      ],
+      "metrics": [
+        "released_after_drain",
+        "sink_released"
+      ]
+    },
+    {
+      "project": "spd",
+      "id": "flushed_sink",
+      "entry": "main",
+      "edits": [
+        [
+          "include/spdlog/async_logger-inl.h",
+          "        SPDLOG_TRY { sink->flush(); }",
+          "        static spdlog::sink_ptr recent_flush_sink;\n        recent_flush_sink = sink;\n        SPDLOG_TRY { sink->flush(); }",
+          1
+        ]
+      ],
+      "metrics": [
+        "sink_released"
+      ]
+    },
+    {
+      "project": "spd",
+      "id": "sink_history",
+      "entry": "main",
+      "edits": [
+        [
+          "include/spdlog/async_logger-inl.h",
+          "        if (sink->should_log(msg.level)) {",
+          "        static spdlog::sink_ptr recent_sinks[2];\n        recent_sinks[1] = recent_sinks[0];\n        recent_sinks[0] = sink;\n        if (sink->should_log(msg.level)) {",
+          1
+        ]
+      ],
+      "metrics": [
+        "sink_released"
+      ]
+    }
+  ],
+  "unit": "One previously untested upstream source variant, same pinned versions and existing probes. Paired families: two known sites together, different transfer site, two-slot history. No site from the last two families was tested in this form. Enumeration fixed before native or analyzer runs.",
+  "truth": "Three fresh native processes per state. Register clean=1 and injected=0 for every designated metric; retain invalid/disagreeing oracles separately. BT business probe independently checks identity, read, write, alive-before, release and destructor. spd full native eleven metrics. Single worker, phase8 compile database.",
+  "hit": "All designated native violations reported at default entry with a violated contract, object and source line on complete analysis. Unknown separately from complete miss. Clean controls separately counted.",
+  "repair": "Only a verified nonempty analyzer selection applied by frozen rewrite adapter, rebuilt, three fresh native runs match the full original output including business outcomes; verify applied source using the default entry. No manual fallback. Denominator all registered truth-positive variants including unknown.",
+  "binary": "build-acceptance/spcycle-phase17-linux",
+  "repeats": 3
+}

@@ -1,0 +1,7843 @@
+{
+  "checkpoint_diagnostics": [
+    {
+      "entry": "core_07",
+      "mode": "B1",
+      "ownership": "externally-held",
+      "edges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "ids": [
+        1
+      ],
+      "alive": 1,
+      "arcs": 1,
+      "ok": true
+    },
+    {
+      "entry": "core_07",
+      "mode": "B2",
+      "ownership": "externally-held",
+      "edges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "ids": [
+        1
+      ],
+      "alive": 1,
+      "arcs": 1,
+      "ok": true
+    },
+    {
+      "entry": "core_08",
+      "mode": "B1",
+      "ownership": "retained",
+      "edges": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "ids": [
+        1,
+        2
+      ],
+      "alive": 3,
+      "arcs": 18,
+      "ok": true
+    },
+    {
+      "entry": "core_08",
+      "mode": "B2",
+      "ownership": "retained",
+      "edges": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "ids": [
+        1,
+        2
+      ],
+      "alive": 3,
+      "arcs": 18,
+      "ok": true
+    },
+    {
+      "entry": "core_10",
+      "mode": "B1",
+      "ownership": "externally-held",
+      "edges": [
+        [
+          2,
+          2
+        ]
+      ],
+      "ids": [
+        2
+      ],
+      "alive": 3,
+      "arcs": 34,
+      "ok": true
+    },
+    {
+      "entry": "core_10",
+      "mode": "B2",
+      "ownership": "externally-held",
+      "edges": [
+        [
+          2,
+          2
+        ]
+      ],
+      "ids": [
+        2
+      ],
+      "alive": 3,
+      "arcs": 34,
+      "ok": true
+    },
+    {
+      "entry": "core_11",
+      "mode": "B1",
+      "ownership": "retained",
+      "edges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "ids": [
+        1
+      ],
+      "alive": 3,
+      "arcs": 3,
+      "ok": true
+    },
+    {
+      "entry": "core_11",
+      "mode": "B2",
+      "ownership": "retained",
+      "edges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "ids": [
+        1
+      ],
+      "alive": 3,
+      "arcs": 3,
+      "ok": true
+    },
+    {
+      "entry": "core_17",
+      "mode": "B1",
+      "ownership": "retained",
+      "edges": [
+        [
+          2,
+          2
+        ]
+      ],
+      "ids": [
+        2
+      ],
+      "alive": 3,
+      "arcs": 32,
+      "ok": true
+    },
+    {
+      "entry": "core_17",
+      "mode": "B2",
+      "ownership": "retained",
+      "edges": [
+        [
+          2,
+          2
+        ]
+      ],
+      "ids": [
+        2
+      ],
+      "alive": 3,
+      "arcs": 32,
+      "ok": true
+    },
+    {
+      "entry": "weak_04",
+      "mode": "B1",
+      "ownership": "retained",
+      "edges": [
+        [
+          2,
+          2
+        ]
+      ],
+      "ids": [
+        2
+      ],
+      "alive": 3,
+      "arcs": 32,
+      "ok": true
+    },
+    {
+      "entry": "weak_04",
+      "mode": "B2",
+      "ownership": "retained",
+      "edges": [
+        [
+          2,
+          2
+        ]
+      ],
+      "ids": [
+        2
+      ],
+      "alive": 3,
+      "arcs": 32,
+      "ok": true
+    },
+    {
+      "entry": "weak_11",
+      "mode": "B1",
+      "ownership": "externally-held",
+      "edges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "ids": [
+        1
+      ],
+      "alive": 1,
+      "arcs": 1,
+      "ok": true
+    },
+    {
+      "entry": "weak_11",
+      "mode": "B2",
+      "ownership": "externally-held",
+      "edges": [
+        [
+          1,
+          1
+        ]
+      ],
+      "ids": [
+        1
+      ],
+      "alive": 1,
+      "arcs": 1,
+      "ok": true
+    }
+  ],
+  "positive_exit_observations": [
+    {
+      "entry": "path_range_0_ring",
+      "mode": "B1",
+      "checkpoint_run": false,
+      "witness": {
+        "x": 2,
+        "y": 0
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "path_range_0_ring",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "x": 2,
+        "y": 0
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "path_range_0_ring",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "x": 2,
+        "y": 0
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "path_range_0_ring",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "x": 2,
+        "y": 0
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "path_range_0_ring",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "x": 2,
+        "y": 0
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "path_range_1_ring",
+      "mode": "B1",
+      "checkpoint_run": false,
+      "witness": {
+        "x": 5,
+        "y": 0
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "path_range_1_ring",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "x": 5,
+        "y": 0
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "path_range_1_ring",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "x": 5,
+        "y": 0
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "path_range_1_ring",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "x": 5,
+        "y": 0
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "path_range_1_ring",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "x": 5,
+        "y": 0
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "path_range_2_ring",
+      "mode": "B1",
+      "checkpoint_run": false,
+      "witness": {
+        "x": 0,
+        "y": 0
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "path_range_2_ring",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "x": 0,
+        "y": 0
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "path_range_2_ring",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "x": 0,
+        "y": 0
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "path_range_2_ring",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "x": 0,
+        "y": 0
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "path_range_2_ring",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "x": 0,
+        "y": 0
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "path_relation_0_ring",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "x": 0,
+        "y": 1
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "path_relation_0_ring",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "x": 0,
+        "y": 1
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "path_relation_0_ring",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "x": 0,
+        "y": 1
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "path_relation_0_ring",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "x": 0,
+        "y": 1
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "path_relation_1_ring",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "x": 2,
+        "y": 5
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "path_relation_1_ring",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "x": 2,
+        "y": 5
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "path_relation_1_ring",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "x": 2,
+        "y": 5
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "path_relation_1_ring",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "x": 2,
+        "y": 5
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "path_relation_2_ring",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "x": 5,
+        "y": 3
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "path_relation_2_ring",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "x": 5,
+        "y": 3
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "path_relation_2_ring",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "x": 5,
+        "y": 3
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "path_relation_2_ring",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "x": 5,
+        "y": 3
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "path_cast_0_ring",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "x": 1,
+        "y": 4
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "path_cast_0_ring",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "x": 1,
+        "y": 4
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "path_cast_0_ring",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "x": 1,
+        "y": 4
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "path_cast_0_ring",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "x": 1,
+        "y": 4
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "path_cast_1_ring",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "x": 2,
+        "y": 3
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "path_cast_1_ring",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "x": 2,
+        "y": 3
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "path_cast_1_ring",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "x": 2,
+        "y": 3
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "path_cast_1_ring",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "x": 2,
+        "y": 3
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "path_cast_2_ring",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "x": 0,
+        "y": 5
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "path_cast_2_ring",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "x": 0,
+        "y": 5
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "path_cast_2_ring",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "x": 0,
+        "y": 5
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "path_cast_2_ring",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "x": 0,
+        "y": 5
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "path_bits_0_ring",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "x": 1,
+        "y": 0
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "path_bits_0_ring",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "x": 1,
+        "y": 0
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "path_bits_0_ring",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "x": 1,
+        "y": 0
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "path_bits_0_ring",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "x": 1,
+        "y": 0
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "path_bits_1_ring",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "x": 0,
+        "y": 7
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "path_bits_1_ring",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "x": 0,
+        "y": 7
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "path_bits_1_ring",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "x": 0,
+        "y": 7
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "path_bits_1_ring",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "x": 0,
+        "y": 7
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "path_bits_2_ring",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "x": 3,
+        "y": 0
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "path_bits_2_ring",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "x": 3,
+        "y": 0
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "path_bits_2_ring",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "x": 3,
+        "y": 0
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "path_bits_2_ring",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "x": 3,
+        "y": 0
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "path_call_0_ring",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "x": 5,
+        "y": 0
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "path_call_0_ring",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "x": 5,
+        "y": 0
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "path_call_0_ring",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "x": 5,
+        "y": 0
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "path_call_0_ring",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "x": 5,
+        "y": 0
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "path_call_1_ring",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "x": 5,
+        "y": 0
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "path_call_1_ring",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "x": 5,
+        "y": 0
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "path_call_1_ring",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "x": 5,
+        "y": 0
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "path_call_1_ring",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "x": 5,
+        "y": 0
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "path_call_2_ring",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "x": 1,
+        "y": 1
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "path_call_2_ring",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "x": 1,
+        "y": 1
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "path_call_2_ring",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "x": 1,
+        "y": 1
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "path_call_2_ring",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "x": 1,
+        "y": 1
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "path_defined_0_ring",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "x": 3,
+        "y": 0
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "path_defined_0_ring",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "x": 3,
+        "y": 0
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "path_defined_0_ring",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "x": 3,
+        "y": 0
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "path_defined_0_ring",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "x": 3,
+        "y": 0
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "path_defined_1_ring",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "x": 5,
+        "y": 3
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "path_defined_1_ring",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "x": 5,
+        "y": 3
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "path_defined_1_ring",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "x": 5,
+        "y": 3
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "path_defined_1_ring",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "x": 5,
+        "y": 3
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "path_defined_2_ring",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "x": 3,
+        "y": 0
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "path_defined_2_ring",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "x": 3,
+        "y": 0
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "path_defined_2_ring",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "x": 3,
+        "y": 0
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "path_defined_2_ring",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "x": 3,
+        "y": 0
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "edit_00_0",
+      "mode": "B1",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        4
+      ],
+      "native_exit": 11,
+      "ok": true
+    },
+    {
+      "entry": "edit_00_0",
+      "mode": "B1",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        4
+      ],
+      "native_exit": 11,
+      "ok": true
+    },
+    {
+      "entry": "edit_00_0",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        4
+      ],
+      "native_exit": 11,
+      "ok": true
+    },
+    {
+      "entry": "edit_00_0",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        4
+      ],
+      "native_exit": 11,
+      "ok": true
+    },
+    {
+      "entry": "edit_00_0",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        4
+      ],
+      "native_exit": 11,
+      "ok": true
+    },
+    {
+      "entry": "edit_00_0",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        4
+      ],
+      "native_exit": 11,
+      "ok": true
+    },
+    {
+      "entry": "edit_00_0",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        4
+      ],
+      "native_exit": 11,
+      "ok": true
+    },
+    {
+      "entry": "edit_00_0",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        4
+      ],
+      "native_exit": 11,
+      "ok": true
+    },
+    {
+      "entry": "edit_00_0",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        4
+      ],
+      "native_exit": 11,
+      "ok": true
+    },
+    {
+      "entry": "edit_00_0",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        4
+      ],
+      "native_exit": 11,
+      "ok": true
+    },
+    {
+      "entry": "edit_00_1",
+      "mode": "B1",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "edit_00_1",
+      "mode": "B1",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "edit_00_1",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "edit_00_1",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "edit_00_1",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "edit_00_1",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "edit_00_1",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "edit_00_1",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "edit_00_1",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "edit_00_1",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "edit_00_2",
+      "mode": "B1",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "edit_00_2",
+      "mode": "B1",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "edit_00_2",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "edit_00_2",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "edit_00_2",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "edit_00_2",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "edit_00_2",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "edit_00_2",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "edit_00_2",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "edit_00_2",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "edit_01_0",
+      "mode": "B1",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_01_0",
+      "mode": "B1",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_01_0",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_01_0",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_01_0",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_01_0",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_01_0",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_01_0",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_01_0",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_01_0",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_01_1",
+      "mode": "B1",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_01_1",
+      "mode": "B1",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_01_1",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_01_1",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_01_1",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_01_1",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_01_1",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_01_1",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_01_1",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_01_1",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_01_2",
+      "mode": "B1",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_01_2",
+      "mode": "B1",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_01_2",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_01_2",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_01_2",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_01_2",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_01_2",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_01_2",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_01_2",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_01_2",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_02_0",
+      "mode": "B1",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        4
+      ],
+      "native_exit": 11,
+      "ok": true
+    },
+    {
+      "entry": "edit_02_0",
+      "mode": "B1",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        4
+      ],
+      "native_exit": 11,
+      "ok": true
+    },
+    {
+      "entry": "edit_02_0",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        4
+      ],
+      "native_exit": 11,
+      "ok": true
+    },
+    {
+      "entry": "edit_02_0",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        4
+      ],
+      "native_exit": 11,
+      "ok": true
+    },
+    {
+      "entry": "edit_02_0",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        4
+      ],
+      "native_exit": 11,
+      "ok": true
+    },
+    {
+      "entry": "edit_02_0",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        4
+      ],
+      "native_exit": 11,
+      "ok": true
+    },
+    {
+      "entry": "edit_02_0",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        4
+      ],
+      "native_exit": 11,
+      "ok": true
+    },
+    {
+      "entry": "edit_02_0",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        4
+      ],
+      "native_exit": 11,
+      "ok": true
+    },
+    {
+      "entry": "edit_02_0",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        4
+      ],
+      "native_exit": 11,
+      "ok": true
+    },
+    {
+      "entry": "edit_02_0",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        4
+      ],
+      "native_exit": 11,
+      "ok": true
+    },
+    {
+      "entry": "edit_02_1",
+      "mode": "B1",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "edit_02_1",
+      "mode": "B1",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "edit_02_1",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "edit_02_1",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "edit_02_1",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "edit_02_1",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "edit_02_1",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "edit_02_1",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "edit_02_1",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "edit_02_1",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "edit_02_2",
+      "mode": "B1",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "edit_02_2",
+      "mode": "B1",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "edit_02_2",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "edit_02_2",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "edit_02_2",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "edit_02_2",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "edit_02_2",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "edit_02_2",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "edit_02_2",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "edit_02_2",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "edit_03_0",
+      "mode": "B1",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_03_0",
+      "mode": "B1",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_03_0",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_03_0",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_03_0",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_03_0",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_03_0",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_03_0",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_03_0",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_03_0",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_03_1",
+      "mode": "B1",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_03_1",
+      "mode": "B1",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_03_1",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_03_1",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_03_1",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_03_1",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_03_1",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_03_1",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_03_1",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_03_1",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_03_2",
+      "mode": "B1",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_03_2",
+      "mode": "B1",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_03_2",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_03_2",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_03_2",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_03_2",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_03_2",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_03_2",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_03_2",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_03_2",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_04_0",
+      "mode": "B1",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        2,
+        3,
+        4
+      ],
+      "native_exit": 14,
+      "ok": true
+    },
+    {
+      "entry": "edit_04_0",
+      "mode": "B1",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        2,
+        3,
+        4
+      ],
+      "native_exit": 14,
+      "ok": true
+    },
+    {
+      "entry": "edit_04_0",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        2,
+        3,
+        4
+      ],
+      "native_exit": 14,
+      "ok": true
+    },
+    {
+      "entry": "edit_04_0",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        2,
+        3,
+        4
+      ],
+      "native_exit": 14,
+      "ok": true
+    },
+    {
+      "entry": "edit_04_0",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        2,
+        3,
+        4
+      ],
+      "native_exit": 14,
+      "ok": true
+    },
+    {
+      "entry": "edit_04_0",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        2,
+        3,
+        4
+      ],
+      "native_exit": 14,
+      "ok": true
+    },
+    {
+      "entry": "edit_04_0",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        2,
+        3,
+        4
+      ],
+      "native_exit": 14,
+      "ok": true
+    },
+    {
+      "entry": "edit_04_0",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        2,
+        3,
+        4
+      ],
+      "native_exit": 14,
+      "ok": true
+    },
+    {
+      "entry": "edit_04_0",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        2,
+        3,
+        4
+      ],
+      "native_exit": 14,
+      "ok": true
+    },
+    {
+      "entry": "edit_04_0",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        2,
+        3,
+        4
+      ],
+      "native_exit": 14,
+      "ok": true
+    },
+    {
+      "entry": "edit_04_1",
+      "mode": "B1",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        2,
+        3
+      ],
+      "native_exit": 6,
+      "ok": true
+    },
+    {
+      "entry": "edit_04_1",
+      "mode": "B1",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        2,
+        3
+      ],
+      "native_exit": 6,
+      "ok": true
+    },
+    {
+      "entry": "edit_04_1",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        2,
+        3
+      ],
+      "native_exit": 6,
+      "ok": true
+    },
+    {
+      "entry": "edit_04_1",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        2,
+        3
+      ],
+      "native_exit": 6,
+      "ok": true
+    },
+    {
+      "entry": "edit_04_1",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        2,
+        3
+      ],
+      "native_exit": 6,
+      "ok": true
+    },
+    {
+      "entry": "edit_04_1",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        2,
+        3
+      ],
+      "native_exit": 6,
+      "ok": true
+    },
+    {
+      "entry": "edit_04_1",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        2,
+        3
+      ],
+      "native_exit": 6,
+      "ok": true
+    },
+    {
+      "entry": "edit_04_1",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        2,
+        3
+      ],
+      "native_exit": 6,
+      "ok": true
+    },
+    {
+      "entry": "edit_04_1",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        2,
+        3
+      ],
+      "native_exit": 6,
+      "ok": true
+    },
+    {
+      "entry": "edit_04_1",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        2,
+        3
+      ],
+      "native_exit": 6,
+      "ok": true
+    },
+    {
+      "entry": "edit_04_2",
+      "mode": "B1",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        2,
+        3
+      ],
+      "native_exit": 6,
+      "ok": true
+    },
+    {
+      "entry": "edit_04_2",
+      "mode": "B1",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        2,
+        3
+      ],
+      "native_exit": 6,
+      "ok": true
+    },
+    {
+      "entry": "edit_04_2",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        2,
+        3
+      ],
+      "native_exit": 6,
+      "ok": true
+    },
+    {
+      "entry": "edit_04_2",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        2,
+        3
+      ],
+      "native_exit": 6,
+      "ok": true
+    },
+    {
+      "entry": "edit_04_2",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        2,
+        3
+      ],
+      "native_exit": 6,
+      "ok": true
+    },
+    {
+      "entry": "edit_04_2",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        2,
+        3
+      ],
+      "native_exit": 6,
+      "ok": true
+    },
+    {
+      "entry": "edit_04_2",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        2,
+        3
+      ],
+      "native_exit": 6,
+      "ok": true
+    },
+    {
+      "entry": "edit_04_2",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        2,
+        3
+      ],
+      "native_exit": 6,
+      "ok": true
+    },
+    {
+      "entry": "edit_04_2",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        2,
+        3
+      ],
+      "native_exit": 6,
+      "ok": true
+    },
+    {
+      "entry": "edit_04_2",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        2,
+        3
+      ],
+      "native_exit": 6,
+      "ok": true
+    },
+    {
+      "entry": "edit_05_0",
+      "mode": "B1",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_05_0",
+      "mode": "B1",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_05_0",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_05_0",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_05_0",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_05_0",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_05_0",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_05_0",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_05_0",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_05_0",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_05_1",
+      "mode": "B1",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_05_1",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_05_1",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_05_1",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_05_1",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_05_2",
+      "mode": "B1",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        2,
+        3
+      ],
+      "native_exit": 6,
+      "ok": true
+    },
+    {
+      "entry": "edit_05_2",
+      "mode": "B1",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        2,
+        3
+      ],
+      "native_exit": 6,
+      "ok": true
+    },
+    {
+      "entry": "edit_05_2",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        2,
+        3
+      ],
+      "native_exit": 6,
+      "ok": true
+    },
+    {
+      "entry": "edit_05_2",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        2,
+        3
+      ],
+      "native_exit": 6,
+      "ok": true
+    },
+    {
+      "entry": "edit_05_2",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        2,
+        3
+      ],
+      "native_exit": 6,
+      "ok": true
+    },
+    {
+      "entry": "edit_05_2",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        2,
+        3
+      ],
+      "native_exit": 6,
+      "ok": true
+    },
+    {
+      "entry": "edit_05_2",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        2,
+        3
+      ],
+      "native_exit": 6,
+      "ok": true
+    },
+    {
+      "entry": "edit_05_2",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        2,
+        3
+      ],
+      "native_exit": 6,
+      "ok": true
+    },
+    {
+      "entry": "edit_05_2",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        2,
+        3
+      ],
+      "native_exit": 6,
+      "ok": true
+    },
+    {
+      "entry": "edit_05_2",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        2,
+        3
+      ],
+      "native_exit": 6,
+      "ok": true
+    },
+    {
+      "entry": "edit_06_0",
+      "mode": "B1",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_06_0",
+      "mode": "B1",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_06_0",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_06_0",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_06_0",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_06_0",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_06_0",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_06_0",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_06_0",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_06_0",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_06_1",
+      "mode": "B1",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_06_1",
+      "mode": "B1",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_06_1",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_06_1",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_06_1",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_06_1",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_06_1",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_06_1",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_06_1",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_06_1",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_06_2",
+      "mode": "B1",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_06_2",
+      "mode": "B1",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_06_2",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_06_2",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_06_2",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_06_2",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_06_2",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_06_2",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_06_2",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_06_2",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_07_0",
+      "mode": "B1",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_07_0",
+      "mode": "B1",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_07_0",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_07_0",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_07_0",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_07_0",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_07_0",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_07_0",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_07_0",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_07_0",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_07_1",
+      "mode": "B1",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_07_1",
+      "mode": "B1",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_07_1",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_07_1",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_07_1",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_07_1",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_07_1",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_07_1",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_07_1",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_07_1",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_07_2",
+      "mode": "B1",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_07_2",
+      "mode": "B1",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_07_2",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_07_2",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_07_2",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_07_2",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_07_2",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_07_2",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_07_2",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_07_2",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_08_0",
+      "mode": "B1",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_08_0",
+      "mode": "B1",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_08_0",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_08_0",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_08_0",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_08_0",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_08_0",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_08_0",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_08_0",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_08_0",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_08_1",
+      "mode": "B1",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_08_1",
+      "mode": "B1",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_08_1",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_08_1",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_08_1",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_08_1",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_08_1",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_08_1",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_08_1",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_08_1",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_08_2",
+      "mode": "B1",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_08_2",
+      "mode": "B1",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_08_2",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_08_2",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_08_2",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_08_2",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_08_2",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_08_2",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_08_2",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_08_2",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_09_0",
+      "mode": "B1",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_09_0",
+      "mode": "B1",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_09_0",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_09_0",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_09_0",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_09_0",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_09_0",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_09_0",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_09_0",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_09_0",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "native_exit": 15,
+      "ok": true
+    },
+    {
+      "entry": "edit_09_1",
+      "mode": "B1",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "edit_09_1",
+      "mode": "B1",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_09_1",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "edit_09_1",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_09_1",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "edit_09_1",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_09_1",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "edit_09_1",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_09_1",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "edit_09_1",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_09_2",
+      "mode": "B1",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_09_2",
+      "mode": "B1",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_09_2",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_09_2",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_09_2",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_09_2",
+      "mode": "B3",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_09_2",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_09_2",
+      "mode": "B4",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_09_2",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": false
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "edit_09_2",
+      "mode": "B5",
+      "checkpoint_run": false,
+      "witness": {
+        "drop": true
+      },
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2,
+        3
+      ],
+      "native_exit": 7,
+      "ok": true
+    },
+    {
+      "entry": "core_07",
+      "mode": "B1",
+      "checkpoint_run": false,
+      "witness": {},
+      "contract": "local_exit",
+      "instances": [
+        1
+      ],
+      "native_exit": 1,
+      "ok": true
+    },
+    {
+      "entry": "core_07",
+      "mode": "B1",
+      "checkpoint_run": true,
+      "witness": {},
+      "contract": "local_exit",
+      "instances": [
+        1
+      ],
+      "native_exit": 1,
+      "ok": true
+    },
+    {
+      "entry": "core_07",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {},
+      "contract": "local_exit",
+      "instances": [
+        1
+      ],
+      "native_exit": 1,
+      "ok": true
+    },
+    {
+      "entry": "core_07",
+      "mode": "B2",
+      "checkpoint_run": true,
+      "witness": {},
+      "contract": "local_exit",
+      "instances": [
+        1
+      ],
+      "native_exit": 1,
+      "ok": true
+    },
+    {
+      "entry": "core_08",
+      "mode": "B1",
+      "checkpoint_run": false,
+      "witness": {},
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "core_08",
+      "mode": "B1",
+      "checkpoint_run": true,
+      "witness": {},
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "core_08",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {},
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "core_08",
+      "mode": "B2",
+      "checkpoint_run": true,
+      "witness": {},
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "core_10",
+      "mode": "B1",
+      "checkpoint_run": false,
+      "witness": {},
+      "contract": "local_exit",
+      "instances": [
+        2
+      ],
+      "native_exit": 2,
+      "ok": true
+    },
+    {
+      "entry": "core_10",
+      "mode": "B1",
+      "checkpoint_run": true,
+      "witness": {},
+      "contract": "local_exit",
+      "instances": [
+        2
+      ],
+      "native_exit": 2,
+      "ok": true
+    },
+    {
+      "entry": "core_10",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {},
+      "contract": "local_exit",
+      "instances": [
+        2
+      ],
+      "native_exit": 2,
+      "ok": true
+    },
+    {
+      "entry": "core_10",
+      "mode": "B2",
+      "checkpoint_run": true,
+      "witness": {},
+      "contract": "local_exit",
+      "instances": [
+        2
+      ],
+      "native_exit": 2,
+      "ok": true
+    },
+    {
+      "entry": "core_11",
+      "mode": "B1",
+      "checkpoint_run": false,
+      "witness": {},
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "core_11",
+      "mode": "B1",
+      "checkpoint_run": true,
+      "witness": {},
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "core_11",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {},
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "core_11",
+      "mode": "B2",
+      "checkpoint_run": true,
+      "witness": {},
+      "contract": "local_exit",
+      "instances": [
+        1,
+        2
+      ],
+      "native_exit": 3,
+      "ok": true
+    },
+    {
+      "entry": "core_17",
+      "mode": "B1",
+      "checkpoint_run": false,
+      "witness": {},
+      "contract": "local_exit",
+      "instances": [
+        2
+      ],
+      "native_exit": 2,
+      "ok": true
+    },
+    {
+      "entry": "core_17",
+      "mode": "B1",
+      "checkpoint_run": true,
+      "witness": {},
+      "contract": "local_exit",
+      "instances": [
+        2
+      ],
+      "native_exit": 2,
+      "ok": true
+    },
+    {
+      "entry": "core_17",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {},
+      "contract": "local_exit",
+      "instances": [
+        2
+      ],
+      "native_exit": 2,
+      "ok": true
+    },
+    {
+      "entry": "core_17",
+      "mode": "B2",
+      "checkpoint_run": true,
+      "witness": {},
+      "contract": "local_exit",
+      "instances": [
+        2
+      ],
+      "native_exit": 2,
+      "ok": true
+    },
+    {
+      "entry": "weak_04",
+      "mode": "B1",
+      "checkpoint_run": false,
+      "witness": {},
+      "contract": "local_exit",
+      "instances": [
+        2
+      ],
+      "native_exit": 2,
+      "ok": true
+    },
+    {
+      "entry": "weak_04",
+      "mode": "B1",
+      "checkpoint_run": true,
+      "witness": {},
+      "contract": "local_exit",
+      "instances": [
+        2
+      ],
+      "native_exit": 2,
+      "ok": true
+    },
+    {
+      "entry": "weak_04",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {},
+      "contract": "local_exit",
+      "instances": [
+        2
+      ],
+      "native_exit": 2,
+      "ok": true
+    },
+    {
+      "entry": "weak_04",
+      "mode": "B2",
+      "checkpoint_run": true,
+      "witness": {},
+      "contract": "local_exit",
+      "instances": [
+        2
+      ],
+      "native_exit": 2,
+      "ok": true
+    },
+    {
+      "entry": "weak_11",
+      "mode": "B1",
+      "checkpoint_run": false,
+      "witness": {},
+      "contract": "local_exit",
+      "instances": [
+        1
+      ],
+      "native_exit": 1,
+      "ok": true
+    },
+    {
+      "entry": "weak_11",
+      "mode": "B1",
+      "checkpoint_run": true,
+      "witness": {},
+      "contract": "local_exit",
+      "instances": [
+        1
+      ],
+      "native_exit": 1,
+      "ok": true
+    },
+    {
+      "entry": "weak_11",
+      "mode": "B2",
+      "checkpoint_run": false,
+      "witness": {},
+      "contract": "local_exit",
+      "instances": [
+        1
+      ],
+      "native_exit": 1,
+      "ok": true
+    },
+    {
+      "entry": "weak_11",
+      "mode": "B2",
+      "checkpoint_run": true,
+      "witness": {},
+      "contract": "local_exit",
+      "instances": [
+        1
+      ],
+      "native_exit": 1,
+      "ok": true
+    }
+  ],
+  "explicit_deadlines": [
+    {
+      "entry": "core_00",
+      "rule": {
+        "id": "core_00_0",
+        "basis": "explicit_release_by",
+        "allocation_line": 40,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "satisfied"
+      },
+      "expected": "satisfied",
+      "ok": true
+    },
+    {
+      "entry": "core_00",
+      "rule": {
+        "id": "core_00_1",
+        "basis": "explicit_release_by",
+        "allocation_line": 41,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "satisfied"
+      },
+      "expected": "satisfied",
+      "ok": true
+    },
+    {
+      "entry": "core_01",
+      "rule": {
+        "id": "core_01_0",
+        "basis": "explicit_release_by",
+        "allocation_line": 46,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "satisfied"
+      },
+      "expected": "satisfied",
+      "ok": true
+    },
+    {
+      "entry": "core_01",
+      "rule": {
+        "id": "core_01_1",
+        "basis": "explicit_release_by",
+        "allocation_line": 47,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "satisfied"
+      },
+      "expected": "satisfied",
+      "ok": true
+    },
+    {
+      "entry": "core_02",
+      "rule": {
+        "id": "core_02_0",
+        "basis": "explicit_release_by",
+        "allocation_line": 52,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "satisfied"
+      },
+      "expected": "satisfied",
+      "ok": true
+    },
+    {
+      "entry": "core_02",
+      "rule": {
+        "id": "core_02_1",
+        "basis": "explicit_release_by",
+        "allocation_line": 53,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "satisfied"
+      },
+      "expected": "satisfied",
+      "ok": true
+    },
+    {
+      "entry": "core_03",
+      "rule": {
+        "id": "core_03_0",
+        "basis": "explicit_release_by",
+        "allocation_line": 58,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "satisfied"
+      },
+      "expected": "satisfied",
+      "ok": true
+    },
+    {
+      "entry": "core_03",
+      "rule": {
+        "id": "core_03_1",
+        "basis": "explicit_release_by",
+        "allocation_line": 59,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "satisfied"
+      },
+      "expected": "satisfied",
+      "ok": true
+    },
+    {
+      "entry": "core_04",
+      "rule": {
+        "id": "core_04_0",
+        "basis": "explicit_release_by",
+        "allocation_line": 64,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "satisfied"
+      },
+      "expected": "satisfied",
+      "ok": true
+    },
+    {
+      "entry": "core_04",
+      "rule": {
+        "id": "core_04_1",
+        "basis": "explicit_release_by",
+        "allocation_line": 65,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "satisfied"
+      },
+      "expected": "satisfied",
+      "ok": true
+    },
+    {
+      "entry": "core_05",
+      "rule": {
+        "id": "core_05_0",
+        "basis": "explicit_release_by",
+        "allocation_line": 70,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "satisfied"
+      },
+      "expected": "satisfied",
+      "ok": true
+    },
+    {
+      "entry": "core_05",
+      "rule": {
+        "id": "core_05_1",
+        "basis": "explicit_release_by",
+        "allocation_line": 71,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "satisfied"
+      },
+      "expected": "satisfied",
+      "ok": true
+    },
+    {
+      "entry": "core_06",
+      "rule": {
+        "id": "core_06_0",
+        "basis": "explicit_release_by",
+        "allocation_line": 76,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "satisfied"
+      },
+      "expected": "satisfied",
+      "ok": true
+    },
+    {
+      "entry": "core_06",
+      "rule": {
+        "id": "core_06_1",
+        "basis": "explicit_release_by",
+        "allocation_line": 77,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "satisfied"
+      },
+      "expected": "satisfied",
+      "ok": true
+    },
+    {
+      "entry": "core_07",
+      "rule": {
+        "id": "core_07_0",
+        "basis": "explicit_release_by",
+        "allocation_line": 82,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "confirmed"
+      },
+      "expected": "confirmed",
+      "ok": true
+    },
+    {
+      "entry": "core_07",
+      "rule": {
+        "id": "core_07_1",
+        "basis": "explicit_release_by",
+        "allocation_line": 83,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "satisfied"
+      },
+      "expected": "satisfied",
+      "ok": true
+    },
+    {
+      "entry": "core_08",
+      "rule": {
+        "id": "core_08_0",
+        "basis": "explicit_release_by",
+        "allocation_line": 88,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "confirmed"
+      },
+      "expected": "confirmed",
+      "ok": true
+    },
+    {
+      "entry": "core_08",
+      "rule": {
+        "id": "core_08_1",
+        "basis": "explicit_release_by",
+        "allocation_line": 89,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "confirmed"
+      },
+      "expected": "confirmed",
+      "ok": true
+    },
+    {
+      "entry": "core_09",
+      "rule": {
+        "id": "core_09_0",
+        "basis": "explicit_release_by",
+        "allocation_line": 94,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "satisfied"
+      },
+      "expected": "satisfied",
+      "ok": true
+    },
+    {
+      "entry": "core_09",
+      "rule": {
+        "id": "core_09_1",
+        "basis": "explicit_release_by",
+        "allocation_line": 95,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "satisfied"
+      },
+      "expected": "satisfied",
+      "ok": true
+    },
+    {
+      "entry": "core_10",
+      "rule": {
+        "id": "core_10_0",
+        "basis": "explicit_release_by",
+        "allocation_line": 100,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "satisfied"
+      },
+      "expected": "satisfied",
+      "ok": true
+    },
+    {
+      "entry": "core_10",
+      "rule": {
+        "id": "core_10_1",
+        "basis": "explicit_release_by",
+        "allocation_line": 101,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "confirmed"
+      },
+      "expected": "confirmed",
+      "ok": true
+    },
+    {
+      "entry": "core_11",
+      "rule": {
+        "id": "core_11_0",
+        "basis": "explicit_release_by",
+        "allocation_line": 106,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "confirmed"
+      },
+      "expected": "confirmed",
+      "ok": true
+    },
+    {
+      "entry": "core_11",
+      "rule": {
+        "id": "core_11_1",
+        "basis": "explicit_release_by",
+        "allocation_line": 107,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "confirmed"
+      },
+      "expected": "confirmed",
+      "ok": true
+    },
+    {
+      "entry": "core_12",
+      "rule": {
+        "id": "core_12_0",
+        "basis": "explicit_release_by",
+        "allocation_line": 112,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "satisfied"
+      },
+      "expected": "satisfied",
+      "ok": true
+    },
+    {
+      "entry": "core_12",
+      "rule": {
+        "id": "core_12_1",
+        "basis": "explicit_release_by",
+        "allocation_line": 113,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "satisfied"
+      },
+      "expected": "satisfied",
+      "ok": true
+    },
+    {
+      "entry": "core_13",
+      "rule": {
+        "id": "core_13_0",
+        "basis": "explicit_release_by",
+        "allocation_line": 118,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "satisfied"
+      },
+      "expected": "satisfied",
+      "ok": true
+    },
+    {
+      "entry": "core_13",
+      "rule": {
+        "id": "core_13_1",
+        "basis": "explicit_release_by",
+        "allocation_line": 119,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "satisfied"
+      },
+      "expected": "satisfied",
+      "ok": true
+    },
+    {
+      "entry": "core_14",
+      "rule": {
+        "id": "core_14_0",
+        "basis": "explicit_release_by",
+        "allocation_line": 124,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "satisfied"
+      },
+      "expected": "satisfied",
+      "ok": true
+    },
+    {
+      "entry": "core_14",
+      "rule": {
+        "id": "core_14_1",
+        "basis": "explicit_release_by",
+        "allocation_line": 125,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "satisfied"
+      },
+      "expected": "satisfied",
+      "ok": true
+    },
+    {
+      "entry": "core_15",
+      "rule": {
+        "id": "core_15_0",
+        "basis": "explicit_release_by",
+        "allocation_line": 130,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "satisfied"
+      },
+      "expected": "satisfied",
+      "ok": true
+    },
+    {
+      "entry": "core_15",
+      "rule": {
+        "id": "core_15_1",
+        "basis": "explicit_release_by",
+        "allocation_line": 131,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "satisfied"
+      },
+      "expected": "satisfied",
+      "ok": true
+    },
+    {
+      "entry": "core_16",
+      "rule": {
+        "id": "core_16_0",
+        "basis": "explicit_release_by",
+        "allocation_line": 136,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "satisfied"
+      },
+      "expected": "satisfied",
+      "ok": true
+    },
+    {
+      "entry": "core_16",
+      "rule": {
+        "id": "core_16_1",
+        "basis": "explicit_release_by",
+        "allocation_line": 137,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "satisfied"
+      },
+      "expected": "satisfied",
+      "ok": true
+    },
+    {
+      "entry": "core_17",
+      "rule": {
+        "id": "core_17_0",
+        "basis": "explicit_release_by",
+        "allocation_line": 142,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "satisfied"
+      },
+      "expected": "satisfied",
+      "ok": true
+    },
+    {
+      "entry": "core_17",
+      "rule": {
+        "id": "core_17_1",
+        "basis": "explicit_release_by",
+        "allocation_line": 143,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "confirmed"
+      },
+      "expected": "confirmed",
+      "ok": true
+    },
+    {
+      "entry": "core_18",
+      "rule": {
+        "id": "core_18_0",
+        "basis": "explicit_release_by",
+        "allocation_line": 148,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "satisfied"
+      },
+      "expected": "satisfied",
+      "ok": true
+    },
+    {
+      "entry": "core_18",
+      "rule": {
+        "id": "core_18_1",
+        "basis": "explicit_release_by",
+        "allocation_line": 149,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "satisfied"
+      },
+      "expected": "satisfied",
+      "ok": true
+    },
+    {
+      "entry": "core_19",
+      "rule": {
+        "id": "core_19_0",
+        "basis": "explicit_release_by",
+        "allocation_line": 154,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "satisfied"
+      },
+      "expected": "satisfied",
+      "ok": true
+    },
+    {
+      "entry": "core_19",
+      "rule": {
+        "id": "core_19_1",
+        "basis": "explicit_release_by",
+        "allocation_line": 155,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "satisfied"
+      },
+      "expected": "satisfied",
+      "ok": true
+    },
+    {
+      "entry": "core_20",
+      "rule": {
+        "id": "core_20_0",
+        "basis": "explicit_release_by",
+        "allocation_line": 160,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "satisfied"
+      },
+      "expected": "satisfied",
+      "ok": true
+    },
+    {
+      "entry": "core_20",
+      "rule": {
+        "id": "core_20_1",
+        "basis": "explicit_release_by",
+        "allocation_line": 161,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "satisfied"
+      },
+      "expected": "satisfied",
+      "ok": true
+    },
+    {
+      "entry": "core_21",
+      "rule": {
+        "id": "core_21_0",
+        "basis": "explicit_release_by",
+        "allocation_line": 166,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "satisfied"
+      },
+      "expected": "satisfied",
+      "ok": true
+    },
+    {
+      "entry": "core_21",
+      "rule": {
+        "id": "core_21_1",
+        "basis": "explicit_release_by",
+        "allocation_line": 167,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "satisfied"
+      },
+      "expected": "satisfied",
+      "ok": true
+    },
+    {
+      "entry": "core_22",
+      "rule": {
+        "id": "core_22_0",
+        "basis": "explicit_release_by",
+        "allocation_line": 172,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "satisfied"
+      },
+      "expected": "satisfied",
+      "ok": true
+    },
+    {
+      "entry": "core_22",
+      "rule": {
+        "id": "core_22_1",
+        "basis": "explicit_release_by",
+        "allocation_line": 173,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "satisfied"
+      },
+      "expected": "satisfied",
+      "ok": true
+    },
+    {
+      "entry": "core_23",
+      "rule": {
+        "id": "core_23_0",
+        "basis": "explicit_release_by",
+        "allocation_line": 178,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "satisfied"
+      },
+      "expected": "satisfied",
+      "ok": true
+    },
+    {
+      "entry": "core_23",
+      "rule": {
+        "id": "core_23_1",
+        "basis": "explicit_release_by",
+        "allocation_line": 179,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "satisfied"
+      },
+      "expected": "satisfied",
+      "ok": true
+    },
+    {
+      "entry": "weak_00",
+      "rule": {
+        "id": "weak_00_0",
+        "basis": "explicit_release_by",
+        "allocation_line": 184,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "satisfied"
+      },
+      "expected": "satisfied",
+      "ok": true
+    },
+    {
+      "entry": "weak_00",
+      "rule": {
+        "id": "weak_00_1",
+        "basis": "explicit_release_by",
+        "allocation_line": 185,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "satisfied"
+      },
+      "expected": "satisfied",
+      "ok": true
+    },
+    {
+      "entry": "weak_01",
+      "rule": {
+        "id": "weak_01_0",
+        "basis": "explicit_release_by",
+        "allocation_line": 190,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "satisfied"
+      },
+      "expected": "satisfied",
+      "ok": true
+    },
+    {
+      "entry": "weak_01",
+      "rule": {
+        "id": "weak_01_1",
+        "basis": "explicit_release_by",
+        "allocation_line": 191,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "satisfied"
+      },
+      "expected": "satisfied",
+      "ok": true
+    },
+    {
+      "entry": "weak_02",
+      "rule": {
+        "id": "weak_02_0",
+        "basis": "explicit_release_by",
+        "allocation_line": 196,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "satisfied"
+      },
+      "expected": "satisfied",
+      "ok": true
+    },
+    {
+      "entry": "weak_02",
+      "rule": {
+        "id": "weak_02_1",
+        "basis": "explicit_release_by",
+        "allocation_line": 197,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "satisfied"
+      },
+      "expected": "satisfied",
+      "ok": true
+    },
+    {
+      "entry": "weak_03",
+      "rule": {
+        "id": "weak_03_0",
+        "basis": "explicit_release_by",
+        "allocation_line": 202,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "satisfied"
+      },
+      "expected": "satisfied",
+      "ok": true
+    },
+    {
+      "entry": "weak_03",
+      "rule": {
+        "id": "weak_03_1",
+        "basis": "explicit_release_by",
+        "allocation_line": 203,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "satisfied"
+      },
+      "expected": "satisfied",
+      "ok": true
+    },
+    {
+      "entry": "weak_04",
+      "rule": {
+        "id": "weak_04_0",
+        "basis": "explicit_release_by",
+        "allocation_line": 208,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "satisfied"
+      },
+      "expected": "satisfied",
+      "ok": true
+    },
+    {
+      "entry": "weak_04",
+      "rule": {
+        "id": "weak_04_1",
+        "basis": "explicit_release_by",
+        "allocation_line": 209,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "confirmed"
+      },
+      "expected": "confirmed",
+      "ok": true
+    },
+    {
+      "entry": "weak_05",
+      "rule": {
+        "id": "weak_05_0",
+        "basis": "explicit_release_by",
+        "allocation_line": 214,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "satisfied"
+      },
+      "expected": "satisfied",
+      "ok": true
+    },
+    {
+      "entry": "weak_05",
+      "rule": {
+        "id": "weak_05_1",
+        "basis": "explicit_release_by",
+        "allocation_line": 215,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "satisfied"
+      },
+      "expected": "satisfied",
+      "ok": true
+    },
+    {
+      "entry": "weak_06",
+      "rule": {
+        "id": "weak_06_0",
+        "basis": "explicit_release_by",
+        "allocation_line": 220,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "satisfied"
+      },
+      "expected": "satisfied",
+      "ok": true
+    },
+    {
+      "entry": "weak_06",
+      "rule": {
+        "id": "weak_06_1",
+        "basis": "explicit_release_by",
+        "allocation_line": 221,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "satisfied"
+      },
+      "expected": "satisfied",
+      "ok": true
+    },
+    {
+      "entry": "weak_07",
+      "rule": {
+        "id": "weak_07_0",
+        "basis": "explicit_release_by",
+        "allocation_line": 226,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "satisfied"
+      },
+      "expected": "satisfied",
+      "ok": true
+    },
+    {
+      "entry": "weak_07",
+      "rule": {
+        "id": "weak_07_1",
+        "basis": "explicit_release_by",
+        "allocation_line": 227,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "satisfied"
+      },
+      "expected": "satisfied",
+      "ok": true
+    },
+    {
+      "entry": "weak_08",
+      "rule": {
+        "id": "weak_08_0",
+        "basis": "explicit_release_by",
+        "allocation_line": 232,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "satisfied"
+      },
+      "expected": "satisfied",
+      "ok": true
+    },
+    {
+      "entry": "weak_08",
+      "rule": {
+        "id": "weak_08_1",
+        "basis": "explicit_release_by",
+        "allocation_line": 233,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "satisfied"
+      },
+      "expected": "satisfied",
+      "ok": true
+    },
+    {
+      "entry": "weak_09",
+      "rule": {
+        "id": "weak_09_0",
+        "basis": "explicit_release_by",
+        "allocation_line": 238,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "satisfied"
+      },
+      "expected": "satisfied",
+      "ok": true
+    },
+    {
+      "entry": "weak_09",
+      "rule": {
+        "id": "weak_09_1",
+        "basis": "explicit_release_by",
+        "allocation_line": 239,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "satisfied"
+      },
+      "expected": "satisfied",
+      "ok": true
+    },
+    {
+      "entry": "weak_10",
+      "rule": {
+        "id": "weak_10_0",
+        "basis": "explicit_release_by",
+        "allocation_line": 244,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "satisfied"
+      },
+      "expected": "satisfied",
+      "ok": true
+    },
+    {
+      "entry": "weak_10",
+      "rule": {
+        "id": "weak_10_1",
+        "basis": "explicit_release_by",
+        "allocation_line": 245,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "satisfied"
+      },
+      "expected": "satisfied",
+      "ok": true
+    },
+    {
+      "entry": "weak_11",
+      "rule": {
+        "id": "weak_11_0",
+        "basis": "explicit_release_by",
+        "allocation_line": 250,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "confirmed"
+      },
+      "expected": "confirmed",
+      "ok": true
+    },
+    {
+      "entry": "weak_11",
+      "rule": {
+        "id": "weak_11_1",
+        "basis": "explicit_release_by",
+        "allocation_line": 251,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "satisfied"
+      },
+      "expected": "satisfied",
+      "ok": true
+    }
+  ],
+  "rules": [
+    "core_00_0 core_00 release_by 40 exit",
+    "core_00_1 core_00 release_by 41 exit",
+    "core_01_0 core_01 release_by 46 exit",
+    "core_01_1 core_01 release_by 47 exit",
+    "core_02_0 core_02 release_by 52 exit",
+    "core_02_1 core_02 release_by 53 exit",
+    "core_03_0 core_03 release_by 58 exit",
+    "core_03_1 core_03 release_by 59 exit",
+    "core_04_0 core_04 release_by 64 exit",
+    "core_04_1 core_04 release_by 65 exit",
+    "core_05_0 core_05 release_by 70 exit",
+    "core_05_1 core_05 release_by 71 exit",
+    "core_06_0 core_06 release_by 76 exit",
+    "core_06_1 core_06 release_by 77 exit",
+    "core_07_0 core_07 release_by 82 exit",
+    "core_07_1 core_07 release_by 83 exit",
+    "core_08_0 core_08 release_by 88 exit",
+    "core_08_1 core_08 release_by 89 exit",
+    "core_09_0 core_09 release_by 94 exit",
+    "core_09_1 core_09 release_by 95 exit",
+    "core_10_0 core_10 release_by 100 exit",
+    "core_10_1 core_10 release_by 101 exit",
+    "core_11_0 core_11 release_by 106 exit",
+    "core_11_1 core_11 release_by 107 exit",
+    "core_12_0 core_12 release_by 112 exit",
+    "core_12_1 core_12 release_by 113 exit",
+    "core_13_0 core_13 release_by 118 exit",
+    "core_13_1 core_13 release_by 119 exit",
+    "core_14_0 core_14 release_by 124 exit",
+    "core_14_1 core_14 release_by 125 exit",
+    "core_15_0 core_15 release_by 130 exit",
+    "core_15_1 core_15 release_by 131 exit",
+    "core_16_0 core_16 release_by 136 exit",
+    "core_16_1 core_16 release_by 137 exit",
+    "core_17_0 core_17 release_by 142 exit",
+    "core_17_1 core_17 release_by 143 exit",
+    "core_18_0 core_18 release_by 148 exit",
+    "core_18_1 core_18 release_by 149 exit",
+    "core_19_0 core_19 release_by 154 exit",
+    "core_19_1 core_19 release_by 155 exit",
+    "core_20_0 core_20 release_by 160 exit",
+    "core_20_1 core_20 release_by 161 exit",
+    "core_21_0 core_21 release_by 166 exit",
+    "core_21_1 core_21 release_by 167 exit",
+    "core_22_0 core_22 release_by 172 exit",
+    "core_22_1 core_22 release_by 173 exit",
+    "core_23_0 core_23 release_by 178 exit",
+    "core_23_1 core_23 release_by 179 exit",
+    "weak_00_0 weak_00 release_by 184 exit",
+    "weak_00_1 weak_00 release_by 185 exit",
+    "weak_01_0 weak_01 release_by 190 exit",
+    "weak_01_1 weak_01 release_by 191 exit",
+    "weak_02_0 weak_02 release_by 196 exit",
+    "weak_02_1 weak_02 release_by 197 exit",
+    "weak_03_0 weak_03 release_by 202 exit",
+    "weak_03_1 weak_03 release_by 203 exit",
+    "weak_04_0 weak_04 release_by 208 exit",
+    "weak_04_1 weak_04 release_by 209 exit",
+    "weak_05_0 weak_05 release_by 214 exit",
+    "weak_05_1 weak_05 release_by 215 exit",
+    "weak_06_0 weak_06 release_by 220 exit",
+    "weak_06_1 weak_06 release_by 221 exit",
+    "weak_07_0 weak_07 release_by 226 exit",
+    "weak_07_1 weak_07 release_by 227 exit",
+    "weak_08_0 weak_08 release_by 232 exit",
+    "weak_08_1 weak_08 release_by 233 exit",
+    "weak_09_0 weak_09 release_by 238 exit",
+    "weak_09_1 weak_09 release_by 239 exit",
+    "weak_10_0 weak_10 release_by 244 exit",
+    "weak_10_1 weak_10 release_by 245 exit",
+    "weak_11_0 weak_11 release_by 250 exit",
+    "weak_11_1 weak_11 release_by 251 exit"
+  ]
+}

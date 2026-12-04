@@ -1,0 +1,61 @@
+{
+  "library": "Boost.Signals2 1.82.0",
+  "interface": "Signal connect, disconnect and dispatch using real Boost headers; defects are in integration code. No project summary or implementation tuning after opening this set.",
+  "source_sha256": "f8d54ab6251b9366ad50d82ad9541872a8e9dbd92ef25087684c452ecba28980",
+  "boost_version_sha256": "9eb70021357d758f917ca6d492be19936f7be11578c58723234f42bda1f52f00",
+  "inputs": [
+    false,
+    true
+  ],
+  "cases": {
+    "idle_refresh": {
+      "positive": true,
+      "original": [
+        1,
+        10
+      ],
+      "correct": [
+        1,
+        1
+      ],
+      "field": "Refresh::target"
+    },
+    "recursive_subscription": {
+      "positive": true,
+      "original": [
+        1,
+        10
+      ],
+      "correct": [
+        1,
+        11
+      ],
+      "field": "Subscription::target"
+    },
+    "disconnected": {
+      "positive": false,
+      "original": [
+        1,
+        1
+      ],
+      "correct": [
+        1,
+        1
+      ],
+      "field": null
+    },
+    "required_delivery": {
+      "positive": false,
+      "original": [
+        1,
+        11
+      ],
+      "correct": [
+        1,
+        11
+      ],
+      "field": null
+    }
+  },
+  "score": "Default entry, complete analysis and witnessed deadline violation on keep=true tied to target; candidate alone never counts. Physical repair requires verified field, real edit, compile, three repeats for both inputs, all other entries preserve original behavior. Negative controls reported separately with unknown. Unknown included in denominator. No retry with changed analyzer."
+}

@@ -1,0 +1,206 @@
+{
+  "archive_sha256": {
+    "bt": "b0e7e53b27feae894e2df3f3faadfdd49f2108ebccfb1bd7cc0d405ffc56cecd",
+    "spd": "1586508029a7d0670dfcb2d97575dcdc242d3868a259742b69f100801ab4e16b"
+  },
+  "tool": "521ef8ae7f00b1190a7dbc716de6dbe616d900ce3485b26e10e833804897cc28",
+  "script": "ba2fddc1acb4f88005dd89058ad50e5cf36e5e03b886bd4b1cf8c0ebac085db9",
+  "bt_probe": "da666d56408623e612881071a16e20e83d86bbf8bfe59874255667010eb6b991",
+  "spd_probe": "1ec3d42fa81eac1a7f0fba281eae7541eff1b18e250c7986e9e3275a5bed2717",
+  "mutations": [
+    [
+      "bt",
+      "cycle_release",
+      "cycle_release",
+      1,
+      [
+        [
+          "include/behaviortree_cpp/blackboard.h",
+          "std::weak_ptr<Blackboard> parent_bb_;",
+          "std::shared_ptr<Blackboard> parent_bb_;",
+          1
+        ],
+        [
+          "src/blackboard.cpp",
+          "parent_bb_.lock()",
+          "parent_bb_",
+          6
+        ]
+      ]
+    ],
+    [
+      "bt",
+      "navigation_release",
+      "navigation_release",
+      1,
+      [
+        [
+          "src/blackboard.cpp",
+          "    return parent;",
+          "    static thread_local Ptr last_navigation; last_navigation=parent;\n    return parent;",
+          1
+        ]
+      ]
+    ],
+    [
+      "bt",
+      "root_release",
+      "root_release",
+      1,
+      [
+        [
+          "src/blackboard.cpp",
+          "Blackboard::Ptr prev = parent_bb_.lock();",
+          "Blackboard::Ptr prev = parent_bb_.lock();\n  static thread_local Ptr last_anchor; last_anchor=prev;",
+          1
+        ]
+      ]
+    ],
+    [
+      "bt",
+      "lookup_release",
+      "lookup_release",
+      1,
+      [
+        [
+          "src/blackboard.cpp",
+          "    return it->second;\n  }\n  // not found.",
+          "    static thread_local std::shared_ptr<Entry> last_lookup; last_lookup=it->second;\n    return it->second;\n  }\n  // not found.",
+          1
+        ]
+      ]
+    ],
+    [
+      "bt",
+      "locked_release",
+      "locked_release",
+      1,
+      [
+        [
+          "src/blackboard.cpp",
+          "AnyPtrLocked Blackboard::getAnyLocked(const std::string& key)\n{\n  if(auto entry = getEntry(key))\n  {",
+          "AnyPtrLocked Blackboard::getAnyLocked(const std::string& key)\n{\n  if(auto entry = getEntry(key))\n  {\n    static thread_local std::shared_ptr<Entry> last_lock; last_lock=entry;",
+          1
+        ]
+      ]
+    ],
+    [
+      "bt",
+      "creation_release",
+      "creation_release",
+      1,
+      [
+        [
+          "src/blackboard.cpp",
+          "storage_.insert({ key, entry });",
+          "storage_.insert({ key, entry });\n  static thread_local std::shared_ptr<Entry> last_created; last_created=entry;",
+          1
+        ]
+      ]
+    ],
+    [
+      "spd",
+      "pool_owner",
+      "pool_expired_at_release",
+      1,
+      [
+        [
+          "include/spdlog/async_logger.h",
+          "std::weak_ptr<details::thread_pool> thread_pool_;",
+          "std::shared_ptr<details::thread_pool> thread_pool_;",
+          1
+        ],
+        [
+          "include/spdlog/async_logger-inl.h",
+          "thread_pool_.lock()",
+          "thread_pool_",
+          2
+        ]
+      ]
+    ],
+    [
+      "spd",
+      "queued_borrow",
+      "queued_logger_alive",
+      1,
+      [
+        [
+          "include/spdlog/details/thread_pool.h",
+          "async_logger_ptr worker_ptr;",
+          "std::weak_ptr<async_logger> worker_ptr;",
+          1
+        ],
+        [
+          "include/spdlog/details/thread_pool-inl.h",
+          "incoming_async_msg.worker_ptr->",
+          "if(auto worker=incoming_async_msg.worker_ptr.lock()) worker->",
+          2
+        ]
+      ]
+    ],
+    [
+      "spd",
+      "producer_cache",
+      "queued_logger_expired_final",
+      1,
+      [
+        [
+          "include/spdlog/details/thread_pool-inl.h",
+          "    async_msg async_m(std::move(worker_ptr),",
+          "    static thread_local async_logger_ptr last_sender; last_sender=worker_ptr;\n    async_msg async_m(std::move(worker_ptr),",
+          1
+        ]
+      ]
+    ],
+    [
+      "spd",
+      "worker_cache",
+      "released_after_drain",
+      1,
+      [
+        [
+          "include/spdlog/details/thread_pool.h",
+          "    q_type q_;",
+          "    async_logger_ptr last_delivered_;\n    q_type q_;",
+          1
+        ],
+        [
+          "include/spdlog/details/thread_pool-inl.h",
+          "            incoming_async_msg.worker_ptr->backend_sink_it_",
+          "            last_delivered_=incoming_async_msg.worker_ptr;\n            incoming_async_msg.worker_ptr->backend_sink_it_",
+          1
+        ]
+      ]
+    ],
+    [
+      "spd",
+      "flush_cache",
+      "pool_expired_at_release",
+      1,
+      [
+        [
+          "include/spdlog/async_logger-inl.h",
+          "std::future<void> future = pool_ptr->post_flush",
+          "static thread_local std::shared_ptr<details::thread_pool> last_flushed; last_flushed=pool_ptr;\nstd::future<void> future = pool_ptr->post_flush",
+          1
+        ]
+      ]
+    ],
+    [
+      "spd",
+      "sink_cache",
+      "sink_released",
+      1,
+      [
+        [
+          "include/spdlog/async_logger-inl.h",
+          "        if (sink->should_log(msg.level)) {",
+          "        static spdlog::sink_ptr last_sink; last_sink=sink;\n        if (sink->should_log(msg.level)) {",
+          1
+        ]
+      ]
+    ]
+  ],
+  "require_clean": 1,
+  "timeout_s": 90
+}

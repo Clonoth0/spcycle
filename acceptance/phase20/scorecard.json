@@ -1,0 +1,201 @@
+{
+  "cohorts": {
+    "original": {
+      "n": 12,
+      "hits": 12,
+      "repairs": 12,
+      "unknown": 0
+    },
+    "variants": {
+      "n": 6,
+      "hits": 6,
+      "repairs": 6,
+      "unknown": 0
+    },
+    "holdout_positive": {
+      "n": 2,
+      "hits": 0,
+      "repairs": 0,
+      "unknown": 2
+    }
+  },
+  "cases": {
+    "original": {
+      "cycle_release": {
+        "project": "bt",
+        "hit": true,
+        "repaired": true,
+        "unknown": false,
+        "reason": null
+      },
+      "navigation_release": {
+        "project": "bt",
+        "hit": true,
+        "repaired": true,
+        "unknown": false,
+        "reason": null
+      },
+      "root_release": {
+        "project": "bt",
+        "hit": true,
+        "repaired": true,
+        "unknown": false,
+        "reason": null
+      },
+      "lookup_release": {
+        "project": "bt",
+        "hit": true,
+        "repaired": true,
+        "unknown": false,
+        "reason": null
+      },
+      "locked_release": {
+        "project": "bt",
+        "hit": true,
+        "repaired": true,
+        "unknown": false,
+        "reason": null
+      },
+      "creation_release": {
+        "project": "bt",
+        "hit": true,
+        "repaired": true,
+        "unknown": false,
+        "reason": null
+      },
+      "pool_owner": {
+        "project": "spd",
+        "hit": true,
+        "repaired": true,
+        "unknown": false,
+        "reason": null
+      },
+      "queued_borrow": {
+        "project": "spd",
+        "hit": true,
+        "repaired": true,
+        "unknown": false,
+        "reason": null
+      },
+      "producer_cache": {
+        "project": "spd",
+        "hit": true,
+        "repaired": true,
+        "unknown": false,
+        "reason": null
+      },
+      "worker_cache": {
+        "project": "spd",
+        "hit": true,
+        "repaired": true,
+        "unknown": false,
+        "reason": null
+      },
+      "flush_cache": {
+        "project": "spd",
+        "hit": true,
+        "repaired": true,
+        "unknown": false,
+        "reason": null
+      },
+      "sink_cache": {
+        "project": "spd",
+        "hit": true,
+        "repaired": true,
+        "unknown": false,
+        "reason": null
+      }
+    },
+    "variants": {
+      "lookup_and_lock": {
+        "project": "bt",
+        "hit": true,
+        "repaired": true,
+        "unknown": false,
+        "reason": null
+      },
+      "mutable_lookup": {
+        "project": "bt",
+        "hit": true,
+        "repaired": true,
+        "unknown": false,
+        "reason": null
+      },
+      "creation_history": {
+        "project": "bt",
+        "hit": true,
+        "repaired": true,
+        "unknown": false,
+        "reason": null
+      },
+      "delivery_and_sink": {
+        "project": "spd",
+        "hit": true,
+        "repaired": true,
+        "unknown": false,
+        "reason": null
+      },
+      "flushed_sink": {
+        "project": "spd",
+        "hit": true,
+        "repaired": true,
+        "unknown": false,
+        "reason": null
+      },
+      "sink_history": {
+        "project": "spd",
+        "hit": true,
+        "repaired": true,
+        "unknown": false,
+        "reason": null
+      }
+    },
+    "holdout_positive": {
+      "idle_refresh": {
+        "hit": false,
+        "repaired": false,
+        "unknown": true,
+        "reason": "unsupported statement  on line 30",
+        "recommendation": []
+      },
+      "recursive_subscription": {
+        "hit": false,
+        "repaired": false,
+        "unknown": true,
+        "reason": "unsupported statement  on line 41",
+        "recommendation": []
+      }
+    }
+  },
+  "holdout_controls": {
+    "disconnected": {
+      "hit": false,
+      "repaired": false,
+      "unknown": true,
+      "reason": "unsupported statement  on line 54",
+      "recommendation": []
+    },
+    "required_delivery": {
+      "hit": false,
+      "repaired": false,
+      "unknown": true,
+      "reason": "unsupported statement  on line 67",
+      "recommendation": []
+    }
+  },
+  "secondary_native_changes": {
+    "pool_owner": {
+      "sink_released": [
+        0,
+        1
+      ],
+      "worker_stopped_final": [
+        0,
+        1
+      ]
+    }
+  },
+  "native_truth": "65c782ba012170134c6e501fb85b0009b3066a4d1af05f5db180cba8ede34f2c",
+  "analyzer": "6fb01e2351d0ff7ae4404a11c8bfa46c6c735d3ac772a3cba4c44180d0c070ac",
+  "holdout_results": "0c2e72ce069a8e40ea5902d8b115096b9c296d3a8f7240ab058b338ae7649ca1"
+}

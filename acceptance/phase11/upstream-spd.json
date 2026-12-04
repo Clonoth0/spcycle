@@ -1,0 +1,2378 @@
+{
+  "tool_sha256": "a7673ab08835d1d4168dd700ebbf12571d358a7ff26ceaa8f595a01f862099f2",
+  "archive_sha256": "1586508029a7d0670dfcb2d97575dcdc242d3868a259742b69f100801ab4e16b",
+  "baseline_database": "f711d289d4865b350572ee941d7a4f910095a9cffccf71ae7f8345a433402cef",
+  "database_sha256": "c54a04cc52d0e364d16438eec21fb6f48eea2cacc6ffc82baaf5d2effc410a33",
+  "compile_commands": [
+    {
+      "directory": "/tmp/spcycle-upstream-g2lp319u/build",
+      "command": "/usr/bin/c++ -DSPDLOG_COMPILED_LIB -I/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/include -O0 -g0 -std=c++11 -o CMakeFiles/spdlog.dir/src/spdlog.cpp.o -c /tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/src/spdlog.cpp",
+      "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/src/spdlog.cpp",
+      "output": "CMakeFiles/spdlog.dir/src/spdlog.cpp.o"
+    },
+    {
+      "directory": "/tmp/spcycle-upstream-g2lp319u/build",
+      "command": "/usr/bin/c++ -DSPDLOG_COMPILED_LIB -I/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/include -O0 -g0 -std=c++11 -o CMakeFiles/spdlog.dir/src/stdout_sinks.cpp.o -c /tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/src/stdout_sinks.cpp",
+      "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/src/stdout_sinks.cpp",
+      "output": "CMakeFiles/spdlog.dir/src/stdout_sinks.cpp.o"
+    },
+    {
+      "directory": "/tmp/spcycle-upstream-g2lp319u/build",
+      "command": "/usr/bin/c++ -DSPDLOG_COMPILED_LIB -I/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/include -O0 -g0 -std=c++11 -o CMakeFiles/spdlog.dir/src/color_sinks.cpp.o -c /tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/src/color_sinks.cpp",
+      "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/src/color_sinks.cpp",
+      "output": "CMakeFiles/spdlog.dir/src/color_sinks.cpp.o"
+    },
+    {
+      "directory": "/tmp/spcycle-upstream-g2lp319u/build",
+      "command": "/usr/bin/c++ -DSPDLOG_COMPILED_LIB -I/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/include -O0 -g0 -std=c++11 -o CMakeFiles/spdlog.dir/src/file_sinks.cpp.o -c /tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/src/file_sinks.cpp",
+      "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/src/file_sinks.cpp",
+      "output": "CMakeFiles/spdlog.dir/src/file_sinks.cpp.o"
+    },
+    {
+      "directory": "/tmp/spcycle-upstream-g2lp319u/build",
+      "command": "/usr/bin/c++ -DSPDLOG_COMPILED_LIB -I/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/include -O0 -g0 -std=c++11 -o CMakeFiles/spdlog.dir/src/async.cpp.o -c /tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/src/async.cpp",
+      "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/src/async.cpp",
+      "output": "CMakeFiles/spdlog.dir/src/async.cpp.o"
+    },
+    {
+      "directory": "/tmp/spcycle-upstream-g2lp319u/build",
+      "command": "/usr/bin/c++ -DSPDLOG_COMPILED_LIB -I/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/include -O0 -g0 -std=c++11 -o CMakeFiles/spdlog.dir/src/cfg.cpp.o -c /tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/src/cfg.cpp",
+      "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/src/cfg.cpp",
+      "output": "CMakeFiles/spdlog.dir/src/cfg.cpp.o"
+    },
+    {
+      "directory": "/tmp/spcycle-upstream-g2lp319u/build",
+      "command": "/usr/bin/c++ -DSPDLOG_COMPILED_LIB -I/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/include -O0 -g0 -std=c++11 -o CMakeFiles/spdlog.dir/src/bundled_fmtlib_format.cpp.o -c /tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/src/bundled_fmtlib_format.cpp",
+      "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/src/bundled_fmtlib_format.cpp",
+      "output": "CMakeFiles/spdlog.dir/src/bundled_fmtlib_format.cpp.o"
+    },
+    {
+      "directory": "/tmp/spcycle-upstream-g2lp319u/build",
+      "command": "/usr/bin/c++  -I/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/include -O0 -g0 -std=c++11 -o CMakeFiles/final_probe.dir/final_probe.cpp.o -c /tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/final_probe.cpp",
+      "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/final_probe.cpp",
+      "output": "CMakeFiles/final_probe.dir/final_probe.cpp.o"
+    }
+  ],
+  "baseline_static": {
+    "main": {
+      "entry": "main",
+      "source": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/final_probe.cpp",
+      "engine": "symbolic",
+      "explored_states": 43,
+      "predicate_queries": 2,
+      "analysis_status": "complete",
+      "limitation": null,
+      "solver_profile": {
+        "path_queries": 0,
+        "optimization_queries": 0,
+        "solver_us": 0
+      },
+      "execution_model": "explicit_stack",
+      "constraint_backend": "smt",
+      "undefined_behavior": [],
+      "smt_statistics": {
+        "sat": 0,
+        "unsat": 0,
+        "unknown": 0,
+        "timeout": 0,
+        "last_reason_unknown": "",
+        "version": "4.8.12.0"
+      },
+      "limits": {
+        "max_call_depth": 16,
+        "max_loop_iterations": 5,
+        "max_states": 10000,
+        "solver_timeout_ms": 1000,
+        "analysis_timeout_s": 60
+      },
+      "cutoffs": [],
+      "peak_call_depth": 1,
+      "analysis_scope": "entry",
+      "requested_boundary_line": null,
+      "constructor_bindings": [
+        {
+          "allocation": {
+            "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/final_probe.cpp",
+            "line": 14,
+            "column": 17
+          },
+          "field": "force_flush_",
+          "declaration": {
+            "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/include/spdlog/sinks/ostream_sink.h",
+            "line": 36,
+            "column": 10
+          },
+          "parameter": "force_flush",
+          "argument": {
+            "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/include/spdlog/sinks/ostream_sink.h",
+            "line": 17,
+            "column": 64
+          },
+          "default_argument": true,
+          "effect": "scalar"
+        },
+        {
+          "allocation": {
+            "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/final_probe.cpp",
+            "line": 14,
+            "column": 17
+          },
+          "field": "ostream_",
+          "declaration": {
+            "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/include/spdlog/sinks/ostream_sink.h",
+            "line": 35,
+            "column": 19
+          },
+          "parameter": "os",
+          "argument": {
+            "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/final_probe.cpp",
+            "line": 14,
+            "column": 66
+          },
+          "default_argument": false,
+          "effect": "borrowed_reference"
+        }
+      ],
+      "degradations": [],
+      "boundary_reached": true,
+      "diagnostics": [],
+      "spdlog_protocol": [
+        {
+          "scope": "reviewed_single_worker_fifo",
+          "flush_tail": "worker-local flush handle released before caller continues",
+          "metrics": {
+            "pool_expired_at_release": 1,
+            "worker_stopped_at_release": 1,
+            "accepted": 1,
+            "late": 0,
+            "shutdown_errors": 1,
+            "queued_logger_alive": 1,
+            "queued_delivered": 1
+          },
+          "contracts": [
+            {
+              "contract": "pool_expired_at_release",
+              "line": 27,
+              "field": "thread_pool_",
+              "field_kind": "weak_ptr",
+              "declaration": {
+                "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/include/spdlog/async_logger.h",
+                "line": 67,
+                "column": 41
+              },
+              "verdict": "satisfied"
+            },
+            {
+              "contract": "queued_logger_alive",
+              "line": 45,
+              "field": "worker_ptr",
+              "field_kind": "shared_ptr",
+              "declaration": {
+                "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/include/spdlog/details/thread_pool.h",
+                "line": 30,
+                "column": 22
+              },
+              "verdict": "satisfied"
+            }
+          ],
+          "events": [
+            {
+              "pool": 3,
+              "event": "worker_started",
+              "line": 17,
+              "detail": ""
+            },
+            {
+              "pool": 3,
+              "event": "enqueued",
+              "line": 23,
+              "detail": "accepted"
+            },
+            {
+              "pool": 3,
+              "event": "delivered",
+              "line": 24,
+              "detail": "accepted"
+            },
+            {
+              "pool": 3,
+              "event": "flush_acknowledged",
+              "line": 24,
+              "detail": ""
+            },
+            {
+              "pool": 3,
+              "event": "enqueue_terminate",
+              "line": 26,
+              "detail": ""
+            },
+            {
+              "pool": 3,
+              "event": "worker_exit",
+              "line": 26,
+              "detail": ""
+            },
+            {
+              "pool": 3,
+              "event": "stop_callback",
+              "line": 26,
+              "detail": ""
+            },
+            {
+              "pool": 3,
+              "event": "release_callback_capture",
+              "line": 26,
+              "detail": ""
+            },
+            {
+              "pool": 3,
+              "event": "join_returned",
+              "line": 26,
+              "detail": ""
+            },
+            {
+              "pool": 3,
+              "event": "release_members",
+              "line": 26,
+              "detail": "threads_, q_"
+            },
+            {
+              "pool": 6,
+              "event": "worker_started",
+              "line": 38,
+              "detail": ""
+            },
+            {
+              "pool": 6,
+              "event": "enqueued",
+              "line": 43,
+              "detail": "queued"
+            },
+            {
+              "pool": 6,
+              "event": "gate_opened",
+              "line": 46,
+              "detail": ""
+            },
+            {
+              "pool": 6,
+              "event": "delivered",
+              "line": 47,
+              "detail": "queued"
+            },
+            {
+              "pool": 6,
+              "event": "flush_acknowledged",
+              "line": 47,
+              "detail": ""
+            },
+            {
+              "pool": 6,
+              "event": "enqueue_terminate",
+              "line": 50,
+              "detail": ""
+            },
+            {
+              "pool": 6,
+              "event": "worker_exit",
+              "line": 50,
+              "detail": ""
+            },
+            {
+              "pool": 6,
+              "event": "join_returned",
+              "line": 50,
+              "detail": ""
+            },
+            {
+              "pool": 6,
+              "event": "release_members",
+              "line": 50,
+              "detail": "threads_, q_"
+            }
+          ]
+        }
+      ],
+      "joint_repair": {
+        "engine": "maxsmt",
+        "scope": "observed_rootless_cycles",
+        "status": "no_observed_cycles",
+        "fixed_trace": false,
+        "trace_limitation": "unproven local lifetime on line 13",
+        "reason": null,
+        "minimum_cost": 0,
+        "selected": [],
+        "fields": [],
+        "graph_obligations": 0,
+        "evidence": []
+      },
+      "cegis": {
+        "status": "NOT_APPLICABLE",
+        "reason": "no_observed_cycles",
+        "selected": [],
+        "minimum_verified_cost": null,
+        "blocking_clauses": 0,
+        "solver_checks": [
+          {
+            "round": 1,
+            "status": "no_observed_cycles",
+            "reason": ""
+          }
+        ],
+        "iterations": []
+      },
+      "repair_verification": {
+        "status": "NOT_APPLICABLE",
+        "reason": "no_observed_cycles",
+        "origin": "maxsmt-cegis",
+        "selected": [],
+        "behavior_contracts": [],
+        "states": 0,
+        "predicate_queries": 0,
+        "cutoffs": [],
+        "exit_paths": 0,
+        "counterexamples": [],
+        "lock_reads": [],
+        "paths": [],
+        "release_boundaries": [],
+        "recovery_contracts": []
+      },
+      "recovery_contracts": [
+        {
+          "id": "local_exit",
+          "basis": "non_escaping_local_exit",
+          "allocation_line": null,
+          "selector_kind": "inferred",
+          "allocation_file": null,
+          "allocation_column": null,
+          "deadline": "exit",
+          "deadline_line": null,
+          "deadline_reached": true,
+          "target_matched": true,
+          "complete": true,
+          "verdict": "satisfied"
+        }
+      ],
+      "release_boundaries": [
+        {
+          "event": "exit",
+          "line": 69,
+          "witness": {},
+          "opaque": false,
+          "cycle_cores": [],
+          "objects": [
+            {
+              "instance": 1,
+              "allocation": {
+                "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/final_probe.cpp",
+                "line": 14,
+                "column": 17
+              },
+              "factory_call": null,
+              "ownership": "released",
+              "cycle_member": false,
+              "roots": [],
+              "retaining_cycles": []
+            },
+            {
+              "instance": 2,
+              "allocation": {
+                "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/final_probe.cpp",
+                "line": 15,
+                "column": 18
+              },
+              "factory_call": null,
+              "ownership": "released",
+              "cycle_member": false,
+              "roots": [],
+              "retaining_cycles": []
+            },
+            {
+              "instance": 3,
+              "allocation": {
+                "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/final_probe.cpp",
+                "line": 17,
+                "column": 17
+              },
+              "factory_call": null,
+              "ownership": "released",
+              "cycle_member": false,
+              "roots": [],
+              "retaining_cycles": []
+            },
+            {
+              "instance": 4,
+              "allocation": {
+                "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/final_probe.cpp",
+                "line": 18,
+                "column": 19
+              },
+              "factory_call": null,
+              "ownership": "released",
+              "cycle_member": false,
+              "roots": [],
+              "retaining_cycles": []
+            },
+            {
+              "instance": 5,
+              "allocation": {
+                "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/final_probe.cpp",
+                "line": 23,
+                "column": 5
+              },
+              "factory_call": null,
+              "ownership": "released",
+              "cycle_member": false,
+              "roots": [],
+              "retaining_cycles": []
+            },
+            {
+              "instance": 6,
+              "allocation": {
+                "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/final_probe.cpp",
+                "line": 38,
+                "column": 18
+              },
+              "factory_call": null,
+              "ownership": "released",
+              "cycle_member": false,
+              "roots": [],
+              "retaining_cycles": []
+            },
+            {
+              "instance": 7,
+              "allocation": {
+                "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/final_probe.cpp",
+                "line": 39,
+                "column": 19
+              },
+              "factory_call": null,
+              "ownership": "released",
+              "cycle_member": false,
+              "roots": [],
+              "retaining_cycles": []
+            },
+            {
+              "instance": 8,
+              "allocation": {
+                "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/final_probe.cpp",
+                "line": 41,
+                "column": 18
+              },
+              "factory_call": null,
+              "ownership": "released",
+              "cycle_member": false,
+              "roots": [],
+              "retaining_cycles": []
+            },
+            {
+              "instance": 9,
+              "allocation": {
+                "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/final_probe.cpp",
+                "line": 43,
+                "column": 5
+              },
+              "factory_call": null,
+              "ownership": "released",
+              "cycle_member": false,
+              "roots": [],
+              "retaining_cycles": []
+            }
+          ],
+          "strong_edges": [],
+          "checks": [
+            {
+              "id": "local_exit",
+              "released": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
+              ],
+              "live_at_deadline": [],
+              "permitted_root": [],
+              "uncertain": []
+            }
+          ]
+        }
+      ],
+      "lifetime_snapshots": [
+        {
+          "line": 69,
+          "live_instances": [],
+          "released_instances": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        }
+      ],
+      "live_groups": [
+        0
+      ],
+      "objects": 9,
+      "witnesses": 0,
+      "frame_pushes": 0,
+      "frame_returns": 0
+    }
+  },
+  "runs": [
+    {
+      "id": "pool_owner",
+      "metric": "pool_expired_at_release",
+      "original": {
+        "released_after_drain": 1,
+        "sink_released": 1,
+        "pool_expired_at_release": 1,
+        "worker_stopped_at_release": 1,
+        "worker_stopped_final": 1,
+        "accepted": 1,
+        "late": 0,
+        "shutdown_errors": 1,
+        "queued_logger_alive": 1,
+        "queued_delivered": 1,
+        "queued_logger_expired_final": 1
+      },
+      "variant": {
+        "released_after_drain": 1,
+        "sink_released": 1,
+        "pool_expired_at_release": 0,
+        "worker_stopped_at_release": 0,
+        "worker_stopped_final": 1,
+        "accepted": 1,
+        "late": 1,
+        "shutdown_errors": 0,
+        "queued_logger_alive": 1,
+        "queued_delivered": 1,
+        "queued_logger_expired_final": 1
+      },
+      "reproduced": true,
+      "report": {
+        "entry": "main",
+        "source": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/final_probe.cpp",
+        "engine": "symbolic",
+        "explored_states": 44,
+        "predicate_queries": 2,
+        "analysis_status": "complete",
+        "limitation": null,
+        "solver_profile": {
+          "path_queries": 0,
+          "optimization_queries": 0,
+          "solver_us": 0
+        },
+        "execution_model": "explicit_stack",
+        "constraint_backend": "smt",
+        "undefined_behavior": [],
+        "smt_statistics": {
+          "sat": 0,
+          "unsat": 0,
+          "unknown": 0,
+          "timeout": 0,
+          "last_reason_unknown": "",
+          "version": "4.8.12.0"
+        },
+        "limits": {
+          "max_call_depth": 16,
+          "max_loop_iterations": 5,
+          "max_states": 10000,
+          "solver_timeout_ms": 1000,
+          "analysis_timeout_s": 60
+        },
+        "cutoffs": [],
+        "peak_call_depth": 1,
+        "analysis_scope": "entry",
+        "requested_boundary_line": null,
+        "constructor_bindings": [
+          {
+            "allocation": {
+              "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/final_probe.cpp",
+              "line": 14,
+              "column": 17
+            },
+            "field": "force_flush_",
+            "declaration": {
+              "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/include/spdlog/sinks/ostream_sink.h",
+              "line": 36,
+              "column": 10
+            },
+            "parameter": "force_flush",
+            "argument": {
+              "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/include/spdlog/sinks/ostream_sink.h",
+              "line": 17,
+              "column": 64
+            },
+            "default_argument": true,
+            "effect": "scalar"
+          },
+          {
+            "allocation": {
+              "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/final_probe.cpp",
+              "line": 14,
+              "column": 17
+            },
+            "field": "ostream_",
+            "declaration": {
+              "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/include/spdlog/sinks/ostream_sink.h",
+              "line": 35,
+              "column": 19
+            },
+            "parameter": "os",
+            "argument": {
+              "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/final_probe.cpp",
+              "line": 14,
+              "column": 66
+            },
+            "default_argument": false,
+            "effect": "borrowed_reference"
+          }
+        ],
+        "degradations": [],
+        "boundary_reached": true,
+        "diagnostics": [],
+        "spdlog_protocol": [
+          {
+            "scope": "reviewed_single_worker_fifo",
+            "flush_tail": "worker-local flush handle released before caller continues",
+            "metrics": {
+              "pool_expired_at_release": 0,
+              "worker_stopped_at_release": 0,
+              "accepted": 1,
+              "late": 1,
+              "shutdown_errors": 0,
+              "queued_logger_alive": 1,
+              "queued_delivered": 1
+            },
+            "contracts": [
+              {
+                "contract": "pool_expired_at_release",
+                "line": 27,
+                "field": "thread_pool_",
+                "field_kind": "shared_ptr",
+                "declaration": {
+                  "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/include/spdlog/async_logger.h",
+                  "line": 67,
+                  "column": 43
+                },
+                "verdict": "violated"
+              },
+              {
+                "contract": "queued_logger_alive",
+                "line": 45,
+                "field": "worker_ptr",
+                "field_kind": "shared_ptr",
+                "declaration": {
+                  "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/include/spdlog/details/thread_pool.h",
+                  "line": 30,
+                  "column": 22
+                },
+                "verdict": "satisfied"
+              }
+            ],
+            "events": [
+              {
+                "pool": 3,
+                "event": "worker_started",
+                "line": 17,
+                "detail": ""
+              },
+              {
+                "pool": 3,
+                "event": "enqueued",
+                "line": 23,
+                "detail": "accepted"
+              },
+              {
+                "pool": 3,
+                "event": "delivered",
+                "line": 24,
+                "detail": "accepted"
+              },
+              {
+                "pool": 3,
+                "event": "flush_acknowledged",
+                "line": 24,
+                "detail": ""
+              },
+              {
+                "pool": 3,
+                "event": "enqueued",
+                "line": 30,
+                "detail": "late"
+              },
+              {
+                "pool": 3,
+                "event": "delivered",
+                "line": 31,
+                "detail": "late"
+              },
+              {
+                "pool": 3,
+                "event": "flush_acknowledged",
+                "line": 31,
+                "detail": ""
+              },
+              {
+                "pool": 3,
+                "event": "enqueue_terminate",
+                "line": 33,
+                "detail": ""
+              },
+              {
+                "pool": 3,
+                "event": "worker_exit",
+                "line": 33,
+                "detail": ""
+              },
+              {
+                "pool": 3,
+                "event": "stop_callback",
+                "line": 33,
+                "detail": ""
+              },
+              {
+                "pool": 3,
+                "event": "release_callback_capture",
+                "line": 33,
+                "detail": ""
+              },
+              {
+                "pool": 3,
+                "event": "join_returned",
+                "line": 33,
+                "detail": ""
+              },
+              {
+                "pool": 3,
+                "event": "release_members",
+                "line": 33,
+                "detail": "threads_, q_"
+              },
+              {
+                "pool": 7,
+                "event": "worker_started",
+                "line": 38,
+                "detail": ""
+              },
+              {
+                "pool": 7,
+                "event": "enqueued",
+                "line": 43,
+                "detail": "queued"
+              },
+              {
+                "pool": 7,
+                "event": "gate_opened",
+                "line": 46,
+                "detail": ""
+              },
+              {
+                "pool": 7,
+                "event": "delivered",
+                "line": 47,
+                "detail": "queued"
+              },
+              {
+                "pool": 7,
+                "event": "flush_acknowledged",
+                "line": 47,
+                "detail": ""
+              },
+              {
+                "pool": 7,
+                "event": "enqueue_terminate",
+                "line": 50,
+                "detail": ""
+              },
+              {
+                "pool": 7,
+                "event": "worker_exit",
+                "line": 50,
+                "detail": ""
+              },
+              {
+                "pool": 7,
+                "event": "join_returned",
+                "line": 50,
+                "detail": ""
+              },
+              {
+                "pool": 7,
+                "event": "release_members",
+                "line": 50,
+                "detail": "threads_, q_"
+              }
+            ]
+          }
+        ],
+        "joint_repair": {
+          "engine": "maxsmt",
+          "scope": "observed_rootless_cycles",
+          "status": "no_observed_cycles",
+          "fixed_trace": false,
+          "trace_limitation": "unproven local lifetime on line 13",
+          "reason": null,
+          "minimum_cost": 0,
+          "selected": [],
+          "fields": [],
+          "graph_obligations": 0,
+          "evidence": []
+        },
+        "cegis": {
+          "status": "NOT_APPLICABLE",
+          "reason": "no_observed_cycles",
+          "selected": [],
+          "minimum_verified_cost": null,
+          "blocking_clauses": 0,
+          "solver_checks": [
+            {
+              "round": 1,
+              "status": "no_observed_cycles",
+              "reason": ""
+            }
+          ],
+          "iterations": []
+        },
+        "repair_verification": {
+          "status": "NOT_APPLICABLE",
+          "reason": "no_observed_cycles",
+          "origin": "maxsmt-cegis",
+          "selected": [],
+          "behavior_contracts": [],
+          "states": 0,
+          "predicate_queries": 0,
+          "cutoffs": [],
+          "exit_paths": 0,
+          "counterexamples": [],
+          "lock_reads": [],
+          "paths": [],
+          "release_boundaries": [],
+          "recovery_contracts": []
+        },
+        "recovery_contracts": [
+          {
+            "id": "local_exit",
+            "basis": "non_escaping_local_exit",
+            "allocation_line": null,
+            "selector_kind": "inferred",
+            "allocation_file": null,
+            "allocation_column": null,
+            "deadline": "exit",
+            "deadline_line": null,
+            "deadline_reached": true,
+            "target_matched": true,
+            "complete": true,
+            "verdict": "satisfied"
+          }
+        ],
+        "release_boundaries": [
+          {
+            "event": "exit",
+            "line": 69,
+            "witness": {},
+            "opaque": false,
+            "cycle_cores": [],
+            "objects": [
+              {
+                "instance": 1,
+                "allocation": {
+                  "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/final_probe.cpp",
+                  "line": 14,
+                  "column": 17
+                },
+                "factory_call": null,
+                "ownership": "released",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": []
+              },
+              {
+                "instance": 2,
+                "allocation": {
+                  "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/final_probe.cpp",
+                  "line": 15,
+                  "column": 18
+                },
+                "factory_call": null,
+                "ownership": "released",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": []
+              },
+              {
+                "instance": 3,
+                "allocation": {
+                  "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/final_probe.cpp",
+                  "line": 17,
+                  "column": 17
+                },
+                "factory_call": null,
+                "ownership": "released",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": []
+              },
+              {
+                "instance": 4,
+                "allocation": {
+                  "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/final_probe.cpp",
+                  "line": 18,
+                  "column": 19
+                },
+                "factory_call": null,
+                "ownership": "released",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": []
+              },
+              {
+                "instance": 5,
+                "allocation": {
+                  "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/final_probe.cpp",
+                  "line": 23,
+                  "column": 5
+                },
+                "factory_call": null,
+                "ownership": "released",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": []
+              },
+              {
+                "instance": 6,
+                "allocation": {
+                  "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/final_probe.cpp",
+                  "line": 30,
+                  "column": 5
+                },
+                "factory_call": null,
+                "ownership": "released",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": []
+              },
+              {
+                "instance": 7,
+                "allocation": {
+                  "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/final_probe.cpp",
+                  "line": 38,
+                  "column": 18
+                },
+                "factory_call": null,
+                "ownership": "released",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": []
+              },
+              {
+                "instance": 8,
+                "allocation": {
+                  "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/final_probe.cpp",
+                  "line": 39,
+                  "column": 19
+                },
+                "factory_call": null,
+                "ownership": "released",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": []
+              },
+              {
+                "instance": 9,
+                "allocation": {
+                  "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/final_probe.cpp",
+                  "line": 41,
+                  "column": 18
+                },
+                "factory_call": null,
+                "ownership": "released",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": []
+              },
+              {
+                "instance": 10,
+                "allocation": {
+                  "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/final_probe.cpp",
+                  "line": 43,
+                  "column": 5
+                },
+                "factory_call": null,
+                "ownership": "released",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": []
+              }
+            ],
+            "strong_edges": [],
+            "checks": [
+              {
+                "id": "local_exit",
+                "released": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9,
+                  10
+                ],
+                "live_at_deadline": [],
+                "permitted_root": [],
+                "uncertain": []
+              }
+            ]
+          }
+        ],
+        "lifetime_snapshots": [
+          {
+            "line": 69,
+            "live_instances": [],
+            "released_instances": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10
+            ]
+          }
+        ],
+        "live_groups": [
+          0
+        ],
+        "objects": 10,
+        "witnesses": 0,
+        "frame_pushes": 0,
+        "frame_returns": 0
+      },
+      "restored": {
+        "released_after_drain": 1,
+        "sink_released": 1,
+        "pool_expired_at_release": 1,
+        "worker_stopped_at_release": 1,
+        "worker_stopped_final": 1,
+        "accepted": 1,
+        "late": 0,
+        "shutdown_errors": 1,
+        "queued_logger_alive": 1,
+        "queued_delivered": 1,
+        "queued_logger_expired_final": 1
+      }
+    },
+    {
+      "id": "queued_borrow",
+      "metric": "queued_logger_alive",
+      "original": {
+        "released_after_drain": 1,
+        "sink_released": 1,
+        "pool_expired_at_release": 1,
+        "worker_stopped_at_release": 1,
+        "worker_stopped_final": 1,
+        "accepted": 1,
+        "late": 0,
+        "shutdown_errors": 1,
+        "queued_logger_alive": 1,
+        "queued_delivered": 1,
+        "queued_logger_expired_final": 1
+      },
+      "variant": {
+        "released_after_drain": 1,
+        "sink_released": 1,
+        "pool_expired_at_release": 1,
+        "worker_stopped_at_release": 1,
+        "worker_stopped_final": 1,
+        "accepted": 1,
+        "late": 0,
+        "shutdown_errors": 1,
+        "queued_logger_alive": 0,
+        "queued_delivered": 0,
+        "queued_logger_expired_final": 1
+      },
+      "reproduced": true,
+      "report": {
+        "entry": "main",
+        "source": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/final_probe.cpp",
+        "engine": "symbolic",
+        "explored_states": 43,
+        "predicate_queries": 2,
+        "analysis_status": "complete",
+        "limitation": null,
+        "solver_profile": {
+          "path_queries": 0,
+          "optimization_queries": 0,
+          "solver_us": 0
+        },
+        "execution_model": "explicit_stack",
+        "constraint_backend": "smt",
+        "undefined_behavior": [],
+        "smt_statistics": {
+          "sat": 0,
+          "unsat": 0,
+          "unknown": 0,
+          "timeout": 0,
+          "last_reason_unknown": "",
+          "version": "4.8.12.0"
+        },
+        "limits": {
+          "max_call_depth": 16,
+          "max_loop_iterations": 5,
+          "max_states": 10000,
+          "solver_timeout_ms": 1000,
+          "analysis_timeout_s": 60
+        },
+        "cutoffs": [],
+        "peak_call_depth": 1,
+        "analysis_scope": "entry",
+        "requested_boundary_line": null,
+        "constructor_bindings": [
+          {
+            "allocation": {
+              "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/final_probe.cpp",
+              "line": 14,
+              "column": 17
+            },
+            "field": "force_flush_",
+            "declaration": {
+              "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/include/spdlog/sinks/ostream_sink.h",
+              "line": 36,
+              "column": 10
+            },
+            "parameter": "force_flush",
+            "argument": {
+              "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/include/spdlog/sinks/ostream_sink.h",
+              "line": 17,
+              "column": 64
+            },
+            "default_argument": true,
+            "effect": "scalar"
+          },
+          {
+            "allocation": {
+              "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/final_probe.cpp",
+              "line": 14,
+              "column": 17
+            },
+            "field": "ostream_",
+            "declaration": {
+              "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/include/spdlog/sinks/ostream_sink.h",
+              "line": 35,
+              "column": 19
+            },
+            "parameter": "os",
+            "argument": {
+              "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/final_probe.cpp",
+              "line": 14,
+              "column": 66
+            },
+            "default_argument": false,
+            "effect": "borrowed_reference"
+          }
+        ],
+        "degradations": [],
+        "boundary_reached": true,
+        "diagnostics": [],
+        "spdlog_protocol": [
+          {
+            "scope": "reviewed_single_worker_fifo",
+            "flush_tail": "worker-local flush handle released before caller continues",
+            "metrics": {
+              "pool_expired_at_release": 1,
+              "worker_stopped_at_release": 1,
+              "accepted": 1,
+              "late": 0,
+              "shutdown_errors": 1,
+              "queued_logger_alive": 0,
+              "queued_delivered": 0
+            },
+            "contracts": [
+              {
+                "contract": "pool_expired_at_release",
+                "line": 27,
+                "field": "thread_pool_",
+                "field_kind": "weak_ptr",
+                "declaration": {
+                  "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/include/spdlog/async_logger.h",
+                  "line": 67,
+                  "column": 41
+                },
+                "verdict": "satisfied"
+              },
+              {
+                "contract": "queued_logger_alive",
+                "line": 45,
+                "field": "worker_ptr",
+                "field_kind": "weak_ptr",
+                "declaration": {
+                  "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/include/spdlog/details/thread_pool.h",
+                  "line": 30,
+                  "column": 33
+                },
+                "verdict": "violated"
+              }
+            ],
+            "events": [
+              {
+                "pool": 3,
+                "event": "worker_started",
+                "line": 17,
+                "detail": ""
+              },
+              {
+                "pool": 3,
+                "event": "enqueued",
+                "line": 23,
+                "detail": "accepted"
+              },
+              {
+                "pool": 3,
+                "event": "delivered",
+                "line": 24,
+                "detail": "accepted"
+              },
+              {
+                "pool": 3,
+                "event": "flush_acknowledged",
+                "line": 24,
+                "detail": ""
+              },
+              {
+                "pool": 3,
+                "event": "enqueue_terminate",
+                "line": 26,
+                "detail": ""
+              },
+              {
+                "pool": 3,
+                "event": "worker_exit",
+                "line": 26,
+                "detail": ""
+              },
+              {
+                "pool": 3,
+                "event": "stop_callback",
+                "line": 26,
+                "detail": ""
+              },
+              {
+                "pool": 3,
+                "event": "release_callback_capture",
+                "line": 26,
+                "detail": ""
+              },
+              {
+                "pool": 3,
+                "event": "join_returned",
+                "line": 26,
+                "detail": ""
+              },
+              {
+                "pool": 3,
+                "event": "release_members",
+                "line": 26,
+                "detail": "threads_, q_"
+              },
+              {
+                "pool": 6,
+                "event": "worker_started",
+                "line": 38,
+                "detail": ""
+              },
+              {
+                "pool": 6,
+                "event": "enqueued",
+                "line": 43,
+                "detail": "queued"
+              },
+              {
+                "pool": 6,
+                "event": "gate_opened",
+                "line": 46,
+                "detail": ""
+              },
+              {
+                "pool": 6,
+                "event": "expired_executor",
+                "line": 47,
+                "detail": "queued"
+              },
+              {
+                "pool": 6,
+                "event": "flush_acknowledged",
+                "line": 47,
+                "detail": ""
+              },
+              {
+                "pool": 6,
+                "event": "enqueue_terminate",
+                "line": 50,
+                "detail": ""
+              },
+              {
+                "pool": 6,
+                "event": "worker_exit",
+                "line": 50,
+                "detail": ""
+              },
+              {
+                "pool": 6,
+                "event": "join_returned",
+                "line": 50,
+                "detail": ""
+              },
+              {
+                "pool": 6,
+                "event": "release_members",
+                "line": 50,
+                "detail": "threads_, q_"
+              }
+            ]
+          }
+        ],
+        "joint_repair": {
+          "engine": "maxsmt",
+          "scope": "observed_rootless_cycles",
+          "status": "no_observed_cycles",
+          "fixed_trace": false,
+          "trace_limitation": "unproven local lifetime on line 13",
+          "reason": null,
+          "minimum_cost": 0,
+          "selected": [],
+          "fields": [],
+          "graph_obligations": 0,
+          "evidence": []
+        },
+        "cegis": {
+          "status": "NOT_APPLICABLE",
+          "reason": "no_observed_cycles",
+          "selected": [],
+          "minimum_verified_cost": null,
+          "blocking_clauses": 0,
+          "solver_checks": [
+            {
+              "round": 1,
+              "status": "no_observed_cycles",
+              "reason": ""
+            }
+          ],
+          "iterations": []
+        },
+        "repair_verification": {
+          "status": "NOT_APPLICABLE",
+          "reason": "no_observed_cycles",
+          "origin": "maxsmt-cegis",
+          "selected": [],
+          "behavior_contracts": [],
+          "states": 0,
+          "predicate_queries": 0,
+          "cutoffs": [],
+          "exit_paths": 0,
+          "counterexamples": [],
+          "lock_reads": [],
+          "paths": [],
+          "release_boundaries": [],
+          "recovery_contracts": []
+        },
+        "recovery_contracts": [
+          {
+            "id": "local_exit",
+            "basis": "non_escaping_local_exit",
+            "allocation_line": null,
+            "selector_kind": "inferred",
+            "allocation_file": null,
+            "allocation_column": null,
+            "deadline": "exit",
+            "deadline_line": null,
+            "deadline_reached": true,
+            "target_matched": true,
+            "complete": true,
+            "verdict": "satisfied"
+          }
+        ],
+        "release_boundaries": [
+          {
+            "event": "exit",
+            "line": 69,
+            "witness": {},
+            "opaque": false,
+            "cycle_cores": [],
+            "objects": [
+              {
+                "instance": 1,
+                "allocation": {
+                  "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/final_probe.cpp",
+                  "line": 14,
+                  "column": 17
+                },
+                "factory_call": null,
+                "ownership": "released",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": []
+              },
+              {
+                "instance": 2,
+                "allocation": {
+                  "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/final_probe.cpp",
+                  "line": 15,
+                  "column": 18
+                },
+                "factory_call": null,
+                "ownership": "released",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": []
+              },
+              {
+                "instance": 3,
+                "allocation": {
+                  "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/final_probe.cpp",
+                  "line": 17,
+                  "column": 17
+                },
+                "factory_call": null,
+                "ownership": "released",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": []
+              },
+              {
+                "instance": 4,
+                "allocation": {
+                  "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/final_probe.cpp",
+                  "line": 18,
+                  "column": 19
+                },
+                "factory_call": null,
+                "ownership": "released",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": []
+              },
+              {
+                "instance": 5,
+                "allocation": {
+                  "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/final_probe.cpp",
+                  "line": 23,
+                  "column": 5
+                },
+                "factory_call": null,
+                "ownership": "released",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": []
+              },
+              {
+                "instance": 6,
+                "allocation": {
+                  "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/final_probe.cpp",
+                  "line": 38,
+                  "column": 18
+                },
+                "factory_call": null,
+                "ownership": "released",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": []
+              },
+              {
+                "instance": 7,
+                "allocation": {
+                  "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/final_probe.cpp",
+                  "line": 39,
+                  "column": 19
+                },
+                "factory_call": null,
+                "ownership": "released",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": []
+              },
+              {
+                "instance": 8,
+                "allocation": {
+                  "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/final_probe.cpp",
+                  "line": 41,
+                  "column": 18
+                },
+                "factory_call": null,
+                "ownership": "released",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": []
+              },
+              {
+                "instance": 9,
+                "allocation": {
+                  "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/final_probe.cpp",
+                  "line": 43,
+                  "column": 5
+                },
+                "factory_call": null,
+                "ownership": "released",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": []
+              }
+            ],
+            "strong_edges": [],
+            "checks": [
+              {
+                "id": "local_exit",
+                "released": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6,
+                  7,
+                  8,
+                  9
+                ],
+                "live_at_deadline": [],
+                "permitted_root": [],
+                "uncertain": []
+              }
+            ]
+          }
+        ],
+        "lifetime_snapshots": [
+          {
+            "line": 69,
+            "live_instances": [],
+            "released_instances": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9
+            ]
+          }
+        ],
+        "live_groups": [
+          0
+        ],
+        "objects": 9,
+        "witnesses": 0,
+        "frame_pushes": 0,
+        "frame_returns": 0
+      },
+      "restored": {
+        "released_after_drain": 1,
+        "sink_released": 1,
+        "pool_expired_at_release": 1,
+        "worker_stopped_at_release": 1,
+        "worker_stopped_final": 1,
+        "accepted": 1,
+        "late": 0,
+        "shutdown_errors": 1,
+        "queued_logger_alive": 1,
+        "queued_delivered": 1,
+        "queued_logger_expired_final": 1
+      }
+    },
+    {
+      "id": "producer_cache",
+      "metric": "queued_logger_expired_final",
+      "original": {
+        "released_after_drain": 1,
+        "sink_released": 1,
+        "pool_expired_at_release": 1,
+        "worker_stopped_at_release": 1,
+        "worker_stopped_final": 1,
+        "accepted": 1,
+        "late": 0,
+        "shutdown_errors": 1,
+        "queued_logger_alive": 1,
+        "queued_delivered": 1,
+        "queued_logger_expired_final": 1
+      },
+      "variant": {
+        "released_after_drain": 0,
+        "sink_released": 0,
+        "pool_expired_at_release": 1,
+        "worker_stopped_at_release": 1,
+        "worker_stopped_final": 1,
+        "accepted": 1,
+        "late": 0,
+        "shutdown_errors": 1,
+        "queued_logger_alive": 1,
+        "queued_delivered": 1,
+        "queued_logger_expired_final": 0
+      },
+      "reproduced": true,
+      "report": {
+        "entry": "main",
+        "source": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/final_probe.cpp",
+        "engine": "symbolic",
+        "explored_states": 5,
+        "predicate_queries": 0,
+        "analysis_status": "inconclusive",
+        "limitation": "make_shared spdlog::details::thread_pool on line 17: unreviewed spdlog ownership effect in details/thread_pool-inl.h",
+        "solver_profile": {
+          "path_queries": 0,
+          "optimization_queries": 0,
+          "solver_us": 0
+        },
+        "execution_model": "explicit_stack",
+        "constraint_backend": "smt",
+        "undefined_behavior": [],
+        "smt_statistics": {
+          "sat": 0,
+          "unsat": 0,
+          "unknown": 0,
+          "timeout": 0,
+          "last_reason_unknown": "",
+          "version": "4.8.12.0"
+        },
+        "limits": {
+          "max_call_depth": 16,
+          "max_loop_iterations": 5,
+          "max_states": 10000,
+          "solver_timeout_ms": 1000,
+          "analysis_timeout_s": 60
+        },
+        "cutoffs": [],
+        "peak_call_depth": 1,
+        "analysis_scope": "entry",
+        "requested_boundary_line": null,
+        "constructor_bindings": [
+          {
+            "allocation": {
+              "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/final_probe.cpp",
+              "line": 14,
+              "column": 17
+            },
+            "field": "force_flush_",
+            "declaration": {
+              "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/include/spdlog/sinks/ostream_sink.h",
+              "line": 36,
+              "column": 10
+            },
+            "parameter": "force_flush",
+            "argument": {
+              "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/include/spdlog/sinks/ostream_sink.h",
+              "line": 17,
+              "column": 64
+            },
+            "default_argument": true,
+            "effect": "scalar"
+          },
+          {
+            "allocation": {
+              "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/final_probe.cpp",
+              "line": 14,
+              "column": 17
+            },
+            "field": "ostream_",
+            "declaration": {
+              "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/include/spdlog/sinks/ostream_sink.h",
+              "line": 35,
+              "column": 19
+            },
+            "parameter": "os",
+            "argument": {
+              "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/final_probe.cpp",
+              "line": 14,
+              "column": 66
+            },
+            "default_argument": false,
+            "effect": "borrowed_reference"
+          }
+        ],
+        "degradations": [],
+        "boundary_reached": false,
+        "diagnostics": [],
+        "spdlog_protocol": [],
+        "joint_repair": {
+          "engine": "maxsmt",
+          "scope": "observed_rootless_cycles",
+          "status": "inconclusive",
+          "fixed_trace": false,
+          "trace_limitation": "unproven local lifetime on line 13",
+          "reason": "make_shared spdlog::details::thread_pool on line 17: unreviewed spdlog ownership effect in details/thread_pool-inl.h",
+          "minimum_cost": null,
+          "selected": [],
+          "fields": [],
+          "graph_obligations": 0,
+          "evidence": []
+        },
+        "cegis": {
+          "status": "UNVERIFIED",
+          "reason": "make_shared spdlog::details::thread_pool on line 17: unreviewed spdlog ownership effect in details/thread_pool-inl.h",
+          "selected": [],
+          "minimum_verified_cost": null,
+          "blocking_clauses": 0,
+          "solver_checks": [
+            {
+              "round": 1,
+              "status": "inconclusive",
+              "reason": "make_shared spdlog::details::thread_pool on line 17: unreviewed spdlog ownership effect in details/thread_pool-inl.h"
+            }
+          ],
+          "iterations": []
+        },
+        "repair_verification": {
+          "status": "UNVERIFIED",
+          "reason": "make_shared spdlog::details::thread_pool on line 17: unreviewed spdlog ownership effect in details/thread_pool-inl.h",
+          "origin": "maxsmt-cegis",
+          "selected": [],
+          "behavior_contracts": [],
+          "states": 0,
+          "predicate_queries": 0,
+          "cutoffs": [],
+          "exit_paths": 0,
+          "counterexamples": [],
+          "lock_reads": [],
+          "paths": [],
+          "release_boundaries": [],
+          "recovery_contracts": []
+        },
+        "recovery_contracts": [
+          {
+            "id": "local_exit",
+            "basis": "non_escaping_local_exit",
+            "allocation_line": null,
+            "selector_kind": "inferred",
+            "allocation_file": null,
+            "allocation_column": null,
+            "deadline": "exit",
+            "deadline_line": null,
+            "deadline_reached": false,
+            "target_matched": false,
+            "complete": false,
+            "verdict": "inconclusive"
+          }
+        ],
+        "release_boundaries": [],
+        "lifetime_snapshots": [],
+        "live_groups": [],
+        "objects": 0,
+        "witnesses": 0,
+        "frame_pushes": 0,
+        "frame_returns": 0
+      },
+      "restored": {
+        "released_after_drain": 1,
+        "sink_released": 1,
+        "pool_expired_at_release": 1,
+        "worker_stopped_at_release": 1,
+        "worker_stopped_final": 1,
+        "accepted": 1,
+        "late": 0,
+        "shutdown_errors": 1,
+        "queued_logger_alive": 1,
+        "queued_delivered": 1,
+        "queued_logger_expired_final": 1
+      }
+    },
+    {
+      "id": "worker_cache",
+      "metric": "released_after_drain",
+      "original": {
+        "released_after_drain": 1,
+        "sink_released": 1,
+        "pool_expired_at_release": 1,
+        "worker_stopped_at_release": 1,
+        "worker_stopped_final": 1,
+        "accepted": 1,
+        "late": 0,
+        "shutdown_errors": 1,
+        "queued_logger_alive": 1,
+        "queued_delivered": 1,
+        "queued_logger_expired_final": 1
+      },
+      "variant": {
+        "released_after_drain": 0,
+        "sink_released": 1,
+        "pool_expired_at_release": 1,
+        "worker_stopped_at_release": 1,
+        "worker_stopped_final": 1,
+        "accepted": 1,
+        "late": 0,
+        "shutdown_errors": 1,
+        "queued_logger_alive": 1,
+        "queued_delivered": 1,
+        "queued_logger_expired_final": 1
+      },
+      "reproduced": true,
+      "report": {
+        "entry": "main",
+        "source": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/final_probe.cpp",
+        "engine": "symbolic",
+        "explored_states": 5,
+        "predicate_queries": 0,
+        "analysis_status": "inconclusive",
+        "limitation": "make_shared spdlog::details::thread_pool on line 17: unreviewed spdlog ownership effect in details/thread_pool-inl.h",
+        "solver_profile": {
+          "path_queries": 0,
+          "optimization_queries": 0,
+          "solver_us": 0
+        },
+        "execution_model": "explicit_stack",
+        "constraint_backend": "smt",
+        "undefined_behavior": [],
+        "smt_statistics": {
+          "sat": 0,
+          "unsat": 0,
+          "unknown": 0,
+          "timeout": 0,
+          "last_reason_unknown": "",
+          "version": "4.8.12.0"
+        },
+        "limits": {
+          "max_call_depth": 16,
+          "max_loop_iterations": 5,
+          "max_states": 10000,
+          "solver_timeout_ms": 1000,
+          "analysis_timeout_s": 60
+        },
+        "cutoffs": [],
+        "peak_call_depth": 1,
+        "analysis_scope": "entry",
+        "requested_boundary_line": null,
+        "constructor_bindings": [
+          {
+            "allocation": {
+              "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/final_probe.cpp",
+              "line": 14,
+              "column": 17
+            },
+            "field": "force_flush_",
+            "declaration": {
+              "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/include/spdlog/sinks/ostream_sink.h",
+              "line": 36,
+              "column": 10
+            },
+            "parameter": "force_flush",
+            "argument": {
+              "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/include/spdlog/sinks/ostream_sink.h",
+              "line": 17,
+              "column": 64
+            },
+            "default_argument": true,
+            "effect": "scalar"
+          },
+          {
+            "allocation": {
+              "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/final_probe.cpp",
+              "line": 14,
+              "column": 17
+            },
+            "field": "ostream_",
+            "declaration": {
+              "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/include/spdlog/sinks/ostream_sink.h",
+              "line": 35,
+              "column": 19
+            },
+            "parameter": "os",
+            "argument": {
+              "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/final_probe.cpp",
+              "line": 14,
+              "column": 66
+            },
+            "default_argument": false,
+            "effect": "borrowed_reference"
+          }
+        ],
+        "degradations": [],
+        "boundary_reached": false,
+        "diagnostics": [],
+        "spdlog_protocol": [],
+        "joint_repair": {
+          "engine": "maxsmt",
+          "scope": "observed_rootless_cycles",
+          "status": "inconclusive",
+          "fixed_trace": false,
+          "trace_limitation": "unproven local lifetime on line 13",
+          "reason": "make_shared spdlog::details::thread_pool on line 17: unreviewed spdlog ownership effect in details/thread_pool-inl.h",
+          "minimum_cost": null,
+          "selected": [],
+          "fields": [],
+          "graph_obligations": 0,
+          "evidence": []
+        },
+        "cegis": {
+          "status": "UNVERIFIED",
+          "reason": "make_shared spdlog::details::thread_pool on line 17: unreviewed spdlog ownership effect in details/thread_pool-inl.h",
+          "selected": [],
+          "minimum_verified_cost": null,
+          "blocking_clauses": 0,
+          "solver_checks": [
+            {
+              "round": 1,
+              "status": "inconclusive",
+              "reason": "make_shared spdlog::details::thread_pool on line 17: unreviewed spdlog ownership effect in details/thread_pool-inl.h"
+            }
+          ],
+          "iterations": []
+        },
+        "repair_verification": {
+          "status": "UNVERIFIED",
+          "reason": "make_shared spdlog::details::thread_pool on line 17: unreviewed spdlog ownership effect in details/thread_pool-inl.h",
+          "origin": "maxsmt-cegis",
+          "selected": [],
+          "behavior_contracts": [],
+          "states": 0,
+          "predicate_queries": 0,
+          "cutoffs": [],
+          "exit_paths": 0,
+          "counterexamples": [],
+          "lock_reads": [],
+          "paths": [],
+          "release_boundaries": [],
+          "recovery_contracts": []
+        },
+        "recovery_contracts": [
+          {
+            "id": "local_exit",
+            "basis": "non_escaping_local_exit",
+            "allocation_line": null,
+            "selector_kind": "inferred",
+            "allocation_file": null,
+            "allocation_column": null,
+            "deadline": "exit",
+            "deadline_line": null,
+            "deadline_reached": false,
+            "target_matched": false,
+            "complete": false,
+            "verdict": "inconclusive"
+          }
+        ],
+        "release_boundaries": [],
+        "lifetime_snapshots": [],
+        "live_groups": [],
+        "objects": 0,
+        "witnesses": 0,
+        "frame_pushes": 0,
+        "frame_returns": 0
+      },
+      "restored": {
+        "released_after_drain": 1,
+        "sink_released": 1,
+        "pool_expired_at_release": 1,
+        "worker_stopped_at_release": 1,
+        "worker_stopped_final": 1,
+        "accepted": 1,
+        "late": 0,
+        "shutdown_errors": 1,
+        "queued_logger_alive": 1,
+        "queued_delivered": 1,
+        "queued_logger_expired_final": 1
+      }
+    },
+    {
+      "id": "flush_cache",
+      "metric": "pool_expired_at_release",
+      "original": {
+        "released_after_drain": 1,
+        "sink_released": 1,
+        "pool_expired_at_release": 1,
+        "worker_stopped_at_release": 1,
+        "worker_stopped_final": 1,
+        "accepted": 1,
+        "late": 0,
+        "shutdown_errors": 1,
+        "queued_logger_alive": 1,
+        "queued_delivered": 1,
+        "queued_logger_expired_final": 1
+      },
+      "variant": {
+        "released_after_drain": 1,
+        "sink_released": 1,
+        "pool_expired_at_release": 0,
+        "worker_stopped_at_release": 0,
+        "worker_stopped_final": 1,
+        "accepted": 1,
+        "late": 1,
+        "shutdown_errors": 0,
+        "queued_logger_alive": 1,
+        "queued_delivered": 1,
+        "queued_logger_expired_final": 1
+      },
+      "reproduced": true,
+      "report": {
+        "entry": "main",
+        "source": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/final_probe.cpp",
+        "engine": "symbolic",
+        "explored_states": 5,
+        "predicate_queries": 0,
+        "analysis_status": "inconclusive",
+        "limitation": "make_shared spdlog::details::thread_pool on line 17: unreviewed spdlog ownership effect in async_logger-inl.h",
+        "solver_profile": {
+          "path_queries": 0,
+          "optimization_queries": 0,
+          "solver_us": 0
+        },
+        "execution_model": "explicit_stack",
+        "constraint_backend": "smt",
+        "undefined_behavior": [],
+        "smt_statistics": {
+          "sat": 0,
+          "unsat": 0,
+          "unknown": 0,
+          "timeout": 0,
+          "last_reason_unknown": "",
+          "version": "4.8.12.0"
+        },
+        "limits": {
+          "max_call_depth": 16,
+          "max_loop_iterations": 5,
+          "max_states": 10000,
+          "solver_timeout_ms": 1000,
+          "analysis_timeout_s": 60
+        },
+        "cutoffs": [],
+        "peak_call_depth": 1,
+        "analysis_scope": "entry",
+        "requested_boundary_line": null,
+        "constructor_bindings": [
+          {
+            "allocation": {
+              "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/final_probe.cpp",
+              "line": 14,
+              "column": 17
+            },
+            "field": "force_flush_",
+            "declaration": {
+              "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/include/spdlog/sinks/ostream_sink.h",
+              "line": 36,
+              "column": 10
+            },
+            "parameter": "force_flush",
+            "argument": {
+              "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/include/spdlog/sinks/ostream_sink.h",
+              "line": 17,
+              "column": 64
+            },
+            "default_argument": true,
+            "effect": "scalar"
+          },
+          {
+            "allocation": {
+              "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/final_probe.cpp",
+              "line": 14,
+              "column": 17
+            },
+            "field": "ostream_",
+            "declaration": {
+              "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/include/spdlog/sinks/ostream_sink.h",
+              "line": 35,
+              "column": 19
+            },
+            "parameter": "os",
+            "argument": {
+              "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/final_probe.cpp",
+              "line": 14,
+              "column": 66
+            },
+            "default_argument": false,
+            "effect": "borrowed_reference"
+          }
+        ],
+        "degradations": [],
+        "boundary_reached": false,
+        "diagnostics": [],
+        "spdlog_protocol": [],
+        "joint_repair": {
+          "engine": "maxsmt",
+          "scope": "observed_rootless_cycles",
+          "status": "inconclusive",
+          "fixed_trace": false,
+          "trace_limitation": "unproven local lifetime on line 13",
+          "reason": "make_shared spdlog::details::thread_pool on line 17: unreviewed spdlog ownership effect in async_logger-inl.h",
+          "minimum_cost": null,
+          "selected": [],
+          "fields": [],
+          "graph_obligations": 0,
+          "evidence": []
+        },
+        "cegis": {
+          "status": "UNVERIFIED",
+          "reason": "make_shared spdlog::details::thread_pool on line 17: unreviewed spdlog ownership effect in async_logger-inl.h",
+          "selected": [],
+          "minimum_verified_cost": null,
+          "blocking_clauses": 0,
+          "solver_checks": [
+            {
+              "round": 1,
+              "status": "inconclusive",
+              "reason": "make_shared spdlog::details::thread_pool on line 17: unreviewed spdlog ownership effect in async_logger-inl.h"
+            }
+          ],
+          "iterations": []
+        },
+        "repair_verification": {
+          "status": "UNVERIFIED",
+          "reason": "make_shared spdlog::details::thread_pool on line 17: unreviewed spdlog ownership effect in async_logger-inl.h",
+          "origin": "maxsmt-cegis",
+          "selected": [],
+          "behavior_contracts": [],
+          "states": 0,
+          "predicate_queries": 0,
+          "cutoffs": [],
+          "exit_paths": 0,
+          "counterexamples": [],
+          "lock_reads": [],
+          "paths": [],
+          "release_boundaries": [],
+          "recovery_contracts": []
+        },
+        "recovery_contracts": [
+          {
+            "id": "local_exit",
+            "basis": "non_escaping_local_exit",
+            "allocation_line": null,
+            "selector_kind": "inferred",
+            "allocation_file": null,
+            "allocation_column": null,
+            "deadline": "exit",
+            "deadline_line": null,
+            "deadline_reached": false,
+            "target_matched": false,
+            "complete": false,
+            "verdict": "inconclusive"
+          }
+        ],
+        "release_boundaries": [],
+        "lifetime_snapshots": [],
+        "live_groups": [],
+        "objects": 0,
+        "witnesses": 0,
+        "frame_pushes": 0,
+        "frame_returns": 0
+      },
+      "restored": {
+        "released_after_drain": 1,
+        "sink_released": 1,
+        "pool_expired_at_release": 1,
+        "worker_stopped_at_release": 1,
+        "worker_stopped_final": 1,
+        "accepted": 1,
+        "late": 0,
+        "shutdown_errors": 1,
+        "queued_logger_alive": 1,
+        "queued_delivered": 1,
+        "queued_logger_expired_final": 1
+      }
+    },
+    {
+      "id": "sink_cache",
+      "metric": "sink_released",
+      "original": {
+        "released_after_drain": 1,
+        "sink_released": 1,
+        "pool_expired_at_release": 1,
+        "worker_stopped_at_release": 1,
+        "worker_stopped_final": 1,
+        "accepted": 1,
+        "late": 0,
+        "shutdown_errors": 1,
+        "queued_logger_alive": 1,
+        "queued_delivered": 1,
+        "queued_logger_expired_final": 1
+      },
+      "variant": {
+        "released_after_drain": 1,
+        "sink_released": 0,
+        "pool_expired_at_release": 1,
+        "worker_stopped_at_release": 1,
+        "worker_stopped_final": 1,
+        "accepted": 1,
+        "late": 0,
+        "shutdown_errors": 1,
+        "queued_logger_alive": 1,
+        "queued_delivered": 1,
+        "queued_logger_expired_final": 1
+      },
+      "reproduced": true,
+      "report": {
+        "entry": "main",
+        "source": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/final_probe.cpp",
+        "engine": "symbolic",
+        "explored_states": 5,
+        "predicate_queries": 0,
+        "analysis_status": "inconclusive",
+        "limitation": "make_shared spdlog::details::thread_pool on line 17: unreviewed spdlog ownership effect in async_logger-inl.h",
+        "solver_profile": {
+          "path_queries": 0,
+          "optimization_queries": 0,
+          "solver_us": 0
+        },
+        "execution_model": "explicit_stack",
+        "constraint_backend": "smt",
+        "undefined_behavior": [],
+        "smt_statistics": {
+          "sat": 0,
+          "unsat": 0,
+          "unknown": 0,
+          "timeout": 0,
+          "last_reason_unknown": "",
+          "version": "4.8.12.0"
+        },
+        "limits": {
+          "max_call_depth": 16,
+          "max_loop_iterations": 5,
+          "max_states": 10000,
+          "solver_timeout_ms": 1000,
+          "analysis_timeout_s": 60
+        },
+        "cutoffs": [],
+        "peak_call_depth": 1,
+        "analysis_scope": "entry",
+        "requested_boundary_line": null,
+        "constructor_bindings": [
+          {
+            "allocation": {
+              "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/final_probe.cpp",
+              "line": 14,
+              "column": 17
+            },
+            "field": "force_flush_",
+            "declaration": {
+              "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/include/spdlog/sinks/ostream_sink.h",
+              "line": 36,
+              "column": 10
+            },
+            "parameter": "force_flush",
+            "argument": {
+              "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/include/spdlog/sinks/ostream_sink.h",
+              "line": 17,
+              "column": 64
+            },
+            "default_argument": true,
+            "effect": "scalar"
+          },
+          {
+            "allocation": {
+              "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/final_probe.cpp",
+              "line": 14,
+              "column": 17
+            },
+            "field": "ostream_",
+            "declaration": {
+              "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/include/spdlog/sinks/ostream_sink.h",
+              "line": 35,
+              "column": 19
+            },
+            "parameter": "os",
+            "argument": {
+              "file": "/tmp/spcycle-upstream-g2lp319u/spdlog-1.14.1/final_probe.cpp",
+              "line": 14,
+              "column": 66
+            },
+            "default_argument": false,
+            "effect": "borrowed_reference"
+          }
+        ],
+        "degradations": [],
+        "boundary_reached": false,
+        "diagnostics": [],
+        "spdlog_protocol": [],
+        "joint_repair": {
+          "engine": "maxsmt",
+          "scope": "observed_rootless_cycles",
+          "status": "inconclusive",
+          "fixed_trace": false,
+          "trace_limitation": "unproven local lifetime on line 13",
+          "reason": "make_shared spdlog::details::thread_pool on line 17: unreviewed spdlog ownership effect in async_logger-inl.h",
+          "minimum_cost": null,
+          "selected": [],
+          "fields": [],
+          "graph_obligations": 0,
+          "evidence": []
+        },
+        "cegis": {
+          "status": "UNVERIFIED",
+          "reason": "make_shared spdlog::details::thread_pool on line 17: unreviewed spdlog ownership effect in async_logger-inl.h",
+          "selected": [],
+          "minimum_verified_cost": null,
+          "blocking_clauses": 0,
+          "solver_checks": [
+            {
+              "round": 1,
+              "status": "inconclusive",
+              "reason": "make_shared spdlog::details::thread_pool on line 17: unreviewed spdlog ownership effect in async_logger-inl.h"
+            }
+          ],
+          "iterations": []
+        },
+        "repair_verification": {
+          "status": "UNVERIFIED",
+          "reason": "make_shared spdlog::details::thread_pool on line 17: unreviewed spdlog ownership effect in async_logger-inl.h",
+          "origin": "maxsmt-cegis",
+          "selected": [],
+          "behavior_contracts": [],
+          "states": 0,
+          "predicate_queries": 0,
+          "cutoffs": [],
+          "exit_paths": 0,
+          "counterexamples": [],
+          "lock_reads": [],
+          "paths": [],
+          "release_boundaries": [],
+          "recovery_contracts": []
+        },
+        "recovery_contracts": [
+          {
+            "id": "local_exit",
+            "basis": "non_escaping_local_exit",
+            "allocation_line": null,
+            "selector_kind": "inferred",
+            "allocation_file": null,
+            "allocation_column": null,
+            "deadline": "exit",
+            "deadline_line": null,
+            "deadline_reached": false,
+            "target_matched": false,
+            "complete": false,
+            "verdict": "inconclusive"
+          }
+        ],
+        "release_boundaries": [],
+        "lifetime_snapshots": [],
+        "live_groups": [],
+        "objects": 0,
+        "witnesses": 0,
+        "frame_pushes": 0,
+        "frame_returns": 0
+      },
+      "restored": {
+        "released_after_drain": 1,
+        "sink_released": 1,
+        "pool_expired_at_release": 1,
+        "worker_stopped_at_release": 1,
+        "worker_stopped_final": 1,
+        "accepted": 1,
+        "late": 0,
+        "shutdown_errors": 1,
+        "queued_logger_alive": 1,
+        "queued_delivered": 1,
+        "queued_logger_expired_final": 1
+      }
+    }
+  ],
+  "checkpoint": {}
+}

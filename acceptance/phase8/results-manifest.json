@@ -1,0 +1,117 @@
+{
+  "formal_summary": {
+    "paths": {
+      "B0": {
+        "FP": 9,
+        "TP": 8,
+        "U+": 10,
+        "U-": 9
+      },
+      "B1": {
+        "TN": 3,
+        "TP": 3,
+        "U-": 15,
+        "U+": 15
+      },
+      "B2": {
+        "TN": 18,
+        "TP": 18
+      },
+      "B3": {
+        "TN": 18,
+        "TP": 18
+      },
+      "B4": {
+        "TN": 18,
+        "TP": 18
+      },
+      "B5": {
+        "TN": 18,
+        "TP": 18
+      }
+    },
+    "lifetime_matches": {
+      "core": 24,
+      "weak": 12
+    },
+    "cegis": {
+      "solvable": 26,
+      "verified": 26,
+      "safe": 26,
+      "optimal": 26
+    },
+    "witnessed": 522,
+    "rejected": 48,
+    "upstream": {
+      "bt": {
+        "reproduced": 6,
+        "verified": 0,
+        "positive_diagnostics": 0
+      },
+      "spd": {
+        "reproduced": 6,
+        "verified": 0,
+        "positive_diagnostics": 0
+      }
+    }
+  },
+  "sha256": {
+    "archive_databases.py": "ec1822780f82d254f7826c1e251bf3a2e51177ae11a9ca9a3819ebb90ed78735",
+    "audit.json": "be6ea095826c096976971458fdec133edd7c462c7a8261e3321ccc050d081e2f",
+    "audit.py": "116e6fe758d67d70bb2aa8ffcb65c10267ade0349e9c11ad66014623779eca6d",
+    "boundaries.py": "efe937cda9602f73a6c6d31e4c0aa1912ea96dc063a81c5688725833a932ddfe",
+    "boundary-audit.json": "563ee8f3472fecd1d107409f6f8dcf3ae09a6bf40cd4768c03103149e381c1c7",
+    "bt-checkpoint.json": "a11dee3f4e55c3f1f684a3a2923efa46985c74dec489d7aa342bb028b544d69b",
+    "bt_checkpoint.py": "0f91eb0d8b0fe33dcdec60d724fda9aec603a4487b7a6680606b8484ed26ef70",
+    "bt_injection_probe.cpp": "da666d56408623e612881071a16e20e83d86bbf8bfe59874255667010eb6b991",
+    "budget-scan.png": "f5026d860fd199cd035c97cb01cf83f8ba95e42ec6c6cfa38104be6b3dc8993f",
+    "budgets.jsonl.gz": "fc60c03d5c0a3f2a5681e7adb187c9002456a8b9f15f017fa5beca8ad19b0ced",
+    "check_results.py": "82c7122a3c6e94b9744581c5fb4aac91b4112fabd9c07f2eddc9e7b0f1b7f62e",
+    "compile_commands-bt.json": "a2cfa408cc2b2c4ba9ba33a8142604c97cd6972f0cbe82cd277e195192824397",
+    "compile_commands-spd.json": "f711d289d4865b350572ee941d7a4f910095a9cffccf71ae7f8345a433402cef",
+    "corpus.py": "51e938930f2578a7cf0612a9a5afe39286e4c0de3033de01467ffc41b1240630",
+    "ctest.xml": "8f664d83e2a853b4186fbcd827a2fc71f1490e936381a248758f6bd14d36bb89",
+    "experiment.py": "3aaa9c8736de788a71fe38c7b99c2eb6e83cc9fb2666883a855a1b000ea8872e",
+    "feedback-cost.json": "bf2f8478b9485c924991d25f60c1f850ce1baa80e734e9ead0290d3f45aed928",
+    "feedback_cost.py": "cd528c3630065c42f6d6b549c20100106a6e7d15e83a5177351f6993126b77f0",
+    "freeze.py": "ac982dbcc5945be0f6ceba835d96207cf7f8f690c1360d37e15367c662b6261b",
+    "functional.jsonl.gz": "51dac9299a85c96519008f592ad4d7f9b778dce1f1cbc524fd5db1f5d6b804c0",
+    "injection-manifest.json": "caf8a234d1e03cef958caf47e3b79918229605006b3784fe65db4c6a9f9fe309",
+    "injections-bt.json": "f714b3010f34126731698b1a3e11409fa162e5c0cbd36721d4642b8970dc796b",
+    "injections-spd.json": "f9c6a8a39b8ebc8b0aa67fe01181f6c858b78c7b813076966d9560a2dc802420",
+    "injections.py": "ba2fddc1acb4f88005dd89058ad50e5cf36e5e03b886bd4b1cf8c0ebac085db9",
+    "manifest.json": "59b301d735a57848adbfcbec80d0587ea618dfb188c6313af7c90874ce1e7c1d",
+    "original-fields.json": "5d01c7b86957af0fd8c088a89c2cb4f804db88811c15a42e6ca414e0d5e85d4a",
+    "original47-interval.json": "f2d9d80d781cff6cab57d913b30313ae5898eaf94348697e109791988b1cd170",
+    "original47-smt.json": "b4a727651f3547ce97ad1a1906e968e08c206940e6b18cd6fa362d84a2b8ab8f",
+    "performance.jsonl.gz": "51beeb6761d9f1d532f189d660e0ef0389f3389b92b0592de4a3f9b6a30896d4",
+    "performance_report.py": "c254e8f33cd4bdd4146745beb2a0bfa7705151d211b2047f7c7f51700c5fd190",
+    "queries/path_relation_0_clear/query-1.smt2": "8fd170a9b2612710ab05419d31bde689cd186320bf238eaf7706d126f6dfb37a",
+    "queries/path_relation_0_clear/query-2.smt2": "9ed0a4288c79d342241d738a93d9c320490044c462607a85d30ee8c4f9644d92",
+    "queries/path_relation_0_clear/query-3.smt2": "a47538b1a05b43d40cb9e7044393254428cd15f68fa15f218feeb085d5ae422f",
+    "queries/path_relation_0_clear/query-4.smt2": "4125eab7f40e8a963192cd39e05e6c5acfa7f777811588ce88460312dfb49753",
+    "queries/path_relation_0_clear/query-5.smt2": "3210102d30dab5d049f3d4a51a2c3ac11d76c76c8c1afef2ad91eb45c51afdee",
+    "queries/path_relation_0_clear/query-6.smt2": "d3c391df07b1017ec94f0145d9804e727e738508a9c75a3c630ee7bccbb9d020",
+    "queries/path_relation_0_clear/query-7.smt2": "92675a1afc2f0a2c24c1c804bdfc9bd7fd0373339e4cf09ff6a623100022181e",
+    "queries/path_relation_0_clear/query-8.smt2": "53039e79cd0cd9aa9759b896a879fffdac81696d174adc95673fe20733b6865f",
+    "queries/path_relation_0_ring/query-1.smt2": "74f7e1bf8caf0fce9369bb7f7a21a37489feda605237041f254dac7bc00c1b93",
+    "queries/path_relation_0_ring/query-10.smt2": "b1b251e29a2c4f46e852527a00f280e95a671926f0cc4dfc8451e50899f38141",
+    "queries/path_relation_0_ring/query-11.smt2": "ab9df1fd7024d34eaf4804cfb60a9acfc96c203297cc64a91eaeedb50bebb837",
+    "queries/path_relation_0_ring/query-12.smt2": "6a54f64e1aa7718cf0d35dfdbede25d73113a26ef76fc1928d444b5aa5a8968f",
+    "queries/path_relation_0_ring/query-2.smt2": "ff8d101d95ef97dec42d6447546b1569e8c50aa6e6e5d06f212a8e633054bc2e",
+    "queries/path_relation_0_ring/query-3.smt2": "3dfa36ee91154aecffc3913aad780552226749e92a341b0f01ca75407dde48ed",
+    "queries/path_relation_0_ring/query-4.smt2": "a7c495914c0e7bed60ac2007fda21a3168d2c32c29e876764504b0da8cf196ce",
+    "queries/path_relation_0_ring/query-5.smt2": "62cab37404fb3a63e4b27a722a2a00abb4fbad41b5d2cc5d4d1fb18017626c53",
+    "queries/path_relation_0_ring/query-6.smt2": "d0cf064148aca81871fd4110139efbca523b03001e7ed0d4b7325067915b9829",
+    "queries/path_relation_0_ring/query-7.smt2": "62cab37404fb3a63e4b27a722a2a00abb4fbad41b5d2cc5d4d1fb18017626c53",
+    "queries/path_relation_0_ring/query-8.smt2": "0a441fc8ce3f914e877fab1add4079760c529c7f92c584e7fa8db969181c0aaf",
+    "queries/path_relation_0_ring/query-9.smt2": "ab9df1fd7024d34eaf4804cfb60a9acfc96c203297cc64a91eaeedb50bebb837",
+    "recovery.json": "236c44770056e9dba23e5da15c356bc16ba78f6ccbfd590eee92b1d44dbbd43c",
+    "scores.json": "1e70a042f53ee30817d3329c01cfaba54ed2331f42b0ead8255234e9ce2c6a71",
+    "ssa.json": "f0cbff7ab2f5cc4a72579828ccde46e8066fb412e006277f76e3936d6bdd35ae",
+    "stress-audit.json": "0336d00dae4584c74d4bf0719a89d4c9aa515055685882bc9e760872d39f4bd3",
+    "stress_replay.py": "ed3f968ff9c5e1c6da9aacc0e8bd2b7d4364218570ecacfddfb246fd5a7814d6",
+    "timing-summary.json": "fd55b1de81ebc0b59b16ac2457b350cc1d0cf08a729b5672f7a9a3af8aefe587",
+    "性能与预算.md": "85c6337fffa880448a9b26b3e80d3c46193f6ffd801dbc2acc67b4724c9d9a4f"
+  }
+}

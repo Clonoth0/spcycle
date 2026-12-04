@@ -1,0 +1,185 @@
+{
+  "analyzer": "52e0cf60940d56d34dfba2e32fa9f8d0e81785f21c7d8bb400066ac82a0c95e3",
+  "baseline_seal": "90500a2086a535f9575e1c0171265de71f14b2eef875e89b798a4e9b5d3ae365",
+  "frozen_scorecard": "ec888829a2d1d58e782df28611d53d2c9080b63878ad0f1c7c1dab35729b822b",
+  "cohorts": {
+    "original": {
+      "n": 12,
+      "hits": 12,
+      "repairs": 12,
+      "unknown": 0
+    },
+    "variants": {
+      "n": 6,
+      "hits": 6,
+      "repairs": 6,
+      "unknown": 0
+    },
+    "signals2_positive": {
+      "n": 2,
+      "hits": 2,
+      "repairs": 2,
+      "unknown": 0
+    }
+  },
+  "signals2_controls": {
+    "disconnected": {
+      "confirmed_legal": true,
+      "false_positive": false,
+      "recommended": false,
+      "unknown": false,
+      "reason": null
+    },
+    "required_delivery": {
+      "confirmed_legal": true,
+      "false_positive": false,
+      "recommended": false,
+      "unknown": false,
+      "reason": null
+    }
+  },
+  "cases": {
+    "original": {
+      "cycle_release": {
+        "hit": true,
+        "repaired": true,
+        "unknown": false,
+        "reason": null
+      },
+      "navigation_release": {
+        "hit": true,
+        "repaired": true,
+        "unknown": false,
+        "reason": null
+      },
+      "root_release": {
+        "hit": true,
+        "repaired": true,
+        "unknown": false,
+        "reason": null
+      },
+      "lookup_release": {
+        "hit": true,
+        "repaired": true,
+        "unknown": false,
+        "reason": null
+      },
+      "locked_release": {
+        "hit": true,
+        "repaired": true,
+        "unknown": false,
+        "reason": null
+      },
+      "creation_release": {
+        "hit": true,
+        "repaired": true,
+        "unknown": false,
+        "reason": null
+      },
+      "pool_owner": {
+        "hit": true,
+        "repaired": true,
+        "unknown": false,
+        "reason": null
+      },
+      "queued_borrow": {
+        "hit": true,
+        "repaired": true,
+        "unknown": false,
+        "reason": null
+      },
+      "producer_cache": {
+        "hit": true,
+        "repaired": true,
+        "unknown": false,
+        "reason": null
+      },
+      "worker_cache": {
+        "hit": true,
+        "repaired": true,
+        "unknown": false,
+        "reason": null
+      },
+      "flush_cache": {
+        "hit": true,
+        "repaired": true,
+        "unknown": false,
+        "reason": null
+      },
+      "sink_cache": {
+        "hit": true,
+        "repaired": true,
+        "unknown": false,
+        "reason": null
+      }
+    },
+    "variants": {
+      "lookup_and_lock": {
+        "hit": true,
+        "repaired": true,
+        "unknown": false,
+        "reason": null
+      },
+      "mutable_lookup": {
+        "hit": true,
+        "repaired": true,
+        "unknown": false,
+        "reason": null
+      },
+      "creation_history": {
+        "hit": true,
+        "repaired": true,
+        "unknown": false,
+        "reason": null
+      },
+      "delivery_and_sink": {
+        "hit": true,
+        "repaired": true,
+        "unknown": false,
+        "reason": null
+      },
+      "flushed_sink": {
+        "hit": true,
+        "repaired": true,
+        "unknown": false,
+        "reason": null
+      },
+      "sink_history": {
+        "hit": true,
+        "repaired": true,
+        "unknown": false,
+        "reason": null
+      }
+    },
+    "signals2_positive": {
+      "idle_refresh": {
+        "hit": true,
+        "repaired": true,
+        "unknown": false,
+        "reason": null
+      },
+      "recursive_subscription": {
+        "hit": true,
+        "repaired": true,
+        "unknown": false,
+        "reason": null
+      }
+    }
+  },
+  "tests": {
+    "linux": 26,
+    "windows": 20
+  },
+  "secondary_changes": {
+    "pool_owner": {}
+  },
+  "evidence": {
+    "ctest-linux.xml": "f09b8abe880fa31919b59acb7a8a52aa5ac2a76bec041470118a44020069773a",
+    "ctest-windows.xml": "911042a5daf34d00c6bb13ed10a8edefcc4c2f2c64445d79d597e80ac72c994b",
+    "evaluate-bt.json": "96b0157c50c5c33986902b836c8a04b0eb75f489a76b0672d6685921e8e5cabc",
+    "evaluate-spd.json": "a5293e921e364dcb503cbcee72c6766ccabb1fa00439ab14d1057dad489a7fb5",
+    "signals-results.json": "be849cfe3f163fba657687fb21e0a84ec15acbc110e1b20849447ea1447e4b7a",
+    "upstream-bt.json": "ebc7c723c7fbbe7fe1476804367ddcefe89465a1c0a4aecbf5670cbcd6bf1226",
+    "upstream-spd.json": "569ef7739e7e58bf44578032316b26a6218d69bcef231f43b02ce04e7f9652ab"
+  }
+}

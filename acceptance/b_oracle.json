@@ -1,0 +1,14 @@
+{
+  "field_usage.cpp": {
+    "refresh_cycle": {"Refresh::peer":"safe"},
+    "write_cycle": {"Write::peer":"unsafe"},
+    "return_cycle": {"Returned::peer":"unknown"},
+    "escape_cycle": {"Escaped::peer":"unknown"},
+    "indirect_escape_cycle": {"Indirect::peer":"unknown"},
+    "returned_escape_cycle": {"Forward::peer":"unknown"}
+  },
+  "b_cases.cpp": {
+    "observer_cycle": {"Board::child":"unsafe","Observer::parent":"safe"},
+    "spdlog_pending": {"Logger::pool":"safe","Pool::pending":"unsafe","Message::worker":"unsafe"}
+  }
+}

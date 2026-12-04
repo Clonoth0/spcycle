@@ -1,0 +1,14 @@
+{
+  "project": "BehaviorTree.CPP", "tag":"4.6.2",
+  "archive_sha256":"b0e7e53b27feae894e2df3f3faadfdd49f2108ebccfb1bd7cc0d405ffc56cecd",
+  "field":"BT::Blackboard::parent_bb_",
+  "cases":[
+    {"variant":"upstream","file":"examples/t16_global_blackboard.cpp","entry":"main","scope":"upstream tutorial","safe":[]},
+    {"variant":"upstream","file":"examples/t17_blackboard_backup.cpp","entry":"main","scope":"supplementary upstream tutorial (added after t16 diagnosis)","safe":[]},
+    {"variant":"upstream","file":"holdout_probe.cpp","entry":"ownership_case","scope":"public API probe","safe":[]},
+    {"variant":"strong_parent","file":"holdout_probe.cpp","entry":"ownership_case","scope":"seeded repair","safe":["BT::Blackboard::parent_bb_"]}
+  ],
+  "expected_business":{"lookup":1,"stored_alive":1,"parent_released":1,"child_is_root":1,"old_value_visible":0,"child_released":1},
+  "expected_counterfactual":{"lookup":1,"stored_alive":1,"parent_released":0,"child_is_root":0,"old_value_visible":1,"child_released":0}
+}
+

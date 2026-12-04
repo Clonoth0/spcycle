@@ -1,0 +1,371 @@
+{
+  "stats": {
+    "positive": {
+      "n": 3,
+      "hits": 0,
+      "actual_repairs": 0,
+      "unknown": 3
+    },
+    "controls": {
+      "n": 3,
+      "confirmed_legal": 0,
+      "false_positives": 0,
+      "unknown": 3
+    },
+    "total": {
+      "n": 6,
+      "unknown": 6,
+      "selected": 0,
+      "physical_attempts": 0
+    }
+  },
+  "unknown_reasons": {
+    "unsupported signal slot initializer or connection position": 6
+  },
+  "cases": {
+    "self_strong": {
+      "positive": true,
+      "verdict": "unknown",
+      "selected": [],
+      "attempted": false,
+      "actual_repair": false,
+      "reason": "unsupported signal slot initializer or connection position",
+      "original": [
+        [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          3,
+          1
+        ],
+        [
+          0,
+          1,
+          1,
+          1,
+          0,
+          1,
+          1,
+          2,
+          1
+        ]
+      ],
+      "expected": [
+        [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          3,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    "self_weak": {
+      "positive": false,
+      "verdict": "unknown",
+      "selected": [],
+      "attempted": false,
+      "actual_repair": false,
+      "reason": "unsupported signal slot initializer or connection position",
+      "original": [
+        [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          3,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ]
+      ],
+      "expected": [
+        [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          3,
+          1
+        ],
+        [
+          1,
+          0,
+          1,
+          1,
+          0,
+          1,
+          1,
+          1,
+          1
+        ]
+      ]
+    },
+    "later_strong": {
+      "positive": true,
+      "verdict": "unknown",
+      "selected": [],
+      "attempted": false,
+      "actual_repair": false,
+      "reason": "unsupported signal slot initializer or connection position",
+      "original": [
+        [
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          6,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          3,
+          1
+        ]
+      ],
+      "expected": [
+        [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          3,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          3,
+          1
+        ]
+      ]
+    },
+    "later_weak": {
+      "positive": false,
+      "verdict": "unknown",
+      "selected": [],
+      "attempted": false,
+      "actual_repair": false,
+      "reason": "unsupported signal slot initializer or connection position",
+      "original": [
+        [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          3,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          3,
+          1
+        ]
+      ],
+      "expected": [
+        [
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          1,
+          3,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          3,
+          1
+        ]
+      ]
+    },
+    "add_strong": {
+      "positive": true,
+      "verdict": "unknown",
+      "selected": [],
+      "attempted": false,
+      "actual_repair": false,
+      "reason": "unsupported signal slot initializer or connection position",
+      "original": [
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          6,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          6,
+          1
+        ]
+      ],
+      "expected": [
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          5,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          3,
+          1
+        ]
+      ]
+    },
+    "add_weak": {
+      "positive": false,
+      "verdict": "unknown",
+      "selected": [],
+      "attempted": false,
+      "actual_repair": false,
+      "reason": "unsupported signal slot initializer or connection position",
+      "original": [
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          5,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          3,
+          1
+        ]
+      ],
+      "expected": [
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          5,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          1,
+          3,
+          1
+        ]
+      ]
+    }
+  },
+  "frozen_binary": "52e0cf60940d56d34dfba2e32fa9f8d0e81785f21c7d8bb400066ac82a0c95e3",
+  "frozen_development_scorecard": "a709b57802386d4d212d071fa01e1632ed7a23533b039e8fbed4c6d3e97e0669",
+  "evidence": {
+    "baseline.json": "04070e2e7146155b384964f1ae3ff0ef75e1c0cddaa6fa8e66249324d947a5d6",
+    "registration.json": "0ca392b882f774906c187a5e430e1d73e46be14c7e4bf2c41770327f894f3bc6",
+    "native-truth.json": "9d222a21ea98aafb935b00eff6ce5a4a4a22bfd7632e92cf5b15b45aac1207d6",
+    "evaluation.json": "1e9cfd3f004eaa91de0e18d8cbfeca68ec3d757143b11273bd78d50ee846ed4d"
+  }
+}

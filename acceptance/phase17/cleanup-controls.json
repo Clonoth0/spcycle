@@ -1,0 +1,4795 @@
+{
+  "tool_sha256": "03c5c5513fb69115f897e3efa7fc56726b680a6d28fef88217b3f4de72aa6376",
+  "runs": {
+    "separate_self_cycle": {
+      "entry": "cycle_release",
+      "source": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+      "engine": "symbolic",
+      "explored_states": 13,
+      "predicate_queries": 2,
+      "analysis_status": "complete",
+      "limitation": null,
+      "solver_profile": {
+        "path_queries": 0,
+        "optimization_queries": 1,
+        "solver_us": 2573
+      },
+      "execution_model": "explicit_stack",
+      "constraint_backend": "smt",
+      "undefined_behavior": [],
+      "smt_statistics": {
+        "sat": 0,
+        "unsat": 0,
+        "unknown": 0,
+        "timeout": 0,
+        "last_reason_unknown": "",
+        "version": "4.8.12.0"
+      },
+      "limits": {
+        "max_call_depth": 16,
+        "max_loop_iterations": 5,
+        "max_states": 10000,
+        "solver_timeout_ms": 1000,
+        "analysis_timeout_s": 60
+      },
+      "cutoffs": [],
+      "peak_call_depth": 2,
+      "analysis_scope": "entry",
+      "requested_boundary_line": null,
+      "constructor_bindings": [],
+      "degradations": [],
+      "boundary_reached": true,
+      "diagnostics": [
+        {
+          "witness": {},
+          "smt_conditions": [
+            "(= ssa_434_1 true)"
+          ],
+          "boundary_line": 18,
+          "confidence": "strong",
+          "ownership": "retained",
+          "roots": [],
+          "uncertainty": [],
+          "conditions": [],
+          "objects": [
+            {
+              "id": 0,
+              "allocation": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                "line": 65,
+                "column": 40
+              },
+              "instance": 2,
+              "context": [
+                {
+                  "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                  "line": 9,
+                  "column": 16
+                }
+              ]
+            }
+          ],
+          "edges": [
+            {
+              "from": 0,
+              "to": 0,
+              "field_id": "key:self",
+              "source_subobject": [],
+              "stored_pointer": {
+                "allocation_instance": 2,
+                "offset_bytes": 0,
+                "subobject": []
+              },
+              "write": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                "line": 12,
+                "column": 5
+              },
+              "call_lines": []
+            }
+          ],
+          "candidates": [],
+          "suppressed_candidates": []
+        }
+      ],
+      "spdlog_protocol": [],
+      "blackboard_protocol": [],
+      "joint_repair": {
+        "engine": "maxsmt",
+        "scope": "observed_rootless_cycles",
+        "status": "no_editable_proposal",
+        "fixed_trace": false,
+        "trace_limitation": "ownership read or unsupported expression on line 8",
+        "reason": null,
+        "minimum_cost": null,
+        "selected": [],
+        "fields": [],
+        "required_protocol_ids": [],
+        "required_cache_ids": [],
+        "graph_obligations": 1,
+        "evidence": [
+          {
+            "event": "exit",
+            "line": 18,
+            "witness": {},
+            "rooted": false,
+            "instances": [
+              2
+            ],
+            "edges": [
+              {
+                "from": 2,
+                "to": 2,
+                "field_id": null,
+                "write": {
+                  "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                  "line": 12,
+                  "column": 5
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "cegis": {
+        "status": "NO_REPAIR_IN_CURRENT_SPACE",
+        "reason": "no_editable_proposal",
+        "selected": [],
+        "minimum_verified_cost": null,
+        "blocking_clauses": 0,
+        "solver_checks": [
+          {
+            "round": 1,
+            "status": "no_editable_proposal",
+            "reason": ""
+          }
+        ],
+        "iterations": []
+      },
+      "repair_verification": {
+        "status": "UNVERIFIED",
+        "reason": "no_editable_proposal",
+        "origin": "maxsmt-cegis",
+        "selected": [],
+        "behavior_contracts": [],
+        "states": 0,
+        "predicate_queries": 0,
+        "cutoffs": [],
+        "exit_paths": 0,
+        "counterexamples": [],
+        "lock_reads": [],
+        "automatic_release_points": [],
+        "spdlog_reexecution": [],
+        "blackboard_reexecution": [],
+        "paths": [],
+        "release_boundaries": [],
+        "recovery_contracts": []
+      },
+      "recovery_contracts": [
+        {
+          "id": "local_exit",
+          "basis": "non_escaping_local_exit",
+          "allocation_line": null,
+          "selector_kind": "inferred",
+          "allocation_file": null,
+          "allocation_column": null,
+          "deadline": "exit",
+          "deadline_line": null,
+          "deadline_reached": true,
+          "target_matched": true,
+          "complete": true,
+          "verdict": "confirmed"
+        }
+      ],
+      "automatic_release_points": [],
+      "release_boundaries": [
+        {
+          "event": "exit",
+          "line": 18,
+          "witness": {},
+          "opaque": false,
+          "cycle_cores": [
+            [
+              2
+            ]
+          ],
+          "objects": [
+            {
+              "instance": 1,
+              "allocation": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                "line": 65,
+                "column": 40
+              },
+              "factory_call": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                "line": 8,
+                "column": 17
+              },
+              "ownership": "released",
+              "cycle_member": false,
+              "roots": [],
+              "retaining_cycles": []
+            },
+            {
+              "instance": 2,
+              "allocation": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                "line": 65,
+                "column": 40
+              },
+              "factory_call": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                "line": 9,
+                "column": 16
+              },
+              "ownership": "rootless_cycle",
+              "cycle_member": true,
+              "roots": [],
+              "retaining_cycles": [
+                {
+                  "core": [
+                    2
+                  ],
+                  "path": [
+                    2
+                  ]
+                }
+              ]
+            }
+          ],
+          "strong_edges": [
+            {
+              "from": 2,
+              "to": 2,
+              "field": "[self]",
+              "field_id": "key:self",
+              "write": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                "line": 12,
+                "column": 5
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "local_exit",
+              "released": [
+                1
+              ],
+              "live_at_deadline": [
+                2
+              ],
+              "permitted_root": [],
+              "uncertain": []
+            }
+          ]
+        }
+      ],
+      "lifetime_snapshots": [
+        {
+          "line": 18,
+          "live_instances": [
+            2
+          ],
+          "released_instances": [
+            1
+          ]
+        }
+      ],
+      "live_groups": [
+        1
+      ],
+      "objects": 2,
+      "witnesses": 1,
+      "frame_pushes": 0,
+      "frame_returns": 0
+    },
+    "weak": {
+      "entry": "cycle_release",
+      "source": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+      "engine": "symbolic",
+      "explored_states": 12,
+      "predicate_queries": 2,
+      "analysis_status": "complete",
+      "limitation": null,
+      "solver_profile": {
+        "path_queries": 0,
+        "optimization_queries": 0,
+        "solver_us": 0
+      },
+      "execution_model": "explicit_stack",
+      "constraint_backend": "smt",
+      "undefined_behavior": [],
+      "smt_statistics": {
+        "sat": 0,
+        "unsat": 0,
+        "unknown": 0,
+        "timeout": 0,
+        "last_reason_unknown": "",
+        "version": "4.8.12.0"
+      },
+      "limits": {
+        "max_call_depth": 16,
+        "max_loop_iterations": 5,
+        "max_states": 10000,
+        "solver_timeout_ms": 1000,
+        "analysis_timeout_s": 60
+      },
+      "cutoffs": [],
+      "peak_call_depth": 2,
+      "analysis_scope": "entry",
+      "requested_boundary_line": null,
+      "constructor_bindings": [],
+      "degradations": [],
+      "boundary_reached": true,
+      "diagnostics": [],
+      "spdlog_protocol": [],
+      "blackboard_protocol": [],
+      "joint_repair": {
+        "engine": "maxsmt",
+        "scope": "observed_rootless_cycles",
+        "status": "no_observed_cycles",
+        "fixed_trace": false,
+        "trace_limitation": "ownership read or unsupported expression on line 8",
+        "reason": null,
+        "minimum_cost": 0,
+        "selected": [],
+        "fields": [],
+        "required_protocol_ids": [],
+        "required_cache_ids": [],
+        "graph_obligations": 0,
+        "evidence": []
+      },
+      "cegis": {
+        "status": "NOT_APPLICABLE",
+        "reason": "no_observed_cycles",
+        "selected": [],
+        "minimum_verified_cost": null,
+        "blocking_clauses": 0,
+        "solver_checks": [
+          {
+            "round": 1,
+            "status": "no_observed_cycles",
+            "reason": ""
+          }
+        ],
+        "iterations": []
+      },
+      "repair_verification": {
+        "status": "NOT_APPLICABLE",
+        "reason": "no_observed_cycles",
+        "origin": "maxsmt-cegis",
+        "selected": [],
+        "behavior_contracts": [],
+        "states": 0,
+        "predicate_queries": 0,
+        "cutoffs": [],
+        "exit_paths": 0,
+        "counterexamples": [],
+        "lock_reads": [],
+        "automatic_release_points": [],
+        "spdlog_reexecution": [],
+        "blackboard_reexecution": [],
+        "paths": [],
+        "release_boundaries": [],
+        "recovery_contracts": []
+      },
+      "recovery_contracts": [
+        {
+          "id": "local_exit",
+          "basis": "non_escaping_local_exit",
+          "allocation_line": null,
+          "selector_kind": "inferred",
+          "allocation_file": null,
+          "allocation_column": null,
+          "deadline": "exit",
+          "deadline_line": null,
+          "deadline_reached": true,
+          "target_matched": true,
+          "complete": true,
+          "verdict": "satisfied"
+        }
+      ],
+      "automatic_release_points": [
+        {
+          "site": {
+            "release_line": 13,
+            "observer_line": 14,
+            "unset_line": 15,
+            "key": "child",
+            "parent_instance": 1,
+            "child_instance": 2,
+            "input": {}
+          },
+          "verdict": "satisfied",
+          "lifetime": {
+            "line": 13,
+            "live_instances": [],
+            "released_instances": [
+              1,
+              2
+            ]
+          }
+        }
+      ],
+      "release_boundaries": [
+        {
+          "event": "before_blackboard_cleanup",
+          "line": 13,
+          "witness": {},
+          "opaque": false,
+          "cycle_cores": [],
+          "objects": [
+            {
+              "instance": 1,
+              "allocation": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                "line": 65,
+                "column": 40
+              },
+              "factory_call": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                "line": 8,
+                "column": 17
+              },
+              "ownership": "released",
+              "cycle_member": false,
+              "roots": [],
+              "retaining_cycles": []
+            },
+            {
+              "instance": 2,
+              "allocation": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                "line": 65,
+                "column": 40
+              },
+              "factory_call": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                "line": 9,
+                "column": 16
+              },
+              "ownership": "released",
+              "cycle_member": false,
+              "roots": [],
+              "retaining_cycles": []
+            }
+          ],
+          "strong_edges": [],
+          "checks": []
+        },
+        {
+          "event": "exit",
+          "line": 17,
+          "witness": {},
+          "opaque": false,
+          "cycle_cores": [],
+          "objects": [
+            {
+              "instance": 1,
+              "allocation": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                "line": 65,
+                "column": 40
+              },
+              "factory_call": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                "line": 8,
+                "column": 17
+              },
+              "ownership": "released",
+              "cycle_member": false,
+              "roots": [],
+              "retaining_cycles": []
+            },
+            {
+              "instance": 2,
+              "allocation": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                "line": 65,
+                "column": 40
+              },
+              "factory_call": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                "line": 9,
+                "column": 16
+              },
+              "ownership": "released",
+              "cycle_member": false,
+              "roots": [],
+              "retaining_cycles": []
+            }
+          ],
+          "strong_edges": [],
+          "checks": [
+            {
+              "id": "local_exit",
+              "released": [
+                1,
+                2
+              ],
+              "live_at_deadline": [],
+              "permitted_root": [],
+              "uncertain": []
+            }
+          ]
+        }
+      ],
+      "lifetime_snapshots": [
+        {
+          "line": 17,
+          "live_instances": [],
+          "released_instances": [
+            1,
+            2
+          ]
+        }
+      ],
+      "live_groups": [
+        0
+      ],
+      "objects": 2,
+      "witnesses": 0,
+      "frame_pushes": 0,
+      "frame_returns": 0
+    },
+    "strong": {
+      "entry": "cycle_release",
+      "source": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+      "engine": "symbolic",
+      "explored_states": 13,
+      "predicate_queries": 2,
+      "analysis_status": "complete",
+      "limitation": null,
+      "solver_profile": {
+        "path_queries": 0,
+        "optimization_queries": 1,
+        "solver_us": 9273
+      },
+      "execution_model": "explicit_stack",
+      "constraint_backend": "smt",
+      "undefined_behavior": [],
+      "smt_statistics": {
+        "sat": 0,
+        "unsat": 0,
+        "unknown": 0,
+        "timeout": 0,
+        "last_reason_unknown": "",
+        "version": "4.8.12.0"
+      },
+      "limits": {
+        "max_call_depth": 16,
+        "max_loop_iterations": 5,
+        "max_states": 10000,
+        "solver_timeout_ms": 1000,
+        "analysis_timeout_s": 60
+      },
+      "cutoffs": [],
+      "peak_call_depth": 2,
+      "analysis_scope": "entry",
+      "requested_boundary_line": null,
+      "constructor_bindings": [],
+      "degradations": [],
+      "boundary_reached": true,
+      "diagnostics": [
+        {
+          "witness": {},
+          "smt_conditions": [],
+          "boundary_line": 13,
+          "confidence": "strong",
+          "ownership": "retained",
+          "roots": [],
+          "uncertainty": [],
+          "conditions": [],
+          "objects": [
+            {
+              "id": 0,
+              "allocation": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                "line": 65,
+                "column": 40
+              },
+              "instance": 1,
+              "context": [
+                {
+                  "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                  "line": 8,
+                  "column": 17
+                }
+              ]
+            },
+            {
+              "id": 1,
+              "allocation": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                "line": 65,
+                "column": 40
+              },
+              "instance": 2,
+              "context": [
+                {
+                  "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                  "line": 9,
+                  "column": 16
+                }
+              ]
+            }
+          ],
+          "edges": [
+            {
+              "from": 0,
+              "to": 1,
+              "field_id": "key:child",
+              "source_subobject": [],
+              "stored_pointer": {
+                "allocation_instance": 2,
+                "offset_bytes": 0,
+                "subobject": []
+              },
+              "write": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                "line": 11,
+                "column": 5
+              },
+              "call_lines": []
+            },
+            {
+              "from": 1,
+              "to": 0,
+              "field_id": "c:@N@BT@S@Blackboard@FI@parent_bb_",
+              "source_subobject": [],
+              "stored_pointer": {
+                "allocation_instance": 1,
+                "offset_bytes": 0,
+                "subobject": []
+              },
+              "write": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                "line": 39,
+                "column": 40
+              },
+              "call_lines": []
+            }
+          ],
+          "candidates": [
+            {
+              "rank": 1,
+              "field_id": "c:@N@BT@S@Blackboard@FI@parent_bb_",
+              "field": "BT::Blackboard::parent_bb_",
+              "declaration": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                "line": 147,
+                "column": 31
+              },
+              "uses": [],
+              "coverage": "all",
+              "remaining_cyclic_objects": 0,
+              "reason": "weakening this declaration leaves the component acyclic",
+              "ownership_class": "Unknown",
+              "use_evidence": [
+                {
+                  "kind": "unknown",
+                  "reason": "enclosing object passed to an opaque call",
+                  "location": {
+                    "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                    "line": 11,
+                    "column": 5
+                  }
+                },
+                {
+                  "kind": "unknown",
+                  "reason": "enclosing object passed to an opaque call",
+                  "location": {
+                    "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                    "line": 19,
+                    "column": 17
+                  }
+                },
+                {
+                  "kind": "unknown",
+                  "reason": "enclosing object passed to an opaque call",
+                  "location": {
+                    "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                    "line": 20,
+                    "column": 16
+                  }
+                },
+                {
+                  "kind": "unknown",
+                  "reason": "enclosing object passed to an opaque call",
+                  "location": {
+                    "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                    "line": 27,
+                    "column": 17
+                  }
+                },
+                {
+                  "kind": "unknown",
+                  "reason": "enclosing object passed to an opaque call",
+                  "location": {
+                    "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                    "line": 28,
+                    "column": 17
+                  }
+                },
+                {
+                  "kind": "unknown",
+                  "reason": "enclosing object passed to an opaque call",
+                  "location": {
+                    "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                    "line": 29,
+                    "column": 16
+                  }
+                },
+                {
+                  "kind": "unknown",
+                  "reason": "enclosing object passed to an opaque call",
+                  "location": {
+                    "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                    "line": 36,
+                    "column": 12
+                  }
+                },
+                {
+                  "kind": "unknown",
+                  "reason": "enclosing object passed to an opaque call",
+                  "location": {
+                    "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                    "line": 42,
+                    "column": 12
+                  }
+                },
+                {
+                  "kind": "unknown",
+                  "reason": "enclosing object passed to an opaque call",
+                  "location": {
+                    "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                    "line": 49,
+                    "column": 12
+                  }
+                },
+                {
+                  "kind": "unknown",
+                  "reason": "enclosing object passed to an opaque call",
+                  "location": {
+                    "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                    "line": 8,
+                    "column": 17
+                  }
+                },
+                {
+                  "kind": "unknown",
+                  "reason": "enclosing object passed to an opaque call",
+                  "location": {
+                    "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                    "line": 9,
+                    "column": 16
+                  }
+                },
+                {
+                  "kind": "unknown",
+                  "reason": "field uses may exist outside this translation unit",
+                  "location": {
+                    "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                    "line": 147,
+                    "column": 31
+                  }
+                }
+              ],
+              "recommend_weak_ptr": false,
+              "decision_reason": "ownership evidence: Unknown",
+              "released_at_boundary": [],
+              "edit_guidance": null,
+              "requires_review": true
+            }
+          ],
+          "suppressed_candidates": []
+        }
+      ],
+      "spdlog_protocol": [],
+      "blackboard_protocol": [],
+      "joint_repair": {
+        "engine": "maxsmt",
+        "scope": "observed_rootless_cycles",
+        "status": "proposal_for_reexecution",
+        "fixed_trace": false,
+        "trace_limitation": "ownership read or unsupported expression on line 8",
+        "reason": "ownership read or unsupported expression on line 8",
+        "minimum_cost": null,
+        "selected": [
+          "c:@N@BT@S@Blackboard@FI@parent_bb_"
+        ],
+        "fields": [
+          {
+            "type_edit": null,
+            "action": "weaken",
+            "use_edits": [],
+            "field_id": "c:@N@BT@S@Blackboard@FI@parent_bb_",
+            "field": "BT::Blackboard::parent_bb_",
+            "declaration": {
+              "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+              "line": 147,
+              "column": 31
+            },
+            "allowed": true,
+            "cost": 1
+          }
+        ],
+        "required_protocol_ids": [],
+        "required_cache_ids": [],
+        "graph_obligations": 1,
+        "evidence": [
+          {
+            "event": "before_blackboard_cleanup",
+            "line": 13,
+            "witness": {},
+            "rooted": false,
+            "instances": [
+              1,
+              2
+            ],
+            "edges": [
+              {
+                "from": 1,
+                "to": 2,
+                "field_id": null,
+                "write": {
+                  "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                  "line": 11,
+                  "column": 5
+                }
+              },
+              {
+                "from": 2,
+                "to": 1,
+                "field_id": "c:@N@BT@S@Blackboard@FI@parent_bb_",
+                "write": {
+                  "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                  "line": 39,
+                  "column": 40
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "cegis": {
+        "status": "VERIFIED_WITHIN_BOUNDS",
+        "reason": null,
+        "selected": [
+          "c:@N@BT@S@Blackboard@FI@parent_bb_"
+        ],
+        "minimum_verified_cost": 1,
+        "blocking_clauses": 0,
+        "solver_checks": [
+          {
+            "round": 1,
+            "status": "proposal_for_reexecution",
+            "reason": "ownership read or unsupported expression on line 8"
+          }
+        ],
+        "iterations": [
+          {
+            "round": 1,
+            "selected": [
+              "c:@N@BT@S@Blackboard@FI@parent_bb_"
+            ],
+            "fields": [
+              "BT::Blackboard::parent_bb_"
+            ],
+            "cost": 1,
+            "verification": {
+              "status": "VERIFIED_WITHIN_BOUNDS",
+              "reason": null,
+              "origin": "maxsmt-cegis",
+              "selected": [
+                "c:@N@BT@S@Blackboard@FI@parent_bb_"
+              ],
+              "behavior_contracts": [],
+              "states": 12,
+              "predicate_queries": 2,
+              "cutoffs": [],
+              "exit_paths": 1,
+              "counterexamples": [],
+              "lock_reads": [],
+              "automatic_release_points": [
+                {
+                  "site": {
+                    "release_line": 13,
+                    "observer_line": 14,
+                    "unset_line": 15,
+                    "key": "child",
+                    "parent_instance": 1,
+                    "child_instance": 2,
+                    "input": {}
+                  },
+                  "verdict": "satisfied",
+                  "lifetime": {
+                    "line": 13,
+                    "live_instances": [],
+                    "released_instances": [
+                      1,
+                      2
+                    ]
+                  }
+                }
+              ],
+              "spdlog_reexecution": [],
+              "blackboard_reexecution": [],
+              "paths": [
+                {
+                  "witness": {},
+                  "events": [],
+                  "lifetime": {
+                    "line": 17,
+                    "live_instances": [],
+                    "released_instances": [
+                      1,
+                      2
+                    ]
+                  }
+                }
+              ],
+              "release_boundaries": [
+                {
+                  "event": "before_blackboard_cleanup",
+                  "line": 13,
+                  "witness": {},
+                  "opaque": false,
+                  "cycle_cores": [],
+                  "objects": [
+                    {
+                      "instance": 1,
+                      "allocation": {
+                        "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                        "line": 65,
+                        "column": 40
+                      },
+                      "factory_call": {
+                        "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                        "line": 8,
+                        "column": 17
+                      },
+                      "ownership": "released",
+                      "cycle_member": false,
+                      "roots": [],
+                      "retaining_cycles": []
+                    },
+                    {
+                      "instance": 2,
+                      "allocation": {
+                        "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                        "line": 65,
+                        "column": 40
+                      },
+                      "factory_call": {
+                        "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                        "line": 9,
+                        "column": 16
+                      },
+                      "ownership": "released",
+                      "cycle_member": false,
+                      "roots": [],
+                      "retaining_cycles": []
+                    }
+                  ],
+                  "strong_edges": [],
+                  "checks": []
+                },
+                {
+                  "event": "exit",
+                  "line": 17,
+                  "witness": {},
+                  "opaque": false,
+                  "cycle_cores": [],
+                  "objects": [
+                    {
+                      "instance": 1,
+                      "allocation": {
+                        "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                        "line": 65,
+                        "column": 40
+                      },
+                      "factory_call": {
+                        "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                        "line": 8,
+                        "column": 17
+                      },
+                      "ownership": "released",
+                      "cycle_member": false,
+                      "roots": [],
+                      "retaining_cycles": []
+                    },
+                    {
+                      "instance": 2,
+                      "allocation": {
+                        "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                        "line": 65,
+                        "column": 40
+                      },
+                      "factory_call": {
+                        "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                        "line": 9,
+                        "column": 16
+                      },
+                      "ownership": "released",
+                      "cycle_member": false,
+                      "roots": [],
+                      "retaining_cycles": []
+                    }
+                  ],
+                  "strong_edges": [],
+                  "checks": [
+                    {
+                      "id": "local_exit",
+                      "released": [
+                        1,
+                        2
+                      ],
+                      "live_at_deadline": [],
+                      "permitted_root": [],
+                      "uncertain": []
+                    }
+                  ]
+                }
+              ],
+              "recovery_contracts": [
+                {
+                  "id": "local_exit",
+                  "basis": "non_escaping_local_exit",
+                  "allocation_line": null,
+                  "selector_kind": "inferred",
+                  "allocation_file": null,
+                  "allocation_column": null,
+                  "deadline": "exit",
+                  "deadline_line": null,
+                  "deadline_reached": true,
+                  "target_matched": true,
+                  "complete": true,
+                  "verdict": "satisfied"
+                }
+              ]
+            },
+            "feedback": [],
+            "blocked": false
+          }
+        ]
+      },
+      "repair_verification": {
+        "status": "VERIFIED_WITHIN_BOUNDS",
+        "reason": null,
+        "origin": "maxsmt-cegis",
+        "selected": [
+          "c:@N@BT@S@Blackboard@FI@parent_bb_"
+        ],
+        "behavior_contracts": [],
+        "states": 12,
+        "predicate_queries": 2,
+        "cutoffs": [],
+        "exit_paths": 1,
+        "counterexamples": [],
+        "lock_reads": [],
+        "automatic_release_points": [
+          {
+            "site": {
+              "release_line": 13,
+              "observer_line": 14,
+              "unset_line": 15,
+              "key": "child",
+              "parent_instance": 1,
+              "child_instance": 2,
+              "input": {}
+            },
+            "verdict": "satisfied",
+            "lifetime": {
+              "line": 13,
+              "live_instances": [],
+              "released_instances": [
+                1,
+                2
+              ]
+            }
+          }
+        ],
+        "spdlog_reexecution": [],
+        "blackboard_reexecution": [],
+        "paths": [
+          {
+            "witness": {},
+            "events": [],
+            "lifetime": {
+              "line": 17,
+              "live_instances": [],
+              "released_instances": [
+                1,
+                2
+              ]
+            }
+          }
+        ],
+        "release_boundaries": [
+          {
+            "event": "before_blackboard_cleanup",
+            "line": 13,
+            "witness": {},
+            "opaque": false,
+            "cycle_cores": [],
+            "objects": [
+              {
+                "instance": 1,
+                "allocation": {
+                  "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                  "line": 65,
+                  "column": 40
+                },
+                "factory_call": {
+                  "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                  "line": 8,
+                  "column": 17
+                },
+                "ownership": "released",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": []
+              },
+              {
+                "instance": 2,
+                "allocation": {
+                  "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                  "line": 65,
+                  "column": 40
+                },
+                "factory_call": {
+                  "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                  "line": 9,
+                  "column": 16
+                },
+                "ownership": "released",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": []
+              }
+            ],
+            "strong_edges": [],
+            "checks": []
+          },
+          {
+            "event": "exit",
+            "line": 17,
+            "witness": {},
+            "opaque": false,
+            "cycle_cores": [],
+            "objects": [
+              {
+                "instance": 1,
+                "allocation": {
+                  "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                  "line": 65,
+                  "column": 40
+                },
+                "factory_call": {
+                  "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                  "line": 8,
+                  "column": 17
+                },
+                "ownership": "released",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": []
+              },
+              {
+                "instance": 2,
+                "allocation": {
+                  "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                  "line": 65,
+                  "column": 40
+                },
+                "factory_call": {
+                  "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                  "line": 9,
+                  "column": 16
+                },
+                "ownership": "released",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": []
+              }
+            ],
+            "strong_edges": [],
+            "checks": [
+              {
+                "id": "local_exit",
+                "released": [
+                  1,
+                  2
+                ],
+                "live_at_deadline": [],
+                "permitted_root": [],
+                "uncertain": []
+              }
+            ]
+          }
+        ],
+        "recovery_contracts": [
+          {
+            "id": "local_exit",
+            "basis": "non_escaping_local_exit",
+            "allocation_line": null,
+            "selector_kind": "inferred",
+            "allocation_file": null,
+            "allocation_column": null,
+            "deadline": "exit",
+            "deadline_line": null,
+            "deadline_reached": true,
+            "target_matched": true,
+            "complete": true,
+            "verdict": "satisfied"
+          }
+        ]
+      },
+      "recovery_contracts": [
+        {
+          "id": "local_exit",
+          "basis": "non_escaping_local_exit",
+          "allocation_line": null,
+          "selector_kind": "inferred",
+          "allocation_file": null,
+          "allocation_column": null,
+          "deadline": "exit",
+          "deadline_line": null,
+          "deadline_reached": true,
+          "target_matched": true,
+          "complete": true,
+          "verdict": "satisfied"
+        }
+      ],
+      "automatic_release_points": [
+        {
+          "site": {
+            "release_line": 13,
+            "observer_line": 14,
+            "unset_line": 15,
+            "key": "child",
+            "parent_instance": 1,
+            "child_instance": 2,
+            "input": {}
+          },
+          "verdict": "confirmed",
+          "lifetime": {
+            "line": 13,
+            "live_instances": [
+              1,
+              2
+            ],
+            "released_instances": []
+          }
+        }
+      ],
+      "release_boundaries": [
+        {
+          "event": "before_blackboard_cleanup",
+          "line": 13,
+          "witness": {},
+          "opaque": false,
+          "cycle_cores": [
+            [
+              1,
+              2
+            ]
+          ],
+          "objects": [
+            {
+              "instance": 1,
+              "allocation": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                "line": 65,
+                "column": 40
+              },
+              "factory_call": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                "line": 8,
+                "column": 17
+              },
+              "ownership": "rootless_cycle",
+              "cycle_member": true,
+              "roots": [],
+              "retaining_cycles": [
+                {
+                  "core": [
+                    1,
+                    2
+                  ],
+                  "path": [
+                    1
+                  ]
+                }
+              ]
+            },
+            {
+              "instance": 2,
+              "allocation": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                "line": 65,
+                "column": 40
+              },
+              "factory_call": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                "line": 9,
+                "column": 16
+              },
+              "ownership": "rootless_cycle",
+              "cycle_member": true,
+              "roots": [],
+              "retaining_cycles": [
+                {
+                  "core": [
+                    1,
+                    2
+                  ],
+                  "path": [
+                    2
+                  ]
+                }
+              ]
+            }
+          ],
+          "strong_edges": [
+            {
+              "from": 1,
+              "to": 2,
+              "field": "[child]",
+              "field_id": "key:child",
+              "write": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                "line": 11,
+                "column": 5
+              }
+            },
+            {
+              "from": 2,
+              "to": 1,
+              "field": "parent_bb_",
+              "field_id": "c:@N@BT@S@Blackboard@FI@parent_bb_",
+              "write": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                "line": 39,
+                "column": 40
+              }
+            }
+          ],
+          "checks": []
+        },
+        {
+          "event": "exit",
+          "line": 17,
+          "witness": {},
+          "opaque": false,
+          "cycle_cores": [],
+          "objects": [
+            {
+              "instance": 1,
+              "allocation": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                "line": 65,
+                "column": 40
+              },
+              "factory_call": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                "line": 8,
+                "column": 17
+              },
+              "ownership": "released",
+              "cycle_member": false,
+              "roots": [],
+              "retaining_cycles": []
+            },
+            {
+              "instance": 2,
+              "allocation": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                "line": 65,
+                "column": 40
+              },
+              "factory_call": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                "line": 9,
+                "column": 16
+              },
+              "ownership": "released",
+              "cycle_member": false,
+              "roots": [],
+              "retaining_cycles": []
+            }
+          ],
+          "strong_edges": [],
+          "checks": [
+            {
+              "id": "local_exit",
+              "released": [
+                1,
+                2
+              ],
+              "live_at_deadline": [],
+              "permitted_root": [],
+              "uncertain": []
+            }
+          ]
+        }
+      ],
+      "lifetime_snapshots": [
+        {
+          "line": 17,
+          "live_instances": [],
+          "released_instances": [
+            1,
+            2
+          ]
+        }
+      ],
+      "live_groups": [
+        0
+      ],
+      "objects": 2,
+      "witnesses": 1,
+      "frame_pushes": 0,
+      "frame_returns": 0
+    },
+    "renamed": {
+      "entry": "review_release",
+      "source": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+      "engine": "symbolic",
+      "explored_states": 13,
+      "predicate_queries": 2,
+      "analysis_status": "complete",
+      "limitation": null,
+      "solver_profile": {
+        "path_queries": 0,
+        "optimization_queries": 1,
+        "solver_us": 800
+      },
+      "execution_model": "explicit_stack",
+      "constraint_backend": "smt",
+      "undefined_behavior": [],
+      "smt_statistics": {
+        "sat": 0,
+        "unsat": 0,
+        "unknown": 0,
+        "timeout": 0,
+        "last_reason_unknown": "",
+        "version": "4.8.12.0"
+      },
+      "limits": {
+        "max_call_depth": 16,
+        "max_loop_iterations": 5,
+        "max_states": 10000,
+        "solver_timeout_ms": 1000,
+        "analysis_timeout_s": 60
+      },
+      "cutoffs": [],
+      "peak_call_depth": 2,
+      "analysis_scope": "entry",
+      "requested_boundary_line": null,
+      "constructor_bindings": [],
+      "degradations": [],
+      "boundary_reached": true,
+      "diagnostics": [
+        {
+          "witness": {},
+          "smt_conditions": [],
+          "boundary_line": 15,
+          "confidence": "strong",
+          "ownership": "retained",
+          "roots": [],
+          "uncertainty": [],
+          "conditions": [],
+          "objects": [
+            {
+              "id": 0,
+              "allocation": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                "line": 65,
+                "column": 40
+              },
+              "instance": 1,
+              "context": [
+                {
+                  "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                  "line": 10,
+                  "column": 17
+                }
+              ]
+            },
+            {
+              "id": 1,
+              "allocation": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                "line": 65,
+                "column": 40
+              },
+              "instance": 2,
+              "context": [
+                {
+                  "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                  "line": 11,
+                  "column": 16
+                }
+              ]
+            }
+          ],
+          "edges": [
+            {
+              "from": 0,
+              "to": 1,
+              "field_id": "key:link",
+              "source_subobject": [],
+              "stored_pointer": {
+                "allocation_instance": 2,
+                "offset_bytes": 0,
+                "subobject": []
+              },
+              "write": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                "line": 13,
+                "column": 5
+              },
+              "call_lines": []
+            },
+            {
+              "from": 1,
+              "to": 0,
+              "field_id": "c:@N@BT@S@Blackboard@FI@parent_bb_",
+              "source_subobject": [],
+              "stored_pointer": {
+                "allocation_instance": 1,
+                "offset_bytes": 0,
+                "subobject": []
+              },
+              "write": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                "line": 39,
+                "column": 40
+              },
+              "call_lines": []
+            }
+          ],
+          "candidates": [
+            {
+              "rank": 1,
+              "field_id": "c:@N@BT@S@Blackboard@FI@parent_bb_",
+              "field": "BT::Blackboard::parent_bb_",
+              "declaration": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                "line": 147,
+                "column": 31
+              },
+              "uses": [],
+              "coverage": "all",
+              "remaining_cyclic_objects": 0,
+              "reason": "weakening this declaration leaves the component acyclic",
+              "ownership_class": "Unknown",
+              "use_evidence": [
+                {
+                  "kind": "unknown",
+                  "reason": "enclosing object passed to an opaque call",
+                  "location": {
+                    "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                    "line": 10,
+                    "column": 17
+                  }
+                },
+                {
+                  "kind": "unknown",
+                  "reason": "enclosing object passed to an opaque call",
+                  "location": {
+                    "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                    "line": 11,
+                    "column": 16
+                  }
+                },
+                {
+                  "kind": "unknown",
+                  "reason": "enclosing object passed to an opaque call",
+                  "location": {
+                    "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                    "line": 13,
+                    "column": 5
+                  }
+                },
+                {
+                  "kind": "unknown",
+                  "reason": "enclosing object passed to an opaque call",
+                  "location": {
+                    "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                    "line": 21,
+                    "column": 17
+                  }
+                },
+                {
+                  "kind": "unknown",
+                  "reason": "enclosing object passed to an opaque call",
+                  "location": {
+                    "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                    "line": 22,
+                    "column": 16
+                  }
+                },
+                {
+                  "kind": "unknown",
+                  "reason": "enclosing object passed to an opaque call",
+                  "location": {
+                    "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                    "line": 29,
+                    "column": 17
+                  }
+                },
+                {
+                  "kind": "unknown",
+                  "reason": "enclosing object passed to an opaque call",
+                  "location": {
+                    "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                    "line": 30,
+                    "column": 17
+                  }
+                },
+                {
+                  "kind": "unknown",
+                  "reason": "enclosing object passed to an opaque call",
+                  "location": {
+                    "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                    "line": 31,
+                    "column": 16
+                  }
+                },
+                {
+                  "kind": "unknown",
+                  "reason": "enclosing object passed to an opaque call",
+                  "location": {
+                    "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                    "line": 38,
+                    "column": 12
+                  }
+                },
+                {
+                  "kind": "unknown",
+                  "reason": "enclosing object passed to an opaque call",
+                  "location": {
+                    "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                    "line": 44,
+                    "column": 12
+                  }
+                },
+                {
+                  "kind": "unknown",
+                  "reason": "enclosing object passed to an opaque call",
+                  "location": {
+                    "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                    "line": 51,
+                    "column": 12
+                  }
+                },
+                {
+                  "kind": "unknown",
+                  "reason": "field uses may exist outside this translation unit",
+                  "location": {
+                    "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                    "line": 147,
+                    "column": 31
+                  }
+                }
+              ],
+              "recommend_weak_ptr": false,
+              "decision_reason": "ownership evidence: Unknown",
+              "released_at_boundary": [],
+              "edit_guidance": null,
+              "requires_review": true
+            }
+          ],
+          "suppressed_candidates": []
+        }
+      ],
+      "spdlog_protocol": [],
+      "blackboard_protocol": [],
+      "joint_repair": {
+        "engine": "maxsmt",
+        "scope": "observed_rootless_cycles",
+        "status": "proposal_for_reexecution",
+        "fixed_trace": false,
+        "trace_limitation": "ownership read or unsupported expression on line 10",
+        "reason": "ownership read or unsupported expression on line 10",
+        "minimum_cost": null,
+        "selected": [
+          "c:@N@BT@S@Blackboard@FI@parent_bb_"
+        ],
+        "fields": [
+          {
+            "type_edit": null,
+            "action": "weaken",
+            "use_edits": [],
+            "field_id": "c:@N@BT@S@Blackboard@FI@parent_bb_",
+            "field": "BT::Blackboard::parent_bb_",
+            "declaration": {
+              "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+              "line": 147,
+              "column": 31
+            },
+            "allowed": true,
+            "cost": 1
+          }
+        ],
+        "required_protocol_ids": [],
+        "required_cache_ids": [],
+        "graph_obligations": 1,
+        "evidence": [
+          {
+            "event": "before_blackboard_cleanup",
+            "line": 15,
+            "witness": {},
+            "rooted": false,
+            "instances": [
+              1,
+              2
+            ],
+            "edges": [
+              {
+                "from": 1,
+                "to": 2,
+                "field_id": null,
+                "write": {
+                  "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                  "line": 13,
+                  "column": 5
+                }
+              },
+              {
+                "from": 2,
+                "to": 1,
+                "field_id": "c:@N@BT@S@Blackboard@FI@parent_bb_",
+                "write": {
+                  "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                  "line": 39,
+                  "column": 40
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "cegis": {
+        "status": "VERIFIED_WITHIN_BOUNDS",
+        "reason": null,
+        "selected": [
+          "c:@N@BT@S@Blackboard@FI@parent_bb_"
+        ],
+        "minimum_verified_cost": 1,
+        "blocking_clauses": 0,
+        "solver_checks": [
+          {
+            "round": 1,
+            "status": "proposal_for_reexecution",
+            "reason": "ownership read or unsupported expression on line 10"
+          }
+        ],
+        "iterations": [
+          {
+            "round": 1,
+            "selected": [
+              "c:@N@BT@S@Blackboard@FI@parent_bb_"
+            ],
+            "fields": [
+              "BT::Blackboard::parent_bb_"
+            ],
+            "cost": 1,
+            "verification": {
+              "status": "VERIFIED_WITHIN_BOUNDS",
+              "reason": null,
+              "origin": "maxsmt-cegis",
+              "selected": [
+                "c:@N@BT@S@Blackboard@FI@parent_bb_"
+              ],
+              "behavior_contracts": [],
+              "states": 12,
+              "predicate_queries": 2,
+              "cutoffs": [],
+              "exit_paths": 1,
+              "counterexamples": [],
+              "lock_reads": [],
+              "automatic_release_points": [
+                {
+                  "site": {
+                    "release_line": 15,
+                    "observer_line": 16,
+                    "unset_line": 17,
+                    "key": "link",
+                    "parent_instance": 1,
+                    "child_instance": 2,
+                    "input": {}
+                  },
+                  "verdict": "satisfied",
+                  "lifetime": {
+                    "line": 15,
+                    "live_instances": [],
+                    "released_instances": [
+                      1,
+                      2
+                    ]
+                  }
+                }
+              ],
+              "spdlog_reexecution": [],
+              "blackboard_reexecution": [],
+              "paths": [
+                {
+                  "witness": {},
+                  "events": [],
+                  "lifetime": {
+                    "line": 19,
+                    "live_instances": [],
+                    "released_instances": [
+                      1,
+                      2
+                    ]
+                  }
+                }
+              ],
+              "release_boundaries": [
+                {
+                  "event": "before_blackboard_cleanup",
+                  "line": 15,
+                  "witness": {},
+                  "opaque": false,
+                  "cycle_cores": [],
+                  "objects": [
+                    {
+                      "instance": 1,
+                      "allocation": {
+                        "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                        "line": 65,
+                        "column": 40
+                      },
+                      "factory_call": {
+                        "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                        "line": 10,
+                        "column": 17
+                      },
+                      "ownership": "released",
+                      "cycle_member": false,
+                      "roots": [],
+                      "retaining_cycles": []
+                    },
+                    {
+                      "instance": 2,
+                      "allocation": {
+                        "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                        "line": 65,
+                        "column": 40
+                      },
+                      "factory_call": {
+                        "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                        "line": 11,
+                        "column": 16
+                      },
+                      "ownership": "released",
+                      "cycle_member": false,
+                      "roots": [],
+                      "retaining_cycles": []
+                    }
+                  ],
+                  "strong_edges": [],
+                  "checks": []
+                },
+                {
+                  "event": "exit",
+                  "line": 19,
+                  "witness": {},
+                  "opaque": false,
+                  "cycle_cores": [],
+                  "objects": [
+                    {
+                      "instance": 1,
+                      "allocation": {
+                        "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                        "line": 65,
+                        "column": 40
+                      },
+                      "factory_call": {
+                        "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                        "line": 10,
+                        "column": 17
+                      },
+                      "ownership": "released",
+                      "cycle_member": false,
+                      "roots": [],
+                      "retaining_cycles": []
+                    },
+                    {
+                      "instance": 2,
+                      "allocation": {
+                        "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                        "line": 65,
+                        "column": 40
+                      },
+                      "factory_call": {
+                        "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                        "line": 11,
+                        "column": 16
+                      },
+                      "ownership": "released",
+                      "cycle_member": false,
+                      "roots": [],
+                      "retaining_cycles": []
+                    }
+                  ],
+                  "strong_edges": [],
+                  "checks": [
+                    {
+                      "id": "local_exit",
+                      "released": [
+                        1,
+                        2
+                      ],
+                      "live_at_deadline": [],
+                      "permitted_root": [],
+                      "uncertain": []
+                    }
+                  ]
+                }
+              ],
+              "recovery_contracts": [
+                {
+                  "id": "local_exit",
+                  "basis": "non_escaping_local_exit",
+                  "allocation_line": null,
+                  "selector_kind": "inferred",
+                  "allocation_file": null,
+                  "allocation_column": null,
+                  "deadline": "exit",
+                  "deadline_line": null,
+                  "deadline_reached": true,
+                  "target_matched": true,
+                  "complete": true,
+                  "verdict": "satisfied"
+                }
+              ]
+            },
+            "feedback": [],
+            "blocked": false
+          }
+        ]
+      },
+      "repair_verification": {
+        "status": "VERIFIED_WITHIN_BOUNDS",
+        "reason": null,
+        "origin": "maxsmt-cegis",
+        "selected": [
+          "c:@N@BT@S@Blackboard@FI@parent_bb_"
+        ],
+        "behavior_contracts": [],
+        "states": 12,
+        "predicate_queries": 2,
+        "cutoffs": [],
+        "exit_paths": 1,
+        "counterexamples": [],
+        "lock_reads": [],
+        "automatic_release_points": [
+          {
+            "site": {
+              "release_line": 15,
+              "observer_line": 16,
+              "unset_line": 17,
+              "key": "link",
+              "parent_instance": 1,
+              "child_instance": 2,
+              "input": {}
+            },
+            "verdict": "satisfied",
+            "lifetime": {
+              "line": 15,
+              "live_instances": [],
+              "released_instances": [
+                1,
+                2
+              ]
+            }
+          }
+        ],
+        "spdlog_reexecution": [],
+        "blackboard_reexecution": [],
+        "paths": [
+          {
+            "witness": {},
+            "events": [],
+            "lifetime": {
+              "line": 19,
+              "live_instances": [],
+              "released_instances": [
+                1,
+                2
+              ]
+            }
+          }
+        ],
+        "release_boundaries": [
+          {
+            "event": "before_blackboard_cleanup",
+            "line": 15,
+            "witness": {},
+            "opaque": false,
+            "cycle_cores": [],
+            "objects": [
+              {
+                "instance": 1,
+                "allocation": {
+                  "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                  "line": 65,
+                  "column": 40
+                },
+                "factory_call": {
+                  "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                  "line": 10,
+                  "column": 17
+                },
+                "ownership": "released",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": []
+              },
+              {
+                "instance": 2,
+                "allocation": {
+                  "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                  "line": 65,
+                  "column": 40
+                },
+                "factory_call": {
+                  "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                  "line": 11,
+                  "column": 16
+                },
+                "ownership": "released",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": []
+              }
+            ],
+            "strong_edges": [],
+            "checks": []
+          },
+          {
+            "event": "exit",
+            "line": 19,
+            "witness": {},
+            "opaque": false,
+            "cycle_cores": [],
+            "objects": [
+              {
+                "instance": 1,
+                "allocation": {
+                  "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                  "line": 65,
+                  "column": 40
+                },
+                "factory_call": {
+                  "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                  "line": 10,
+                  "column": 17
+                },
+                "ownership": "released",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": []
+              },
+              {
+                "instance": 2,
+                "allocation": {
+                  "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                  "line": 65,
+                  "column": 40
+                },
+                "factory_call": {
+                  "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                  "line": 11,
+                  "column": 16
+                },
+                "ownership": "released",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": []
+              }
+            ],
+            "strong_edges": [],
+            "checks": [
+              {
+                "id": "local_exit",
+                "released": [
+                  1,
+                  2
+                ],
+                "live_at_deadline": [],
+                "permitted_root": [],
+                "uncertain": []
+              }
+            ]
+          }
+        ],
+        "recovery_contracts": [
+          {
+            "id": "local_exit",
+            "basis": "non_escaping_local_exit",
+            "allocation_line": null,
+            "selector_kind": "inferred",
+            "allocation_file": null,
+            "allocation_column": null,
+            "deadline": "exit",
+            "deadline_line": null,
+            "deadline_reached": true,
+            "target_matched": true,
+            "complete": true,
+            "verdict": "satisfied"
+          }
+        ]
+      },
+      "recovery_contracts": [
+        {
+          "id": "local_exit",
+          "basis": "non_escaping_local_exit",
+          "allocation_line": null,
+          "selector_kind": "inferred",
+          "allocation_file": null,
+          "allocation_column": null,
+          "deadline": "exit",
+          "deadline_line": null,
+          "deadline_reached": true,
+          "target_matched": true,
+          "complete": true,
+          "verdict": "satisfied"
+        }
+      ],
+      "automatic_release_points": [
+        {
+          "site": {
+            "release_line": 15,
+            "observer_line": 16,
+            "unset_line": 17,
+            "key": "link",
+            "parent_instance": 1,
+            "child_instance": 2,
+            "input": {}
+          },
+          "verdict": "confirmed",
+          "lifetime": {
+            "line": 15,
+            "live_instances": [
+              1,
+              2
+            ],
+            "released_instances": []
+          }
+        }
+      ],
+      "release_boundaries": [
+        {
+          "event": "before_blackboard_cleanup",
+          "line": 15,
+          "witness": {},
+          "opaque": false,
+          "cycle_cores": [
+            [
+              1,
+              2
+            ]
+          ],
+          "objects": [
+            {
+              "instance": 1,
+              "allocation": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                "line": 65,
+                "column": 40
+              },
+              "factory_call": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                "line": 10,
+                "column": 17
+              },
+              "ownership": "rootless_cycle",
+              "cycle_member": true,
+              "roots": [],
+              "retaining_cycles": [
+                {
+                  "core": [
+                    1,
+                    2
+                  ],
+                  "path": [
+                    1
+                  ]
+                }
+              ]
+            },
+            {
+              "instance": 2,
+              "allocation": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                "line": 65,
+                "column": 40
+              },
+              "factory_call": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                "line": 11,
+                "column": 16
+              },
+              "ownership": "rootless_cycle",
+              "cycle_member": true,
+              "roots": [],
+              "retaining_cycles": [
+                {
+                  "core": [
+                    1,
+                    2
+                  ],
+                  "path": [
+                    2
+                  ]
+                }
+              ]
+            }
+          ],
+          "strong_edges": [
+            {
+              "from": 1,
+              "to": 2,
+              "field": "[link]",
+              "field_id": "key:link",
+              "write": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                "line": 13,
+                "column": 5
+              }
+            },
+            {
+              "from": 2,
+              "to": 1,
+              "field": "parent_bb_",
+              "field_id": "c:@N@BT@S@Blackboard@FI@parent_bb_",
+              "write": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                "line": 39,
+                "column": 40
+              }
+            }
+          ],
+          "checks": []
+        },
+        {
+          "event": "exit",
+          "line": 19,
+          "witness": {},
+          "opaque": false,
+          "cycle_cores": [],
+          "objects": [
+            {
+              "instance": 1,
+              "allocation": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                "line": 65,
+                "column": 40
+              },
+              "factory_call": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                "line": 10,
+                "column": 17
+              },
+              "ownership": "released",
+              "cycle_member": false,
+              "roots": [],
+              "retaining_cycles": []
+            },
+            {
+              "instance": 2,
+              "allocation": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                "line": 65,
+                "column": 40
+              },
+              "factory_call": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                "line": 11,
+                "column": 16
+              },
+              "ownership": "released",
+              "cycle_member": false,
+              "roots": [],
+              "retaining_cycles": []
+            }
+          ],
+          "strong_edges": [],
+          "checks": [
+            {
+              "id": "local_exit",
+              "released": [
+                1,
+                2
+              ],
+              "live_at_deadline": [],
+              "permitted_root": [],
+              "uncertain": []
+            }
+          ]
+        }
+      ],
+      "lifetime_snapshots": [
+        {
+          "line": 19,
+          "live_instances": [],
+          "released_instances": [
+            1,
+            2
+          ]
+        }
+      ],
+      "live_groups": [
+        0
+      ],
+      "objects": 2,
+      "witnesses": 1,
+      "frame_pushes": 0,
+      "frame_returns": 0
+    },
+    "last_alias": {
+      "entry": "cycle_release",
+      "source": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+      "engine": "symbolic",
+      "explored_states": 15,
+      "predicate_queries": 2,
+      "analysis_status": "complete",
+      "limitation": null,
+      "solver_profile": {
+        "path_queries": 0,
+        "optimization_queries": 1,
+        "solver_us": 1811
+      },
+      "execution_model": "explicit_stack",
+      "constraint_backend": "smt",
+      "undefined_behavior": [],
+      "smt_statistics": {
+        "sat": 0,
+        "unsat": 0,
+        "unknown": 0,
+        "timeout": 0,
+        "last_reason_unknown": "",
+        "version": "4.8.12.0"
+      },
+      "limits": {
+        "max_call_depth": 16,
+        "max_loop_iterations": 5,
+        "max_states": 10000,
+        "solver_timeout_ms": 1000,
+        "analysis_timeout_s": 60
+      },
+      "cutoffs": [],
+      "peak_call_depth": 2,
+      "analysis_scope": "entry",
+      "requested_boundary_line": null,
+      "constructor_bindings": [],
+      "degradations": [],
+      "boundary_reached": true,
+      "diagnostics": [
+        {
+          "witness": {},
+          "smt_conditions": [],
+          "boundary_line": 14,
+          "confidence": "strong",
+          "ownership": "retained",
+          "roots": [],
+          "uncertainty": [],
+          "conditions": [],
+          "objects": [
+            {
+              "id": 0,
+              "allocation": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                "line": 65,
+                "column": 40
+              },
+              "instance": 1,
+              "context": [
+                {
+                  "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                  "line": 8,
+                  "column": 17
+                }
+              ]
+            },
+            {
+              "id": 1,
+              "allocation": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                "line": 65,
+                "column": 40
+              },
+              "instance": 2,
+              "context": [
+                {
+                  "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                  "line": 9,
+                  "column": 16
+                }
+              ]
+            }
+          ],
+          "edges": [
+            {
+              "from": 0,
+              "to": 1,
+              "field_id": "key:child",
+              "source_subobject": [],
+              "stored_pointer": {
+                "allocation_instance": 2,
+                "offset_bytes": 0,
+                "subobject": []
+              },
+              "write": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                "line": 11,
+                "column": 5
+              },
+              "call_lines": []
+            },
+            {
+              "from": 1,
+              "to": 0,
+              "field_id": "c:@N@BT@S@Blackboard@FI@parent_bb_",
+              "source_subobject": [],
+              "stored_pointer": {
+                "allocation_instance": 1,
+                "offset_bytes": 0,
+                "subobject": []
+              },
+              "write": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                "line": 39,
+                "column": 40
+              },
+              "call_lines": []
+            }
+          ],
+          "candidates": [
+            {
+              "rank": 1,
+              "field_id": "c:@N@BT@S@Blackboard@FI@parent_bb_",
+              "field": "BT::Blackboard::parent_bb_",
+              "declaration": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                "line": 147,
+                "column": 31
+              },
+              "uses": [],
+              "coverage": "all",
+              "remaining_cyclic_objects": 0,
+              "reason": "weakening this declaration leaves the component acyclic",
+              "ownership_class": "Unknown",
+              "use_evidence": [
+                {
+                  "kind": "unknown",
+                  "reason": "enclosing object passed to an opaque call",
+                  "location": {
+                    "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                    "line": 11,
+                    "column": 5
+                  }
+                },
+                {
+                  "kind": "unknown",
+                  "reason": "enclosing object passed to an opaque call",
+                  "location": {
+                    "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                    "line": 20,
+                    "column": 17
+                  }
+                },
+                {
+                  "kind": "unknown",
+                  "reason": "enclosing object passed to an opaque call",
+                  "location": {
+                    "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                    "line": 21,
+                    "column": 16
+                  }
+                },
+                {
+                  "kind": "unknown",
+                  "reason": "enclosing object passed to an opaque call",
+                  "location": {
+                    "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                    "line": 28,
+                    "column": 17
+                  }
+                },
+                {
+                  "kind": "unknown",
+                  "reason": "enclosing object passed to an opaque call",
+                  "location": {
+                    "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                    "line": 29,
+                    "column": 17
+                  }
+                },
+                {
+                  "kind": "unknown",
+                  "reason": "enclosing object passed to an opaque call",
+                  "location": {
+                    "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                    "line": 30,
+                    "column": 16
+                  }
+                },
+                {
+                  "kind": "unknown",
+                  "reason": "enclosing object passed to an opaque call",
+                  "location": {
+                    "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                    "line": 37,
+                    "column": 12
+                  }
+                },
+                {
+                  "kind": "unknown",
+                  "reason": "enclosing object passed to an opaque call",
+                  "location": {
+                    "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                    "line": 43,
+                    "column": 12
+                  }
+                },
+                {
+                  "kind": "unknown",
+                  "reason": "enclosing object passed to an opaque call",
+                  "location": {
+                    "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                    "line": 50,
+                    "column": 12
+                  }
+                },
+                {
+                  "kind": "unknown",
+                  "reason": "enclosing object passed to an opaque call",
+                  "location": {
+                    "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                    "line": 8,
+                    "column": 17
+                  }
+                },
+                {
+                  "kind": "unknown",
+                  "reason": "enclosing object passed to an opaque call",
+                  "location": {
+                    "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                    "line": 9,
+                    "column": 16
+                  }
+                },
+                {
+                  "kind": "unknown",
+                  "reason": "field uses may exist outside this translation unit",
+                  "location": {
+                    "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                    "line": 147,
+                    "column": 31
+                  }
+                }
+              ],
+              "recommend_weak_ptr": false,
+              "decision_reason": "ownership evidence: Unknown",
+              "released_at_boundary": [],
+              "edit_guidance": null,
+              "requires_review": true
+            }
+          ],
+          "suppressed_candidates": []
+        }
+      ],
+      "spdlog_protocol": [],
+      "blackboard_protocol": [],
+      "joint_repair": {
+        "engine": "maxsmt",
+        "scope": "observed_rootless_cycles",
+        "status": "proposal_for_reexecution",
+        "fixed_trace": false,
+        "trace_limitation": "ownership read or unsupported expression on line 8",
+        "reason": "ownership read or unsupported expression on line 8",
+        "minimum_cost": null,
+        "selected": [
+          "c:@N@BT@S@Blackboard@FI@parent_bb_"
+        ],
+        "fields": [
+          {
+            "type_edit": null,
+            "action": "weaken",
+            "use_edits": [],
+            "field_id": "c:@N@BT@S@Blackboard@FI@parent_bb_",
+            "field": "BT::Blackboard::parent_bb_",
+            "declaration": {
+              "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+              "line": 147,
+              "column": 31
+            },
+            "allowed": true,
+            "cost": 1
+          }
+        ],
+        "required_protocol_ids": [],
+        "required_cache_ids": [],
+        "graph_obligations": 1,
+        "evidence": [
+          {
+            "event": "before_blackboard_cleanup",
+            "line": 14,
+            "witness": {},
+            "rooted": false,
+            "instances": [
+              1,
+              2
+            ],
+            "edges": [
+              {
+                "from": 1,
+                "to": 2,
+                "field_id": null,
+                "write": {
+                  "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                  "line": 11,
+                  "column": 5
+                }
+              },
+              {
+                "from": 2,
+                "to": 1,
+                "field_id": "c:@N@BT@S@Blackboard@FI@parent_bb_",
+                "write": {
+                  "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                  "line": 39,
+                  "column": 40
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "cegis": {
+        "status": "VERIFIED_WITHIN_BOUNDS",
+        "reason": null,
+        "selected": [
+          "c:@N@BT@S@Blackboard@FI@parent_bb_"
+        ],
+        "minimum_verified_cost": 1,
+        "blocking_clauses": 0,
+        "solver_checks": [
+          {
+            "round": 1,
+            "status": "proposal_for_reexecution",
+            "reason": "ownership read or unsupported expression on line 8"
+          }
+        ],
+        "iterations": [
+          {
+            "round": 1,
+            "selected": [
+              "c:@N@BT@S@Blackboard@FI@parent_bb_"
+            ],
+            "fields": [
+              "BT::Blackboard::parent_bb_"
+            ],
+            "cost": 1,
+            "verification": {
+              "status": "VERIFIED_WITHIN_BOUNDS",
+              "reason": null,
+              "origin": "maxsmt-cegis",
+              "selected": [
+                "c:@N@BT@S@Blackboard@FI@parent_bb_"
+              ],
+              "behavior_contracts": [],
+              "states": 14,
+              "predicate_queries": 2,
+              "cutoffs": [],
+              "exit_paths": 1,
+              "counterexamples": [],
+              "lock_reads": [],
+              "automatic_release_points": [
+                {
+                  "site": {
+                    "release_line": 14,
+                    "observer_line": 15,
+                    "unset_line": 16,
+                    "key": "child",
+                    "parent_instance": 1,
+                    "child_instance": 2,
+                    "input": {}
+                  },
+                  "verdict": "satisfied",
+                  "lifetime": {
+                    "line": 14,
+                    "live_instances": [],
+                    "released_instances": [
+                      1,
+                      2
+                    ]
+                  }
+                }
+              ],
+              "spdlog_reexecution": [],
+              "blackboard_reexecution": [],
+              "paths": [
+                {
+                  "witness": {},
+                  "events": [],
+                  "lifetime": {
+                    "line": 18,
+                    "live_instances": [],
+                    "released_instances": [
+                      1,
+                      2
+                    ]
+                  }
+                }
+              ],
+              "release_boundaries": [
+                {
+                  "event": "before_blackboard_cleanup",
+                  "line": 14,
+                  "witness": {},
+                  "opaque": false,
+                  "cycle_cores": [],
+                  "objects": [
+                    {
+                      "instance": 1,
+                      "allocation": {
+                        "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                        "line": 65,
+                        "column": 40
+                      },
+                      "factory_call": {
+                        "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                        "line": 8,
+                        "column": 17
+                      },
+                      "ownership": "released",
+                      "cycle_member": false,
+                      "roots": [],
+                      "retaining_cycles": []
+                    },
+                    {
+                      "instance": 2,
+                      "allocation": {
+                        "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                        "line": 65,
+                        "column": 40
+                      },
+                      "factory_call": {
+                        "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                        "line": 9,
+                        "column": 16
+                      },
+                      "ownership": "released",
+                      "cycle_member": false,
+                      "roots": [],
+                      "retaining_cycles": []
+                    }
+                  ],
+                  "strong_edges": [],
+                  "checks": []
+                },
+                {
+                  "event": "exit",
+                  "line": 18,
+                  "witness": {},
+                  "opaque": false,
+                  "cycle_cores": [],
+                  "objects": [
+                    {
+                      "instance": 1,
+                      "allocation": {
+                        "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                        "line": 65,
+                        "column": 40
+                      },
+                      "factory_call": {
+                        "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                        "line": 8,
+                        "column": 17
+                      },
+                      "ownership": "released",
+                      "cycle_member": false,
+                      "roots": [],
+                      "retaining_cycles": []
+                    },
+                    {
+                      "instance": 2,
+                      "allocation": {
+                        "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                        "line": 65,
+                        "column": 40
+                      },
+                      "factory_call": {
+                        "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                        "line": 9,
+                        "column": 16
+                      },
+                      "ownership": "released",
+                      "cycle_member": false,
+                      "roots": [],
+                      "retaining_cycles": []
+                    }
+                  ],
+                  "strong_edges": [],
+                  "checks": [
+                    {
+                      "id": "local_exit",
+                      "released": [
+                        1,
+                        2
+                      ],
+                      "live_at_deadline": [],
+                      "permitted_root": [],
+                      "uncertain": []
+                    }
+                  ]
+                }
+              ],
+              "recovery_contracts": [
+                {
+                  "id": "local_exit",
+                  "basis": "non_escaping_local_exit",
+                  "allocation_line": null,
+                  "selector_kind": "inferred",
+                  "allocation_file": null,
+                  "allocation_column": null,
+                  "deadline": "exit",
+                  "deadline_line": null,
+                  "deadline_reached": true,
+                  "target_matched": true,
+                  "complete": true,
+                  "verdict": "satisfied"
+                }
+              ]
+            },
+            "feedback": [],
+            "blocked": false
+          }
+        ]
+      },
+      "repair_verification": {
+        "status": "VERIFIED_WITHIN_BOUNDS",
+        "reason": null,
+        "origin": "maxsmt-cegis",
+        "selected": [
+          "c:@N@BT@S@Blackboard@FI@parent_bb_"
+        ],
+        "behavior_contracts": [],
+        "states": 14,
+        "predicate_queries": 2,
+        "cutoffs": [],
+        "exit_paths": 1,
+        "counterexamples": [],
+        "lock_reads": [],
+        "automatic_release_points": [
+          {
+            "site": {
+              "release_line": 14,
+              "observer_line": 15,
+              "unset_line": 16,
+              "key": "child",
+              "parent_instance": 1,
+              "child_instance": 2,
+              "input": {}
+            },
+            "verdict": "satisfied",
+            "lifetime": {
+              "line": 14,
+              "live_instances": [],
+              "released_instances": [
+                1,
+                2
+              ]
+            }
+          }
+        ],
+        "spdlog_reexecution": [],
+        "blackboard_reexecution": [],
+        "paths": [
+          {
+            "witness": {},
+            "events": [],
+            "lifetime": {
+              "line": 18,
+              "live_instances": [],
+              "released_instances": [
+                1,
+                2
+              ]
+            }
+          }
+        ],
+        "release_boundaries": [
+          {
+            "event": "before_blackboard_cleanup",
+            "line": 14,
+            "witness": {},
+            "opaque": false,
+            "cycle_cores": [],
+            "objects": [
+              {
+                "instance": 1,
+                "allocation": {
+                  "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                  "line": 65,
+                  "column": 40
+                },
+                "factory_call": {
+                  "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                  "line": 8,
+                  "column": 17
+                },
+                "ownership": "released",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": []
+              },
+              {
+                "instance": 2,
+                "allocation": {
+                  "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                  "line": 65,
+                  "column": 40
+                },
+                "factory_call": {
+                  "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                  "line": 9,
+                  "column": 16
+                },
+                "ownership": "released",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": []
+              }
+            ],
+            "strong_edges": [],
+            "checks": []
+          },
+          {
+            "event": "exit",
+            "line": 18,
+            "witness": {},
+            "opaque": false,
+            "cycle_cores": [],
+            "objects": [
+              {
+                "instance": 1,
+                "allocation": {
+                  "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                  "line": 65,
+                  "column": 40
+                },
+                "factory_call": {
+                  "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                  "line": 8,
+                  "column": 17
+                },
+                "ownership": "released",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": []
+              },
+              {
+                "instance": 2,
+                "allocation": {
+                  "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                  "line": 65,
+                  "column": 40
+                },
+                "factory_call": {
+                  "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                  "line": 9,
+                  "column": 16
+                },
+                "ownership": "released",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": []
+              }
+            ],
+            "strong_edges": [],
+            "checks": [
+              {
+                "id": "local_exit",
+                "released": [
+                  1,
+                  2
+                ],
+                "live_at_deadline": [],
+                "permitted_root": [],
+                "uncertain": []
+              }
+            ]
+          }
+        ],
+        "recovery_contracts": [
+          {
+            "id": "local_exit",
+            "basis": "non_escaping_local_exit",
+            "allocation_line": null,
+            "selector_kind": "inferred",
+            "allocation_file": null,
+            "allocation_column": null,
+            "deadline": "exit",
+            "deadline_line": null,
+            "deadline_reached": true,
+            "target_matched": true,
+            "complete": true,
+            "verdict": "satisfied"
+          }
+        ]
+      },
+      "recovery_contracts": [
+        {
+          "id": "local_exit",
+          "basis": "non_escaping_local_exit",
+          "allocation_line": null,
+          "selector_kind": "inferred",
+          "allocation_file": null,
+          "allocation_column": null,
+          "deadline": "exit",
+          "deadline_line": null,
+          "deadline_reached": true,
+          "target_matched": true,
+          "complete": true,
+          "verdict": "satisfied"
+        }
+      ],
+      "automatic_release_points": [
+        {
+          "site": {
+            "release_line": 14,
+            "observer_line": 15,
+            "unset_line": 16,
+            "key": "child",
+            "parent_instance": 1,
+            "child_instance": 2,
+            "input": {}
+          },
+          "verdict": "confirmed",
+          "lifetime": {
+            "line": 14,
+            "live_instances": [
+              1,
+              2
+            ],
+            "released_instances": []
+          }
+        }
+      ],
+      "release_boundaries": [
+        {
+          "event": "before_blackboard_cleanup",
+          "line": 14,
+          "witness": {},
+          "opaque": false,
+          "cycle_cores": [
+            [
+              1,
+              2
+            ]
+          ],
+          "objects": [
+            {
+              "instance": 1,
+              "allocation": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                "line": 65,
+                "column": 40
+              },
+              "factory_call": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                "line": 8,
+                "column": 17
+              },
+              "ownership": "rootless_cycle",
+              "cycle_member": true,
+              "roots": [],
+              "retaining_cycles": [
+                {
+                  "core": [
+                    1,
+                    2
+                  ],
+                  "path": [
+                    1
+                  ]
+                }
+              ]
+            },
+            {
+              "instance": 2,
+              "allocation": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                "line": 65,
+                "column": 40
+              },
+              "factory_call": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                "line": 9,
+                "column": 16
+              },
+              "ownership": "rootless_cycle",
+              "cycle_member": true,
+              "roots": [],
+              "retaining_cycles": [
+                {
+                  "core": [
+                    1,
+                    2
+                  ],
+                  "path": [
+                    2
+                  ]
+                }
+              ]
+            }
+          ],
+          "strong_edges": [
+            {
+              "from": 1,
+              "to": 2,
+              "field": "[child]",
+              "field_id": "key:child",
+              "write": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                "line": 11,
+                "column": 5
+              }
+            },
+            {
+              "from": 2,
+              "to": 1,
+              "field": "parent_bb_",
+              "field_id": "c:@N@BT@S@Blackboard@FI@parent_bb_",
+              "write": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                "line": 39,
+                "column": 40
+              }
+            }
+          ],
+          "checks": []
+        },
+        {
+          "event": "exit",
+          "line": 18,
+          "witness": {},
+          "opaque": false,
+          "cycle_cores": [],
+          "objects": [
+            {
+              "instance": 1,
+              "allocation": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                "line": 65,
+                "column": 40
+              },
+              "factory_call": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                "line": 8,
+                "column": 17
+              },
+              "ownership": "released",
+              "cycle_member": false,
+              "roots": [],
+              "retaining_cycles": []
+            },
+            {
+              "instance": 2,
+              "allocation": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                "line": 65,
+                "column": 40
+              },
+              "factory_call": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                "line": 9,
+                "column": 16
+              },
+              "ownership": "released",
+              "cycle_member": false,
+              "roots": [],
+              "retaining_cycles": []
+            }
+          ],
+          "strong_edges": [],
+          "checks": [
+            {
+              "id": "local_exit",
+              "released": [
+                1,
+                2
+              ],
+              "live_at_deadline": [],
+              "permitted_root": [],
+              "uncertain": []
+            }
+          ]
+        }
+      ],
+      "lifetime_snapshots": [
+        {
+          "line": 18,
+          "live_instances": [],
+          "released_instances": [
+            1,
+            2
+          ]
+        }
+      ],
+      "live_groups": [
+        0
+      ],
+      "objects": 2,
+      "witnesses": 1,
+      "frame_pushes": 0,
+      "frame_returns": 0
+    },
+    "legal_owner": {
+      "entry": "cycle_release",
+      "source": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+      "engine": "symbolic",
+      "explored_states": 14,
+      "predicate_queries": 2,
+      "analysis_status": "complete",
+      "limitation": null,
+      "solver_profile": {
+        "path_queries": 0,
+        "optimization_queries": 0,
+        "solver_us": 0
+      },
+      "execution_model": "explicit_stack",
+      "constraint_backend": "smt",
+      "undefined_behavior": [],
+      "smt_statistics": {
+        "sat": 0,
+        "unsat": 0,
+        "unknown": 0,
+        "timeout": 0,
+        "last_reason_unknown": "",
+        "version": "4.8.12.0"
+      },
+      "limits": {
+        "max_call_depth": 16,
+        "max_loop_iterations": 5,
+        "max_states": 10000,
+        "solver_timeout_ms": 1000,
+        "analysis_timeout_s": 60
+      },
+      "cutoffs": [],
+      "peak_call_depth": 2,
+      "analysis_scope": "entry",
+      "requested_boundary_line": null,
+      "constructor_bindings": [],
+      "degradations": [],
+      "boundary_reached": true,
+      "diagnostics": [],
+      "spdlog_protocol": [],
+      "blackboard_protocol": [],
+      "joint_repair": {
+        "engine": "maxsmt",
+        "scope": "observed_rootless_cycles",
+        "status": "no_observed_cycles",
+        "fixed_trace": false,
+        "trace_limitation": "ownership read or unsupported expression on line 8",
+        "reason": null,
+        "minimum_cost": 0,
+        "selected": [],
+        "fields": [],
+        "required_protocol_ids": [],
+        "required_cache_ids": [],
+        "graph_obligations": 0,
+        "evidence": []
+      },
+      "cegis": {
+        "status": "NOT_APPLICABLE",
+        "reason": "no_observed_cycles",
+        "selected": [],
+        "minimum_verified_cost": null,
+        "blocking_clauses": 0,
+        "solver_checks": [
+          {
+            "round": 1,
+            "status": "no_observed_cycles",
+            "reason": ""
+          }
+        ],
+        "iterations": []
+      },
+      "repair_verification": {
+        "status": "NOT_APPLICABLE",
+        "reason": "no_observed_cycles",
+        "origin": "maxsmt-cegis",
+        "selected": [],
+        "behavior_contracts": [],
+        "states": 0,
+        "predicate_queries": 0,
+        "cutoffs": [],
+        "exit_paths": 0,
+        "counterexamples": [],
+        "lock_reads": [],
+        "automatic_release_points": [],
+        "spdlog_reexecution": [],
+        "blackboard_reexecution": [],
+        "paths": [],
+        "release_boundaries": [],
+        "recovery_contracts": []
+      },
+      "recovery_contracts": [
+        {
+          "id": "local_exit",
+          "basis": "non_escaping_local_exit",
+          "allocation_line": null,
+          "selector_kind": "inferred",
+          "allocation_file": null,
+          "allocation_column": null,
+          "deadline": "exit",
+          "deadline_line": null,
+          "deadline_reached": true,
+          "target_matched": true,
+          "complete": true,
+          "verdict": "satisfied"
+        }
+      ],
+      "automatic_release_points": [],
+      "release_boundaries": [
+        {
+          "event": "exit",
+          "line": 18,
+          "witness": {},
+          "opaque": false,
+          "cycle_cores": [],
+          "objects": [
+            {
+              "instance": 1,
+              "allocation": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                "line": 65,
+                "column": 40
+              },
+              "factory_call": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                "line": 8,
+                "column": 17
+              },
+              "ownership": "released",
+              "cycle_member": false,
+              "roots": [],
+              "retaining_cycles": []
+            },
+            {
+              "instance": 2,
+              "allocation": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                "line": 65,
+                "column": 40
+              },
+              "factory_call": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                "line": 9,
+                "column": 16
+              },
+              "ownership": "released",
+              "cycle_member": false,
+              "roots": [],
+              "retaining_cycles": []
+            }
+          ],
+          "strong_edges": [],
+          "checks": [
+            {
+              "id": "local_exit",
+              "released": [
+                1,
+                2
+              ],
+              "live_at_deadline": [],
+              "permitted_root": [],
+              "uncertain": []
+            }
+          ]
+        }
+      ],
+      "lifetime_snapshots": [
+        {
+          "line": 18,
+          "live_instances": [],
+          "released_instances": [
+            1,
+            2
+          ]
+        }
+      ],
+      "live_groups": [
+        0
+      ],
+      "objects": 2,
+      "witnesses": 0,
+      "frame_pushes": 0,
+      "frame_returns": 0
+    },
+    "unrelated_observer": {
+      "entry": "cycle_release",
+      "source": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+      "engine": "symbolic",
+      "explored_states": 14,
+      "predicate_queries": 2,
+      "analysis_status": "complete",
+      "limitation": null,
+      "solver_profile": {
+        "path_queries": 0,
+        "optimization_queries": 0,
+        "solver_us": 0
+      },
+      "execution_model": "explicit_stack",
+      "constraint_backend": "smt",
+      "undefined_behavior": [],
+      "smt_statistics": {
+        "sat": 0,
+        "unsat": 0,
+        "unknown": 0,
+        "timeout": 0,
+        "last_reason_unknown": "",
+        "version": "4.8.12.0"
+      },
+      "limits": {
+        "max_call_depth": 16,
+        "max_loop_iterations": 5,
+        "max_states": 10000,
+        "solver_timeout_ms": 1000,
+        "analysis_timeout_s": 60
+      },
+      "cutoffs": [],
+      "peak_call_depth": 2,
+      "analysis_scope": "entry",
+      "requested_boundary_line": null,
+      "constructor_bindings": [],
+      "degradations": [],
+      "boundary_reached": true,
+      "diagnostics": [],
+      "spdlog_protocol": [],
+      "blackboard_protocol": [],
+      "joint_repair": {
+        "engine": "maxsmt",
+        "scope": "observed_rootless_cycles",
+        "status": "no_observed_cycles",
+        "fixed_trace": false,
+        "trace_limitation": "ownership read or unsupported expression on line 8",
+        "reason": null,
+        "minimum_cost": 0,
+        "selected": [],
+        "fields": [],
+        "required_protocol_ids": [],
+        "required_cache_ids": [],
+        "graph_obligations": 0,
+        "evidence": []
+      },
+      "cegis": {
+        "status": "NOT_APPLICABLE",
+        "reason": "no_observed_cycles",
+        "selected": [],
+        "minimum_verified_cost": null,
+        "blocking_clauses": 0,
+        "solver_checks": [
+          {
+            "round": 1,
+            "status": "no_observed_cycles",
+            "reason": ""
+          }
+        ],
+        "iterations": []
+      },
+      "repair_verification": {
+        "status": "NOT_APPLICABLE",
+        "reason": "no_observed_cycles",
+        "origin": "maxsmt-cegis",
+        "selected": [],
+        "behavior_contracts": [],
+        "states": 0,
+        "predicate_queries": 0,
+        "cutoffs": [],
+        "exit_paths": 0,
+        "counterexamples": [],
+        "lock_reads": [],
+        "automatic_release_points": [],
+        "spdlog_reexecution": [],
+        "blackboard_reexecution": [],
+        "paths": [],
+        "release_boundaries": [],
+        "recovery_contracts": []
+      },
+      "recovery_contracts": [
+        {
+          "id": "local_exit",
+          "basis": "non_escaping_local_exit",
+          "allocation_line": null,
+          "selector_kind": "inferred",
+          "allocation_file": null,
+          "allocation_column": null,
+          "deadline": "exit",
+          "deadline_line": null,
+          "deadline_reached": true,
+          "target_matched": true,
+          "complete": true,
+          "verdict": "satisfied"
+        }
+      ],
+      "automatic_release_points": [],
+      "release_boundaries": [
+        {
+          "event": "exit",
+          "line": 18,
+          "witness": {},
+          "opaque": false,
+          "cycle_cores": [],
+          "objects": [
+            {
+              "instance": 1,
+              "allocation": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                "line": 65,
+                "column": 40
+              },
+              "factory_call": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                "line": 8,
+                "column": 17
+              },
+              "ownership": "released",
+              "cycle_member": false,
+              "roots": [],
+              "retaining_cycles": []
+            },
+            {
+              "instance": 2,
+              "allocation": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                "line": 65,
+                "column": 40
+              },
+              "factory_call": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                "line": 9,
+                "column": 16
+              },
+              "ownership": "released",
+              "cycle_member": false,
+              "roots": [],
+              "retaining_cycles": []
+            }
+          ],
+          "strong_edges": [],
+          "checks": [
+            {
+              "id": "local_exit",
+              "released": [
+                1,
+                2
+              ],
+              "live_at_deadline": [],
+              "permitted_root": [],
+              "uncertain": []
+            }
+          ]
+        }
+      ],
+      "lifetime_snapshots": [
+        {
+          "line": 18,
+          "live_instances": [],
+          "released_instances": [
+            1,
+            2
+          ]
+        }
+      ],
+      "live_groups": [
+        0
+      ],
+      "objects": 2,
+      "witnesses": 0,
+      "frame_pushes": 0,
+      "frame_returns": 0
+    },
+    "already_unset": {
+      "entry": "cycle_release",
+      "source": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+      "engine": "symbolic",
+      "explored_states": 13,
+      "predicate_queries": 2,
+      "analysis_status": "complete",
+      "limitation": null,
+      "solver_profile": {
+        "path_queries": 0,
+        "optimization_queries": 0,
+        "solver_us": 0
+      },
+      "execution_model": "explicit_stack",
+      "constraint_backend": "smt",
+      "undefined_behavior": [],
+      "smt_statistics": {
+        "sat": 0,
+        "unsat": 0,
+        "unknown": 0,
+        "timeout": 0,
+        "last_reason_unknown": "",
+        "version": "4.8.12.0"
+      },
+      "limits": {
+        "max_call_depth": 16,
+        "max_loop_iterations": 5,
+        "max_states": 10000,
+        "solver_timeout_ms": 1000,
+        "analysis_timeout_s": 60
+      },
+      "cutoffs": [],
+      "peak_call_depth": 2,
+      "analysis_scope": "entry",
+      "requested_boundary_line": null,
+      "constructor_bindings": [],
+      "degradations": [],
+      "boundary_reached": true,
+      "diagnostics": [],
+      "spdlog_protocol": [],
+      "blackboard_protocol": [],
+      "joint_repair": {
+        "engine": "maxsmt",
+        "scope": "observed_rootless_cycles",
+        "status": "no_observed_cycles",
+        "fixed_trace": false,
+        "trace_limitation": "ownership read or unsupported expression on line 8",
+        "reason": null,
+        "minimum_cost": 0,
+        "selected": [],
+        "fields": [],
+        "required_protocol_ids": [],
+        "required_cache_ids": [],
+        "graph_obligations": 0,
+        "evidence": []
+      },
+      "cegis": {
+        "status": "NOT_APPLICABLE",
+        "reason": "no_observed_cycles",
+        "selected": [],
+        "minimum_verified_cost": null,
+        "blocking_clauses": 0,
+        "solver_checks": [
+          {
+            "round": 1,
+            "status": "no_observed_cycles",
+            "reason": ""
+          }
+        ],
+        "iterations": []
+      },
+      "repair_verification": {
+        "status": "NOT_APPLICABLE",
+        "reason": "no_observed_cycles",
+        "origin": "maxsmt-cegis",
+        "selected": [],
+        "behavior_contracts": [],
+        "states": 0,
+        "predicate_queries": 0,
+        "cutoffs": [],
+        "exit_paths": 0,
+        "counterexamples": [],
+        "lock_reads": [],
+        "automatic_release_points": [],
+        "spdlog_reexecution": [],
+        "blackboard_reexecution": [],
+        "paths": [],
+        "release_boundaries": [],
+        "recovery_contracts": []
+      },
+      "recovery_contracts": [
+        {
+          "id": "local_exit",
+          "basis": "non_escaping_local_exit",
+          "allocation_line": null,
+          "selector_kind": "inferred",
+          "allocation_file": null,
+          "allocation_column": null,
+          "deadline": "exit",
+          "deadline_line": null,
+          "deadline_reached": true,
+          "target_matched": true,
+          "complete": true,
+          "verdict": "satisfied"
+        }
+      ],
+      "automatic_release_points": [],
+      "release_boundaries": [
+        {
+          "event": "exit",
+          "line": 18,
+          "witness": {},
+          "opaque": false,
+          "cycle_cores": [],
+          "objects": [
+            {
+              "instance": 1,
+              "allocation": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                "line": 65,
+                "column": 40
+              },
+              "factory_call": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                "line": 8,
+                "column": 17
+              },
+              "ownership": "released",
+              "cycle_member": false,
+              "roots": [],
+              "retaining_cycles": []
+            },
+            {
+              "instance": 2,
+              "allocation": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                "line": 65,
+                "column": 40
+              },
+              "factory_call": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                "line": 9,
+                "column": 16
+              },
+              "ownership": "released",
+              "cycle_member": false,
+              "roots": [],
+              "retaining_cycles": []
+            }
+          ],
+          "strong_edges": [],
+          "checks": [
+            {
+              "id": "local_exit",
+              "released": [
+                1,
+                2
+              ],
+              "live_at_deadline": [],
+              "permitted_root": [],
+              "uncertain": []
+            }
+          ]
+        }
+      ],
+      "lifetime_snapshots": [
+        {
+          "line": 18,
+          "live_instances": [],
+          "released_instances": [
+            1,
+            2
+          ]
+        }
+      ],
+      "live_groups": [
+        0
+      ],
+      "objects": 2,
+      "witnesses": 0,
+      "frame_pushes": 0,
+      "frame_returns": 0
+    },
+    "not_returned": {
+      "entry": "cycle_release",
+      "source": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+      "engine": "symbolic",
+      "explored_states": 13,
+      "predicate_queries": 2,
+      "analysis_status": "complete",
+      "limitation": null,
+      "solver_profile": {
+        "path_queries": 0,
+        "optimization_queries": 0,
+        "solver_us": 0
+      },
+      "execution_model": "explicit_stack",
+      "constraint_backend": "smt",
+      "undefined_behavior": [],
+      "smt_statistics": {
+        "sat": 0,
+        "unsat": 0,
+        "unknown": 0,
+        "timeout": 0,
+        "last_reason_unknown": "",
+        "version": "4.8.12.0"
+      },
+      "limits": {
+        "max_call_depth": 16,
+        "max_loop_iterations": 5,
+        "max_states": 10000,
+        "solver_timeout_ms": 1000,
+        "analysis_timeout_s": 60
+      },
+      "cutoffs": [],
+      "peak_call_depth": 2,
+      "analysis_scope": "entry",
+      "requested_boundary_line": null,
+      "constructor_bindings": [],
+      "degradations": [],
+      "boundary_reached": true,
+      "diagnostics": [],
+      "spdlog_protocol": [],
+      "blackboard_protocol": [],
+      "joint_repair": {
+        "engine": "maxsmt",
+        "scope": "observed_rootless_cycles",
+        "status": "no_observed_cycles",
+        "fixed_trace": false,
+        "trace_limitation": "ownership read or unsupported expression on line 8",
+        "reason": null,
+        "minimum_cost": 0,
+        "selected": [],
+        "fields": [],
+        "required_protocol_ids": [],
+        "required_cache_ids": [],
+        "graph_obligations": 0,
+        "evidence": []
+      },
+      "cegis": {
+        "status": "NOT_APPLICABLE",
+        "reason": "no_observed_cycles",
+        "selected": [],
+        "minimum_verified_cost": null,
+        "blocking_clauses": 0,
+        "solver_checks": [
+          {
+            "round": 1,
+            "status": "no_observed_cycles",
+            "reason": ""
+          }
+        ],
+        "iterations": []
+      },
+      "repair_verification": {
+        "status": "NOT_APPLICABLE",
+        "reason": "no_observed_cycles",
+        "origin": "maxsmt-cegis",
+        "selected": [],
+        "behavior_contracts": [],
+        "states": 0,
+        "predicate_queries": 0,
+        "cutoffs": [],
+        "exit_paths": 0,
+        "counterexamples": [],
+        "lock_reads": [],
+        "automatic_release_points": [],
+        "spdlog_reexecution": [],
+        "blackboard_reexecution": [],
+        "paths": [],
+        "release_boundaries": [],
+        "recovery_contracts": []
+      },
+      "recovery_contracts": [
+        {
+          "id": "local_exit",
+          "basis": "non_escaping_local_exit",
+          "allocation_line": null,
+          "selector_kind": "inferred",
+          "allocation_file": null,
+          "allocation_column": null,
+          "deadline": "exit",
+          "deadline_line": null,
+          "deadline_reached": true,
+          "target_matched": true,
+          "complete": true,
+          "verdict": "satisfied"
+        }
+      ],
+      "automatic_release_points": [],
+      "release_boundaries": [
+        {
+          "event": "exit",
+          "line": 17,
+          "witness": {},
+          "opaque": false,
+          "cycle_cores": [],
+          "objects": [
+            {
+              "instance": 1,
+              "allocation": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                "line": 65,
+                "column": 40
+              },
+              "factory_call": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                "line": 8,
+                "column": 17
+              },
+              "ownership": "released",
+              "cycle_member": false,
+              "roots": [],
+              "retaining_cycles": []
+            },
+            {
+              "instance": 2,
+              "allocation": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                "line": 65,
+                "column": 40
+              },
+              "factory_call": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                "line": 9,
+                "column": 16
+              },
+              "ownership": "released",
+              "cycle_member": false,
+              "roots": [],
+              "retaining_cycles": []
+            }
+          ],
+          "strong_edges": [],
+          "checks": [
+            {
+              "id": "local_exit",
+              "released": [
+                1,
+                2
+              ],
+              "live_at_deadline": [],
+              "permitted_root": [],
+              "uncertain": []
+            }
+          ]
+        }
+      ],
+      "lifetime_snapshots": [
+        {
+          "line": 17,
+          "live_instances": [],
+          "released_instances": [
+            1,
+            2
+          ]
+        }
+      ],
+      "live_groups": [
+        0
+      ],
+      "objects": 2,
+      "witnesses": 0,
+      "frame_pushes": 0,
+      "frame_returns": 0
+    },
+    "wrong_cleanup_key": {
+      "entry": "cycle_release",
+      "source": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+      "engine": "symbolic",
+      "explored_states": 13,
+      "predicate_queries": 2,
+      "analysis_status": "complete",
+      "limitation": null,
+      "solver_profile": {
+        "path_queries": 0,
+        "optimization_queries": 1,
+        "solver_us": 1125
+      },
+      "execution_model": "explicit_stack",
+      "constraint_backend": "smt",
+      "undefined_behavior": [],
+      "smt_statistics": {
+        "sat": 0,
+        "unsat": 0,
+        "unknown": 0,
+        "timeout": 0,
+        "last_reason_unknown": "",
+        "version": "4.8.12.0"
+      },
+      "limits": {
+        "max_call_depth": 16,
+        "max_loop_iterations": 5,
+        "max_states": 10000,
+        "solver_timeout_ms": 1000,
+        "analysis_timeout_s": 60
+      },
+      "cutoffs": [],
+      "peak_call_depth": 2,
+      "analysis_scope": "entry",
+      "requested_boundary_line": null,
+      "constructor_bindings": [],
+      "degradations": [],
+      "boundary_reached": true,
+      "diagnostics": [
+        {
+          "witness": {},
+          "smt_conditions": [
+            "(= ssa_404_1 false)"
+          ],
+          "boundary_line": 17,
+          "confidence": "strong",
+          "ownership": "retained",
+          "roots": [],
+          "uncertainty": [],
+          "conditions": [],
+          "objects": [
+            {
+              "id": 0,
+              "allocation": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                "line": 65,
+                "column": 40
+              },
+              "instance": 1,
+              "context": [
+                {
+                  "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                  "line": 8,
+                  "column": 17
+                }
+              ]
+            },
+            {
+              "id": 1,
+              "allocation": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                "line": 65,
+                "column": 40
+              },
+              "instance": 2,
+              "context": [
+                {
+                  "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                  "line": 9,
+                  "column": 16
+                }
+              ]
+            }
+          ],
+          "edges": [
+            {
+              "from": 0,
+              "to": 1,
+              "field_id": "key:child",
+              "source_subobject": [],
+              "stored_pointer": {
+                "allocation_instance": 2,
+                "offset_bytes": 0,
+                "subobject": []
+              },
+              "write": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                "line": 11,
+                "column": 5
+              },
+              "call_lines": []
+            },
+            {
+              "from": 1,
+              "to": 0,
+              "field_id": "c:@N@BT@S@Blackboard@FI@parent_bb_",
+              "source_subobject": [],
+              "stored_pointer": {
+                "allocation_instance": 1,
+                "offset_bytes": 0,
+                "subobject": []
+              },
+              "write": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                "line": 39,
+                "column": 40
+              },
+              "call_lines": []
+            }
+          ],
+          "candidates": [
+            {
+              "rank": 1,
+              "field_id": "c:@N@BT@S@Blackboard@FI@parent_bb_",
+              "field": "BT::Blackboard::parent_bb_",
+              "declaration": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                "line": 147,
+                "column": 31
+              },
+              "uses": [],
+              "coverage": "all",
+              "remaining_cyclic_objects": 0,
+              "reason": "weakening this declaration leaves the component acyclic",
+              "ownership_class": "Unknown",
+              "use_evidence": [
+                {
+                  "kind": "unknown",
+                  "reason": "enclosing object passed to an opaque call",
+                  "location": {
+                    "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                    "line": 11,
+                    "column": 5
+                  }
+                },
+                {
+                  "kind": "unknown",
+                  "reason": "enclosing object passed to an opaque call",
+                  "location": {
+                    "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                    "line": 19,
+                    "column": 17
+                  }
+                },
+                {
+                  "kind": "unknown",
+                  "reason": "enclosing object passed to an opaque call",
+                  "location": {
+                    "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                    "line": 20,
+                    "column": 16
+                  }
+                },
+                {
+                  "kind": "unknown",
+                  "reason": "enclosing object passed to an opaque call",
+                  "location": {
+                    "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                    "line": 27,
+                    "column": 17
+                  }
+                },
+                {
+                  "kind": "unknown",
+                  "reason": "enclosing object passed to an opaque call",
+                  "location": {
+                    "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                    "line": 28,
+                    "column": 17
+                  }
+                },
+                {
+                  "kind": "unknown",
+                  "reason": "enclosing object passed to an opaque call",
+                  "location": {
+                    "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                    "line": 29,
+                    "column": 16
+                  }
+                },
+                {
+                  "kind": "unknown",
+                  "reason": "enclosing object passed to an opaque call",
+                  "location": {
+                    "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                    "line": 36,
+                    "column": 12
+                  }
+                },
+                {
+                  "kind": "unknown",
+                  "reason": "enclosing object passed to an opaque call",
+                  "location": {
+                    "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                    "line": 42,
+                    "column": 12
+                  }
+                },
+                {
+                  "kind": "unknown",
+                  "reason": "enclosing object passed to an opaque call",
+                  "location": {
+                    "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                    "line": 49,
+                    "column": 12
+                  }
+                },
+                {
+                  "kind": "unknown",
+                  "reason": "enclosing object passed to an opaque call",
+                  "location": {
+                    "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                    "line": 8,
+                    "column": 17
+                  }
+                },
+                {
+                  "kind": "unknown",
+                  "reason": "enclosing object passed to an opaque call",
+                  "location": {
+                    "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                    "line": 9,
+                    "column": 16
+                  }
+                },
+                {
+                  "kind": "unknown",
+                  "reason": "field uses may exist outside this translation unit",
+                  "location": {
+                    "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                    "line": 147,
+                    "column": 31
+                  }
+                }
+              ],
+              "recommend_weak_ptr": false,
+              "decision_reason": "ownership evidence: Unknown",
+              "released_at_boundary": [],
+              "edit_guidance": null,
+              "requires_review": true
+            }
+          ],
+          "suppressed_candidates": []
+        }
+      ],
+      "spdlog_protocol": [],
+      "blackboard_protocol": [],
+      "joint_repair": {
+        "engine": "maxsmt",
+        "scope": "observed_rootless_cycles",
+        "status": "proposal_for_reexecution",
+        "fixed_trace": false,
+        "trace_limitation": "ownership read or unsupported expression on line 8",
+        "reason": "ownership read or unsupported expression on line 8",
+        "minimum_cost": null,
+        "selected": [
+          "c:@N@BT@S@Blackboard@FI@parent_bb_"
+        ],
+        "fields": [
+          {
+            "type_edit": null,
+            "action": "weaken",
+            "use_edits": [],
+            "field_id": "c:@N@BT@S@Blackboard@FI@parent_bb_",
+            "field": "BT::Blackboard::parent_bb_",
+            "declaration": {
+              "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+              "line": 147,
+              "column": 31
+            },
+            "allowed": true,
+            "cost": 1
+          }
+        ],
+        "required_protocol_ids": [],
+        "required_cache_ids": [],
+        "graph_obligations": 1,
+        "evidence": [
+          {
+            "event": "exit",
+            "line": 17,
+            "witness": {},
+            "rooted": false,
+            "instances": [
+              1,
+              2
+            ],
+            "edges": [
+              {
+                "from": 1,
+                "to": 2,
+                "field_id": null,
+                "write": {
+                  "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                  "line": 11,
+                  "column": 5
+                }
+              },
+              {
+                "from": 2,
+                "to": 1,
+                "field_id": "c:@N@BT@S@Blackboard@FI@parent_bb_",
+                "write": {
+                  "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                  "line": 39,
+                  "column": 40
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "cegis": {
+        "status": "VERIFIED_WITHIN_BOUNDS",
+        "reason": null,
+        "selected": [
+          "c:@N@BT@S@Blackboard@FI@parent_bb_"
+        ],
+        "minimum_verified_cost": 1,
+        "blocking_clauses": 0,
+        "solver_checks": [
+          {
+            "round": 1,
+            "status": "proposal_for_reexecution",
+            "reason": "ownership read or unsupported expression on line 8"
+          }
+        ],
+        "iterations": [
+          {
+            "round": 1,
+            "selected": [
+              "c:@N@BT@S@Blackboard@FI@parent_bb_"
+            ],
+            "fields": [
+              "BT::Blackboard::parent_bb_"
+            ],
+            "cost": 1,
+            "verification": {
+              "status": "VERIFIED_WITHIN_BOUNDS",
+              "reason": null,
+              "origin": "maxsmt-cegis",
+              "selected": [
+                "c:@N@BT@S@Blackboard@FI@parent_bb_"
+              ],
+              "behavior_contracts": [],
+              "states": 12,
+              "predicate_queries": 2,
+              "cutoffs": [],
+              "exit_paths": 1,
+              "counterexamples": [],
+              "lock_reads": [],
+              "automatic_release_points": [],
+              "spdlog_reexecution": [],
+              "blackboard_reexecution": [],
+              "paths": [
+                {
+                  "witness": {},
+                  "events": [],
+                  "lifetime": {
+                    "line": 17,
+                    "live_instances": [],
+                    "released_instances": [
+                      1,
+                      2
+                    ]
+                  }
+                }
+              ],
+              "release_boundaries": [
+                {
+                  "event": "exit",
+                  "line": 17,
+                  "witness": {},
+                  "opaque": false,
+                  "cycle_cores": [],
+                  "objects": [
+                    {
+                      "instance": 1,
+                      "allocation": {
+                        "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                        "line": 65,
+                        "column": 40
+                      },
+                      "factory_call": {
+                        "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                        "line": 8,
+                        "column": 17
+                      },
+                      "ownership": "released",
+                      "cycle_member": false,
+                      "roots": [],
+                      "retaining_cycles": []
+                    },
+                    {
+                      "instance": 2,
+                      "allocation": {
+                        "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                        "line": 65,
+                        "column": 40
+                      },
+                      "factory_call": {
+                        "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                        "line": 9,
+                        "column": 16
+                      },
+                      "ownership": "released",
+                      "cycle_member": false,
+                      "roots": [],
+                      "retaining_cycles": []
+                    }
+                  ],
+                  "strong_edges": [],
+                  "checks": [
+                    {
+                      "id": "local_exit",
+                      "released": [
+                        1,
+                        2
+                      ],
+                      "live_at_deadline": [],
+                      "permitted_root": [],
+                      "uncertain": []
+                    }
+                  ]
+                }
+              ],
+              "recovery_contracts": [
+                {
+                  "id": "local_exit",
+                  "basis": "non_escaping_local_exit",
+                  "allocation_line": null,
+                  "selector_kind": "inferred",
+                  "allocation_file": null,
+                  "allocation_column": null,
+                  "deadline": "exit",
+                  "deadline_line": null,
+                  "deadline_reached": true,
+                  "target_matched": true,
+                  "complete": true,
+                  "verdict": "satisfied"
+                }
+              ]
+            },
+            "feedback": [],
+            "blocked": false
+          }
+        ]
+      },
+      "repair_verification": {
+        "status": "VERIFIED_WITHIN_BOUNDS",
+        "reason": null,
+        "origin": "maxsmt-cegis",
+        "selected": [
+          "c:@N@BT@S@Blackboard@FI@parent_bb_"
+        ],
+        "behavior_contracts": [],
+        "states": 12,
+        "predicate_queries": 2,
+        "cutoffs": [],
+        "exit_paths": 1,
+        "counterexamples": [],
+        "lock_reads": [],
+        "automatic_release_points": [],
+        "spdlog_reexecution": [],
+        "blackboard_reexecution": [],
+        "paths": [
+          {
+            "witness": {},
+            "events": [],
+            "lifetime": {
+              "line": 17,
+              "live_instances": [],
+              "released_instances": [
+                1,
+                2
+              ]
+            }
+          }
+        ],
+        "release_boundaries": [
+          {
+            "event": "exit",
+            "line": 17,
+            "witness": {},
+            "opaque": false,
+            "cycle_cores": [],
+            "objects": [
+              {
+                "instance": 1,
+                "allocation": {
+                  "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                  "line": 65,
+                  "column": 40
+                },
+                "factory_call": {
+                  "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                  "line": 8,
+                  "column": 17
+                },
+                "ownership": "released",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": []
+              },
+              {
+                "instance": 2,
+                "allocation": {
+                  "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                  "line": 65,
+                  "column": 40
+                },
+                "factory_call": {
+                  "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                  "line": 9,
+                  "column": 16
+                },
+                "ownership": "released",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": []
+              }
+            ],
+            "strong_edges": [],
+            "checks": [
+              {
+                "id": "local_exit",
+                "released": [
+                  1,
+                  2
+                ],
+                "live_at_deadline": [],
+                "permitted_root": [],
+                "uncertain": []
+              }
+            ]
+          }
+        ],
+        "recovery_contracts": [
+          {
+            "id": "local_exit",
+            "basis": "non_escaping_local_exit",
+            "allocation_line": null,
+            "selector_kind": "inferred",
+            "allocation_file": null,
+            "allocation_column": null,
+            "deadline": "exit",
+            "deadline_line": null,
+            "deadline_reached": true,
+            "target_matched": true,
+            "complete": true,
+            "verdict": "satisfied"
+          }
+        ]
+      },
+      "recovery_contracts": [
+        {
+          "id": "local_exit",
+          "basis": "non_escaping_local_exit",
+          "allocation_line": null,
+          "selector_kind": "inferred",
+          "allocation_file": null,
+          "allocation_column": null,
+          "deadline": "exit",
+          "deadline_line": null,
+          "deadline_reached": true,
+          "target_matched": true,
+          "complete": true,
+          "verdict": "confirmed"
+        }
+      ],
+      "automatic_release_points": [],
+      "release_boundaries": [
+        {
+          "event": "exit",
+          "line": 17,
+          "witness": {},
+          "opaque": false,
+          "cycle_cores": [
+            [
+              1,
+              2
+            ]
+          ],
+          "objects": [
+            {
+              "instance": 1,
+              "allocation": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                "line": 65,
+                "column": 40
+              },
+              "factory_call": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                "line": 8,
+                "column": 17
+              },
+              "ownership": "rootless_cycle",
+              "cycle_member": true,
+              "roots": [],
+              "retaining_cycles": [
+                {
+                  "core": [
+                    1,
+                    2
+                  ],
+                  "path": [
+                    1
+                  ]
+                }
+              ]
+            },
+            {
+              "instance": 2,
+              "allocation": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                "line": 65,
+                "column": 40
+              },
+              "factory_call": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                "line": 9,
+                "column": 16
+              },
+              "ownership": "rootless_cycle",
+              "cycle_member": true,
+              "roots": [],
+              "retaining_cycles": [
+                {
+                  "core": [
+                    1,
+                    2
+                  ],
+                  "path": [
+                    2
+                  ]
+                }
+              ]
+            }
+          ],
+          "strong_edges": [
+            {
+              "from": 1,
+              "to": 2,
+              "field": "[child]",
+              "field_id": "key:child",
+              "write": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+                "line": 11,
+                "column": 5
+              }
+            },
+            {
+              "from": 2,
+              "to": 1,
+              "field": "parent_bb_",
+              "field_id": "c:@N@BT@S@Blackboard@FI@parent_bb_",
+              "write": {
+                "file": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/include/behaviortree_cpp/blackboard.h",
+                "line": 39,
+                "column": 40
+              }
+            }
+          ],
+          "checks": [
+            {
+              "id": "local_exit",
+              "released": [],
+              "live_at_deadline": [
+                1,
+                2
+              ],
+              "permitted_root": [],
+              "uncertain": []
+            }
+          ]
+        }
+      ],
+      "lifetime_snapshots": [
+        {
+          "line": 17,
+          "live_instances": [
+            1,
+            2
+          ],
+          "released_instances": []
+        }
+      ],
+      "live_groups": [
+        2
+      ],
+      "objects": 2,
+      "witnesses": 1,
+      "frame_pushes": 0,
+      "frame_returns": 0
+    },
+    "budget": {
+      "entry": "cycle_release",
+      "source": "/tmp/bt-cache-mmrctnnt/BehaviorTree.CPP-4.6.2/final_probe.cpp",
+      "engine": "symbolic",
+      "explored_states": 1,
+      "predicate_queries": 0,
+      "analysis_status": "inconclusive",
+      "limitation": "max_states",
+      "solver_profile": {
+        "path_queries": 0,
+        "optimization_queries": 0,
+        "solver_us": 0
+      },
+      "execution_model": "explicit_stack",
+      "constraint_backend": "smt",
+      "undefined_behavior": [],
+      "smt_statistics": {
+        "sat": 0,
+        "unsat": 0,
+        "unknown": 0,
+        "timeout": 0,
+        "last_reason_unknown": "",
+        "version": "4.8.12.0"
+      },
+      "limits": {
+        "max_call_depth": 16,
+        "max_loop_iterations": 5,
+        "max_states": 1,
+        "solver_timeout_ms": 1000,
+        "analysis_timeout_s": 60
+      },
+      "cutoffs": [
+        "max_states"
+      ],
+      "peak_call_depth": 2,
+      "analysis_scope": "entry",
+      "requested_boundary_line": null,
+      "constructor_bindings": [],
+      "degradations": [],
+      "boundary_reached": false,
+      "diagnostics": [],
+      "spdlog_protocol": [],
+      "blackboard_protocol": [],
+      "joint_repair": {
+        "engine": "maxsmt",
+        "scope": "observed_rootless_cycles",
+        "status": "inconclusive",
+        "fixed_trace": false,
+        "trace_limitation": "ownership read or unsupported expression on line 8",
+        "reason": "max_states",
+        "minimum_cost": null,
+        "selected": [],
+        "fields": [],
+        "required_protocol_ids": [],
+        "required_cache_ids": [],
+        "graph_obligations": 0,
+        "evidence": []
+      },
+      "cegis": {
+        "status": "UNVERIFIED",
+        "reason": "max_states",
+        "selected": [],
+        "minimum_verified_cost": null,
+        "blocking_clauses": 0,
+        "solver_checks": [
+          {
+            "round": 1,
+            "status": "inconclusive",
+            "reason": "max_states"
+          }
+        ],
+        "iterations": []
+      },
+      "repair_verification": {
+        "status": "UNVERIFIED",
+        "reason": "max_states",
+        "origin": "maxsmt-cegis",
+        "selected": [],
+        "behavior_contracts": [],
+        "states": 0,
+        "predicate_queries": 0,
+        "cutoffs": [],
+        "exit_paths": 0,
+        "counterexamples": [],
+        "lock_reads": [],
+        "automatic_release_points": [],
+        "spdlog_reexecution": [],
+        "blackboard_reexecution": [],
+        "paths": [],
+        "release_boundaries": [],
+        "recovery_contracts": []
+      },
+      "recovery_contracts": [
+        {
+          "id": "local_exit",
+          "basis": "non_escaping_local_exit",
+          "allocation_line": null,
+          "selector_kind": "inferred",
+          "allocation_file": null,
+          "allocation_column": null,
+          "deadline": "exit",
+          "deadline_line": null,
+          "deadline_reached": false,
+          "target_matched": false,
+          "complete": false,
+          "verdict": "inconclusive"
+        }
+      ],
+      "automatic_release_points": [],
+      "release_boundaries": [],
+      "lifetime_snapshots": [],
+      "live_groups": [],
+      "objects": 0,
+      "witnesses": 0,
+      "frame_pushes": 0,
+      "frame_returns": 0
+    }
+  }
+}

@@ -1,0 +1,3344 @@
+{
+  "binary": "bcbc276ed739cf7c0980875eda03ab0ed946ef5d81722be4006954abddedcc52",
+  "truth": "65c782ba012170134c6e501fb85b0009b3066a4d1af05f5db180cba8ede34f2c",
+  "rows": {
+    "idle_refresh": {
+      "report": {
+        "entry": "idle_refresh",
+        "source": "/tmp/signal-replay-whoxqs7i/signals.cpp",
+        "engine": "symbolic",
+        "explored_states": 17,
+        "predicate_queries": 2,
+        "analysis_status": "complete",
+        "limitation": null,
+        "solver_profile": {
+          "path_queries": 13,
+          "optimization_queries": 1,
+          "solver_us": 14492
+        },
+        "execution_model": "explicit_stack",
+        "constraint_backend": "smt",
+        "undefined_behavior": [],
+        "smt_statistics": {
+          "sat": 2,
+          "unsat": 5,
+          "unknown": 0,
+          "timeout": 0,
+          "last_reason_unknown": "",
+          "version": "4.8.12.0"
+        },
+        "limits": {
+          "max_call_depth": 16,
+          "max_loop_iterations": 5,
+          "max_states": 10000,
+          "solver_timeout_ms": 1000,
+          "analysis_timeout_s": 60
+        },
+        "cutoffs": [],
+        "peak_call_depth": 2,
+        "analysis_scope": "entry",
+        "requested_boundary_line": null,
+        "constructor_bindings": [],
+        "degradations": [],
+        "boundary_reached": true,
+        "diagnostics": [],
+        "spdlog_protocol": [],
+        "blackboard_protocol": [],
+        "joint_repair": {
+          "engine": "maxsmt",
+          "scope": "boost_signals2",
+          "status": "proposal_for_reexecution",
+          "fixed_trace": false,
+          "trace_limitation": "unproven local lifetime on line 28",
+          "reason": "unproven local lifetime on line 28",
+          "minimum_cost": null,
+          "selected": [
+            "c:@S@Refresh@FI@target"
+          ],
+          "fields": [
+            {
+              "type_edit": {
+                "file": "/tmp/signal-replay-whoxqs7i/signals.cpp",
+                "byte_offset": 221,
+                "old": "std::shared_ptr<Target>",
+                "new": "std::weak_ptr<Target>"
+              },
+              "action": "weaken_and_lock",
+              "use_edits": [
+                {
+                  "file": "/tmp/signal-replay-whoxqs7i/signals.cpp",
+                  "byte_offset": 296,
+                  "old": "target",
+                  "new": "target.lock()"
+                }
+              ],
+              "field_id": "c:@S@Refresh@FI@target",
+              "field": "Refresh::target",
+              "declaration": {
+                "file": "/tmp/signal-replay-whoxqs7i/signals.cpp",
+                "line": 12,
+                "column": 29
+              },
+              "allowed": true,
+              "cost": 1
+            }
+          ],
+          "required_protocol_ids": [
+            "c:@S@Refresh@FI@target"
+          ],
+          "required_cache_ids": [],
+          "graph_obligations": 0,
+          "evidence": []
+        },
+        "cegis": {
+          "status": "VERIFIED_WITHIN_BOUNDS",
+          "reason": null,
+          "selected": [
+            "c:@S@Refresh@FI@target"
+          ],
+          "minimum_verified_cost": 1,
+          "blocking_clauses": 0,
+          "solver_checks": [
+            {
+              "round": 1,
+              "status": "proposal_for_reexecution",
+              "reason": "unproven local lifetime on line 28"
+            }
+          ],
+          "iterations": [
+            {
+              "round": 1,
+              "selected": [
+                "c:@S@Refresh@FI@target"
+              ],
+              "fields": [
+                "Refresh::target"
+              ],
+              "cost": 1,
+              "verification": {
+                "status": "VERIFIED_WITHIN_BOUNDS",
+                "reason": null,
+                "origin": "maxsmt-cegis",
+                "selected": [
+                  "c:@S@Refresh@FI@target"
+                ],
+                "behavior_contracts": [],
+                "states": 17,
+                "predicate_queries": 2,
+                "cutoffs": [],
+                "exit_paths": 2,
+                "counterexamples": [],
+                "lock_reads": [],
+                "automatic_release_points": [],
+                "signals2_reexecution": [
+                  {
+                    "input": {
+                      "keep": false
+                    },
+                    "delivered": 0,
+                    "events": [],
+                    "timeline": [],
+                    "disposals": [],
+                    "observers": [
+                      {
+                        "verdict": "satisfied",
+                        "expired": true,
+                        "external_owner": false,
+                        "site": {
+                          "observer_line": 34,
+                          "target_instance": 2,
+                          "input": {
+                            "keep": false
+                          }
+                        },
+                        "holders": []
+                      }
+                    ],
+                    "business": {
+                      "input": {
+                        "keep": false
+                      },
+                      "required_deliveries": []
+                    }
+                  },
+                  {
+                    "input": {
+                      "keep": true
+                    },
+                    "delivered": 0,
+                    "events": [
+                      {
+                        "event": "connect",
+                        "line": 32,
+                        "slot": 3
+                      },
+                      {
+                        "event": "expired_skip",
+                        "line": 35,
+                        "slot": 3
+                      }
+                    ],
+                    "timeline": [],
+                    "disposals": [],
+                    "observers": [
+                      {
+                        "verdict": "satisfied",
+                        "expired": true,
+                        "external_owner": false,
+                        "site": {
+                          "observer_line": 34,
+                          "target_instance": 2,
+                          "input": {
+                            "keep": true
+                          }
+                        },
+                        "holders": []
+                      }
+                    ],
+                    "business": {
+                      "input": {
+                        "keep": true
+                      },
+                      "required_deliveries": []
+                    }
+                  }
+                ],
+                "spdlog_reexecution": [],
+                "blackboard_reexecution": [],
+                "paths": [
+                  {
+                    "witness": {
+                      "keep": false
+                    },
+                    "events": [],
+                    "lifetime": {
+                      "line": 37,
+                      "live_instances": [],
+                      "released_instances": [
+                        1,
+                        2
+                      ]
+                    }
+                  },
+                  {
+                    "witness": {
+                      "keep": true
+                    },
+                    "events": [],
+                    "lifetime": {
+                      "line": 37,
+                      "live_instances": [],
+                      "released_instances": [
+                        1,
+                        2,
+                        3
+                      ]
+                    }
+                  }
+                ],
+                "release_boundaries": [
+                  {
+                    "event": "exit",
+                    "line": 37,
+                    "witness": {
+                      "keep": false
+                    },
+                    "opaque": false,
+                    "cycle_cores": [],
+                    "objects": [
+                      {
+                        "instance": 1,
+                        "allocation": {
+                          "file": "/tmp/signal-replay-whoxqs7i/signals.cpp",
+                          "line": 28,
+                          "column": 37
+                        },
+                        "factory_call": null,
+                        "ownership": "released",
+                        "cycle_member": false,
+                        "roots": [],
+                        "retaining_cycles": []
+                      },
+                      {
+                        "instance": 2,
+                        "allocation": {
+                          "file": "/tmp/signal-replay-whoxqs7i/signals.cpp",
+                          "line": 29,
+                          "column": 17
+                        },
+                        "factory_call": null,
+                        "ownership": "released",
+                        "cycle_member": false,
+                        "roots": [],
+                        "retaining_cycles": []
+                      }
+                    ],
+                    "strong_edges": [],
+                    "checks": [
+                      {
+                        "id": "local_exit",
+                        "released": [
+                          1,
+                          2
+                        ],
+                        "live_at_deadline": [],
+                        "permitted_root": [],
+                        "uncertain": []
+                      }
+                    ]
+                  },
+                  {
+                    "event": "exit",
+                    "line": 37,
+                    "witness": {
+                      "keep": true
+                    },
+                    "opaque": false,
+                    "cycle_cores": [],
+                    "objects": [
+                      {
+                        "instance": 1,
+                        "allocation": {
+                          "file": "/tmp/signal-replay-whoxqs7i/signals.cpp",
+                          "line": 28,
+                          "column": 37
+                        },
+                        "factory_call": null,
+                        "ownership": "released",
+                        "cycle_member": false,
+                        "roots": [],
+                        "retaining_cycles": []
+                      },
+                      {
+                        "instance": 2,
+                        "allocation": {
+                          "file": "/tmp/signal-replay-whoxqs7i/signals.cpp",
+                          "line": 29,
+                          "column": 17
+                        },
+                        "factory_call": null,
+                        "ownership": "released",
+                        "cycle_member": false,
+                        "roots": [],
+                        "retaining_cycles": []
+                      },
+                      {
+                        "instance": 3,
+                        "allocation": {
+                          "file": "/tmp/signal-replay-whoxqs7i/signals.cpp",
+                          "line": 32,
+                          "column": 15
+                        },
+                        "factory_call": null,
+                        "ownership": "released",
+                        "cycle_member": false,
+                        "roots": [],
+                        "retaining_cycles": []
+                      }
+                    ],
+                    "strong_edges": [],
+                    "checks": [
+                      {
+                        "id": "local_exit",
+                        "released": [
+                          1,
+                          2,
+                          3
+                        ],
+                        "live_at_deadline": [],
+                        "permitted_root": [],
+                        "uncertain": []
+                      }
+                    ]
+                  }
+                ],
+                "recovery_contracts": [
+                  {
+                    "id": "local_exit",
+                    "basis": "non_escaping_local_exit",
+                    "allocation_line": null,
+                    "selector_kind": "inferred",
+                    "allocation_file": null,
+                    "allocation_column": null,
+                    "deadline": "exit",
+                    "deadline_line": null,
+                    "deadline_reached": true,
+                    "target_matched": true,
+                    "complete": true,
+                    "verdict": "satisfied"
+                  }
+                ]
+              },
+              "feedback": [],
+              "blocked": false
+            }
+          ]
+        },
+        "repair_verification": {
+          "status": "VERIFIED_WITHIN_BOUNDS",
+          "reason": null,
+          "origin": "maxsmt-cegis",
+          "selected": [
+            "c:@S@Refresh@FI@target"
+          ],
+          "behavior_contracts": [],
+          "states": 17,
+          "predicate_queries": 2,
+          "cutoffs": [],
+          "exit_paths": 2,
+          "counterexamples": [],
+          "lock_reads": [],
+          "automatic_release_points": [],
+          "signals2_reexecution": [
+            {
+              "input": {
+                "keep": false
+              },
+              "delivered": 0,
+              "events": [],
+              "timeline": [],
+              "disposals": [],
+              "observers": [
+                {
+                  "verdict": "satisfied",
+                  "expired": true,
+                  "external_owner": false,
+                  "site": {
+                    "observer_line": 34,
+                    "target_instance": 2,
+                    "input": {
+                      "keep": false
+                    }
+                  },
+                  "holders": []
+                }
+              ],
+              "business": {
+                "input": {
+                  "keep": false
+                },
+                "required_deliveries": []
+              }
+            },
+            {
+              "input": {
+                "keep": true
+              },
+              "delivered": 0,
+              "events": [
+                {
+                  "event": "connect",
+                  "line": 32,
+                  "slot": 3
+                },
+                {
+                  "event": "expired_skip",
+                  "line": 35,
+                  "slot": 3
+                }
+              ],
+              "timeline": [],
+              "disposals": [],
+              "observers": [
+                {
+                  "verdict": "satisfied",
+                  "expired": true,
+                  "external_owner": false,
+                  "site": {
+                    "observer_line": 34,
+                    "target_instance": 2,
+                    "input": {
+                      "keep": true
+                    }
+                  },
+                  "holders": []
+                }
+              ],
+              "business": {
+                "input": {
+                  "keep": true
+                },
+                "required_deliveries": []
+              }
+            }
+          ],
+          "spdlog_reexecution": [],
+          "blackboard_reexecution": [],
+          "paths": [
+            {
+              "witness": {
+                "keep": false
+              },
+              "events": [],
+              "lifetime": {
+                "line": 37,
+                "live_instances": [],
+                "released_instances": [
+                  1,
+                  2
+                ]
+              }
+            },
+            {
+              "witness": {
+                "keep": true
+              },
+              "events": [],
+              "lifetime": {
+                "line": 37,
+                "live_instances": [],
+                "released_instances": [
+                  1,
+                  2,
+                  3
+                ]
+              }
+            }
+          ],
+          "release_boundaries": [
+            {
+              "event": "exit",
+              "line": 37,
+              "witness": {
+                "keep": false
+              },
+              "opaque": false,
+              "cycle_cores": [],
+              "objects": [
+                {
+                  "instance": 1,
+                  "allocation": {
+                    "file": "/tmp/signal-replay-whoxqs7i/signals.cpp",
+                    "line": 28,
+                    "column": 37
+                  },
+                  "factory_call": null,
+                  "ownership": "released",
+                  "cycle_member": false,
+                  "roots": [],
+                  "retaining_cycles": []
+                },
+                {
+                  "instance": 2,
+                  "allocation": {
+                    "file": "/tmp/signal-replay-whoxqs7i/signals.cpp",
+                    "line": 29,
+                    "column": 17
+                  },
+                  "factory_call": null,
+                  "ownership": "released",
+                  "cycle_member": false,
+                  "roots": [],
+                  "retaining_cycles": []
+                }
+              ],
+              "strong_edges": [],
+              "checks": [
+                {
+                  "id": "local_exit",
+                  "released": [
+                    1,
+                    2
+                  ],
+                  "live_at_deadline": [],
+                  "permitted_root": [],
+                  "uncertain": []
+                }
+              ]
+            },
+            {
+              "event": "exit",
+              "line": 37,
+              "witness": {
+                "keep": true
+              },
+              "opaque": false,
+              "cycle_cores": [],
+              "objects": [
+                {
+                  "instance": 1,
+                  "allocation": {
+                    "file": "/tmp/signal-replay-whoxqs7i/signals.cpp",
+                    "line": 28,
+                    "column": 37
+                  },
+                  "factory_call": null,
+                  "ownership": "released",
+                  "cycle_member": false,
+                  "roots": [],
+                  "retaining_cycles": []
+                },
+                {
+                  "instance": 2,
+                  "allocation": {
+                    "file": "/tmp/signal-replay-whoxqs7i/signals.cpp",
+                    "line": 29,
+                    "column": 17
+                  },
+                  "factory_call": null,
+                  "ownership": "released",
+                  "cycle_member": false,
+                  "roots": [],
+                  "retaining_cycles": []
+                },
+                {
+                  "instance": 3,
+                  "allocation": {
+                    "file": "/tmp/signal-replay-whoxqs7i/signals.cpp",
+                    "line": 32,
+                    "column": 15
+                  },
+                  "factory_call": null,
+                  "ownership": "released",
+                  "cycle_member": false,
+                  "roots": [],
+                  "retaining_cycles": []
+                }
+              ],
+              "strong_edges": [],
+              "checks": [
+                {
+                  "id": "local_exit",
+                  "released": [
+                    1,
+                    2,
+                    3
+                  ],
+                  "live_at_deadline": [],
+                  "permitted_root": [],
+                  "uncertain": []
+                }
+              ]
+            }
+          ],
+          "recovery_contracts": [
+            {
+              "id": "local_exit",
+              "basis": "non_escaping_local_exit",
+              "allocation_line": null,
+              "selector_kind": "inferred",
+              "allocation_file": null,
+              "allocation_column": null,
+              "deadline": "exit",
+              "deadline_line": null,
+              "deadline_reached": true,
+              "target_matched": true,
+              "complete": true,
+              "verdict": "satisfied"
+            }
+          ]
+        },
+        "recovery_contracts": [
+          {
+            "id": "local_exit",
+            "basis": "non_escaping_local_exit",
+            "allocation_line": null,
+            "selector_kind": "inferred",
+            "allocation_file": null,
+            "allocation_column": null,
+            "deadline": "exit",
+            "deadline_line": null,
+            "deadline_reached": true,
+            "target_matched": true,
+            "complete": true,
+            "verdict": "satisfied"
+          }
+        ],
+        "signals2_protocol": [
+          {
+            "input": {
+              "keep": false
+            },
+            "delivered": 0,
+            "events": [],
+            "timeline": [],
+            "disposals": [],
+            "observers": [
+              {
+                "verdict": "satisfied",
+                "expired": true,
+                "external_owner": false,
+                "site": {
+                  "observer_line": 34,
+                  "target_instance": 2,
+                  "input": {
+                    "keep": false
+                  }
+                },
+                "holders": []
+              }
+            ],
+            "business": {
+              "input": {
+                "keep": false
+              },
+              "required_deliveries": []
+            }
+          },
+          {
+            "input": {
+              "keep": true
+            },
+            "delivered": 1,
+            "events": [
+              {
+                "event": "connect",
+                "line": 32,
+                "slot": 3
+              },
+              {
+                "event": "delivered",
+                "line": 35,
+                "slot": 3
+              }
+            ],
+            "timeline": [],
+            "disposals": [],
+            "observers": [
+              {
+                "verdict": "confirmed",
+                "expired": false,
+                "external_owner": false,
+                "site": {
+                  "observer_line": 34,
+                  "target_instance": 2,
+                  "input": {
+                    "keep": true
+                  }
+                },
+                "holders": [
+                  "c:@S@Refresh@FI@target"
+                ]
+              }
+            ],
+            "business": {
+              "input": {
+                "keep": true
+              },
+              "required_deliveries": []
+            }
+          }
+        ],
+        "automatic_release_points": [
+          {
+            "verdict": "confirmed",
+            "expired": false,
+            "external_owner": false,
+            "site": {
+              "observer_line": 34,
+              "target_instance": 2,
+              "input": {
+                "keep": true
+              }
+            },
+            "holders": [
+              "c:@S@Refresh@FI@target"
+            ]
+          },
+          {
+            "verdict": "satisfied",
+            "expired": true,
+            "external_owner": false,
+            "site": {
+              "observer_line": 34,
+              "target_instance": 2,
+              "input": {
+                "keep": false
+              }
+            },
+            "holders": []
+          }
+        ],
+        "release_boundaries": [
+          {
+            "event": "exit",
+            "line": 37,
+            "witness": {
+              "keep": false
+            },
+            "opaque": false,
+            "cycle_cores": [],
+            "objects": [
+              {
+                "instance": 1,
+                "allocation": {
+                  "file": "/tmp/signal-replay-whoxqs7i/signals.cpp",
+                  "line": 28,
+                  "column": 37
+                },
+                "factory_call": null,
+                "ownership": "released",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": []
+              },
+              {
+                "instance": 2,
+                "allocation": {
+                  "file": "/tmp/signal-replay-whoxqs7i/signals.cpp",
+                  "line": 29,
+                  "column": 17
+                },
+                "factory_call": null,
+                "ownership": "released",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": []
+              }
+            ],
+            "strong_edges": [],
+            "checks": [
+              {
+                "id": "local_exit",
+                "released": [
+                  1,
+                  2
+                ],
+                "live_at_deadline": [],
+                "permitted_root": [],
+                "uncertain": []
+              }
+            ]
+          },
+          {
+            "event": "exit",
+            "line": 37,
+            "witness": {
+              "keep": true
+            },
+            "opaque": false,
+            "cycle_cores": [],
+            "objects": [
+              {
+                "instance": 1,
+                "allocation": {
+                  "file": "/tmp/signal-replay-whoxqs7i/signals.cpp",
+                  "line": 28,
+                  "column": 37
+                },
+                "factory_call": null,
+                "ownership": "released",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": []
+              },
+              {
+                "instance": 2,
+                "allocation": {
+                  "file": "/tmp/signal-replay-whoxqs7i/signals.cpp",
+                  "line": 29,
+                  "column": 17
+                },
+                "factory_call": null,
+                "ownership": "released",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": []
+              },
+              {
+                "instance": 3,
+                "allocation": {
+                  "file": "/tmp/signal-replay-whoxqs7i/signals.cpp",
+                  "line": 32,
+                  "column": 15
+                },
+                "factory_call": null,
+                "ownership": "released",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": []
+              }
+            ],
+            "strong_edges": [],
+            "checks": [
+              {
+                "id": "local_exit",
+                "released": [
+                  1,
+                  2,
+                  3
+                ],
+                "live_at_deadline": [],
+                "permitted_root": [],
+                "uncertain": []
+              }
+            ]
+          }
+        ],
+        "lifetime_snapshots": [
+          {
+            "line": 37,
+            "live_instances": [],
+            "released_instances": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "line": 37,
+            "live_instances": [],
+            "released_instances": [
+              1,
+              2
+            ]
+          }
+        ],
+        "live_groups": [
+          0
+        ],
+        "objects": 3,
+        "witnesses": 0,
+        "frame_pushes": 0,
+        "frame_returns": 0
+      },
+      "positive": true,
+      "hit": true,
+      "repaired": true,
+      "unknown": false,
+      "applied": {
+        "fields": [
+          "Refresh::target"
+        ],
+        "patch": [
+          "--- a/signals.cpp",
+          "+++ b/signals.cpp",
+          "@@ -9,8 +9,8 @@",
+          "     void write() { ++*writes; }",
+          " };",
+          " struct Refresh {",
+          "-    std::shared_ptr<Target> target;",
+          "-    void operator()() const { if (auto p = target) p->write(); }",
+          "+    std::weak_ptr<Target> target;",
+          "+    void operator()() const { if (auto p = target.lock()) p->write(); }",
+          " };",
+          " struct Subscription {",
+          "     std::shared_ptr<Target> target;"
+        ],
+        "native": {
+          "idle_refresh": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "recursive_subscription": [
+            [
+              1,
+              10
+            ],
+            [
+              1,
+              10
+            ],
+            [
+              1,
+              10
+            ]
+          ],
+          "disconnected": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "required_delivery": [
+            [
+              1,
+              11
+            ],
+            [
+              1,
+              11
+            ],
+            [
+              1,
+              11
+            ]
+          ]
+        },
+        "report": {
+          "entry": "idle_refresh",
+          "source": "/tmp/signal-replay-whoxqs7i/signals.cpp",
+          "engine": "symbolic",
+          "explored_states": 17,
+          "predicate_queries": 2,
+          "analysis_status": "complete",
+          "limitation": null,
+          "solver_profile": {
+            "path_queries": 6,
+            "optimization_queries": 0,
+            "solver_us": 5426
+          },
+          "execution_model": "explicit_stack",
+          "constraint_backend": "smt",
+          "undefined_behavior": [],
+          "smt_statistics": {
+            "sat": 2,
+            "unsat": 4,
+            "unknown": 0,
+            "timeout": 0,
+            "last_reason_unknown": "",
+            "version": "4.8.12.0"
+          },
+          "limits": {
+            "max_call_depth": 16,
+            "max_loop_iterations": 5,
+            "max_states": 10000,
+            "solver_timeout_ms": 1000,
+            "analysis_timeout_s": 60
+          },
+          "cutoffs": [],
+          "peak_call_depth": 2,
+          "analysis_scope": "entry",
+          "requested_boundary_line": null,
+          "constructor_bindings": [],
+          "degradations": [],
+          "boundary_reached": true,
+          "diagnostics": [],
+          "spdlog_protocol": [],
+          "blackboard_protocol": [],
+          "joint_repair": {
+            "engine": "maxsmt",
+            "scope": "boost_signals2",
+            "status": "no_observed_cycles",
+            "fixed_trace": false,
+            "trace_limitation": "unproven local lifetime on line 28",
+            "reason": null,
+            "minimum_cost": 0,
+            "selected": [],
+            "fields": [],
+            "required_protocol_ids": [],
+            "required_cache_ids": [],
+            "graph_obligations": 0,
+            "evidence": []
+          },
+          "cegis": {
+            "status": "NOT_APPLICABLE",
+            "reason": "no_observed_cycles",
+            "selected": [],
+            "minimum_verified_cost": null,
+            "blocking_clauses": 0,
+            "solver_checks": [
+              {
+                "round": 1,
+                "status": "no_observed_cycles",
+                "reason": ""
+              }
+            ],
+            "iterations": []
+          },
+          "repair_verification": {
+            "status": "NOT_APPLICABLE",
+            "reason": "no_observed_cycles",
+            "origin": "maxsmt-cegis",
+            "selected": [],
+            "behavior_contracts": [],
+            "states": 0,
+            "predicate_queries": 0,
+            "cutoffs": [],
+            "exit_paths": 0,
+            "counterexamples": [],
+            "lock_reads": [],
+            "automatic_release_points": [],
+            "signals2_reexecution": [],
+            "spdlog_reexecution": [],
+            "blackboard_reexecution": [],
+            "paths": [],
+            "release_boundaries": [],
+            "recovery_contracts": []
+          },
+          "recovery_contracts": [
+            {
+              "id": "local_exit",
+              "basis": "non_escaping_local_exit",
+              "allocation_line": null,
+              "selector_kind": "inferred",
+              "allocation_file": null,
+              "allocation_column": null,
+              "deadline": "exit",
+              "deadline_line": null,
+              "deadline_reached": true,
+              "target_matched": true,
+              "complete": true,
+              "verdict": "satisfied"
+            }
+          ],
+          "signals2_protocol": [
+            {
+              "input": {
+                "keep": false
+              },
+              "delivered": 0,
+              "events": [],
+              "timeline": [],
+              "disposals": [],
+              "observers": [
+                {
+                  "verdict": "satisfied",
+                  "expired": true,
+                  "external_owner": false,
+                  "site": {
+                    "observer_line": 34,
+                    "target_instance": 2,
+                    "input": {
+                      "keep": false
+                    }
+                  },
+                  "holders": []
+                }
+              ],
+              "business": {
+                "input": {
+                  "keep": false
+                },
+                "required_deliveries": []
+              }
+            },
+            {
+              "input": {
+                "keep": true
+              },
+              "delivered": 0,
+              "events": [
+                {
+                  "event": "connect",
+                  "line": 32,
+                  "slot": 3
+                },
+                {
+                  "event": "expired_skip",
+                  "line": 35,
+                  "slot": 3
+                }
+              ],
+              "timeline": [],
+              "disposals": [],
+              "observers": [
+                {
+                  "verdict": "satisfied",
+                  "expired": true,
+                  "external_owner": false,
+                  "site": {
+                    "observer_line": 34,
+                    "target_instance": 2,
+                    "input": {
+                      "keep": true
+                    }
+                  },
+                  "holders": []
+                }
+              ],
+              "business": {
+                "input": {
+                  "keep": true
+                },
+                "required_deliveries": []
+              }
+            }
+          ],
+          "automatic_release_points": [
+            {
+              "verdict": "satisfied",
+              "expired": true,
+              "external_owner": false,
+              "site": {
+                "observer_line": 34,
+                "target_instance": 2,
+                "input": {
+                  "keep": false
+                }
+              },
+              "holders": []
+            },
+            {
+              "verdict": "satisfied",
+              "expired": true,
+              "external_owner": false,
+              "site": {
+                "observer_line": 34,
+                "target_instance": 2,
+                "input": {
+                  "keep": true
+                }
+              },
+              "holders": []
+            }
+          ],
+          "release_boundaries": [
+            {
+              "event": "exit",
+              "line": 37,
+              "witness": {
+                "keep": false
+              },
+              "opaque": false,
+              "cycle_cores": [],
+              "objects": [
+                {
+                  "instance": 1,
+                  "allocation": {
+                    "file": "/tmp/signal-replay-whoxqs7i/signals.cpp",
+                    "line": 28,
+                    "column": 37
+                  },
+                  "factory_call": null,
+                  "ownership": "released",
+                  "cycle_member": false,
+                  "roots": [],
+                  "retaining_cycles": []
+                },
+                {
+                  "instance": 2,
+                  "allocation": {
+                    "file": "/tmp/signal-replay-whoxqs7i/signals.cpp",
+                    "line": 29,
+                    "column": 17
+                  },
+                  "factory_call": null,
+                  "ownership": "released",
+                  "cycle_member": false,
+                  "roots": [],
+                  "retaining_cycles": []
+                }
+              ],
+              "strong_edges": [],
+              "checks": [
+                {
+                  "id": "local_exit",
+                  "released": [
+                    1,
+                    2
+                  ],
+                  "live_at_deadline": [],
+                  "permitted_root": [],
+                  "uncertain": []
+                }
+              ]
+            },
+            {
+              "event": "exit",
+              "line": 37,
+              "witness": {
+                "keep": true
+              },
+              "opaque": false,
+              "cycle_cores": [],
+              "objects": [
+                {
+                  "instance": 1,
+                  "allocation": {
+                    "file": "/tmp/signal-replay-whoxqs7i/signals.cpp",
+                    "line": 28,
+                    "column": 37
+                  },
+                  "factory_call": null,
+                  "ownership": "released",
+                  "cycle_member": false,
+                  "roots": [],
+                  "retaining_cycles": []
+                },
+                {
+                  "instance": 2,
+                  "allocation": {
+                    "file": "/tmp/signal-replay-whoxqs7i/signals.cpp",
+                    "line": 29,
+                    "column": 17
+                  },
+                  "factory_call": null,
+                  "ownership": "released",
+                  "cycle_member": false,
+                  "roots": [],
+                  "retaining_cycles": []
+                },
+                {
+                  "instance": 3,
+                  "allocation": {
+                    "file": "/tmp/signal-replay-whoxqs7i/signals.cpp",
+                    "line": 32,
+                    "column": 15
+                  },
+                  "factory_call": null,
+                  "ownership": "released",
+                  "cycle_member": false,
+                  "roots": [],
+                  "retaining_cycles": []
+                }
+              ],
+              "strong_edges": [],
+              "checks": [
+                {
+                  "id": "local_exit",
+                  "released": [
+                    1,
+                    2,
+                    3
+                  ],
+                  "live_at_deadline": [],
+                  "permitted_root": [],
+                  "uncertain": []
+                }
+              ]
+            }
+          ],
+          "lifetime_snapshots": [
+            {
+              "line": 37,
+              "live_instances": [],
+              "released_instances": [
+                1,
+                2,
+                3
+              ]
+            },
+            {
+              "line": 37,
+              "live_instances": [],
+              "released_instances": [
+                1,
+                2
+              ]
+            }
+          ],
+          "live_groups": [
+            0
+          ],
+          "objects": 3,
+          "witnesses": 0,
+          "frame_pushes": 0,
+          "frame_returns": 0
+        }
+      }
+    },
+    "recursive_subscription": {
+      "report": {
+        "entry": "recursive_subscription",
+        "source": "/tmp/signal-replay-whoxqs7i/signals.cpp",
+        "engine": "symbolic",
+        "explored_states": 23,
+        "predicate_queries": 6,
+        "analysis_status": "complete",
+        "limitation": null,
+        "solver_profile": {
+          "path_queries": 14,
+          "optimization_queries": 1,
+          "solver_us": 11579
+        },
+        "execution_model": "explicit_stack",
+        "constraint_backend": "smt",
+        "undefined_behavior": [],
+        "smt_statistics": {
+          "sat": 2,
+          "unsat": 5,
+          "unknown": 0,
+          "timeout": 0,
+          "last_reason_unknown": "",
+          "version": "4.8.12.0"
+        },
+        "limits": {
+          "max_call_depth": 16,
+          "max_loop_iterations": 5,
+          "max_states": 10000,
+          "solver_timeout_ms": 1000,
+          "analysis_timeout_s": 60
+        },
+        "cutoffs": [],
+        "peak_call_depth": 2,
+        "analysis_scope": "entry",
+        "requested_boundary_line": null,
+        "constructor_bindings": [],
+        "degradations": [],
+        "boundary_reached": true,
+        "diagnostics": [],
+        "spdlog_protocol": [],
+        "blackboard_protocol": [],
+        "joint_repair": {
+          "engine": "maxsmt",
+          "scope": "boost_signals2",
+          "status": "proposal_for_reexecution",
+          "fixed_trace": false,
+          "trace_limitation": "non-passive member on line 7",
+          "reason": "non-passive member on line 7",
+          "minimum_cost": null,
+          "selected": [
+            "c:@S@Subscription@FI@target"
+          ],
+          "fields": [
+            {
+              "type_edit": {
+                "file": "/tmp/signal-replay-whoxqs7i/signals.cpp",
+                "byte_offset": 347,
+                "old": "std::shared_ptr<Target>",
+                "new": "std::weak_ptr<Target>"
+              },
+              "action": "weaken_and_lock",
+              "use_edits": [
+                {
+                  "file": "/tmp/signal-replay-whoxqs7i/signals.cpp",
+                  "byte_offset": 422,
+                  "old": "target",
+                  "new": "target.lock()"
+                }
+              ],
+              "field_id": "c:@S@Subscription@FI@target",
+              "field": "Subscription::target",
+              "declaration": {
+                "file": "/tmp/signal-replay-whoxqs7i/signals.cpp",
+                "line": 16,
+                "column": 29
+              },
+              "allowed": true,
+              "cost": 1
+            }
+          ],
+          "required_protocol_ids": [
+            "c:@S@Subscription@FI@target"
+          ],
+          "required_cache_ids": [],
+          "graph_obligations": 0,
+          "evidence": []
+        },
+        "cegis": {
+          "status": "VERIFIED_WITHIN_BOUNDS",
+          "reason": null,
+          "selected": [
+            "c:@S@Subscription@FI@target"
+          ],
+          "minimum_verified_cost": 1,
+          "blocking_clauses": 0,
+          "solver_checks": [
+            {
+              "round": 1,
+              "status": "proposal_for_reexecution",
+              "reason": "non-passive member on line 7"
+            }
+          ],
+          "iterations": [
+            {
+              "round": 1,
+              "selected": [
+                "c:@S@Subscription@FI@target"
+              ],
+              "fields": [
+                "Subscription::target"
+              ],
+              "cost": 1,
+              "verification": {
+                "status": "VERIFIED_WITHIN_BOUNDS",
+                "reason": null,
+                "origin": "maxsmt-cegis",
+                "selected": [
+                  "c:@S@Subscription@FI@target"
+                ],
+                "behavior_contracts": [],
+                "states": 22,
+                "predicate_queries": 6,
+                "cutoffs": [],
+                "exit_paths": 2,
+                "counterexamples": [],
+                "lock_reads": [],
+                "automatic_release_points": [],
+                "signals2_reexecution": [
+                  {
+                    "input": {
+                      "keep": false
+                    },
+                    "delivered": 0,
+                    "events": [],
+                    "timeline": [],
+                    "disposals": [],
+                    "observers": [
+                      {
+                        "verdict": "satisfied",
+                        "expired": true,
+                        "external_owner": false,
+                        "site": {
+                          "observer_line": 46,
+                          "target_instance": 1,
+                          "input": {
+                            "keep": false
+                          }
+                        },
+                        "holders": []
+                      }
+                    ],
+                    "business": {
+                      "input": {
+                        "keep": false
+                      },
+                      "required_deliveries": []
+                    }
+                  },
+                  {
+                    "input": {
+                      "keep": true
+                    },
+                    "delivered": 1,
+                    "events": [
+                      {
+                        "event": "connect",
+                        "line": 43,
+                        "slot": 2
+                      },
+                      {
+                        "event": "delivered",
+                        "line": 44,
+                        "slot": 2
+                      }
+                    ],
+                    "timeline": [],
+                    "disposals": [],
+                    "observers": [
+                      {
+                        "verdict": "satisfied",
+                        "expired": true,
+                        "external_owner": false,
+                        "site": {
+                          "observer_line": 46,
+                          "target_instance": 1,
+                          "input": {
+                            "keep": true
+                          }
+                        },
+                        "holders": []
+                      }
+                    ],
+                    "business": {
+                      "input": {
+                        "keep": true
+                      },
+                      "required_deliveries": [
+                        "1/1213/2"
+                      ]
+                    }
+                  }
+                ],
+                "spdlog_reexecution": [],
+                "blackboard_reexecution": [],
+                "paths": [
+                  {
+                    "witness": {
+                      "keep": false
+                    },
+                    "events": [],
+                    "lifetime": {
+                      "line": 49,
+                      "live_instances": [],
+                      "released_instances": [
+                        1
+                      ]
+                    }
+                  },
+                  {
+                    "witness": {
+                      "keep": true
+                    },
+                    "events": [],
+                    "lifetime": {
+                      "line": 49,
+                      "live_instances": [],
+                      "released_instances": [
+                        1,
+                        2
+                      ]
+                    }
+                  }
+                ],
+                "release_boundaries": [
+                  {
+                    "event": "exit",
+                    "line": 49,
+                    "witness": {
+                      "keep": false
+                    },
+                    "opaque": false,
+                    "cycle_cores": [],
+                    "objects": [
+                      {
+                        "instance": 1,
+                        "allocation": {
+                          "file": "/tmp/signal-replay-whoxqs7i/signals.cpp",
+                          "line": 40,
+                          "column": 17
+                        },
+                        "factory_call": null,
+                        "ownership": "released",
+                        "cycle_member": false,
+                        "roots": [],
+                        "retaining_cycles": []
+                      }
+                    ],
+                    "strong_edges": [],
+                    "checks": [
+                      {
+                        "id": "local_exit",
+                        "released": [
+                          1
+                        ],
+                        "live_at_deadline": [],
+                        "permitted_root": [],
+                        "uncertain": []
+                      }
+                    ]
+                  },
+                  {
+                    "event": "exit",
+                    "line": 49,
+                    "witness": {
+                      "keep": true
+                    },
+                    "opaque": false,
+                    "cycle_cores": [],
+                    "objects": [
+                      {
+                        "instance": 1,
+                        "allocation": {
+                          "file": "/tmp/signal-replay-whoxqs7i/signals.cpp",
+                          "line": 40,
+                          "column": 17
+                        },
+                        "factory_call": null,
+                        "ownership": "released",
+                        "cycle_member": false,
+                        "roots": [],
+                        "retaining_cycles": []
+                      },
+                      {
+                        "instance": 2,
+                        "allocation": {
+                          "file": "/tmp/signal-replay-whoxqs7i/signals.cpp",
+                          "line": 43,
+                          "column": 15
+                        },
+                        "factory_call": null,
+                        "ownership": "released",
+                        "cycle_member": false,
+                        "roots": [],
+                        "retaining_cycles": []
+                      }
+                    ],
+                    "strong_edges": [],
+                    "checks": [
+                      {
+                        "id": "local_exit",
+                        "released": [
+                          1,
+                          2
+                        ],
+                        "live_at_deadline": [],
+                        "permitted_root": [],
+                        "uncertain": []
+                      }
+                    ]
+                  }
+                ],
+                "recovery_contracts": [
+                  {
+                    "id": "local_exit",
+                    "basis": "non_escaping_local_exit",
+                    "allocation_line": null,
+                    "selector_kind": "inferred",
+                    "allocation_file": null,
+                    "allocation_column": null,
+                    "deadline": "exit",
+                    "deadline_line": null,
+                    "deadline_reached": true,
+                    "target_matched": true,
+                    "complete": true,
+                    "verdict": "satisfied"
+                  }
+                ]
+              },
+              "feedback": [],
+              "blocked": false
+            }
+          ]
+        },
+        "repair_verification": {
+          "status": "VERIFIED_WITHIN_BOUNDS",
+          "reason": null,
+          "origin": "maxsmt-cegis",
+          "selected": [
+            "c:@S@Subscription@FI@target"
+          ],
+          "behavior_contracts": [],
+          "states": 22,
+          "predicate_queries": 6,
+          "cutoffs": [],
+          "exit_paths": 2,
+          "counterexamples": [],
+          "lock_reads": [],
+          "automatic_release_points": [],
+          "signals2_reexecution": [
+            {
+              "input": {
+                "keep": false
+              },
+              "delivered": 0,
+              "events": [],
+              "timeline": [],
+              "disposals": [],
+              "observers": [
+                {
+                  "verdict": "satisfied",
+                  "expired": true,
+                  "external_owner": false,
+                  "site": {
+                    "observer_line": 46,
+                    "target_instance": 1,
+                    "input": {
+                      "keep": false
+                    }
+                  },
+                  "holders": []
+                }
+              ],
+              "business": {
+                "input": {
+                  "keep": false
+                },
+                "required_deliveries": []
+              }
+            },
+            {
+              "input": {
+                "keep": true
+              },
+              "delivered": 1,
+              "events": [
+                {
+                  "event": "connect",
+                  "line": 43,
+                  "slot": 2
+                },
+                {
+                  "event": "delivered",
+                  "line": 44,
+                  "slot": 2
+                }
+              ],
+              "timeline": [],
+              "disposals": [],
+              "observers": [
+                {
+                  "verdict": "satisfied",
+                  "expired": true,
+                  "external_owner": false,
+                  "site": {
+                    "observer_line": 46,
+                    "target_instance": 1,
+                    "input": {
+                      "keep": true
+                    }
+                  },
+                  "holders": []
+                }
+              ],
+              "business": {
+                "input": {
+                  "keep": true
+                },
+                "required_deliveries": [
+                  "1/1213/2"
+                ]
+              }
+            }
+          ],
+          "spdlog_reexecution": [],
+          "blackboard_reexecution": [],
+          "paths": [
+            {
+              "witness": {
+                "keep": false
+              },
+              "events": [],
+              "lifetime": {
+                "line": 49,
+                "live_instances": [],
+                "released_instances": [
+                  1
+                ]
+              }
+            },
+            {
+              "witness": {
+                "keep": true
+              },
+              "events": [],
+              "lifetime": {
+                "line": 49,
+                "live_instances": [],
+                "released_instances": [
+                  1,
+                  2
+                ]
+              }
+            }
+          ],
+          "release_boundaries": [
+            {
+              "event": "exit",
+              "line": 49,
+              "witness": {
+                "keep": false
+              },
+              "opaque": false,
+              "cycle_cores": [],
+              "objects": [
+                {
+                  "instance": 1,
+                  "allocation": {
+                    "file": "/tmp/signal-replay-whoxqs7i/signals.cpp",
+                    "line": 40,
+                    "column": 17
+                  },
+                  "factory_call": null,
+                  "ownership": "released",
+                  "cycle_member": false,
+                  "roots": [],
+                  "retaining_cycles": []
+                }
+              ],
+              "strong_edges": [],
+              "checks": [
+                {
+                  "id": "local_exit",
+                  "released": [
+                    1
+                  ],
+                  "live_at_deadline": [],
+                  "permitted_root": [],
+                  "uncertain": []
+                }
+              ]
+            },
+            {
+              "event": "exit",
+              "line": 49,
+              "witness": {
+                "keep": true
+              },
+              "opaque": false,
+              "cycle_cores": [],
+              "objects": [
+                {
+                  "instance": 1,
+                  "allocation": {
+                    "file": "/tmp/signal-replay-whoxqs7i/signals.cpp",
+                    "line": 40,
+                    "column": 17
+                  },
+                  "factory_call": null,
+                  "ownership": "released",
+                  "cycle_member": false,
+                  "roots": [],
+                  "retaining_cycles": []
+                },
+                {
+                  "instance": 2,
+                  "allocation": {
+                    "file": "/tmp/signal-replay-whoxqs7i/signals.cpp",
+                    "line": 43,
+                    "column": 15
+                  },
+                  "factory_call": null,
+                  "ownership": "released",
+                  "cycle_member": false,
+                  "roots": [],
+                  "retaining_cycles": []
+                }
+              ],
+              "strong_edges": [],
+              "checks": [
+                {
+                  "id": "local_exit",
+                  "released": [
+                    1,
+                    2
+                  ],
+                  "live_at_deadline": [],
+                  "permitted_root": [],
+                  "uncertain": []
+                }
+              ]
+            }
+          ],
+          "recovery_contracts": [
+            {
+              "id": "local_exit",
+              "basis": "non_escaping_local_exit",
+              "allocation_line": null,
+              "selector_kind": "inferred",
+              "allocation_file": null,
+              "allocation_column": null,
+              "deadline": "exit",
+              "deadline_line": null,
+              "deadline_reached": true,
+              "target_matched": true,
+              "complete": true,
+              "verdict": "satisfied"
+            }
+          ]
+        },
+        "recovery_contracts": [
+          {
+            "id": "local_exit",
+            "basis": "non_escaping_local_exit",
+            "allocation_line": null,
+            "selector_kind": "inferred",
+            "allocation_file": null,
+            "allocation_column": null,
+            "deadline": "exit",
+            "deadline_line": null,
+            "deadline_reached": true,
+            "target_matched": true,
+            "complete": true,
+            "verdict": "satisfied"
+          }
+        ],
+        "signals2_protocol": [
+          {
+            "input": {
+              "keep": false
+            },
+            "delivered": 0,
+            "events": [],
+            "timeline": [],
+            "disposals": [],
+            "observers": [
+              {
+                "verdict": "satisfied",
+                "expired": true,
+                "external_owner": false,
+                "site": {
+                  "observer_line": 46,
+                  "target_instance": 1,
+                  "input": {
+                    "keep": false
+                  }
+                },
+                "holders": []
+              }
+            ],
+            "business": {
+              "input": {
+                "keep": false
+              },
+              "required_deliveries": []
+            }
+          },
+          {
+            "input": {
+              "keep": true
+            },
+            "delivered": 1,
+            "events": [
+              {
+                "event": "connect",
+                "line": 43,
+                "slot": 2
+              },
+              {
+                "event": "delivered",
+                "line": 44,
+                "slot": 2
+              },
+              {
+                "event": "disconnect",
+                "line": 47,
+                "slot": 2
+              }
+            ],
+            "timeline": [],
+            "disposals": [],
+            "observers": [
+              {
+                "verdict": "confirmed",
+                "expired": false,
+                "external_owner": false,
+                "site": {
+                  "observer_line": 46,
+                  "target_instance": 1,
+                  "input": {
+                    "keep": true
+                  }
+                },
+                "holders": [
+                  "c:@S@Subscription@FI@target"
+                ]
+              }
+            ],
+            "business": {
+              "input": {
+                "keep": true
+              },
+              "required_deliveries": [
+                "1/1213/2"
+              ]
+            }
+          }
+        ],
+        "automatic_release_points": [
+          {
+            "verdict": "confirmed",
+            "expired": false,
+            "external_owner": false,
+            "site": {
+              "observer_line": 46,
+              "target_instance": 1,
+              "input": {
+                "keep": true
+              }
+            },
+            "holders": [
+              "c:@S@Subscription@FI@target"
+            ]
+          },
+          {
+            "verdict": "satisfied",
+            "expired": true,
+            "external_owner": false,
+            "site": {
+              "observer_line": 46,
+              "target_instance": 1,
+              "input": {
+                "keep": false
+              }
+            },
+            "holders": []
+          }
+        ],
+        "release_boundaries": [
+          {
+            "event": "exit",
+            "line": 49,
+            "witness": {
+              "keep": false
+            },
+            "opaque": false,
+            "cycle_cores": [],
+            "objects": [
+              {
+                "instance": 1,
+                "allocation": {
+                  "file": "/tmp/signal-replay-whoxqs7i/signals.cpp",
+                  "line": 40,
+                  "column": 17
+                },
+                "factory_call": null,
+                "ownership": "released",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": []
+              }
+            ],
+            "strong_edges": [],
+            "checks": [
+              {
+                "id": "local_exit",
+                "released": [
+                  1
+                ],
+                "live_at_deadline": [],
+                "permitted_root": [],
+                "uncertain": []
+              }
+            ]
+          },
+          {
+            "event": "exit",
+            "line": 49,
+            "witness": {
+              "keep": true
+            },
+            "opaque": false,
+            "cycle_cores": [],
+            "objects": [
+              {
+                "instance": 1,
+                "allocation": {
+                  "file": "/tmp/signal-replay-whoxqs7i/signals.cpp",
+                  "line": 40,
+                  "column": 17
+                },
+                "factory_call": null,
+                "ownership": "released",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": []
+              },
+              {
+                "instance": 2,
+                "allocation": {
+                  "file": "/tmp/signal-replay-whoxqs7i/signals.cpp",
+                  "line": 43,
+                  "column": 15
+                },
+                "factory_call": null,
+                "ownership": "released",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": []
+              }
+            ],
+            "strong_edges": [],
+            "checks": [
+              {
+                "id": "local_exit",
+                "released": [
+                  1,
+                  2
+                ],
+                "live_at_deadline": [],
+                "permitted_root": [],
+                "uncertain": []
+              }
+            ]
+          }
+        ],
+        "lifetime_snapshots": [
+          {
+            "line": 49,
+            "live_instances": [],
+            "released_instances": [
+              1,
+              2
+            ]
+          },
+          {
+            "line": 49,
+            "live_instances": [],
+            "released_instances": [
+              1
+            ]
+          }
+        ],
+        "live_groups": [
+          0
+        ],
+        "objects": 2,
+        "witnesses": 0,
+        "frame_pushes": 0,
+        "frame_returns": 0
+      },
+      "positive": true,
+      "hit": true,
+      "repaired": true,
+      "unknown": false,
+      "applied": {
+        "fields": [
+          "Subscription::target"
+        ],
+        "patch": [
+          "--- a/signals.cpp",
+          "+++ b/signals.cpp",
+          "@@ -13,8 +13,8 @@",
+          "     void operator()() const { if (auto p = target) p->write(); }",
+          " };",
+          " struct Subscription {",
+          "-    std::shared_ptr<Target> target;",
+          "-    void operator()() const { if (auto p = target) p->write(); }",
+          "+    std::weak_ptr<Target> target;",
+          "+    void operator()() const { if (auto p = target.lock()) p->write(); }",
+          " };",
+          " ",
+          " struct Job {"
+        ],
+        "native": {
+          "idle_refresh": [
+            [
+              1,
+              10
+            ],
+            [
+              1,
+              10
+            ],
+            [
+              1,
+              10
+            ]
+          ],
+          "recursive_subscription": [
+            [
+              1,
+              11
+            ],
+            [
+              1,
+              11
+            ],
+            [
+              1,
+              11
+            ]
+          ],
+          "disconnected": [
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "required_delivery": [
+            [
+              1,
+              11
+            ],
+            [
+              1,
+              11
+            ],
+            [
+              1,
+              11
+            ]
+          ]
+        },
+        "report": {
+          "entry": "recursive_subscription",
+          "source": "/tmp/signal-replay-whoxqs7i/signals.cpp",
+          "engine": "symbolic",
+          "explored_states": 22,
+          "predicate_queries": 6,
+          "analysis_status": "complete",
+          "limitation": null,
+          "solver_profile": {
+            "path_queries": 7,
+            "optimization_queries": 0,
+            "solver_us": 10667
+          },
+          "execution_model": "explicit_stack",
+          "constraint_backend": "smt",
+          "undefined_behavior": [],
+          "smt_statistics": {
+            "sat": 2,
+            "unsat": 5,
+            "unknown": 0,
+            "timeout": 0,
+            "last_reason_unknown": "",
+            "version": "4.8.12.0"
+          },
+          "limits": {
+            "max_call_depth": 16,
+            "max_loop_iterations": 5,
+            "max_states": 10000,
+            "solver_timeout_ms": 1000,
+            "analysis_timeout_s": 60
+          },
+          "cutoffs": [],
+          "peak_call_depth": 2,
+          "analysis_scope": "entry",
+          "requested_boundary_line": null,
+          "constructor_bindings": [],
+          "degradations": [],
+          "boundary_reached": true,
+          "diagnostics": [],
+          "spdlog_protocol": [],
+          "blackboard_protocol": [],
+          "joint_repair": {
+            "engine": "maxsmt",
+            "scope": "boost_signals2",
+            "status": "no_observed_cycles",
+            "fixed_trace": false,
+            "trace_limitation": "non-passive member on line 7",
+            "reason": null,
+            "minimum_cost": 0,
+            "selected": [],
+            "fields": [],
+            "required_protocol_ids": [],
+            "required_cache_ids": [],
+            "graph_obligations": 0,
+            "evidence": []
+          },
+          "cegis": {
+            "status": "NOT_APPLICABLE",
+            "reason": "no_observed_cycles",
+            "selected": [],
+            "minimum_verified_cost": null,
+            "blocking_clauses": 0,
+            "solver_checks": [
+              {
+                "round": 1,
+                "status": "no_observed_cycles",
+                "reason": ""
+              }
+            ],
+            "iterations": []
+          },
+          "repair_verification": {
+            "status": "NOT_APPLICABLE",
+            "reason": "no_observed_cycles",
+            "origin": "maxsmt-cegis",
+            "selected": [],
+            "behavior_contracts": [],
+            "states": 0,
+            "predicate_queries": 0,
+            "cutoffs": [],
+            "exit_paths": 0,
+            "counterexamples": [],
+            "lock_reads": [],
+            "automatic_release_points": [],
+            "signals2_reexecution": [],
+            "spdlog_reexecution": [],
+            "blackboard_reexecution": [],
+            "paths": [],
+            "release_boundaries": [],
+            "recovery_contracts": []
+          },
+          "recovery_contracts": [
+            {
+              "id": "local_exit",
+              "basis": "non_escaping_local_exit",
+              "allocation_line": null,
+              "selector_kind": "inferred",
+              "allocation_file": null,
+              "allocation_column": null,
+              "deadline": "exit",
+              "deadline_line": null,
+              "deadline_reached": true,
+              "target_matched": true,
+              "complete": true,
+              "verdict": "satisfied"
+            }
+          ],
+          "signals2_protocol": [
+            {
+              "input": {
+                "keep": false
+              },
+              "delivered": 0,
+              "events": [],
+              "timeline": [],
+              "disposals": [],
+              "observers": [
+                {
+                  "verdict": "satisfied",
+                  "expired": true,
+                  "external_owner": false,
+                  "site": {
+                    "observer_line": 46,
+                    "target_instance": 1,
+                    "input": {
+                      "keep": false
+                    }
+                  },
+                  "holders": []
+                }
+              ],
+              "business": {
+                "input": {
+                  "keep": false
+                },
+                "required_deliveries": []
+              }
+            },
+            {
+              "input": {
+                "keep": true
+              },
+              "delivered": 1,
+              "events": [
+                {
+                  "event": "connect",
+                  "line": 43,
+                  "slot": 2
+                },
+                {
+                  "event": "delivered",
+                  "line": 44,
+                  "slot": 2
+                }
+              ],
+              "timeline": [],
+              "disposals": [],
+              "observers": [
+                {
+                  "verdict": "satisfied",
+                  "expired": true,
+                  "external_owner": false,
+                  "site": {
+                    "observer_line": 46,
+                    "target_instance": 1,
+                    "input": {
+                      "keep": true
+                    }
+                  },
+                  "holders": []
+                }
+              ],
+              "business": {
+                "input": {
+                  "keep": true
+                },
+                "required_deliveries": [
+                  "1/1218/2"
+                ]
+              }
+            }
+          ],
+          "automatic_release_points": [
+            {
+              "verdict": "satisfied",
+              "expired": true,
+              "external_owner": false,
+              "site": {
+                "observer_line": 46,
+                "target_instance": 1,
+                "input": {
+                  "keep": false
+                }
+              },
+              "holders": []
+            },
+            {
+              "verdict": "satisfied",
+              "expired": true,
+              "external_owner": false,
+              "site": {
+                "observer_line": 46,
+                "target_instance": 1,
+                "input": {
+                  "keep": true
+                }
+              },
+              "holders": []
+            }
+          ],
+          "release_boundaries": [
+            {
+              "event": "exit",
+              "line": 49,
+              "witness": {
+                "keep": false
+              },
+              "opaque": false,
+              "cycle_cores": [],
+              "objects": [
+                {
+                  "instance": 1,
+                  "allocation": {
+                    "file": "/tmp/signal-replay-whoxqs7i/signals.cpp",
+                    "line": 40,
+                    "column": 17
+                  },
+                  "factory_call": null,
+                  "ownership": "released",
+                  "cycle_member": false,
+                  "roots": [],
+                  "retaining_cycles": []
+                }
+              ],
+              "strong_edges": [],
+              "checks": [
+                {
+                  "id": "local_exit",
+                  "released": [
+                    1
+                  ],
+                  "live_at_deadline": [],
+                  "permitted_root": [],
+                  "uncertain": []
+                }
+              ]
+            },
+            {
+              "event": "exit",
+              "line": 49,
+              "witness": {
+                "keep": true
+              },
+              "opaque": false,
+              "cycle_cores": [],
+              "objects": [
+                {
+                  "instance": 1,
+                  "allocation": {
+                    "file": "/tmp/signal-replay-whoxqs7i/signals.cpp",
+                    "line": 40,
+                    "column": 17
+                  },
+                  "factory_call": null,
+                  "ownership": "released",
+                  "cycle_member": false,
+                  "roots": [],
+                  "retaining_cycles": []
+                },
+                {
+                  "instance": 2,
+                  "allocation": {
+                    "file": "/tmp/signal-replay-whoxqs7i/signals.cpp",
+                    "line": 43,
+                    "column": 15
+                  },
+                  "factory_call": null,
+                  "ownership": "released",
+                  "cycle_member": false,
+                  "roots": [],
+                  "retaining_cycles": []
+                }
+              ],
+              "strong_edges": [],
+              "checks": [
+                {
+                  "id": "local_exit",
+                  "released": [
+                    1,
+                    2
+                  ],
+                  "live_at_deadline": [],
+                  "permitted_root": [],
+                  "uncertain": []
+                }
+              ]
+            }
+          ],
+          "lifetime_snapshots": [
+            {
+              "line": 49,
+              "live_instances": [],
+              "released_instances": [
+                1,
+                2
+              ]
+            },
+            {
+              "line": 49,
+              "live_instances": [],
+              "released_instances": [
+                1
+              ]
+            }
+          ],
+          "live_groups": [
+            0
+          ],
+          "objects": 2,
+          "witnesses": 0,
+          "frame_pushes": 0,
+          "frame_returns": 0
+        }
+      }
+    },
+    "disconnected": {
+      "report": {
+        "entry": "disconnected",
+        "source": "/tmp/signal-replay-whoxqs7i/signals.cpp",
+        "engine": "symbolic",
+        "explored_states": 18,
+        "predicate_queries": 2,
+        "analysis_status": "complete",
+        "limitation": null,
+        "solver_profile": {
+          "path_queries": 6,
+          "optimization_queries": 0,
+          "solver_us": 2746
+        },
+        "execution_model": "explicit_stack",
+        "constraint_backend": "smt",
+        "undefined_behavior": [],
+        "smt_statistics": {
+          "sat": 2,
+          "unsat": 4,
+          "unknown": 0,
+          "timeout": 0,
+          "last_reason_unknown": "",
+          "version": "4.8.12.0"
+        },
+        "limits": {
+          "max_call_depth": 16,
+          "max_loop_iterations": 5,
+          "max_states": 10000,
+          "solver_timeout_ms": 1000,
+          "analysis_timeout_s": 60
+        },
+        "cutoffs": [],
+        "peak_call_depth": 2,
+        "analysis_scope": "entry",
+        "requested_boundary_line": null,
+        "constructor_bindings": [],
+        "degradations": [],
+        "boundary_reached": true,
+        "diagnostics": [],
+        "spdlog_protocol": [],
+        "blackboard_protocol": [],
+        "joint_repair": {
+          "engine": "maxsmt",
+          "scope": "boost_signals2",
+          "status": "no_observed_cycles",
+          "fixed_trace": false,
+          "trace_limitation": "unproven local lifetime on line 52",
+          "reason": null,
+          "minimum_cost": 0,
+          "selected": [],
+          "fields": [
+            {
+              "type_edit": {
+                "file": "/tmp/signal-replay-whoxqs7i/signals.cpp",
+                "byte_offset": 221,
+                "old": "std::shared_ptr<Target>",
+                "new": "std::weak_ptr<Target>"
+              },
+              "action": "weaken_and_lock",
+              "use_edits": [
+                {
+                  "file": "/tmp/signal-replay-whoxqs7i/signals.cpp",
+                  "byte_offset": 296,
+                  "old": "target",
+                  "new": "target.lock()"
+                }
+              ],
+              "field_id": "c:@S@Refresh@FI@target",
+              "field": "Refresh::target",
+              "declaration": {
+                "file": "/tmp/signal-replay-whoxqs7i/signals.cpp",
+                "line": 12,
+                "column": 29
+              },
+              "allowed": true,
+              "cost": 1
+            }
+          ],
+          "required_protocol_ids": [],
+          "required_cache_ids": [],
+          "graph_obligations": 0,
+          "evidence": []
+        },
+        "cegis": {
+          "status": "NOT_APPLICABLE",
+          "reason": "no_observed_cycles",
+          "selected": [],
+          "minimum_verified_cost": null,
+          "blocking_clauses": 0,
+          "solver_checks": [
+            {
+              "round": 1,
+              "status": "no_observed_cycles",
+              "reason": ""
+            }
+          ],
+          "iterations": []
+        },
+        "repair_verification": {
+          "status": "NOT_APPLICABLE",
+          "reason": "no_observed_cycles",
+          "origin": "maxsmt-cegis",
+          "selected": [],
+          "behavior_contracts": [],
+          "states": 0,
+          "predicate_queries": 0,
+          "cutoffs": [],
+          "exit_paths": 0,
+          "counterexamples": [],
+          "lock_reads": [],
+          "automatic_release_points": [],
+          "signals2_reexecution": [],
+          "spdlog_reexecution": [],
+          "blackboard_reexecution": [],
+          "paths": [],
+          "release_boundaries": [],
+          "recovery_contracts": []
+        },
+        "recovery_contracts": [
+          {
+            "id": "local_exit",
+            "basis": "non_escaping_local_exit",
+            "allocation_line": null,
+            "selector_kind": "inferred",
+            "allocation_file": null,
+            "allocation_column": null,
+            "deadline": "exit",
+            "deadline_line": null,
+            "deadline_reached": true,
+            "target_matched": true,
+            "complete": true,
+            "verdict": "satisfied"
+          }
+        ],
+        "signals2_protocol": [
+          {
+            "input": {
+              "keep": false
+            },
+            "delivered": 0,
+            "events": [],
+            "timeline": [],
+            "disposals": [],
+            "observers": [
+              {
+                "verdict": "satisfied",
+                "expired": true,
+                "external_owner": false,
+                "site": {
+                  "observer_line": 61,
+                  "target_instance": 2,
+                  "input": {
+                    "keep": false
+                  }
+                },
+                "holders": []
+              }
+            ],
+            "business": {
+              "input": {
+                "keep": false
+              },
+              "required_deliveries": []
+            }
+          },
+          {
+            "input": {
+              "keep": true
+            },
+            "delivered": 0,
+            "events": [
+              {
+                "event": "connect",
+                "line": 57,
+                "slot": 3
+              },
+              {
+                "event": "disconnect",
+                "line": 58,
+                "slot": 3
+              }
+            ],
+            "timeline": [],
+            "disposals": [],
+            "observers": [
+              {
+                "verdict": "satisfied",
+                "expired": true,
+                "external_owner": false,
+                "site": {
+                  "observer_line": 61,
+                  "target_instance": 2,
+                  "input": {
+                    "keep": true
+                  }
+                },
+                "holders": []
+              }
+            ],
+            "business": {
+              "input": {
+                "keep": true
+              },
+              "required_deliveries": []
+            }
+          }
+        ],
+        "automatic_release_points": [
+          {
+            "verdict": "satisfied",
+            "expired": true,
+            "external_owner": false,
+            "site": {
+              "observer_line": 61,
+              "target_instance": 2,
+              "input": {
+                "keep": false
+              }
+            },
+            "holders": []
+          },
+          {
+            "verdict": "satisfied",
+            "expired": true,
+            "external_owner": false,
+            "site": {
+              "observer_line": 61,
+              "target_instance": 2,
+              "input": {
+                "keep": true
+              }
+            },
+            "holders": []
+          }
+        ],
+        "release_boundaries": [
+          {
+            "event": "exit",
+            "line": 62,
+            "witness": {
+              "keep": false
+            },
+            "opaque": false,
+            "cycle_cores": [],
+            "objects": [
+              {
+                "instance": 1,
+                "allocation": {
+                  "file": "/tmp/signal-replay-whoxqs7i/signals.cpp",
+                  "line": 52,
+                  "column": 37
+                },
+                "factory_call": null,
+                "ownership": "released",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": []
+              },
+              {
+                "instance": 2,
+                "allocation": {
+                  "file": "/tmp/signal-replay-whoxqs7i/signals.cpp",
+                  "line": 53,
+                  "column": 17
+                },
+                "factory_call": null,
+                "ownership": "released",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": []
+              }
+            ],
+            "strong_edges": [],
+            "checks": [
+              {
+                "id": "local_exit",
+                "released": [
+                  1,
+                  2
+                ],
+                "live_at_deadline": [],
+                "permitted_root": [],
+                "uncertain": []
+              }
+            ]
+          },
+          {
+            "event": "exit",
+            "line": 62,
+            "witness": {
+              "keep": true
+            },
+            "opaque": false,
+            "cycle_cores": [],
+            "objects": [
+              {
+                "instance": 1,
+                "allocation": {
+                  "file": "/tmp/signal-replay-whoxqs7i/signals.cpp",
+                  "line": 52,
+                  "column": 37
+                },
+                "factory_call": null,
+                "ownership": "released",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": []
+              },
+              {
+                "instance": 2,
+                "allocation": {
+                  "file": "/tmp/signal-replay-whoxqs7i/signals.cpp",
+                  "line": 53,
+                  "column": 17
+                },
+                "factory_call": null,
+                "ownership": "released",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": []
+              },
+              {
+                "instance": 3,
+                "allocation": {
+                  "file": "/tmp/signal-replay-whoxqs7i/signals.cpp",
+                  "line": 57,
+                  "column": 17
+                },
+                "factory_call": null,
+                "ownership": "released",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": []
+              }
+            ],
+            "strong_edges": [],
+            "checks": [
+              {
+                "id": "local_exit",
+                "released": [
+                  1,
+                  2,
+                  3
+                ],
+                "live_at_deadline": [],
+                "permitted_root": [],
+                "uncertain": []
+              }
+            ]
+          }
+        ],
+        "lifetime_snapshots": [
+          {
+            "line": 62,
+            "live_instances": [],
+            "released_instances": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "line": 62,
+            "live_instances": [],
+            "released_instances": [
+              1,
+              2
+            ]
+          }
+        ],
+        "live_groups": [
+          0
+        ],
+        "objects": 3,
+        "witnesses": 0,
+        "frame_pushes": 0,
+        "frame_returns": 0
+      },
+      "positive": false,
+      "hit": false,
+      "repaired": false,
+      "unknown": false
+    },
+    "required_delivery": {
+      "report": {
+        "entry": "required_delivery",
+        "source": "/tmp/signal-replay-whoxqs7i/signals.cpp",
+        "engine": "symbolic",
+        "explored_states": 17,
+        "predicate_queries": 2,
+        "analysis_status": "complete",
+        "limitation": null,
+        "solver_profile": {
+          "path_queries": 7,
+          "optimization_queries": 0,
+          "solver_us": 4240
+        },
+        "execution_model": "explicit_stack",
+        "constraint_backend": "smt",
+        "undefined_behavior": [],
+        "smt_statistics": {
+          "sat": 2,
+          "unsat": 5,
+          "unknown": 0,
+          "timeout": 0,
+          "last_reason_unknown": "",
+          "version": "4.8.12.0"
+        },
+        "limits": {
+          "max_call_depth": 16,
+          "max_loop_iterations": 5,
+          "max_states": 10000,
+          "solver_timeout_ms": 1000,
+          "analysis_timeout_s": 60
+        },
+        "cutoffs": [],
+        "peak_call_depth": 2,
+        "analysis_scope": "entry",
+        "requested_boundary_line": null,
+        "constructor_bindings": [],
+        "degradations": [],
+        "boundary_reached": true,
+        "diagnostics": [],
+        "spdlog_protocol": [],
+        "blackboard_protocol": [],
+        "joint_repair": {
+          "engine": "maxsmt",
+          "scope": "boost_signals2",
+          "status": "no_observed_cycles",
+          "fixed_trace": false,
+          "trace_limitation": "unproven local lifetime on line 65",
+          "reason": null,
+          "minimum_cost": 0,
+          "selected": [],
+          "fields": [
+            {
+              "type_edit": null,
+              "action": "must_own",
+              "use_edits": [],
+              "field_id": "c:@S@Job@FI@target",
+              "field": "Job::target",
+              "declaration": {
+                "file": "/tmp/signal-replay-whoxqs7i/signals.cpp",
+                "line": 21,
+                "column": 29
+              },
+              "allowed": false,
+              "cost": null
+            }
+          ],
+          "required_protocol_ids": [],
+          "required_cache_ids": [],
+          "graph_obligations": 0,
+          "evidence": []
+        },
+        "cegis": {
+          "status": "NOT_APPLICABLE",
+          "reason": "no_observed_cycles",
+          "selected": [],
+          "minimum_verified_cost": null,
+          "blocking_clauses": 0,
+          "solver_checks": [
+            {
+              "round": 1,
+              "status": "no_observed_cycles",
+              "reason": ""
+            }
+          ],
+          "iterations": []
+        },
+        "repair_verification": {
+          "status": "NOT_APPLICABLE",
+          "reason": "no_observed_cycles",
+          "origin": "maxsmt-cegis",
+          "selected": [],
+          "behavior_contracts": [],
+          "states": 0,
+          "predicate_queries": 0,
+          "cutoffs": [],
+          "exit_paths": 0,
+          "counterexamples": [],
+          "lock_reads": [],
+          "automatic_release_points": [],
+          "signals2_reexecution": [],
+          "spdlog_reexecution": [],
+          "blackboard_reexecution": [],
+          "paths": [],
+          "release_boundaries": [],
+          "recovery_contracts": []
+        },
+        "recovery_contracts": [
+          {
+            "id": "local_exit",
+            "basis": "non_escaping_local_exit",
+            "allocation_line": null,
+            "selector_kind": "inferred",
+            "allocation_file": null,
+            "allocation_column": null,
+            "deadline": "exit",
+            "deadline_line": null,
+            "deadline_reached": true,
+            "target_matched": true,
+            "complete": true,
+            "verdict": "satisfied"
+          }
+        ],
+        "signals2_protocol": [
+          {
+            "input": {
+              "keep": false
+            },
+            "delivered": 0,
+            "events": [],
+            "timeline": [],
+            "disposals": [],
+            "observers": [
+              {
+                "verdict": "satisfied",
+                "expired": true,
+                "external_owner": false,
+                "site": {
+                  "observer_line": 73,
+                  "target_instance": 2,
+                  "input": {
+                    "keep": false
+                  }
+                },
+                "holders": []
+              }
+            ],
+            "business": {
+              "input": {
+                "keep": false
+              },
+              "required_deliveries": []
+            }
+          },
+          {
+            "input": {
+              "keep": true
+            },
+            "delivered": 1,
+            "events": [
+              {
+                "event": "connect",
+                "line": 69,
+                "slot": 3
+              },
+              {
+                "event": "delivered",
+                "line": 71,
+                "slot": 3
+              },
+              {
+                "event": "disconnect",
+                "line": 72,
+                "slot": 3
+              }
+            ],
+            "timeline": [],
+            "disposals": [],
+            "observers": [
+              {
+                "verdict": "satisfied",
+                "expired": true,
+                "external_owner": false,
+                "site": {
+                  "observer_line": 73,
+                  "target_instance": 2,
+                  "input": {
+                    "keep": true
+                  }
+                },
+                "holders": []
+              }
+            ],
+            "business": {
+              "input": {
+                "keep": true
+              },
+              "required_deliveries": [
+                "1/2069/3"
+              ]
+            }
+          }
+        ],
+        "automatic_release_points": [
+          {
+            "verdict": "satisfied",
+            "expired": true,
+            "external_owner": false,
+            "site": {
+              "observer_line": 73,
+              "target_instance": 2,
+              "input": {
+                "keep": false
+              }
+            },
+            "holders": []
+          },
+          {
+            "verdict": "satisfied",
+            "expired": true,
+            "external_owner": false,
+            "site": {
+              "observer_line": 73,
+              "target_instance": 2,
+              "input": {
+                "keep": true
+              }
+            },
+            "holders": []
+          }
+        ],
+        "release_boundaries": [
+          {
+            "event": "exit",
+            "line": 74,
+            "witness": {
+              "keep": false
+            },
+            "opaque": false,
+            "cycle_cores": [],
+            "objects": [
+              {
+                "instance": 1,
+                "allocation": {
+                  "file": "/tmp/signal-replay-whoxqs7i/signals.cpp",
+                  "line": 65,
+                  "column": 37
+                },
+                "factory_call": null,
+                "ownership": "released",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": []
+              },
+              {
+                "instance": 2,
+                "allocation": {
+                  "file": "/tmp/signal-replay-whoxqs7i/signals.cpp",
+                  "line": 66,
+                  "column": 17
+                },
+                "factory_call": null,
+                "ownership": "released",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": []
+              }
+            ],
+            "strong_edges": [],
+            "checks": [
+              {
+                "id": "local_exit",
+                "released": [
+                  1,
+                  2
+                ],
+                "live_at_deadline": [],
+                "permitted_root": [],
+                "uncertain": []
+              }
+            ]
+          },
+          {
+            "event": "exit",
+            "line": 74,
+            "witness": {
+              "keep": true
+            },
+            "opaque": false,
+            "cycle_cores": [],
+            "objects": [
+              {
+                "instance": 1,
+                "allocation": {
+                  "file": "/tmp/signal-replay-whoxqs7i/signals.cpp",
+                  "line": 65,
+                  "column": 37
+                },
+                "factory_call": null,
+                "ownership": "released",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": []
+              },
+              {
+                "instance": 2,
+                "allocation": {
+                  "file": "/tmp/signal-replay-whoxqs7i/signals.cpp",
+                  "line": 66,
+                  "column": 17
+                },
+                "factory_call": null,
+                "ownership": "released",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": []
+              },
+              {
+                "instance": 3,
+                "allocation": {
+                  "file": "/tmp/signal-replay-whoxqs7i/signals.cpp",
+                  "line": 69,
+                  "column": 15
+                },
+                "factory_call": null,
+                "ownership": "released",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": []
+              }
+            ],
+            "strong_edges": [],
+            "checks": [
+              {
+                "id": "local_exit",
+                "released": [
+                  1,
+                  2,
+                  3
+                ],
+                "live_at_deadline": [],
+                "permitted_root": [],
+                "uncertain": []
+              }
+            ]
+          }
+        ],
+        "lifetime_snapshots": [
+          {
+            "line": 74,
+            "live_instances": [],
+            "released_instances": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "line": 74,
+            "live_instances": [],
+            "released_instances": [
+              1,
+              2
+            ]
+          }
+        ],
+        "live_groups": [
+          0
+        ],
+        "objects": 3,
+        "witnesses": 0,
+        "frame_pushes": 0,
+        "frame_returns": 0
+      },
+      "positive": false,
+      "hit": false,
+      "repaired": false,
+      "unknown": false
+    }
+  },
+  "required_delivery_counterexample": {
+    "entry": "required_delivery",
+    "field": "Job::target",
+    "original": [
+      [
+        1,
+        11
+      ],
+      [
+        1,
+        11
+      ],
+      [
+        1,
+        11
+      ]
+    ],
+    "forced_weak": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "old": "std::shared_ptr<Target> target;\n    void operator()() const { target->write(); }",
+    "new": "std::weak_ptr<Target> target;\n    void operator()() const { if (auto p=target.lock()) p->write(); }"
+  }
+}

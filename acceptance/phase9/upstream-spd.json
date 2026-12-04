@@ -1,0 +1,1060 @@
+{
+  "tool_sha256": "fbd7fd8546bf0881852f0e1c77e6bf61bf663e518a6fbbdaf943cca95059e154",
+  "archive_sha256": "1586508029a7d0670dfcb2d97575dcdc242d3868a259742b69f100801ab4e16b",
+  "baseline_database": "f711d289d4865b350572ee941d7a4f910095a9cffccf71ae7f8345a433402cef",
+  "database_sha256": "96a2b53a41e448d35afd31eced368b433b6666dbf62b7524f3c833342e3d90db",
+  "compile_commands": [
+    {
+      "directory": "/tmp/spcycle-upstream-05ajud9x/build",
+      "command": "/usr/bin/c++ -DSPDLOG_COMPILED_LIB -I/tmp/spcycle-upstream-05ajud9x/spdlog-1.14.1/include -O0 -g0 -std=c++11 -o CMakeFiles/spdlog.dir/src/spdlog.cpp.o -c /tmp/spcycle-upstream-05ajud9x/spdlog-1.14.1/src/spdlog.cpp",
+      "file": "/tmp/spcycle-upstream-05ajud9x/spdlog-1.14.1/src/spdlog.cpp",
+      "output": "CMakeFiles/spdlog.dir/src/spdlog.cpp.o"
+    },
+    {
+      "directory": "/tmp/spcycle-upstream-05ajud9x/build",
+      "command": "/usr/bin/c++ -DSPDLOG_COMPILED_LIB -I/tmp/spcycle-upstream-05ajud9x/spdlog-1.14.1/include -O0 -g0 -std=c++11 -o CMakeFiles/spdlog.dir/src/stdout_sinks.cpp.o -c /tmp/spcycle-upstream-05ajud9x/spdlog-1.14.1/src/stdout_sinks.cpp",
+      "file": "/tmp/spcycle-upstream-05ajud9x/spdlog-1.14.1/src/stdout_sinks.cpp",
+      "output": "CMakeFiles/spdlog.dir/src/stdout_sinks.cpp.o"
+    },
+    {
+      "directory": "/tmp/spcycle-upstream-05ajud9x/build",
+      "command": "/usr/bin/c++ -DSPDLOG_COMPILED_LIB -I/tmp/spcycle-upstream-05ajud9x/spdlog-1.14.1/include -O0 -g0 -std=c++11 -o CMakeFiles/spdlog.dir/src/color_sinks.cpp.o -c /tmp/spcycle-upstream-05ajud9x/spdlog-1.14.1/src/color_sinks.cpp",
+      "file": "/tmp/spcycle-upstream-05ajud9x/spdlog-1.14.1/src/color_sinks.cpp",
+      "output": "CMakeFiles/spdlog.dir/src/color_sinks.cpp.o"
+    },
+    {
+      "directory": "/tmp/spcycle-upstream-05ajud9x/build",
+      "command": "/usr/bin/c++ -DSPDLOG_COMPILED_LIB -I/tmp/spcycle-upstream-05ajud9x/spdlog-1.14.1/include -O0 -g0 -std=c++11 -o CMakeFiles/spdlog.dir/src/file_sinks.cpp.o -c /tmp/spcycle-upstream-05ajud9x/spdlog-1.14.1/src/file_sinks.cpp",
+      "file": "/tmp/spcycle-upstream-05ajud9x/spdlog-1.14.1/src/file_sinks.cpp",
+      "output": "CMakeFiles/spdlog.dir/src/file_sinks.cpp.o"
+    },
+    {
+      "directory": "/tmp/spcycle-upstream-05ajud9x/build",
+      "command": "/usr/bin/c++ -DSPDLOG_COMPILED_LIB -I/tmp/spcycle-upstream-05ajud9x/spdlog-1.14.1/include -O0 -g0 -std=c++11 -o CMakeFiles/spdlog.dir/src/async.cpp.o -c /tmp/spcycle-upstream-05ajud9x/spdlog-1.14.1/src/async.cpp",
+      "file": "/tmp/spcycle-upstream-05ajud9x/spdlog-1.14.1/src/async.cpp",
+      "output": "CMakeFiles/spdlog.dir/src/async.cpp.o"
+    },
+    {
+      "directory": "/tmp/spcycle-upstream-05ajud9x/build",
+      "command": "/usr/bin/c++ -DSPDLOG_COMPILED_LIB -I/tmp/spcycle-upstream-05ajud9x/spdlog-1.14.1/include -O0 -g0 -std=c++11 -o CMakeFiles/spdlog.dir/src/cfg.cpp.o -c /tmp/spcycle-upstream-05ajud9x/spdlog-1.14.1/src/cfg.cpp",
+      "file": "/tmp/spcycle-upstream-05ajud9x/spdlog-1.14.1/src/cfg.cpp",
+      "output": "CMakeFiles/spdlog.dir/src/cfg.cpp.o"
+    },
+    {
+      "directory": "/tmp/spcycle-upstream-05ajud9x/build",
+      "command": "/usr/bin/c++ -DSPDLOG_COMPILED_LIB -I/tmp/spcycle-upstream-05ajud9x/spdlog-1.14.1/include -O0 -g0 -std=c++11 -o CMakeFiles/spdlog.dir/src/bundled_fmtlib_format.cpp.o -c /tmp/spcycle-upstream-05ajud9x/spdlog-1.14.1/src/bundled_fmtlib_format.cpp",
+      "file": "/tmp/spcycle-upstream-05ajud9x/spdlog-1.14.1/src/bundled_fmtlib_format.cpp",
+      "output": "CMakeFiles/spdlog.dir/src/bundled_fmtlib_format.cpp.o"
+    },
+    {
+      "directory": "/tmp/spcycle-upstream-05ajud9x/build",
+      "command": "/usr/bin/c++  -I/tmp/spcycle-upstream-05ajud9x/spdlog-1.14.1/include -O0 -g0 -std=c++11 -o CMakeFiles/final_probe.dir/final_probe.cpp.o -c /tmp/spcycle-upstream-05ajud9x/spdlog-1.14.1/final_probe.cpp",
+      "file": "/tmp/spcycle-upstream-05ajud9x/spdlog-1.14.1/final_probe.cpp",
+      "output": "CMakeFiles/final_probe.dir/final_probe.cpp.o"
+    }
+  ],
+  "baseline_static": {
+    "main": {
+      "entry": "main",
+      "source": "/tmp/spcycle-upstream-05ajud9x/spdlog-1.14.1/final_probe.cpp",
+      "engine": "symbolic",
+      "explored_states": 2,
+      "predicate_queries": 0,
+      "analysis_status": "inconclusive",
+      "limitation": "unsupported pointer expression on line 14",
+      "solver_profile": {
+        "path_queries": 0,
+        "optimization_queries": 0,
+        "solver_us": 0
+      },
+      "execution_model": "explicit_stack",
+      "constraint_backend": "smt",
+      "undefined_behavior": [],
+      "smt_statistics": {
+        "sat": 0,
+        "unsat": 0,
+        "unknown": 0,
+        "timeout": 0,
+        "last_reason_unknown": "",
+        "version": "4.8.12.0"
+      },
+      "limits": {
+        "max_call_depth": 16,
+        "max_loop_iterations": 5,
+        "max_states": 10000,
+        "solver_timeout_ms": 1000,
+        "analysis_timeout_s": 60
+      },
+      "cutoffs": [],
+      "peak_call_depth": 1,
+      "requested_boundary_line": null,
+      "degradations": [],
+      "boundary_reached": false,
+      "diagnostics": [],
+      "joint_repair": {
+        "engine": "maxsmt",
+        "scope": "observed_rootless_cycles",
+        "status": "inconclusive",
+        "fixed_trace": false,
+        "trace_limitation": "unproven local lifetime on line 13",
+        "reason": "unsupported pointer expression on line 14",
+        "minimum_cost": null,
+        "selected": [],
+        "fields": [],
+        "graph_obligations": 0,
+        "evidence": []
+      },
+      "cegis": {
+        "status": "UNVERIFIED",
+        "reason": "unsupported pointer expression on line 14",
+        "selected": [],
+        "minimum_verified_cost": null,
+        "blocking_clauses": 0,
+        "solver_checks": [
+          {
+            "round": 1,
+            "status": "inconclusive",
+            "reason": "unsupported pointer expression on line 14"
+          }
+        ],
+        "iterations": []
+      },
+      "repair_verification": {
+        "status": "UNVERIFIED",
+        "reason": "unsupported pointer expression on line 14",
+        "origin": "maxsmt-cegis",
+        "selected": [],
+        "behavior_contracts": [],
+        "states": 0,
+        "predicate_queries": 0,
+        "cutoffs": [],
+        "exit_paths": 0,
+        "counterexamples": [],
+        "lock_reads": [],
+        "paths": [],
+        "release_boundaries": [],
+        "recovery_contracts": []
+      },
+      "recovery_contracts": [
+        {
+          "id": "local_exit",
+          "basis": "non_escaping_local_exit",
+          "allocation_line": null,
+          "selector_kind": "inferred",
+          "allocation_file": null,
+          "allocation_column": null,
+          "deadline": "exit",
+          "deadline_line": null,
+          "deadline_reached": false,
+          "target_matched": false,
+          "complete": false,
+          "verdict": "inconclusive"
+        }
+      ],
+      "release_boundaries": [],
+      "lifetime_snapshots": [],
+      "live_groups": [],
+      "objects": 0,
+      "witnesses": 0,
+      "frame_pushes": 0,
+      "frame_returns": 0
+    }
+  },
+  "runs": [
+    {
+      "id": "pool_owner",
+      "metric": "pool_expired_at_release",
+      "original": {
+        "released_after_drain": 1,
+        "sink_released": 1,
+        "pool_expired_at_release": 1,
+        "worker_stopped_at_release": 1,
+        "worker_stopped_final": 1,
+        "accepted": 1,
+        "late": 0,
+        "shutdown_errors": 1,
+        "queued_logger_alive": 1,
+        "queued_delivered": 1,
+        "queued_logger_expired_final": 1
+      },
+      "variant": {
+        "released_after_drain": 1,
+        "sink_released": 1,
+        "pool_expired_at_release": 0,
+        "worker_stopped_at_release": 0,
+        "worker_stopped_final": 1,
+        "accepted": 1,
+        "late": 1,
+        "shutdown_errors": 0,
+        "queued_logger_alive": 1,
+        "queued_delivered": 1,
+        "queued_logger_expired_final": 1
+      },
+      "reproduced": true,
+      "report": {
+        "entry": "main",
+        "source": "/tmp/spcycle-upstream-05ajud9x/spdlog-1.14.1/final_probe.cpp",
+        "engine": "symbolic",
+        "explored_states": 2,
+        "predicate_queries": 0,
+        "analysis_status": "inconclusive",
+        "limitation": "unsupported pointer expression on line 14",
+        "solver_profile": {
+          "path_queries": 0,
+          "optimization_queries": 0,
+          "solver_us": 0
+        },
+        "execution_model": "explicit_stack",
+        "constraint_backend": "smt",
+        "undefined_behavior": [],
+        "smt_statistics": {
+          "sat": 0,
+          "unsat": 0,
+          "unknown": 0,
+          "timeout": 0,
+          "last_reason_unknown": "",
+          "version": "4.8.12.0"
+        },
+        "limits": {
+          "max_call_depth": 16,
+          "max_loop_iterations": 5,
+          "max_states": 10000,
+          "solver_timeout_ms": 1000,
+          "analysis_timeout_s": 60
+        },
+        "cutoffs": [],
+        "peak_call_depth": 1,
+        "requested_boundary_line": null,
+        "degradations": [],
+        "boundary_reached": false,
+        "diagnostics": [],
+        "joint_repair": {
+          "engine": "maxsmt",
+          "scope": "observed_rootless_cycles",
+          "status": "inconclusive",
+          "fixed_trace": false,
+          "trace_limitation": "unproven local lifetime on line 13",
+          "reason": "unsupported pointer expression on line 14",
+          "minimum_cost": null,
+          "selected": [],
+          "fields": [],
+          "graph_obligations": 0,
+          "evidence": []
+        },
+        "cegis": {
+          "status": "UNVERIFIED",
+          "reason": "unsupported pointer expression on line 14",
+          "selected": [],
+          "minimum_verified_cost": null,
+          "blocking_clauses": 0,
+          "solver_checks": [
+            {
+              "round": 1,
+              "status": "inconclusive",
+              "reason": "unsupported pointer expression on line 14"
+            }
+          ],
+          "iterations": []
+        },
+        "repair_verification": {
+          "status": "UNVERIFIED",
+          "reason": "unsupported pointer expression on line 14",
+          "origin": "maxsmt-cegis",
+          "selected": [],
+          "behavior_contracts": [],
+          "states": 0,
+          "predicate_queries": 0,
+          "cutoffs": [],
+          "exit_paths": 0,
+          "counterexamples": [],
+          "lock_reads": [],
+          "paths": [],
+          "release_boundaries": [],
+          "recovery_contracts": []
+        },
+        "recovery_contracts": [
+          {
+            "id": "local_exit",
+            "basis": "non_escaping_local_exit",
+            "allocation_line": null,
+            "selector_kind": "inferred",
+            "allocation_file": null,
+            "allocation_column": null,
+            "deadline": "exit",
+            "deadline_line": null,
+            "deadline_reached": false,
+            "target_matched": false,
+            "complete": false,
+            "verdict": "inconclusive"
+          }
+        ],
+        "release_boundaries": [],
+        "lifetime_snapshots": [],
+        "live_groups": [],
+        "objects": 0,
+        "witnesses": 0,
+        "frame_pushes": 0,
+        "frame_returns": 0
+      },
+      "restored": {
+        "released_after_drain": 1,
+        "sink_released": 1,
+        "pool_expired_at_release": 1,
+        "worker_stopped_at_release": 1,
+        "worker_stopped_final": 1,
+        "accepted": 1,
+        "late": 0,
+        "shutdown_errors": 1,
+        "queued_logger_alive": 1,
+        "queued_delivered": 1,
+        "queued_logger_expired_final": 1
+      }
+    },
+    {
+      "id": "queued_borrow",
+      "metric": "queued_logger_alive",
+      "original": {
+        "released_after_drain": 1,
+        "sink_released": 1,
+        "pool_expired_at_release": 1,
+        "worker_stopped_at_release": 1,
+        "worker_stopped_final": 1,
+        "accepted": 1,
+        "late": 0,
+        "shutdown_errors": 1,
+        "queued_logger_alive": 1,
+        "queued_delivered": 1,
+        "queued_logger_expired_final": 1
+      },
+      "variant": {
+        "released_after_drain": 1,
+        "sink_released": 1,
+        "pool_expired_at_release": 1,
+        "worker_stopped_at_release": 1,
+        "worker_stopped_final": 1,
+        "accepted": 1,
+        "late": 0,
+        "shutdown_errors": 1,
+        "queued_logger_alive": 0,
+        "queued_delivered": 0,
+        "queued_logger_expired_final": 1
+      },
+      "reproduced": true,
+      "report": {
+        "entry": "main",
+        "source": "/tmp/spcycle-upstream-05ajud9x/spdlog-1.14.1/final_probe.cpp",
+        "engine": "symbolic",
+        "explored_states": 2,
+        "predicate_queries": 0,
+        "analysis_status": "inconclusive",
+        "limitation": "unsupported pointer expression on line 14",
+        "solver_profile": {
+          "path_queries": 0,
+          "optimization_queries": 0,
+          "solver_us": 0
+        },
+        "execution_model": "explicit_stack",
+        "constraint_backend": "smt",
+        "undefined_behavior": [],
+        "smt_statistics": {
+          "sat": 0,
+          "unsat": 0,
+          "unknown": 0,
+          "timeout": 0,
+          "last_reason_unknown": "",
+          "version": "4.8.12.0"
+        },
+        "limits": {
+          "max_call_depth": 16,
+          "max_loop_iterations": 5,
+          "max_states": 10000,
+          "solver_timeout_ms": 1000,
+          "analysis_timeout_s": 60
+        },
+        "cutoffs": [],
+        "peak_call_depth": 1,
+        "requested_boundary_line": null,
+        "degradations": [],
+        "boundary_reached": false,
+        "diagnostics": [],
+        "joint_repair": {
+          "engine": "maxsmt",
+          "scope": "observed_rootless_cycles",
+          "status": "inconclusive",
+          "fixed_trace": false,
+          "trace_limitation": "unproven local lifetime on line 13",
+          "reason": "unsupported pointer expression on line 14",
+          "minimum_cost": null,
+          "selected": [],
+          "fields": [],
+          "graph_obligations": 0,
+          "evidence": []
+        },
+        "cegis": {
+          "status": "UNVERIFIED",
+          "reason": "unsupported pointer expression on line 14",
+          "selected": [],
+          "minimum_verified_cost": null,
+          "blocking_clauses": 0,
+          "solver_checks": [
+            {
+              "round": 1,
+              "status": "inconclusive",
+              "reason": "unsupported pointer expression on line 14"
+            }
+          ],
+          "iterations": []
+        },
+        "repair_verification": {
+          "status": "UNVERIFIED",
+          "reason": "unsupported pointer expression on line 14",
+          "origin": "maxsmt-cegis",
+          "selected": [],
+          "behavior_contracts": [],
+          "states": 0,
+          "predicate_queries": 0,
+          "cutoffs": [],
+          "exit_paths": 0,
+          "counterexamples": [],
+          "lock_reads": [],
+          "paths": [],
+          "release_boundaries": [],
+          "recovery_contracts": []
+        },
+        "recovery_contracts": [
+          {
+            "id": "local_exit",
+            "basis": "non_escaping_local_exit",
+            "allocation_line": null,
+            "selector_kind": "inferred",
+            "allocation_file": null,
+            "allocation_column": null,
+            "deadline": "exit",
+            "deadline_line": null,
+            "deadline_reached": false,
+            "target_matched": false,
+            "complete": false,
+            "verdict": "inconclusive"
+          }
+        ],
+        "release_boundaries": [],
+        "lifetime_snapshots": [],
+        "live_groups": [],
+        "objects": 0,
+        "witnesses": 0,
+        "frame_pushes": 0,
+        "frame_returns": 0
+      },
+      "restored": {
+        "released_after_drain": 1,
+        "sink_released": 1,
+        "pool_expired_at_release": 1,
+        "worker_stopped_at_release": 1,
+        "worker_stopped_final": 1,
+        "accepted": 1,
+        "late": 0,
+        "shutdown_errors": 1,
+        "queued_logger_alive": 1,
+        "queued_delivered": 1,
+        "queued_logger_expired_final": 1
+      }
+    },
+    {
+      "id": "producer_cache",
+      "metric": "queued_logger_expired_final",
+      "original": {
+        "released_after_drain": 1,
+        "sink_released": 1,
+        "pool_expired_at_release": 1,
+        "worker_stopped_at_release": 1,
+        "worker_stopped_final": 1,
+        "accepted": 1,
+        "late": 0,
+        "shutdown_errors": 1,
+        "queued_logger_alive": 1,
+        "queued_delivered": 1,
+        "queued_logger_expired_final": 1
+      },
+      "variant": {
+        "released_after_drain": 0,
+        "sink_released": 0,
+        "pool_expired_at_release": 1,
+        "worker_stopped_at_release": 1,
+        "worker_stopped_final": 1,
+        "accepted": 1,
+        "late": 0,
+        "shutdown_errors": 1,
+        "queued_logger_alive": 1,
+        "queued_delivered": 1,
+        "queued_logger_expired_final": 0
+      },
+      "reproduced": true,
+      "report": {
+        "entry": "main",
+        "source": "/tmp/spcycle-upstream-05ajud9x/spdlog-1.14.1/final_probe.cpp",
+        "engine": "symbolic",
+        "explored_states": 2,
+        "predicate_queries": 0,
+        "analysis_status": "inconclusive",
+        "limitation": "unsupported pointer expression on line 14",
+        "solver_profile": {
+          "path_queries": 0,
+          "optimization_queries": 0,
+          "solver_us": 0
+        },
+        "execution_model": "explicit_stack",
+        "constraint_backend": "smt",
+        "undefined_behavior": [],
+        "smt_statistics": {
+          "sat": 0,
+          "unsat": 0,
+          "unknown": 0,
+          "timeout": 0,
+          "last_reason_unknown": "",
+          "version": "4.8.12.0"
+        },
+        "limits": {
+          "max_call_depth": 16,
+          "max_loop_iterations": 5,
+          "max_states": 10000,
+          "solver_timeout_ms": 1000,
+          "analysis_timeout_s": 60
+        },
+        "cutoffs": [],
+        "peak_call_depth": 1,
+        "requested_boundary_line": null,
+        "degradations": [],
+        "boundary_reached": false,
+        "diagnostics": [],
+        "joint_repair": {
+          "engine": "maxsmt",
+          "scope": "observed_rootless_cycles",
+          "status": "inconclusive",
+          "fixed_trace": false,
+          "trace_limitation": "unproven local lifetime on line 13",
+          "reason": "unsupported pointer expression on line 14",
+          "minimum_cost": null,
+          "selected": [],
+          "fields": [],
+          "graph_obligations": 0,
+          "evidence": []
+        },
+        "cegis": {
+          "status": "UNVERIFIED",
+          "reason": "unsupported pointer expression on line 14",
+          "selected": [],
+          "minimum_verified_cost": null,
+          "blocking_clauses": 0,
+          "solver_checks": [
+            {
+              "round": 1,
+              "status": "inconclusive",
+              "reason": "unsupported pointer expression on line 14"
+            }
+          ],
+          "iterations": []
+        },
+        "repair_verification": {
+          "status": "UNVERIFIED",
+          "reason": "unsupported pointer expression on line 14",
+          "origin": "maxsmt-cegis",
+          "selected": [],
+          "behavior_contracts": [],
+          "states": 0,
+          "predicate_queries": 0,
+          "cutoffs": [],
+          "exit_paths": 0,
+          "counterexamples": [],
+          "lock_reads": [],
+          "paths": [],
+          "release_boundaries": [],
+          "recovery_contracts": []
+        },
+        "recovery_contracts": [
+          {
+            "id": "local_exit",
+            "basis": "non_escaping_local_exit",
+            "allocation_line": null,
+            "selector_kind": "inferred",
+            "allocation_file": null,
+            "allocation_column": null,
+            "deadline": "exit",
+            "deadline_line": null,
+            "deadline_reached": false,
+            "target_matched": false,
+            "complete": false,
+            "verdict": "inconclusive"
+          }
+        ],
+        "release_boundaries": [],
+        "lifetime_snapshots": [],
+        "live_groups": [],
+        "objects": 0,
+        "witnesses": 0,
+        "frame_pushes": 0,
+        "frame_returns": 0
+      },
+      "restored": {
+        "released_after_drain": 1,
+        "sink_released": 1,
+        "pool_expired_at_release": 1,
+        "worker_stopped_at_release": 1,
+        "worker_stopped_final": 1,
+        "accepted": 1,
+        "late": 0,
+        "shutdown_errors": 1,
+        "queued_logger_alive": 1,
+        "queued_delivered": 1,
+        "queued_logger_expired_final": 1
+      }
+    },
+    {
+      "id": "worker_cache",
+      "metric": "released_after_drain",
+      "original": {
+        "released_after_drain": 1,
+        "sink_released": 1,
+        "pool_expired_at_release": 1,
+        "worker_stopped_at_release": 1,
+        "worker_stopped_final": 1,
+        "accepted": 1,
+        "late": 0,
+        "shutdown_errors": 1,
+        "queued_logger_alive": 1,
+        "queued_delivered": 1,
+        "queued_logger_expired_final": 1
+      },
+      "variant": {
+        "released_after_drain": 0,
+        "sink_released": 1,
+        "pool_expired_at_release": 1,
+        "worker_stopped_at_release": 1,
+        "worker_stopped_final": 1,
+        "accepted": 1,
+        "late": 0,
+        "shutdown_errors": 1,
+        "queued_logger_alive": 1,
+        "queued_delivered": 1,
+        "queued_logger_expired_final": 1
+      },
+      "reproduced": true,
+      "report": {
+        "entry": "main",
+        "source": "/tmp/spcycle-upstream-05ajud9x/spdlog-1.14.1/final_probe.cpp",
+        "engine": "symbolic",
+        "explored_states": 2,
+        "predicate_queries": 0,
+        "analysis_status": "inconclusive",
+        "limitation": "unsupported pointer expression on line 14",
+        "solver_profile": {
+          "path_queries": 0,
+          "optimization_queries": 0,
+          "solver_us": 0
+        },
+        "execution_model": "explicit_stack",
+        "constraint_backend": "smt",
+        "undefined_behavior": [],
+        "smt_statistics": {
+          "sat": 0,
+          "unsat": 0,
+          "unknown": 0,
+          "timeout": 0,
+          "last_reason_unknown": "",
+          "version": "4.8.12.0"
+        },
+        "limits": {
+          "max_call_depth": 16,
+          "max_loop_iterations": 5,
+          "max_states": 10000,
+          "solver_timeout_ms": 1000,
+          "analysis_timeout_s": 60
+        },
+        "cutoffs": [],
+        "peak_call_depth": 1,
+        "requested_boundary_line": null,
+        "degradations": [],
+        "boundary_reached": false,
+        "diagnostics": [],
+        "joint_repair": {
+          "engine": "maxsmt",
+          "scope": "observed_rootless_cycles",
+          "status": "inconclusive",
+          "fixed_trace": false,
+          "trace_limitation": "unproven local lifetime on line 13",
+          "reason": "unsupported pointer expression on line 14",
+          "minimum_cost": null,
+          "selected": [],
+          "fields": [],
+          "graph_obligations": 0,
+          "evidence": []
+        },
+        "cegis": {
+          "status": "UNVERIFIED",
+          "reason": "unsupported pointer expression on line 14",
+          "selected": [],
+          "minimum_verified_cost": null,
+          "blocking_clauses": 0,
+          "solver_checks": [
+            {
+              "round": 1,
+              "status": "inconclusive",
+              "reason": "unsupported pointer expression on line 14"
+            }
+          ],
+          "iterations": []
+        },
+        "repair_verification": {
+          "status": "UNVERIFIED",
+          "reason": "unsupported pointer expression on line 14",
+          "origin": "maxsmt-cegis",
+          "selected": [],
+          "behavior_contracts": [],
+          "states": 0,
+          "predicate_queries": 0,
+          "cutoffs": [],
+          "exit_paths": 0,
+          "counterexamples": [],
+          "lock_reads": [],
+          "paths": [],
+          "release_boundaries": [],
+          "recovery_contracts": []
+        },
+        "recovery_contracts": [
+          {
+            "id": "local_exit",
+            "basis": "non_escaping_local_exit",
+            "allocation_line": null,
+            "selector_kind": "inferred",
+            "allocation_file": null,
+            "allocation_column": null,
+            "deadline": "exit",
+            "deadline_line": null,
+            "deadline_reached": false,
+            "target_matched": false,
+            "complete": false,
+            "verdict": "inconclusive"
+          }
+        ],
+        "release_boundaries": [],
+        "lifetime_snapshots": [],
+        "live_groups": [],
+        "objects": 0,
+        "witnesses": 0,
+        "frame_pushes": 0,
+        "frame_returns": 0
+      },
+      "restored": {
+        "released_after_drain": 1,
+        "sink_released": 1,
+        "pool_expired_at_release": 1,
+        "worker_stopped_at_release": 1,
+        "worker_stopped_final": 1,
+        "accepted": 1,
+        "late": 0,
+        "shutdown_errors": 1,
+        "queued_logger_alive": 1,
+        "queued_delivered": 1,
+        "queued_logger_expired_final": 1
+      }
+    },
+    {
+      "id": "flush_cache",
+      "metric": "pool_expired_at_release",
+      "original": {
+        "released_after_drain": 1,
+        "sink_released": 1,
+        "pool_expired_at_release": 1,
+        "worker_stopped_at_release": 1,
+        "worker_stopped_final": 1,
+        "accepted": 1,
+        "late": 0,
+        "shutdown_errors": 1,
+        "queued_logger_alive": 1,
+        "queued_delivered": 1,
+        "queued_logger_expired_final": 1
+      },
+      "variant": {
+        "released_after_drain": 1,
+        "sink_released": 1,
+        "pool_expired_at_release": 0,
+        "worker_stopped_at_release": 0,
+        "worker_stopped_final": 1,
+        "accepted": 1,
+        "late": 1,
+        "shutdown_errors": 0,
+        "queued_logger_alive": 1,
+        "queued_delivered": 1,
+        "queued_logger_expired_final": 1
+      },
+      "reproduced": true,
+      "report": {
+        "entry": "main",
+        "source": "/tmp/spcycle-upstream-05ajud9x/spdlog-1.14.1/final_probe.cpp",
+        "engine": "symbolic",
+        "explored_states": 2,
+        "predicate_queries": 0,
+        "analysis_status": "inconclusive",
+        "limitation": "unsupported pointer expression on line 14",
+        "solver_profile": {
+          "path_queries": 0,
+          "optimization_queries": 0,
+          "solver_us": 0
+        },
+        "execution_model": "explicit_stack",
+        "constraint_backend": "smt",
+        "undefined_behavior": [],
+        "smt_statistics": {
+          "sat": 0,
+          "unsat": 0,
+          "unknown": 0,
+          "timeout": 0,
+          "last_reason_unknown": "",
+          "version": "4.8.12.0"
+        },
+        "limits": {
+          "max_call_depth": 16,
+          "max_loop_iterations": 5,
+          "max_states": 10000,
+          "solver_timeout_ms": 1000,
+          "analysis_timeout_s": 60
+        },
+        "cutoffs": [],
+        "peak_call_depth": 1,
+        "requested_boundary_line": null,
+        "degradations": [],
+        "boundary_reached": false,
+        "diagnostics": [],
+        "joint_repair": {
+          "engine": "maxsmt",
+          "scope": "observed_rootless_cycles",
+          "status": "inconclusive",
+          "fixed_trace": false,
+          "trace_limitation": "unproven local lifetime on line 13",
+          "reason": "unsupported pointer expression on line 14",
+          "minimum_cost": null,
+          "selected": [],
+          "fields": [],
+          "graph_obligations": 0,
+          "evidence": []
+        },
+        "cegis": {
+          "status": "UNVERIFIED",
+          "reason": "unsupported pointer expression on line 14",
+          "selected": [],
+          "minimum_verified_cost": null,
+          "blocking_clauses": 0,
+          "solver_checks": [
+            {
+              "round": 1,
+              "status": "inconclusive",
+              "reason": "unsupported pointer expression on line 14"
+            }
+          ],
+          "iterations": []
+        },
+        "repair_verification": {
+          "status": "UNVERIFIED",
+          "reason": "unsupported pointer expression on line 14",
+          "origin": "maxsmt-cegis",
+          "selected": [],
+          "behavior_contracts": [],
+          "states": 0,
+          "predicate_queries": 0,
+          "cutoffs": [],
+          "exit_paths": 0,
+          "counterexamples": [],
+          "lock_reads": [],
+          "paths": [],
+          "release_boundaries": [],
+          "recovery_contracts": []
+        },
+        "recovery_contracts": [
+          {
+            "id": "local_exit",
+            "basis": "non_escaping_local_exit",
+            "allocation_line": null,
+            "selector_kind": "inferred",
+            "allocation_file": null,
+            "allocation_column": null,
+            "deadline": "exit",
+            "deadline_line": null,
+            "deadline_reached": false,
+            "target_matched": false,
+            "complete": false,
+            "verdict": "inconclusive"
+          }
+        ],
+        "release_boundaries": [],
+        "lifetime_snapshots": [],
+        "live_groups": [],
+        "objects": 0,
+        "witnesses": 0,
+        "frame_pushes": 0,
+        "frame_returns": 0
+      },
+      "restored": {
+        "released_after_drain": 1,
+        "sink_released": 1,
+        "pool_expired_at_release": 1,
+        "worker_stopped_at_release": 1,
+        "worker_stopped_final": 1,
+        "accepted": 1,
+        "late": 0,
+        "shutdown_errors": 1,
+        "queued_logger_alive": 1,
+        "queued_delivered": 1,
+        "queued_logger_expired_final": 1
+      }
+    },
+    {
+      "id": "sink_cache",
+      "metric": "sink_released",
+      "original": {
+        "released_after_drain": 1,
+        "sink_released": 1,
+        "pool_expired_at_release": 1,
+        "worker_stopped_at_release": 1,
+        "worker_stopped_final": 1,
+        "accepted": 1,
+        "late": 0,
+        "shutdown_errors": 1,
+        "queued_logger_alive": 1,
+        "queued_delivered": 1,
+        "queued_logger_expired_final": 1
+      },
+      "variant": {
+        "released_after_drain": 1,
+        "sink_released": 0,
+        "pool_expired_at_release": 1,
+        "worker_stopped_at_release": 1,
+        "worker_stopped_final": 1,
+        "accepted": 1,
+        "late": 0,
+        "shutdown_errors": 1,
+        "queued_logger_alive": 1,
+        "queued_delivered": 1,
+        "queued_logger_expired_final": 1
+      },
+      "reproduced": true,
+      "report": {
+        "entry": "main",
+        "source": "/tmp/spcycle-upstream-05ajud9x/spdlog-1.14.1/final_probe.cpp",
+        "engine": "symbolic",
+        "explored_states": 2,
+        "predicate_queries": 0,
+        "analysis_status": "inconclusive",
+        "limitation": "unsupported pointer expression on line 14",
+        "solver_profile": {
+          "path_queries": 0,
+          "optimization_queries": 0,
+          "solver_us": 0
+        },
+        "execution_model": "explicit_stack",
+        "constraint_backend": "smt",
+        "undefined_behavior": [],
+        "smt_statistics": {
+          "sat": 0,
+          "unsat": 0,
+          "unknown": 0,
+          "timeout": 0,
+          "last_reason_unknown": "",
+          "version": "4.8.12.0"
+        },
+        "limits": {
+          "max_call_depth": 16,
+          "max_loop_iterations": 5,
+          "max_states": 10000,
+          "solver_timeout_ms": 1000,
+          "analysis_timeout_s": 60
+        },
+        "cutoffs": [],
+        "peak_call_depth": 1,
+        "requested_boundary_line": null,
+        "degradations": [],
+        "boundary_reached": false,
+        "diagnostics": [],
+        "joint_repair": {
+          "engine": "maxsmt",
+          "scope": "observed_rootless_cycles",
+          "status": "inconclusive",
+          "fixed_trace": false,
+          "trace_limitation": "unproven local lifetime on line 13",
+          "reason": "unsupported pointer expression on line 14",
+          "minimum_cost": null,
+          "selected": [],
+          "fields": [],
+          "graph_obligations": 0,
+          "evidence": []
+        },
+        "cegis": {
+          "status": "UNVERIFIED",
+          "reason": "unsupported pointer expression on line 14",
+          "selected": [],
+          "minimum_verified_cost": null,
+          "blocking_clauses": 0,
+          "solver_checks": [
+            {
+              "round": 1,
+              "status": "inconclusive",
+              "reason": "unsupported pointer expression on line 14"
+            }
+          ],
+          "iterations": []
+        },
+        "repair_verification": {
+          "status": "UNVERIFIED",
+          "reason": "unsupported pointer expression on line 14",
+          "origin": "maxsmt-cegis",
+          "selected": [],
+          "behavior_contracts": [],
+          "states": 0,
+          "predicate_queries": 0,
+          "cutoffs": [],
+          "exit_paths": 0,
+          "counterexamples": [],
+          "lock_reads": [],
+          "paths": [],
+          "release_boundaries": [],
+          "recovery_contracts": []
+        },
+        "recovery_contracts": [
+          {
+            "id": "local_exit",
+            "basis": "non_escaping_local_exit",
+            "allocation_line": null,
+            "selector_kind": "inferred",
+            "allocation_file": null,
+            "allocation_column": null,
+            "deadline": "exit",
+            "deadline_line": null,
+            "deadline_reached": false,
+            "target_matched": false,
+            "complete": false,
+            "verdict": "inconclusive"
+          }
+        ],
+        "release_boundaries": [],
+        "lifetime_snapshots": [],
+        "live_groups": [],
+        "objects": 0,
+        "witnesses": 0,
+        "frame_pushes": 0,
+        "frame_returns": 0
+      },
+      "restored": {
+        "released_after_drain": 1,
+        "sink_released": 1,
+        "pool_expired_at_release": 1,
+        "worker_stopped_at_release": 1,
+        "worker_stopped_final": 1,
+        "accepted": 1,
+        "late": 0,
+        "shutdown_errors": 1,
+        "queued_logger_alive": 1,
+        "queued_delivered": 1,
+        "queued_logger_expired_final": 1
+      }
+    }
+  ],
+  "checkpoint": {}
+}

@@ -1,0 +1,196 @@
+{
+  "design": "ba7bed3e60836955ab058454738c8f5e9690071ffe94ee8eb351805d055694a9",
+  "freeze": "b668087084dfae92c0179e79075c71d40f703af6e3d62287363be8e36bca4f06",
+  "database": "f711d289d4865b350572ee941d7a4f910095a9cffccf71ae7f8345a433402cef",
+  "probe": "1ec3d42fa81eac1a7f0fba281eae7541eff1b18e250c7986e9e3275a5bed2717",
+  "archive": "1586508029a7d0670dfcb2d97575dcdc242d3868a259742b69f100801ab4e16b",
+  "controls": {
+    "main": [
+      {
+        "released_after_drain": 1,
+        "sink_released": 1,
+        "pool_expired_at_release": 1,
+        "worker_stopped_at_release": 1,
+        "worker_stopped_final": 1,
+        "accepted": 1,
+        "late": 0,
+        "shutdown_errors": 1,
+        "queued_logger_alive": 1,
+        "queued_delivered": 1,
+        "queued_logger_expired_final": 1
+      },
+      {
+        "released_after_drain": 1,
+        "sink_released": 1,
+        "pool_expired_at_release": 1,
+        "worker_stopped_at_release": 1,
+        "worker_stopped_final": 1,
+        "accepted": 1,
+        "late": 0,
+        "shutdown_errors": 1,
+        "queued_logger_alive": 1,
+        "queued_delivered": 1,
+        "queued_logger_expired_final": 1
+      },
+      {
+        "released_after_drain": 1,
+        "sink_released": 1,
+        "pool_expired_at_release": 1,
+        "worker_stopped_at_release": 1,
+        "worker_stopped_final": 1,
+        "accepted": 1,
+        "late": 0,
+        "shutdown_errors": 1,
+        "queued_logger_alive": 1,
+        "queued_delivered": 1,
+        "queued_logger_expired_final": 1
+      }
+    ]
+  },
+  "cases": {
+    "delivery_and_sink": {
+      "inputs": {
+        "include/spdlog/async_logger-inl.h": "2dad4e58947ea7c6156ea2a8fb56201ae395a5d44eec1cf77d9823f296b21326",
+        "include/spdlog/details/thread_pool-inl.h": "c2755e840ceecd13aeeb8216ec319060d06204410850b5bd89dea67c678198a5",
+        "include/spdlog/details/thread_pool.h": "64399191c8e70e576f0a63c689c6777c3a365aa9a6cc372a484295ccfd9d4d99"
+      },
+      "native": [
+        {
+          "released_after_drain": 0,
+          "sink_released": 0,
+          "pool_expired_at_release": 1,
+          "worker_stopped_at_release": 1,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 0,
+          "shutdown_errors": 1,
+          "queued_logger_alive": 1,
+          "queued_delivered": 1,
+          "queued_logger_expired_final": 1
+        },
+        {
+          "released_after_drain": 0,
+          "sink_released": 0,
+          "pool_expired_at_release": 1,
+          "worker_stopped_at_release": 1,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 0,
+          "shutdown_errors": 1,
+          "queued_logger_alive": 1,
+          "queued_delivered": 1,
+          "queued_logger_expired_final": 1
+        },
+        {
+          "released_after_drain": 0,
+          "sink_released": 0,
+          "pool_expired_at_release": 1,
+          "worker_stopped_at_release": 1,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 0,
+          "shutdown_errors": 1,
+          "queued_logger_alive": 1,
+          "queued_delivered": 1,
+          "queued_logger_expired_final": 1
+        }
+      ]
+    },
+    "flushed_sink": {
+      "inputs": {
+        "include/spdlog/async_logger-inl.h": "d87f837dca3a2eb593d86bd968690ee1e034eea1b686de18b6449ff4bfc681a0",
+        "include/spdlog/details/thread_pool-inl.h": "322b86d4c7002fb89923c990701cce91ea346a2fa17a064a4f2fb83dec0123a9",
+        "include/spdlog/details/thread_pool.h": "a0e76eb7f2ca8cc311c967d31cd23b2a354befbf21a4db04f475bcb127a6efb9"
+      },
+      "native": [
+        {
+          "released_after_drain": 1,
+          "sink_released": 0,
+          "pool_expired_at_release": 1,
+          "worker_stopped_at_release": 1,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 0,
+          "shutdown_errors": 1,
+          "queued_logger_alive": 1,
+          "queued_delivered": 1,
+          "queued_logger_expired_final": 1
+        },
+        {
+          "released_after_drain": 1,
+          "sink_released": 0,
+          "pool_expired_at_release": 1,
+          "worker_stopped_at_release": 1,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 0,
+          "shutdown_errors": 1,
+          "queued_logger_alive": 1,
+          "queued_delivered": 1,
+          "queued_logger_expired_final": 1
+        },
+        {
+          "released_after_drain": 1,
+          "sink_released": 0,
+          "pool_expired_at_release": 1,
+          "worker_stopped_at_release": 1,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 0,
+          "shutdown_errors": 1,
+          "queued_logger_alive": 1,
+          "queued_delivered": 1,
+          "queued_logger_expired_final": 1
+        }
+      ]
+    },
+    "sink_history": {
+      "inputs": {
+        "include/spdlog/async_logger-inl.h": "55b8249ba028d9e54fdac6ab80681d6ae6fa5a35804793c8a63db5d8c53d19eb",
+        "include/spdlog/details/thread_pool-inl.h": "322b86d4c7002fb89923c990701cce91ea346a2fa17a064a4f2fb83dec0123a9",
+        "include/spdlog/details/thread_pool.h": "a0e76eb7f2ca8cc311c967d31cd23b2a354befbf21a4db04f475bcb127a6efb9"
+      },
+      "native": [
+        {
+          "released_after_drain": 1,
+          "sink_released": 0,
+          "pool_expired_at_release": 1,
+          "worker_stopped_at_release": 1,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 0,
+          "shutdown_errors": 1,
+          "queued_logger_alive": 1,
+          "queued_delivered": 1,
+          "queued_logger_expired_final": 1
+        },
+        {
+          "released_after_drain": 1,
+          "sink_released": 0,
+          "pool_expired_at_release": 1,
+          "worker_stopped_at_release": 1,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 0,
+          "shutdown_errors": 1,
+          "queued_logger_alive": 1,
+          "queued_delivered": 1,
+          "queued_logger_expired_final": 1
+        },
+        {
+          "released_after_drain": 1,
+          "sink_released": 0,
+          "pool_expired_at_release": 1,
+          "worker_stopped_at_release": 1,
+          "worker_stopped_final": 1,
+          "accepted": 1,
+          "late": 0,
+          "shutdown_errors": 1,
+          "queued_logger_alive": 1,
+          "queued_delivered": 1,
+          "queued_logger_expired_final": 1
+        }
+      ]
+    }
+  }
+}

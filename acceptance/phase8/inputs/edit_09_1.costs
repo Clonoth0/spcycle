@@ -1,0 +1,3 @@
+allow N::a 5
+allow N::b 3
+allow N::c 1

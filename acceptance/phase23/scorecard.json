@@ -1,0 +1,253 @@
+{
+  "legacy47": {
+    "interval": {
+      "TP": 19,
+      "TN": 25,
+      "FP": 0,
+      "FN": 0,
+      "unknown": 3
+    },
+    "smt": {
+      "TP": 19,
+      "TN": 25,
+      "FP": 0,
+      "FN": 0,
+      "unknown": 3
+    }
+  },
+  "binary": "53ec0473d4d000f84faf203dd303222c63fbe6a0aaeff632e1b7e9665bd11bf0",
+  "baseline": "04070e2e7146155b384964f1ae3ff0ef75e1c0cddaa6fa8e66249324d947a5d6",
+  "previous_holdout": "35156b80abc19ea4c2aa8115bb0412ae571615deab9d8ca0b4e210c6300faaba",
+  "cohorts": {
+    "original": {
+      "n": 12,
+      "hits": 12,
+      "repairs": 12,
+      "unknown": 0
+    },
+    "variants": {
+      "n": 6,
+      "hits": 6,
+      "repairs": 6,
+      "unknown": 0
+    },
+    "signals2_positive": {
+      "n": 2,
+      "hits": 2,
+      "repairs": 2,
+      "unknown": 0
+    },
+    "dispatch_positive": {
+      "n": 3,
+      "hits": 3,
+      "repairs": 3,
+      "unknown": 0
+    }
+  },
+  "cases": {
+    "original": {
+      "cycle_release": {
+        "hit": true,
+        "repaired": true,
+        "unknown": false,
+        "reason": null
+      },
+      "navigation_release": {
+        "hit": true,
+        "repaired": true,
+        "unknown": false,
+        "reason": null
+      },
+      "root_release": {
+        "hit": true,
+        "repaired": true,
+        "unknown": false,
+        "reason": null
+      },
+      "lookup_release": {
+        "hit": true,
+        "repaired": true,
+        "unknown": false,
+        "reason": null
+      },
+      "locked_release": {
+        "hit": true,
+        "repaired": true,
+        "unknown": false,
+        "reason": null
+      },
+      "creation_release": {
+        "hit": true,
+        "repaired": true,
+        "unknown": false,
+        "reason": null
+      },
+      "pool_owner": {
+        "hit": true,
+        "repaired": true,
+        "unknown": false,
+        "reason": null
+      },
+      "queued_borrow": {
+        "hit": true,
+        "repaired": true,
+        "unknown": false,
+        "reason": null
+      },
+      "producer_cache": {
+        "hit": true,
+        "repaired": true,
+        "unknown": false,
+        "reason": null
+      },
+      "worker_cache": {
+        "hit": true,
+        "repaired": true,
+        "unknown": false,
+        "reason": null
+      },
+      "flush_cache": {
+        "hit": true,
+        "repaired": true,
+        "unknown": false,
+        "reason": null
+      },
+      "sink_cache": {
+        "hit": true,
+        "repaired": true,
+        "unknown": false,
+        "reason": null
+      }
+    },
+    "variants": {
+      "lookup_and_lock": {
+        "hit": true,
+        "repaired": true,
+        "unknown": false,
+        "reason": null
+      },
+      "mutable_lookup": {
+        "hit": true,
+        "repaired": true,
+        "unknown": false,
+        "reason": null
+      },
+      "creation_history": {
+        "hit": true,
+        "repaired": true,
+        "unknown": false,
+        "reason": null
+      },
+      "delivery_and_sink": {
+        "hit": true,
+        "repaired": true,
+        "unknown": false,
+        "reason": null
+      },
+      "flushed_sink": {
+        "hit": true,
+        "repaired": true,
+        "unknown": false,
+        "reason": null
+      },
+      "sink_history": {
+        "hit": true,
+        "repaired": true,
+        "unknown": false,
+        "reason": null
+      }
+    },
+    "signals2_positive": {
+      "idle_refresh": {
+        "hit": true,
+        "repaired": true,
+        "unknown": false,
+        "reason": null
+      },
+      "recursive_subscription": {
+        "hit": true,
+        "repaired": true,
+        "unknown": false,
+        "reason": null
+      }
+    },
+    "dispatch_positive": {
+      "self_strong": {
+        "hit": true,
+        "repaired": true,
+        "unknown": false,
+        "reason": null
+      },
+      "later_strong": {
+        "hit": true,
+        "repaired": true,
+        "unknown": false,
+        "reason": null
+      },
+      "add_strong": {
+        "hit": true,
+        "repaired": true,
+        "unknown": false,
+        "reason": null
+      }
+    }
+  },
+  "signals2_controls": {
+    "disconnected": {
+      "confirmed_legal": true,
+      "false_positive": false,
+      "recommended": false,
+      "unknown": false,
+      "reason": null
+    },
+    "required_delivery": {
+      "confirmed_legal": true,
+      "false_positive": false,
+      "recommended": false,
+      "unknown": false,
+      "reason": null
+    }
+  },
+  "dispatch_controls": {
+    "self_weak": {
+      "confirmed_legal": true,
+      "false_positive": false,
+      "recommended": false,
+      "unknown": false,
+      "reason": null
+    },
+    "later_weak": {
+      "confirmed_legal": true,
+      "false_positive": false,
+      "recommended": false,
+      "unknown": false,
+      "reason": null
+    },
+    "add_weak": {
+      "confirmed_legal": true,
+      "false_positive": false,
+      "recommended": false,
+      "unknown": false,
+      "reason": null
+    }
+  },
+  "tests": {
+    "linux": 27,
+    "windows": 20
+  },
+  "secondary_changes": {
+    "pool_owner": {}
+  },
+  "evidence": {
+    "ctest-linux.xml": "fad80cd5a4f0a26ba83e2fce59bb8b8a0ab656844344771821f9e487a2d154e0",
+    "ctest-windows.xml": "a2956212c93764b6cc0e7c2ff106aad6552a8279926ed879134238b1bd77289a",
+    "dispatch-results.json": "f198f9a82ca3c11d9f1324b234a7b7098b68010d2959bc5977d0080e28a97539",
+    "evaluate-bt.json": "db46071f8fab5a15637af0f0b400797a3630eba9cd35264f022996414016d617",
+    "evaluate-spd.json": "f2a51f13a054c4e2427a5104265f139230fbe84064fa96cc5088b17fe5377dd9",
+    "original47-interval.json": "bf3e32510bbf2c07f3925b2e29312b68881b7ca69b54a2f0a36752b3830add3f",
+    "original47-smt.json": "346397e133bf78174cd1023376f75833a2e8b0e50178fb4783c762d8c22750bf",
+    "signals-results.json": "e09f3f8b65e2f24a52427cb96aaff8926a9fedcb6fd51bd4f52ef1d3b046383f",
+    "upstream-bt.json": "931f48a7d079bc36b81284b3e033d358da7bb55e27daf64f7567e48cc8d5cb91",
+    "upstream-spd.json": "17acd6b5aa2f4159be88b4a9a6aa728aacd0d647f9a0705891a5186daa47f4c1"
+  }
+}

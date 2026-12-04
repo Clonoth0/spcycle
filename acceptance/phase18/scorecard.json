@@ -1,0 +1,128 @@
+{
+  "frozen_original": {
+    "n": 12,
+    "hits": 12,
+    "native_repairs": 12
+  },
+  "projects": {
+    "bt": {
+      "n": 3,
+      "hits": 1,
+      "native_repairs": 1,
+      "unknown": 2,
+      "complete_misses": 0,
+      "clean_entries": 3,
+      "clean_verified": 3,
+      "cases": {
+        "lookup_and_lock": {
+          "entry": "locked_release",
+          "hit": true,
+          "native_repair": true,
+          "unknown": false,
+          "limitation": null,
+          "status": "VERIFIED_WITHIN_BOUNDS",
+          "edits": [
+            "BT::Blackboard::getEntry::last_lookup",
+            "BT::Blackboard::getAnyLocked::last_lock"
+          ],
+          "metrics": [
+            "released_at_return"
+          ]
+        },
+        "mutable_lookup": {
+          "entry": "lookup_release",
+          "hit": false,
+          "native_repair": false,
+          "unknown": true,
+          "limitation": "unreviewed ownership effect in src/blackboard.cpp",
+          "status": "UNVERIFIED",
+          "edits": [],
+          "metrics": [
+            "released_at_return"
+          ]
+        },
+        "creation_history": {
+          "entry": "creation_release",
+          "hit": false,
+          "native_repair": false,
+          "unknown": true,
+          "limitation": "unreviewed ownership effect in src/blackboard.cpp",
+          "status": "UNVERIFIED",
+          "edits": [],
+          "metrics": [
+            "released_at_return"
+          ]
+        }
+      }
+    },
+    "spd": {
+      "n": 3,
+      "hits": 1,
+      "native_repairs": 1,
+      "unknown": 2,
+      "complete_misses": 0,
+      "clean_entries": 1,
+      "clean_verified": 1,
+      "cases": {
+        "delivery_and_sink": {
+          "entry": "main",
+          "hit": true,
+          "native_repair": true,
+          "unknown": false,
+          "limitation": null,
+          "status": "VERIFIED_WITHIN_BOUNDS",
+          "edits": [
+            "spdlog::details::thread_pool::last_delivered_",
+            "spdlog::async_logger::backend_sink_it_::last_sink"
+          ],
+          "metrics": [
+            "released_after_drain",
+            "sink_released"
+          ]
+        },
+        "flushed_sink": {
+          "entry": "main",
+          "hit": false,
+          "native_repair": false,
+          "unknown": true,
+          "limitation": "unreviewed spdlog ownership effect in async_logger-inl.h",
+          "status": "UNVERIFIED",
+          "edits": [],
+          "metrics": [
+            "sink_released"
+          ]
+        },
+        "sink_history": {
+          "entry": "main",
+          "hit": false,
+          "native_repair": false,
+          "unknown": true,
+          "limitation": "unreviewed spdlog ownership effect in async_logger-inl.h",
+          "status": "UNVERIFIED",
+          "edits": [],
+          "metrics": [
+            "sink_released"
+          ]
+        }
+      }
+    }
+  },
+  "holdout_totals": {
+    "n": 6,
+    "hits": 2,
+    "native_repairs": 2,
+    "unknown": 4,
+    "complete_misses": 0,
+    "clean_entries": 4,
+    "clean_verified": 4
+  },
+  "evidence_sha256": {
+    "design.json": "ba7bed3e60836955ab058454738c8f5e9690071ffe94ee8eb351805d055694a9",
+    "evaluate-bt.json": "aee8feed6a2220e009a996a6afbc38ac170df042c30a230057d73c240430c362",
+    "evaluate-spd.json": "830f150b62850cdbf35cd6fc5bc409856c37c90f98f1e615625417e38e69d0db",
+    "freeze.json": "b668087084dfae92c0179e79075c71d40f703af6e3d62287363be8e36bca4f06",
+    "truth-bt.json": "3c606154662a72936940b07c6cbb9b27ec45e1f65d270f009d376c82687d3f59",
+    "truth-lock.json": "dd9a35e5cbca242bef70a018d6cf090b4c8be42b713a0fbdd7f9834452f87277",
+    "truth-spd.json": "a12fd1776625cca06ecf01fd6929f2a8f32cd1b2512976975f7727815b0f1f40"
+  }
+}

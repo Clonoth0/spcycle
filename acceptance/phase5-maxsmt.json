@@ -1,0 +1,7272 @@
+{
+  "tool_sha256": "9c8fb5bd345079378459fef18edbad4308a4fcdddddad1f72011ddf81f1c67e9",
+  "cases_sha256": "e999b4962b35189afb5abdf319552508ddc0a27155a952f106f4de2cffc26aeb",
+  "source_sha256": "fbb43afa91a0890d08b0fd687e7de56f83da2538a529445693193ae65e7b8f38",
+  "compiler": "D:\\mingw64\\bin\\g++.exe",
+  "cases": {
+    "two_fields": {
+      "weights": [
+        1,
+        2,
+        4
+      ],
+      "legal_masks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "feasible_masks": [
+        3,
+        7
+      ],
+      "optimal_masks": [
+        3
+      ],
+      "oracle_cost": 3,
+      "native": {
+        "0": [
+          {
+            "flag": 0,
+            "live": 1,
+            "destroyed": 3
+          },
+          {
+            "flag": 1,
+            "live": 1,
+            "destroyed": 3
+          }
+        ],
+        "1": [
+          {
+            "flag": 0,
+            "live": 1,
+            "destroyed": 3
+          },
+          {
+            "flag": 1,
+            "live": 1,
+            "destroyed": 3
+          }
+        ],
+        "2": [
+          {
+            "flag": 0,
+            "live": 1,
+            "destroyed": 3
+          },
+          {
+            "flag": 1,
+            "live": 1,
+            "destroyed": 3
+          }
+        ],
+        "3": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "4": [
+          {
+            "flag": 0,
+            "live": 1,
+            "destroyed": 3
+          },
+          {
+            "flag": 1,
+            "live": 1,
+            "destroyed": 3
+          }
+        ],
+        "5": [
+          {
+            "flag": 0,
+            "live": 1,
+            "destroyed": 3
+          },
+          {
+            "flag": 1,
+            "live": 1,
+            "destroyed": 3
+          }
+        ],
+        "6": [
+          {
+            "flag": 0,
+            "live": 1,
+            "destroyed": 3
+          },
+          {
+            "flag": 1,
+            "live": 1,
+            "destroyed": 3
+          }
+        ],
+        "7": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ]
+      },
+      "joint_repair": {
+        "engine": "maxsmt",
+        "scope": "observed_rootless_cycles",
+        "status": "structural_optimum",
+        "fixed_trace": true,
+        "trace_limitation": null,
+        "reason": null,
+        "minimum_cost": 3,
+        "selected": [
+          "c:@S@Node@FI@a",
+          "c:@S@Node@FI@b"
+        ],
+        "fields": [
+          {
+            "field_id": "c:@S@Node@FI@a",
+            "field": "Node::a",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 19,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 1
+          },
+          {
+            "field_id": "c:@S@Node@FI@b",
+            "field": "Node::b",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 24,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 2
+          },
+          {
+            "field_id": "c:@S@Node@FI@c",
+            "field": "Node::c",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 29,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 4
+          }
+        ],
+        "graph_obligations": 1,
+        "evidence": [
+          {
+            "event": "exit",
+            "line": 46,
+            "witness": {
+              "flag": false
+            },
+            "rooted": false,
+            "instances": [
+              1
+            ],
+            "edges": [
+              {
+                "from": 1,
+                "to": 1,
+                "field_id": "c:@S@Node@FI@a",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 44,
+                  "column": 5
+                }
+              },
+              {
+                "from": 1,
+                "to": 1,
+                "field_id": "c:@S@Node@FI@b",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 45,
+                  "column": 5
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "shared_field": {
+      "weights": [
+        1,
+        2,
+        2
+      ],
+      "legal_masks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "feasible_masks": [
+        1,
+        3,
+        5,
+        6,
+        7
+      ],
+      "optimal_masks": [
+        1
+      ],
+      "oracle_cost": 1,
+      "native": {
+        "0": [
+          {
+            "flag": 0,
+            "live": 2,
+            "destroyed": 2
+          },
+          {
+            "flag": 1,
+            "live": 2,
+            "destroyed": 2
+          }
+        ],
+        "1": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "2": [
+          {
+            "flag": 0,
+            "live": 2,
+            "destroyed": 2
+          },
+          {
+            "flag": 1,
+            "live": 2,
+            "destroyed": 2
+          }
+        ],
+        "3": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "4": [
+          {
+            "flag": 0,
+            "live": 2,
+            "destroyed": 2
+          },
+          {
+            "flag": 1,
+            "live": 2,
+            "destroyed": 2
+          }
+        ],
+        "5": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "6": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "7": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ]
+      },
+      "joint_repair": {
+        "engine": "maxsmt",
+        "scope": "observed_rootless_cycles",
+        "status": "structural_optimum",
+        "fixed_trace": true,
+        "trace_limitation": null,
+        "reason": null,
+        "minimum_cost": 1,
+        "selected": [
+          "c:@S@Node@FI@a"
+        ],
+        "fields": [
+          {
+            "field_id": "c:@S@Node@FI@a",
+            "field": "Node::a",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 19,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 1
+          },
+          {
+            "field_id": "c:@S@Node@FI@b",
+            "field": "Node::b",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 24,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 2
+          },
+          {
+            "field_id": "c:@S@Node@FI@c",
+            "field": "Node::c",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 29,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 2
+          }
+        ],
+        "graph_obligations": 1,
+        "evidence": [
+          {
+            "event": "exit",
+            "line": 59,
+            "witness": {
+              "flag": false
+            },
+            "rooted": false,
+            "instances": [
+              1,
+              2
+            ],
+            "edges": [
+              {
+                "from": 1,
+                "to": 2,
+                "field_id": "c:@S@Node@FI@a",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 56,
+                  "column": 5
+                }
+              },
+              {
+                "from": 2,
+                "to": 1,
+                "field_id": "c:@S@Node@FI@b",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 57,
+                  "column": 5
+                }
+              },
+              {
+                "from": 2,
+                "to": 1,
+                "field_id": "c:@S@Node@FI@c",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 58,
+                  "column": 5
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "prefer_pair": {
+      "weights": [
+        5,
+        1,
+        1
+      ],
+      "legal_masks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "feasible_masks": [
+        1,
+        3,
+        5,
+        6,
+        7
+      ],
+      "optimal_masks": [
+        6
+      ],
+      "oracle_cost": 2,
+      "native": {
+        "0": [
+          {
+            "flag": 0,
+            "live": 4,
+            "destroyed": 0
+          },
+          {
+            "flag": 1,
+            "live": 4,
+            "destroyed": 0
+          }
+        ],
+        "1": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "2": [
+          {
+            "flag": 0,
+            "live": 3,
+            "destroyed": 1
+          },
+          {
+            "flag": 1,
+            "live": 3,
+            "destroyed": 1
+          }
+        ],
+        "3": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "4": [
+          {
+            "flag": 0,
+            "live": 3,
+            "destroyed": 1
+          },
+          {
+            "flag": 1,
+            "live": 3,
+            "destroyed": 1
+          }
+        ],
+        "5": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "6": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "7": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ]
+      },
+      "joint_repair": {
+        "engine": "maxsmt",
+        "scope": "observed_rootless_cycles",
+        "status": "structural_optimum",
+        "fixed_trace": true,
+        "trace_limitation": null,
+        "reason": null,
+        "minimum_cost": 2,
+        "selected": [
+          "c:@S@Node@FI@b",
+          "c:@S@Node@FI@c"
+        ],
+        "fields": [
+          {
+            "field_id": "c:@S@Node@FI@a",
+            "field": "Node::a",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 19,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 5
+          },
+          {
+            "field_id": "c:@S@Node@FI@b",
+            "field": "Node::b",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 24,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 1
+          },
+          {
+            "field_id": "c:@S@Node@FI@c",
+            "field": "Node::c",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 29,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 1
+          }
+        ],
+        "graph_obligations": 1,
+        "evidence": [
+          {
+            "event": "exit",
+            "line": 74,
+            "witness": {
+              "flag": false
+            },
+            "rooted": false,
+            "instances": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "edges": [
+              {
+                "from": 1,
+                "to": 2,
+                "field_id": "c:@S@Node@FI@a",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 69,
+                  "column": 5
+                }
+              },
+              {
+                "from": 2,
+                "to": 3,
+                "field_id": "c:@S@Node@FI@b",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 70,
+                  "column": 5
+                }
+              },
+              {
+                "from": 2,
+                "to": 4,
+                "field_id": "c:@S@Node@FI@c",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 72,
+                  "column": 5
+                }
+              },
+              {
+                "from": 3,
+                "to": 1,
+                "field_id": "c:@S@Node@FI@b",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 71,
+                  "column": 5
+                }
+              },
+              {
+                "from": 4,
+                "to": 1,
+                "field_id": "c:@S@Node@FI@c",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 73,
+                  "column": 5
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "parallel_edges": {
+      "weights": [
+        1,
+        1,
+        3
+      ],
+      "legal_masks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "feasible_masks": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "optimal_masks": [
+        3
+      ],
+      "oracle_cost": 2,
+      "native": {
+        "0": [
+          {
+            "flag": 0,
+            "live": 2,
+            "destroyed": 2
+          },
+          {
+            "flag": 1,
+            "live": 2,
+            "destroyed": 2
+          }
+        ],
+        "1": [
+          {
+            "flag": 0,
+            "live": 2,
+            "destroyed": 2
+          },
+          {
+            "flag": 1,
+            "live": 2,
+            "destroyed": 2
+          }
+        ],
+        "2": [
+          {
+            "flag": 0,
+            "live": 2,
+            "destroyed": 2
+          },
+          {
+            "flag": 1,
+            "live": 2,
+            "destroyed": 2
+          }
+        ],
+        "3": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "4": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "5": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "6": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "7": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ]
+      },
+      "joint_repair": {
+        "engine": "maxsmt",
+        "scope": "observed_rootless_cycles",
+        "status": "structural_optimum",
+        "fixed_trace": true,
+        "trace_limitation": null,
+        "reason": null,
+        "minimum_cost": 2,
+        "selected": [
+          "c:@S@Node@FI@a",
+          "c:@S@Node@FI@b"
+        ],
+        "fields": [
+          {
+            "field_id": "c:@S@Node@FI@a",
+            "field": "Node::a",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 19,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 1
+          },
+          {
+            "field_id": "c:@S@Node@FI@b",
+            "field": "Node::b",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 24,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 1
+          },
+          {
+            "field_id": "c:@S@Node@FI@c",
+            "field": "Node::c",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 29,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 3
+          }
+        ],
+        "graph_obligations": 1,
+        "evidence": [
+          {
+            "event": "exit",
+            "line": 87,
+            "witness": {
+              "flag": false
+            },
+            "rooted": false,
+            "instances": [
+              1,
+              2
+            ],
+            "edges": [
+              {
+                "from": 1,
+                "to": 2,
+                "field_id": "c:@S@Node@FI@a",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 84,
+                  "column": 5
+                }
+              },
+              {
+                "from": 1,
+                "to": 2,
+                "field_id": "c:@S@Node@FI@b",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 85,
+                  "column": 5
+                }
+              },
+              {
+                "from": 2,
+                "to": 1,
+                "field_id": "c:@S@Node@FI@c",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 86,
+                  "column": 5
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "forbidden_escape": {
+      "weights": [
+        null,
+        2,
+        3
+      ],
+      "legal_masks": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "feasible_masks": [
+        6
+      ],
+      "optimal_masks": [
+        6
+      ],
+      "oracle_cost": 5,
+      "native": {
+        "0": [
+          {
+            "flag": 0,
+            "live": 2,
+            "destroyed": 2
+          },
+          {
+            "flag": 1,
+            "live": 2,
+            "destroyed": 2
+          }
+        ],
+        "1": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "2": [
+          {
+            "flag": 0,
+            "live": 2,
+            "destroyed": 2
+          },
+          {
+            "flag": 1,
+            "live": 2,
+            "destroyed": 2
+          }
+        ],
+        "3": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "4": [
+          {
+            "flag": 0,
+            "live": 2,
+            "destroyed": 2
+          },
+          {
+            "flag": 1,
+            "live": 2,
+            "destroyed": 2
+          }
+        ],
+        "5": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "6": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "7": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ]
+      },
+      "joint_repair": {
+        "engine": "maxsmt",
+        "scope": "observed_rootless_cycles",
+        "status": "structural_optimum",
+        "fixed_trace": true,
+        "trace_limitation": null,
+        "reason": null,
+        "minimum_cost": 5,
+        "selected": [
+          "c:@S@Node@FI@b",
+          "c:@S@Node@FI@c"
+        ],
+        "fields": [
+          {
+            "field_id": "c:@S@Node@FI@a",
+            "field": "Node::a",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 19,
+              "column": 27
+            },
+            "allowed": false,
+            "cost": null
+          },
+          {
+            "field_id": "c:@S@Node@FI@b",
+            "field": "Node::b",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 24,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 2
+          },
+          {
+            "field_id": "c:@S@Node@FI@c",
+            "field": "Node::c",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 29,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 3
+          }
+        ],
+        "graph_obligations": 1,
+        "evidence": [
+          {
+            "event": "exit",
+            "line": 100,
+            "witness": {
+              "flag": false
+            },
+            "rooted": false,
+            "instances": [
+              1,
+              2
+            ],
+            "edges": [
+              {
+                "from": 1,
+                "to": 2,
+                "field_id": "c:@S@Node@FI@a",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 97,
+                  "column": 5
+                }
+              },
+              {
+                "from": 2,
+                "to": 1,
+                "field_id": "c:@S@Node@FI@b",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 98,
+                  "column": 5
+                }
+              },
+              {
+                "from": 2,
+                "to": 1,
+                "field_id": "c:@S@Node@FI@c",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 99,
+                  "column": 5
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "blocked_self": {
+      "weights": [
+        null,
+        1,
+        1
+      ],
+      "legal_masks": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "feasible_masks": [],
+      "optimal_masks": [],
+      "oracle_cost": null,
+      "native": {
+        "0": [
+          {
+            "flag": 0,
+            "live": 2,
+            "destroyed": 2
+          },
+          {
+            "flag": 1,
+            "live": 2,
+            "destroyed": 2
+          }
+        ],
+        "1": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "2": [
+          {
+            "flag": 0,
+            "live": 1,
+            "destroyed": 3
+          },
+          {
+            "flag": 1,
+            "live": 1,
+            "destroyed": 3
+          }
+        ],
+        "3": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "4": [
+          {
+            "flag": 0,
+            "live": 2,
+            "destroyed": 2
+          },
+          {
+            "flag": 1,
+            "live": 2,
+            "destroyed": 2
+          }
+        ],
+        "5": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "6": [
+          {
+            "flag": 0,
+            "live": 1,
+            "destroyed": 3
+          },
+          {
+            "flag": 1,
+            "live": 1,
+            "destroyed": 3
+          }
+        ],
+        "7": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ]
+      },
+      "joint_repair": {
+        "engine": "maxsmt",
+        "scope": "observed_rootless_cycles",
+        "status": "no_structural_solution",
+        "fixed_trace": true,
+        "trace_limitation": null,
+        "reason": null,
+        "minimum_cost": null,
+        "selected": [],
+        "fields": [
+          {
+            "field_id": "c:@S@Node@FI@a",
+            "field": "Node::a",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 19,
+              "column": 27
+            },
+            "allowed": false,
+            "cost": null
+          },
+          {
+            "field_id": "c:@S@Node@FI@b",
+            "field": "Node::b",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 24,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 1
+          },
+          {
+            "field_id": "c:@S@Node@FI@c",
+            "field": "Node::c",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 29,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 1
+          }
+        ],
+        "graph_obligations": 1,
+        "evidence": [
+          {
+            "event": "exit",
+            "line": 112,
+            "witness": {
+              "flag": false
+            },
+            "rooted": false,
+            "instances": [
+              1
+            ],
+            "edges": [
+              {
+                "from": 1,
+                "to": 1,
+                "field_id": "c:@S@Node@FI@a",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 110,
+                  "column": 5
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "blocked_subcycle": {
+      "weights": [
+        1,
+        null,
+        null
+      ],
+      "legal_masks": [
+        0,
+        1
+      ],
+      "feasible_masks": [],
+      "optimal_masks": [],
+      "oracle_cost": null,
+      "native": {
+        "0": [
+          {
+            "flag": 0,
+            "live": 3,
+            "destroyed": 1
+          },
+          {
+            "flag": 1,
+            "live": 3,
+            "destroyed": 1
+          }
+        ],
+        "1": [
+          {
+            "flag": 0,
+            "live": 3,
+            "destroyed": 1
+          },
+          {
+            "flag": 1,
+            "live": 3,
+            "destroyed": 1
+          }
+        ],
+        "2": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "3": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "4": [
+          {
+            "flag": 0,
+            "live": 2,
+            "destroyed": 2
+          },
+          {
+            "flag": 1,
+            "live": 2,
+            "destroyed": 2
+          }
+        ],
+        "5": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "6": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "7": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ]
+      },
+      "joint_repair": {
+        "engine": "maxsmt",
+        "scope": "observed_rootless_cycles",
+        "status": "no_structural_solution",
+        "fixed_trace": true,
+        "trace_limitation": null,
+        "reason": null,
+        "minimum_cost": null,
+        "selected": [],
+        "fields": [
+          {
+            "field_id": "c:@S@Node@FI@a",
+            "field": "Node::a",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 19,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 1
+          },
+          {
+            "field_id": "c:@S@Node@FI@b",
+            "field": "Node::b",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 24,
+              "column": 27
+            },
+            "allowed": false,
+            "cost": null
+          },
+          {
+            "field_id": "c:@S@Node@FI@c",
+            "field": "Node::c",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 29,
+              "column": 27
+            },
+            "allowed": false,
+            "cost": null
+          }
+        ],
+        "graph_obligations": 1,
+        "evidence": [
+          {
+            "event": "exit",
+            "line": 126,
+            "witness": {
+              "flag": false
+            },
+            "rooted": false,
+            "instances": [
+              1,
+              2,
+              3
+            ],
+            "edges": [
+              {
+                "from": 1,
+                "to": 2,
+                "field_id": "c:@S@Node@FI@a",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 122,
+                  "column": 5
+                }
+              },
+              {
+                "from": 2,
+                "to": 1,
+                "field_id": "c:@S@Node@FI@b",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 123,
+                  "column": 5
+                }
+              },
+              {
+                "from": 2,
+                "to": 3,
+                "field_id": "c:@S@Node@FI@c",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 124,
+                  "column": 5
+                }
+              },
+              {
+                "from": 3,
+                "to": 2,
+                "field_id": "c:@S@Node@FI@b",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 125,
+                  "column": 5
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "tie": {
+      "weights": [
+        2,
+        2,
+        3
+      ],
+      "legal_masks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "feasible_masks": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        7
+      ],
+      "optimal_masks": [
+        1,
+        2
+      ],
+      "oracle_cost": 2,
+      "native": {
+        "0": [
+          {
+            "flag": 0,
+            "live": 2,
+            "destroyed": 2
+          },
+          {
+            "flag": 1,
+            "live": 2,
+            "destroyed": 2
+          }
+        ],
+        "1": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "2": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "3": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "4": [
+          {
+            "flag": 0,
+            "live": 2,
+            "destroyed": 2
+          },
+          {
+            "flag": 1,
+            "live": 2,
+            "destroyed": 2
+          }
+        ],
+        "5": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "6": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "7": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ]
+      },
+      "joint_repair": {
+        "engine": "maxsmt",
+        "scope": "observed_rootless_cycles",
+        "status": "structural_optimum",
+        "fixed_trace": true,
+        "trace_limitation": null,
+        "reason": null,
+        "minimum_cost": 2,
+        "selected": [
+          "c:@S@Node@FI@a"
+        ],
+        "fields": [
+          {
+            "field_id": "c:@S@Node@FI@a",
+            "field": "Node::a",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 19,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 2
+          },
+          {
+            "field_id": "c:@S@Node@FI@b",
+            "field": "Node::b",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 24,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 2
+          },
+          {
+            "field_id": "c:@S@Node@FI@c",
+            "field": "Node::c",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 29,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 3
+          }
+        ],
+        "graph_obligations": 1,
+        "evidence": [
+          {
+            "event": "exit",
+            "line": 138,
+            "witness": {
+              "flag": false
+            },
+            "rooted": false,
+            "instances": [
+              1,
+              2
+            ],
+            "edges": [
+              {
+                "from": 1,
+                "to": 2,
+                "field_id": "c:@S@Node@FI@a",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 136,
+                  "column": 5
+                }
+              },
+              {
+                "from": 2,
+                "to": 1,
+                "field_id": "c:@S@Node@FI@b",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 137,
+                  "column": 5
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "two_components": {
+      "weights": [
+        2,
+        2,
+        3
+      ],
+      "legal_masks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "feasible_masks": [
+        3,
+        5,
+        7
+      ],
+      "optimal_masks": [
+        3
+      ],
+      "oracle_cost": 4,
+      "native": {
+        "0": [
+          {
+            "flag": 0,
+            "live": 3,
+            "destroyed": 1
+          },
+          {
+            "flag": 1,
+            "live": 3,
+            "destroyed": 1
+          }
+        ],
+        "1": [
+          {
+            "flag": 0,
+            "live": 2,
+            "destroyed": 2
+          },
+          {
+            "flag": 1,
+            "live": 2,
+            "destroyed": 2
+          }
+        ],
+        "2": [
+          {
+            "flag": 0,
+            "live": 1,
+            "destroyed": 3
+          },
+          {
+            "flag": 1,
+            "live": 1,
+            "destroyed": 3
+          }
+        ],
+        "3": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "4": [
+          {
+            "flag": 0,
+            "live": 1,
+            "destroyed": 3
+          },
+          {
+            "flag": 1,
+            "live": 1,
+            "destroyed": 3
+          }
+        ],
+        "5": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "6": [
+          {
+            "flag": 0,
+            "live": 1,
+            "destroyed": 3
+          },
+          {
+            "flag": 1,
+            "live": 1,
+            "destroyed": 3
+          }
+        ],
+        "7": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ]
+      },
+      "joint_repair": {
+        "engine": "maxsmt",
+        "scope": "observed_rootless_cycles",
+        "status": "structural_optimum",
+        "fixed_trace": true,
+        "trace_limitation": null,
+        "reason": null,
+        "minimum_cost": 4,
+        "selected": [
+          "c:@S@Node@FI@a",
+          "c:@S@Node@FI@b"
+        ],
+        "fields": [
+          {
+            "field_id": "c:@S@Node@FI@a",
+            "field": "Node::a",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 19,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 2
+          },
+          {
+            "field_id": "c:@S@Node@FI@b",
+            "field": "Node::b",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 24,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 2
+          },
+          {
+            "field_id": "c:@S@Node@FI@c",
+            "field": "Node::c",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 29,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 3
+          }
+        ],
+        "graph_obligations": 2,
+        "evidence": [
+          {
+            "event": "exit",
+            "line": 151,
+            "witness": {
+              "flag": false
+            },
+            "rooted": false,
+            "instances": [
+              1
+            ],
+            "edges": [
+              {
+                "from": 1,
+                "to": 1,
+                "field_id": "c:@S@Node@FI@a",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 148,
+                  "column": 5
+                }
+              }
+            ]
+          },
+          {
+            "event": "exit",
+            "line": 151,
+            "witness": {
+              "flag": false
+            },
+            "rooted": false,
+            "instances": [
+              2,
+              3
+            ],
+            "edges": [
+              {
+                "from": 2,
+                "to": 3,
+                "field_id": "c:@S@Node@FI@b",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 149,
+                  "column": 5
+                }
+              },
+              {
+                "from": 3,
+                "to": 2,
+                "field_id": "c:@S@Node@FI@c",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 150,
+                  "column": 5
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "all_three": {
+      "weights": [
+        1,
+        3,
+        2
+      ],
+      "legal_masks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "feasible_masks": [
+        7
+      ],
+      "optimal_masks": [
+        7
+      ],
+      "oracle_cost": 6,
+      "native": {
+        "0": [
+          {
+            "flag": 0,
+            "live": 3,
+            "destroyed": 1
+          },
+          {
+            "flag": 1,
+            "live": 3,
+            "destroyed": 1
+          }
+        ],
+        "1": [
+          {
+            "flag": 0,
+            "live": 2,
+            "destroyed": 2
+          },
+          {
+            "flag": 1,
+            "live": 2,
+            "destroyed": 2
+          }
+        ],
+        "2": [
+          {
+            "flag": 0,
+            "live": 2,
+            "destroyed": 2
+          },
+          {
+            "flag": 1,
+            "live": 2,
+            "destroyed": 2
+          }
+        ],
+        "3": [
+          {
+            "flag": 0,
+            "live": 1,
+            "destroyed": 3
+          },
+          {
+            "flag": 1,
+            "live": 1,
+            "destroyed": 3
+          }
+        ],
+        "4": [
+          {
+            "flag": 0,
+            "live": 2,
+            "destroyed": 2
+          },
+          {
+            "flag": 1,
+            "live": 2,
+            "destroyed": 2
+          }
+        ],
+        "5": [
+          {
+            "flag": 0,
+            "live": 1,
+            "destroyed": 3
+          },
+          {
+            "flag": 1,
+            "live": 1,
+            "destroyed": 3
+          }
+        ],
+        "6": [
+          {
+            "flag": 0,
+            "live": 1,
+            "destroyed": 3
+          },
+          {
+            "flag": 1,
+            "live": 1,
+            "destroyed": 3
+          }
+        ],
+        "7": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ]
+      },
+      "joint_repair": {
+        "engine": "maxsmt",
+        "scope": "observed_rootless_cycles",
+        "status": "structural_optimum",
+        "fixed_trace": true,
+        "trace_limitation": null,
+        "reason": null,
+        "minimum_cost": 6,
+        "selected": [
+          "c:@S@Node@FI@a",
+          "c:@S@Node@FI@b",
+          "c:@S@Node@FI@c"
+        ],
+        "fields": [
+          {
+            "field_id": "c:@S@Node@FI@a",
+            "field": "Node::a",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 19,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 1
+          },
+          {
+            "field_id": "c:@S@Node@FI@b",
+            "field": "Node::b",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 24,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 3
+          },
+          {
+            "field_id": "c:@S@Node@FI@c",
+            "field": "Node::c",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 29,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 2
+          }
+        ],
+        "graph_obligations": 3,
+        "evidence": [
+          {
+            "event": "exit",
+            "line": 164,
+            "witness": {
+              "flag": false
+            },
+            "rooted": false,
+            "instances": [
+              1
+            ],
+            "edges": [
+              {
+                "from": 1,
+                "to": 1,
+                "field_id": "c:@S@Node@FI@a",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 161,
+                  "column": 5
+                }
+              }
+            ]
+          },
+          {
+            "event": "exit",
+            "line": 164,
+            "witness": {
+              "flag": false
+            },
+            "rooted": false,
+            "instances": [
+              2
+            ],
+            "edges": [
+              {
+                "from": 2,
+                "to": 2,
+                "field_id": "c:@S@Node@FI@b",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 162,
+                  "column": 5
+                }
+              }
+            ]
+          },
+          {
+            "event": "exit",
+            "line": 164,
+            "witness": {
+              "flag": false
+            },
+            "rooted": false,
+            "instances": [
+              3
+            ],
+            "edges": [
+              {
+                "from": 3,
+                "to": 3,
+                "field_id": "c:@S@Node@FI@c",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 163,
+                  "column": 5
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "shared_across": {
+      "weights": [
+        3,
+        2,
+        2
+      ],
+      "legal_masks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "feasible_masks": [
+        1,
+        3,
+        5,
+        6,
+        7
+      ],
+      "optimal_masks": [
+        1
+      ],
+      "oracle_cost": 3,
+      "native": {
+        "0": [
+          {
+            "flag": 0,
+            "live": 4,
+            "destroyed": 0
+          },
+          {
+            "flag": 1,
+            "live": 4,
+            "destroyed": 0
+          }
+        ],
+        "1": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "2": [
+          {
+            "flag": 0,
+            "live": 2,
+            "destroyed": 2
+          },
+          {
+            "flag": 1,
+            "live": 2,
+            "destroyed": 2
+          }
+        ],
+        "3": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "4": [
+          {
+            "flag": 0,
+            "live": 2,
+            "destroyed": 2
+          },
+          {
+            "flag": 1,
+            "live": 2,
+            "destroyed": 2
+          }
+        ],
+        "5": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "6": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "7": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ]
+      },
+      "joint_repair": {
+        "engine": "maxsmt",
+        "scope": "observed_rootless_cycles",
+        "status": "structural_optimum",
+        "fixed_trace": true,
+        "trace_limitation": null,
+        "reason": null,
+        "minimum_cost": 3,
+        "selected": [
+          "c:@S@Node@FI@a"
+        ],
+        "fields": [
+          {
+            "field_id": "c:@S@Node@FI@a",
+            "field": "Node::a",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 19,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 3
+          },
+          {
+            "field_id": "c:@S@Node@FI@b",
+            "field": "Node::b",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 24,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 2
+          },
+          {
+            "field_id": "c:@S@Node@FI@c",
+            "field": "Node::c",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 29,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 2
+          }
+        ],
+        "graph_obligations": 2,
+        "evidence": [
+          {
+            "event": "exit",
+            "line": 178,
+            "witness": {
+              "flag": false
+            },
+            "rooted": false,
+            "instances": [
+              1,
+              2
+            ],
+            "edges": [
+              {
+                "from": 1,
+                "to": 2,
+                "field_id": "c:@S@Node@FI@a",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 174,
+                  "column": 5
+                }
+              },
+              {
+                "from": 2,
+                "to": 1,
+                "field_id": "c:@S@Node@FI@b",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 175,
+                  "column": 5
+                }
+              }
+            ]
+          },
+          {
+            "event": "exit",
+            "line": 178,
+            "witness": {
+              "flag": false
+            },
+            "rooted": false,
+            "instances": [
+              3,
+              4
+            ],
+            "edges": [
+              {
+                "from": 3,
+                "to": 4,
+                "field_id": "c:@S@Node@FI@a",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 176,
+                  "column": 5
+                }
+              },
+              {
+                "from": 4,
+                "to": 3,
+                "field_id": "c:@S@Node@FI@c",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 177,
+                  "column": 5
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "path_union": {
+      "weights": [
+        2,
+        1,
+        1
+      ],
+      "legal_masks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "feasible_masks": [
+        3,
+        7
+      ],
+      "optimal_masks": [
+        3
+      ],
+      "oracle_cost": 3,
+      "native": {
+        "0": [
+          {
+            "flag": 0,
+            "live": 1,
+            "destroyed": 3
+          },
+          {
+            "flag": 1,
+            "live": 1,
+            "destroyed": 3
+          }
+        ],
+        "1": [
+          {
+            "flag": 0,
+            "live": 1,
+            "destroyed": 3
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "2": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 1,
+            "destroyed": 3
+          }
+        ],
+        "3": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "4": [
+          {
+            "flag": 0,
+            "live": 1,
+            "destroyed": 3
+          },
+          {
+            "flag": 1,
+            "live": 1,
+            "destroyed": 3
+          }
+        ],
+        "5": [
+          {
+            "flag": 0,
+            "live": 1,
+            "destroyed": 3
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "6": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 1,
+            "destroyed": 3
+          }
+        ],
+        "7": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ]
+      },
+      "joint_repair": {
+        "engine": "maxsmt",
+        "scope": "observed_rootless_cycles",
+        "status": "structural_optimum",
+        "fixed_trace": true,
+        "trace_limitation": null,
+        "reason": null,
+        "minimum_cost": 3,
+        "selected": [
+          "c:@S@Node@FI@a",
+          "c:@S@Node@FI@b"
+        ],
+        "fields": [
+          {
+            "field_id": "c:@S@Node@FI@a",
+            "field": "Node::a",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 19,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 2
+          },
+          {
+            "field_id": "c:@S@Node@FI@b",
+            "field": "Node::b",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 24,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 1
+          },
+          {
+            "field_id": "c:@S@Node@FI@c",
+            "field": "Node::c",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 29,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 1
+          }
+        ],
+        "graph_obligations": 2,
+        "evidence": [
+          {
+            "event": "exit",
+            "line": 195,
+            "witness": {
+              "flag": false
+            },
+            "rooted": false,
+            "instances": [
+              2
+            ],
+            "edges": [
+              {
+                "from": 2,
+                "to": 2,
+                "field_id": "c:@S@Node@FI@b",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 193,
+                  "column": 5
+                }
+              }
+            ]
+          },
+          {
+            "event": "exit",
+            "line": 195,
+            "witness": {
+              "flag": true
+            },
+            "rooted": false,
+            "instances": [
+              1
+            ],
+            "edges": [
+              {
+                "from": 1,
+                "to": 1,
+                "field_id": "c:@S@Node@FI@a",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 190,
+                  "column": 5
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "exclusive_clear": {
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "legal_masks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "feasible_masks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "optimal_masks": [
+        0
+      ],
+      "oracle_cost": 0,
+      "native": {
+        "0": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "1": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "2": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "3": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "4": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "5": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "6": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "7": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ]
+      },
+      "joint_repair": {
+        "engine": "maxsmt",
+        "scope": "observed_rootless_cycles",
+        "status": "no_observed_cycles",
+        "fixed_trace": true,
+        "trace_limitation": null,
+        "reason": null,
+        "minimum_cost": 0,
+        "selected": [],
+        "fields": [
+          {
+            "field_id": "c:@S@Node@FI@a",
+            "field": "Node::a",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 19,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 1
+          },
+          {
+            "field_id": "c:@S@Node@FI@b",
+            "field": "Node::b",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 24,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 1
+          },
+          {
+            "field_id": "c:@S@Node@FI@c",
+            "field": "Node::c",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 29,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 1
+          }
+        ],
+        "graph_obligations": 0,
+        "evidence": []
+      }
+    },
+    "overwrite_clear": {
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "legal_masks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "feasible_masks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "optimal_masks": [
+        0
+      ],
+      "oracle_cost": 0,
+      "native": {
+        "0": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "1": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "2": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "3": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "4": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "5": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "6": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "7": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ]
+      },
+      "joint_repair": {
+        "engine": "maxsmt",
+        "scope": "observed_rootless_cycles",
+        "status": "no_observed_cycles",
+        "fixed_trace": true,
+        "trace_limitation": null,
+        "reason": null,
+        "minimum_cost": 0,
+        "selected": [],
+        "fields": [
+          {
+            "field_id": "c:@S@Node@FI@a",
+            "field": "Node::a",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 19,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 1
+          },
+          {
+            "field_id": "c:@S@Node@FI@b",
+            "field": "Node::b",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 24,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 1
+          },
+          {
+            "field_id": "c:@S@Node@FI@c",
+            "field": "Node::c",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 29,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 1
+          }
+        ],
+        "graph_obligations": 0,
+        "evidence": []
+      }
+    },
+    "overwrite_branch": {
+      "weights": [
+        1,
+        2,
+        3
+      ],
+      "legal_masks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "feasible_masks": [
+        5,
+        6,
+        7
+      ],
+      "optimal_masks": [
+        5
+      ],
+      "oracle_cost": 4,
+      "native": {
+        "0": [
+          {
+            "flag": 0,
+            "live": 3,
+            "destroyed": 1
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "1": [
+          {
+            "flag": 0,
+            "live": 1,
+            "destroyed": 3
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "2": [
+          {
+            "flag": 0,
+            "live": 1,
+            "destroyed": 3
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "3": [
+          {
+            "flag": 0,
+            "live": 1,
+            "destroyed": 3
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "4": [
+          {
+            "flag": 0,
+            "live": 2,
+            "destroyed": 2
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "5": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "6": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "7": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ]
+      },
+      "joint_repair": {
+        "engine": "maxsmt",
+        "scope": "observed_rootless_cycles",
+        "status": "structural_optimum",
+        "fixed_trace": true,
+        "trace_limitation": null,
+        "reason": null,
+        "minimum_cost": 4,
+        "selected": [
+          "c:@S@Node@FI@a",
+          "c:@S@Node@FI@c"
+        ],
+        "fields": [
+          {
+            "field_id": "c:@S@Node@FI@a",
+            "field": "Node::a",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 19,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 1
+          },
+          {
+            "field_id": "c:@S@Node@FI@b",
+            "field": "Node::b",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 24,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 2
+          },
+          {
+            "field_id": "c:@S@Node@FI@c",
+            "field": "Node::c",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 29,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 3
+          }
+        ],
+        "graph_obligations": 2,
+        "evidence": [
+          {
+            "event": "exit",
+            "line": 243,
+            "witness": {
+              "flag": false
+            },
+            "rooted": false,
+            "instances": [
+              1,
+              2
+            ],
+            "edges": [
+              {
+                "from": 1,
+                "to": 2,
+                "field_id": "c:@S@Node@FI@a",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 235,
+                  "column": 5
+                }
+              },
+              {
+                "from": 2,
+                "to": 1,
+                "field_id": "c:@S@Node@FI@b",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 236,
+                  "column": 5
+                }
+              }
+            ]
+          },
+          {
+            "event": "exit",
+            "line": 243,
+            "witness": {
+              "flag": false
+            },
+            "rooted": false,
+            "instances": [
+              3
+            ],
+            "edges": [
+              {
+                "from": 3,
+                "to": 3,
+                "field_id": "c:@S@Node@FI@c",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 241,
+                  "column": 5
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "same_declaration": {
+      "weights": [
+        2,
+        1,
+        1
+      ],
+      "legal_masks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "feasible_masks": [
+        1,
+        3,
+        5,
+        7
+      ],
+      "optimal_masks": [
+        1
+      ],
+      "oracle_cost": 2,
+      "native": {
+        "0": [
+          {
+            "flag": 0,
+            "live": 3,
+            "destroyed": 1
+          },
+          {
+            "flag": 1,
+            "live": 3,
+            "destroyed": 1
+          }
+        ],
+        "1": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "2": [
+          {
+            "flag": 0,
+            "live": 3,
+            "destroyed": 1
+          },
+          {
+            "flag": 1,
+            "live": 3,
+            "destroyed": 1
+          }
+        ],
+        "3": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "4": [
+          {
+            "flag": 0,
+            "live": 3,
+            "destroyed": 1
+          },
+          {
+            "flag": 1,
+            "live": 3,
+            "destroyed": 1
+          }
+        ],
+        "5": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "6": [
+          {
+            "flag": 0,
+            "live": 3,
+            "destroyed": 1
+          },
+          {
+            "flag": 1,
+            "live": 3,
+            "destroyed": 1
+          }
+        ],
+        "7": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ]
+      },
+      "joint_repair": {
+        "engine": "maxsmt",
+        "scope": "observed_rootless_cycles",
+        "status": "structural_optimum",
+        "fixed_trace": true,
+        "trace_limitation": null,
+        "reason": null,
+        "minimum_cost": 2,
+        "selected": [
+          "c:@S@Node@FI@a"
+        ],
+        "fields": [
+          {
+            "field_id": "c:@S@Node@FI@a",
+            "field": "Node::a",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 19,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 2
+          },
+          {
+            "field_id": "c:@S@Node@FI@b",
+            "field": "Node::b",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 24,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 1
+          },
+          {
+            "field_id": "c:@S@Node@FI@c",
+            "field": "Node::c",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 29,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 1
+          }
+        ],
+        "graph_obligations": 1,
+        "evidence": [
+          {
+            "event": "exit",
+            "line": 256,
+            "witness": {
+              "flag": false
+            },
+            "rooted": false,
+            "instances": [
+              1,
+              2,
+              3
+            ],
+            "edges": [
+              {
+                "from": 1,
+                "to": 2,
+                "field_id": "c:@S@Node@FI@a",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 253,
+                  "column": 5
+                }
+              },
+              {
+                "from": 2,
+                "to": 3,
+                "field_id": "c:@S@Node@FI@a",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 254,
+                  "column": 5
+                }
+              },
+              {
+                "from": 3,
+                "to": 1,
+                "field_id": "c:@S@Node@FI@a",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 255,
+                  "column": 5
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "three_way_tie": {
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "legal_masks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "feasible_masks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "optimal_masks": [
+        1,
+        2,
+        4
+      ],
+      "oracle_cost": 1,
+      "native": {
+        "0": [
+          {
+            "flag": 0,
+            "live": 3,
+            "destroyed": 1
+          },
+          {
+            "flag": 1,
+            "live": 3,
+            "destroyed": 1
+          }
+        ],
+        "1": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "2": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "3": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "4": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "5": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "6": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "7": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ]
+      },
+      "joint_repair": {
+        "engine": "maxsmt",
+        "scope": "observed_rootless_cycles",
+        "status": "structural_optimum",
+        "fixed_trace": true,
+        "trace_limitation": null,
+        "reason": null,
+        "minimum_cost": 1,
+        "selected": [
+          "c:@S@Node@FI@a"
+        ],
+        "fields": [
+          {
+            "field_id": "c:@S@Node@FI@a",
+            "field": "Node::a",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 19,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 1
+          },
+          {
+            "field_id": "c:@S@Node@FI@b",
+            "field": "Node::b",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 24,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 1
+          },
+          {
+            "field_id": "c:@S@Node@FI@c",
+            "field": "Node::c",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 29,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 1
+          }
+        ],
+        "graph_obligations": 1,
+        "evidence": [
+          {
+            "event": "exit",
+            "line": 269,
+            "witness": {
+              "flag": false
+            },
+            "rooted": false,
+            "instances": [
+              1,
+              2,
+              3
+            ],
+            "edges": [
+              {
+                "from": 1,
+                "to": 2,
+                "field_id": "c:@S@Node@FI@a",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 266,
+                  "column": 5
+                }
+              },
+              {
+                "from": 2,
+                "to": 3,
+                "field_id": "c:@S@Node@FI@b",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 267,
+                  "column": 5
+                }
+              },
+              {
+                "from": 3,
+                "to": 1,
+                "field_id": "c:@S@Node@FI@c",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 268,
+                  "column": 5
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "tail": {
+      "weights": [
+        2,
+        1,
+        3
+      ],
+      "legal_masks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "feasible_masks": [
+        2,
+        3,
+        6,
+        7
+      ],
+      "optimal_masks": [
+        2
+      ],
+      "oracle_cost": 1,
+      "native": {
+        "0": [
+          {
+            "flag": 0,
+            "live": 3,
+            "destroyed": 1
+          },
+          {
+            "flag": 1,
+            "live": 3,
+            "destroyed": 1
+          }
+        ],
+        "1": [
+          {
+            "flag": 0,
+            "live": 1,
+            "destroyed": 3
+          },
+          {
+            "flag": 1,
+            "live": 1,
+            "destroyed": 3
+          }
+        ],
+        "2": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "3": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "4": [
+          {
+            "flag": 0,
+            "live": 2,
+            "destroyed": 2
+          },
+          {
+            "flag": 1,
+            "live": 2,
+            "destroyed": 2
+          }
+        ],
+        "5": [
+          {
+            "flag": 0,
+            "live": 1,
+            "destroyed": 3
+          },
+          {
+            "flag": 1,
+            "live": 1,
+            "destroyed": 3
+          }
+        ],
+        "6": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "7": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ]
+      },
+      "joint_repair": {
+        "engine": "maxsmt",
+        "scope": "observed_rootless_cycles",
+        "status": "structural_optimum",
+        "fixed_trace": true,
+        "trace_limitation": null,
+        "reason": null,
+        "minimum_cost": 1,
+        "selected": [
+          "c:@S@Node@FI@b"
+        ],
+        "fields": [
+          {
+            "field_id": "c:@S@Node@FI@a",
+            "field": "Node::a",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 19,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 2
+          },
+          {
+            "field_id": "c:@S@Node@FI@b",
+            "field": "Node::b",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 24,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 1
+          },
+          {
+            "field_id": "c:@S@Node@FI@c",
+            "field": "Node::c",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 29,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 3
+          }
+        ],
+        "graph_obligations": 1,
+        "evidence": [
+          {
+            "event": "exit",
+            "line": 282,
+            "witness": {
+              "flag": false
+            },
+            "rooted": false,
+            "instances": [
+              1
+            ],
+            "edges": [
+              {
+                "from": 1,
+                "to": 1,
+                "field_id": "c:@S@Node@FI@b",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 279,
+                  "column": 5
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "fork_join": {
+      "weights": [
+        4,
+        1,
+        2
+      ],
+      "legal_masks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "feasible_masks": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "optimal_masks": [
+        2
+      ],
+      "oracle_cost": 1,
+      "native": {
+        "0": [
+          {
+            "flag": 0,
+            "live": 4,
+            "destroyed": 0
+          },
+          {
+            "flag": 1,
+            "live": 4,
+            "destroyed": 0
+          }
+        ],
+        "1": [
+          {
+            "flag": 0,
+            "live": 3,
+            "destroyed": 1
+          },
+          {
+            "flag": 1,
+            "live": 3,
+            "destroyed": 1
+          }
+        ],
+        "2": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "3": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "4": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "5": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "6": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "7": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ]
+      },
+      "joint_repair": {
+        "engine": "maxsmt",
+        "scope": "observed_rootless_cycles",
+        "status": "structural_optimum",
+        "fixed_trace": true,
+        "trace_limitation": null,
+        "reason": null,
+        "minimum_cost": 1,
+        "selected": [
+          "c:@S@Node@FI@b"
+        ],
+        "fields": [
+          {
+            "field_id": "c:@S@Node@FI@a",
+            "field": "Node::a",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 19,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 4
+          },
+          {
+            "field_id": "c:@S@Node@FI@b",
+            "field": "Node::b",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 24,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 1
+          },
+          {
+            "field_id": "c:@S@Node@FI@c",
+            "field": "Node::c",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 29,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 2
+          }
+        ],
+        "graph_obligations": 1,
+        "evidence": [
+          {
+            "event": "exit",
+            "line": 297,
+            "witness": {
+              "flag": false
+            },
+            "rooted": false,
+            "instances": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "edges": [
+              {
+                "from": 1,
+                "to": 2,
+                "field_id": "c:@S@Node@FI@a",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 292,
+                  "column": 5
+                }
+              },
+              {
+                "from": 1,
+                "to": 3,
+                "field_id": "c:@S@Node@FI@b",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 293,
+                  "column": 5
+                }
+              },
+              {
+                "from": 2,
+                "to": 4,
+                "field_id": "c:@S@Node@FI@c",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 294,
+                  "column": 5
+                }
+              },
+              {
+                "from": 3,
+                "to": 4,
+                "field_id": "c:@S@Node@FI@c",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 295,
+                  "column": 5
+                }
+              },
+              {
+                "from": 4,
+                "to": 1,
+                "field_id": "c:@S@Node@FI@b",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 296,
+                  "column": 5
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "figure_eight": {
+      "weights": [
+        3,
+        1,
+        2
+      ],
+      "legal_masks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "feasible_masks": [
+        1,
+        3,
+        5,
+        6,
+        7
+      ],
+      "optimal_masks": [
+        1,
+        6
+      ],
+      "oracle_cost": 3,
+      "native": {
+        "0": [
+          {
+            "flag": 0,
+            "live": 3,
+            "destroyed": 1
+          },
+          {
+            "flag": 1,
+            "live": 3,
+            "destroyed": 1
+          }
+        ],
+        "1": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "2": [
+          {
+            "flag": 0,
+            "live": 2,
+            "destroyed": 2
+          },
+          {
+            "flag": 1,
+            "live": 2,
+            "destroyed": 2
+          }
+        ],
+        "3": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "4": [
+          {
+            "flag": 0,
+            "live": 3,
+            "destroyed": 1
+          },
+          {
+            "flag": 1,
+            "live": 3,
+            "destroyed": 1
+          }
+        ],
+        "5": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "6": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "7": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ]
+      },
+      "joint_repair": {
+        "engine": "maxsmt",
+        "scope": "observed_rootless_cycles",
+        "status": "structural_optimum",
+        "fixed_trace": true,
+        "trace_limitation": null,
+        "reason": null,
+        "minimum_cost": 3,
+        "selected": [
+          "c:@S@Node@FI@a"
+        ],
+        "fields": [
+          {
+            "field_id": "c:@S@Node@FI@a",
+            "field": "Node::a",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 19,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 3
+          },
+          {
+            "field_id": "c:@S@Node@FI@b",
+            "field": "Node::b",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 24,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 1
+          },
+          {
+            "field_id": "c:@S@Node@FI@c",
+            "field": "Node::c",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 29,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 2
+          }
+        ],
+        "graph_obligations": 1,
+        "evidence": [
+          {
+            "event": "exit",
+            "line": 311,
+            "witness": {
+              "flag": false
+            },
+            "rooted": false,
+            "instances": [
+              1,
+              2,
+              3
+            ],
+            "edges": [
+              {
+                "from": 1,
+                "to": 2,
+                "field_id": "c:@S@Node@FI@a",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 307,
+                  "column": 5
+                }
+              },
+              {
+                "from": 1,
+                "to": 3,
+                "field_id": "c:@S@Node@FI@b",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 309,
+                  "column": 5
+                }
+              },
+              {
+                "from": 2,
+                "to": 1,
+                "field_id": "c:@S@Node@FI@c",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 308,
+                  "column": 5
+                }
+              },
+              {
+                "from": 3,
+                "to": 1,
+                "field_id": "c:@S@Node@FI@a",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 310,
+                  "column": 5
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "nested_core": {
+      "weights": [
+        1,
+        1,
+        2
+      ],
+      "legal_masks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "feasible_masks": [
+        2,
+        3,
+        6,
+        7
+      ],
+      "optimal_masks": [
+        2
+      ],
+      "oracle_cost": 1,
+      "native": {
+        "0": [
+          {
+            "flag": 0,
+            "live": 3,
+            "destroyed": 1
+          },
+          {
+            "flag": 1,
+            "live": 3,
+            "destroyed": 1
+          }
+        ],
+        "1": [
+          {
+            "flag": 0,
+            "live": 3,
+            "destroyed": 1
+          },
+          {
+            "flag": 1,
+            "live": 3,
+            "destroyed": 1
+          }
+        ],
+        "2": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "3": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "4": [
+          {
+            "flag": 0,
+            "live": 2,
+            "destroyed": 2
+          },
+          {
+            "flag": 1,
+            "live": 2,
+            "destroyed": 2
+          }
+        ],
+        "5": [
+          {
+            "flag": 0,
+            "live": 2,
+            "destroyed": 2
+          },
+          {
+            "flag": 1,
+            "live": 2,
+            "destroyed": 2
+          }
+        ],
+        "6": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "7": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ]
+      },
+      "joint_repair": {
+        "engine": "maxsmt",
+        "scope": "observed_rootless_cycles",
+        "status": "structural_optimum",
+        "fixed_trace": true,
+        "trace_limitation": null,
+        "reason": null,
+        "minimum_cost": 1,
+        "selected": [
+          "c:@S@Node@FI@b"
+        ],
+        "fields": [
+          {
+            "field_id": "c:@S@Node@FI@a",
+            "field": "Node::a",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 19,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 1
+          },
+          {
+            "field_id": "c:@S@Node@FI@b",
+            "field": "Node::b",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 24,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 1
+          },
+          {
+            "field_id": "c:@S@Node@FI@c",
+            "field": "Node::c",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 29,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 2
+          }
+        ],
+        "graph_obligations": 1,
+        "evidence": [
+          {
+            "event": "exit",
+            "line": 325,
+            "witness": {
+              "flag": false
+            },
+            "rooted": false,
+            "instances": [
+              1,
+              2,
+              3
+            ],
+            "edges": [
+              {
+                "from": 1,
+                "to": 2,
+                "field_id": "c:@S@Node@FI@a",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 321,
+                  "column": 5
+                }
+              },
+              {
+                "from": 2,
+                "to": 3,
+                "field_id": "c:@S@Node@FI@b",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 322,
+                  "column": 5
+                }
+              },
+              {
+                "from": 3,
+                "to": 2,
+                "field_id": "c:@S@Node@FI@b",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 324,
+                  "column": 5
+                }
+              },
+              {
+                "from": 3,
+                "to": 1,
+                "field_id": "c:@S@Node@FI@c",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 323,
+                  "column": 5
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "all_fixed": {
+      "weights": [
+        null,
+        null,
+        null
+      ],
+      "legal_masks": [
+        0
+      ],
+      "feasible_masks": [],
+      "optimal_masks": [],
+      "oracle_cost": null,
+      "native": {
+        "0": [
+          {
+            "flag": 0,
+            "live": 2,
+            "destroyed": 2
+          },
+          {
+            "flag": 1,
+            "live": 2,
+            "destroyed": 2
+          }
+        ],
+        "1": [
+          {
+            "flag": 0,
+            "live": 2,
+            "destroyed": 2
+          },
+          {
+            "flag": 1,
+            "live": 2,
+            "destroyed": 2
+          }
+        ],
+        "2": [
+          {
+            "flag": 0,
+            "live": 2,
+            "destroyed": 2
+          },
+          {
+            "flag": 1,
+            "live": 2,
+            "destroyed": 2
+          }
+        ],
+        "3": [
+          {
+            "flag": 0,
+            "live": 2,
+            "destroyed": 2
+          },
+          {
+            "flag": 1,
+            "live": 2,
+            "destroyed": 2
+          }
+        ],
+        "4": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "5": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "6": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "7": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ]
+      },
+      "joint_repair": {
+        "engine": "maxsmt",
+        "scope": "observed_rootless_cycles",
+        "status": "no_structural_solution",
+        "fixed_trace": true,
+        "trace_limitation": null,
+        "reason": null,
+        "minimum_cost": null,
+        "selected": [],
+        "fields": [
+          {
+            "field_id": "c:@S@Node@FI@a",
+            "field": "Node::a",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 19,
+              "column": 27
+            },
+            "allowed": false,
+            "cost": null
+          },
+          {
+            "field_id": "c:@S@Node@FI@b",
+            "field": "Node::b",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 24,
+              "column": 27
+            },
+            "allowed": false,
+            "cost": null
+          },
+          {
+            "field_id": "c:@S@Node@FI@c",
+            "field": "Node::c",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 29,
+              "column": 27
+            },
+            "allowed": false,
+            "cost": null
+          }
+        ],
+        "graph_obligations": 1,
+        "evidence": [
+          {
+            "event": "exit",
+            "line": 337,
+            "witness": {
+              "flag": false
+            },
+            "rooted": false,
+            "instances": [
+              1,
+              2
+            ],
+            "edges": [
+              {
+                "from": 1,
+                "to": 2,
+                "field_id": "c:@S@Node@FI@c",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 335,
+                  "column": 5
+                }
+              },
+              {
+                "from": 2,
+                "to": 1,
+                "field_id": "c:@S@Node@FI@c",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 336,
+                  "column": 5
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "legal_fixed_dag": {
+      "weights": [
+        null,
+        null,
+        null
+      ],
+      "legal_masks": [
+        0
+      ],
+      "feasible_masks": [
+        0
+      ],
+      "optimal_masks": [
+        0
+      ],
+      "oracle_cost": 0,
+      "native": {
+        "0": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "1": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "2": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "3": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "4": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "5": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "6": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "7": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ]
+      },
+      "joint_repair": {
+        "engine": "maxsmt",
+        "scope": "observed_rootless_cycles",
+        "status": "no_observed_cycles",
+        "fixed_trace": true,
+        "trace_limitation": null,
+        "reason": null,
+        "minimum_cost": 0,
+        "selected": [],
+        "fields": [
+          {
+            "field_id": "c:@S@Node@FI@a",
+            "field": "Node::a",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 19,
+              "column": 27
+            },
+            "allowed": false,
+            "cost": null
+          },
+          {
+            "field_id": "c:@S@Node@FI@b",
+            "field": "Node::b",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 24,
+              "column": 27
+            },
+            "allowed": false,
+            "cost": null
+          },
+          {
+            "field_id": "c:@S@Node@FI@c",
+            "field": "Node::c",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 29,
+              "column": 27
+            },
+            "allowed": false,
+            "cost": null
+          }
+        ],
+        "graph_obligations": 0,
+        "evidence": []
+      }
+    },
+    "intersect_paths": {
+      "weights": [
+        2,
+        3,
+        1
+      ],
+      "legal_masks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "feasible_masks": [
+        1,
+        3,
+        5,
+        6,
+        7
+      ],
+      "optimal_masks": [
+        1
+      ],
+      "oracle_cost": 2,
+      "native": {
+        "0": [
+          {
+            "flag": 0,
+            "live": 2,
+            "destroyed": 2
+          },
+          {
+            "flag": 1,
+            "live": 2,
+            "destroyed": 2
+          }
+        ],
+        "1": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "2": [
+          {
+            "flag": 0,
+            "live": 2,
+            "destroyed": 2
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "3": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "4": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 2,
+            "destroyed": 2
+          }
+        ],
+        "5": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "6": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "7": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ]
+      },
+      "joint_repair": {
+        "engine": "maxsmt",
+        "scope": "observed_rootless_cycles",
+        "status": "structural_optimum",
+        "fixed_trace": true,
+        "trace_limitation": null,
+        "reason": null,
+        "minimum_cost": 2,
+        "selected": [
+          "c:@S@Node@FI@a"
+        ],
+        "fields": [
+          {
+            "field_id": "c:@S@Node@FI@a",
+            "field": "Node::a",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 19,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 2
+          },
+          {
+            "field_id": "c:@S@Node@FI@b",
+            "field": "Node::b",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 24,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 3
+          },
+          {
+            "field_id": "c:@S@Node@FI@c",
+            "field": "Node::c",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 29,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 1
+          }
+        ],
+        "graph_obligations": 2,
+        "evidence": [
+          {
+            "event": "exit",
+            "line": 366,
+            "witness": {
+              "flag": false
+            },
+            "rooted": false,
+            "instances": [
+              1,
+              2
+            ],
+            "edges": [
+              {
+                "from": 1,
+                "to": 2,
+                "field_id": "c:@S@Node@FI@a",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 359,
+                  "column": 5
+                }
+              },
+              {
+                "from": 2,
+                "to": 1,
+                "field_id": "c:@S@Node@FI@c",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 364,
+                  "column": 5
+                }
+              }
+            ]
+          },
+          {
+            "event": "exit",
+            "line": 366,
+            "witness": {
+              "flag": true
+            },
+            "rooted": false,
+            "instances": [
+              1,
+              2
+            ],
+            "edges": [
+              {
+                "from": 1,
+                "to": 2,
+                "field_id": "c:@S@Node@FI@a",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 359,
+                  "column": 5
+                }
+              },
+              {
+                "from": 2,
+                "to": 1,
+                "field_id": "c:@S@Node@FI@b",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 361,
+                  "column": 5
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "different_cores": {
+      "weights": [
+        2,
+        3,
+        1
+      ],
+      "legal_masks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "feasible_masks": [
+        5,
+        6,
+        7
+      ],
+      "optimal_masks": [
+        5
+      ],
+      "oracle_cost": 3,
+      "native": {
+        "0": [
+          {
+            "flag": 0,
+            "live": 3,
+            "destroyed": 1
+          },
+          {
+            "flag": 1,
+            "live": 3,
+            "destroyed": 1
+          }
+        ],
+        "1": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 1,
+            "destroyed": 3
+          }
+        ],
+        "2": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 1,
+            "destroyed": 3
+          }
+        ],
+        "3": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 1,
+            "destroyed": 3
+          }
+        ],
+        "4": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 2,
+            "destroyed": 2
+          }
+        ],
+        "5": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "6": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "7": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ]
+      },
+      "joint_repair": {
+        "engine": "maxsmt",
+        "scope": "observed_rootless_cycles",
+        "status": "structural_optimum",
+        "fixed_trace": true,
+        "trace_limitation": null,
+        "reason": null,
+        "minimum_cost": 3,
+        "selected": [
+          "c:@S@Node@FI@a",
+          "c:@S@Node@FI@c"
+        ],
+        "fields": [
+          {
+            "field_id": "c:@S@Node@FI@a",
+            "field": "Node::a",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 19,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 2
+          },
+          {
+            "field_id": "c:@S@Node@FI@b",
+            "field": "Node::b",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 24,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 3
+          },
+          {
+            "field_id": "c:@S@Node@FI@c",
+            "field": "Node::c",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 29,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 1
+          }
+        ],
+        "graph_obligations": 3,
+        "evidence": [
+          {
+            "event": "exit",
+            "line": 385,
+            "witness": {
+              "flag": false
+            },
+            "rooted": false,
+            "instances": [
+              1,
+              2,
+              3
+            ],
+            "edges": [
+              {
+                "from": 1,
+                "to": 2,
+                "field_id": "c:@S@Node@FI@a",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 376,
+                  "column": 5
+                }
+              },
+              {
+                "from": 2,
+                "to": 3,
+                "field_id": "c:@S@Node@FI@c",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 382,
+                  "column": 5
+                }
+              },
+              {
+                "from": 3,
+                "to": 1,
+                "field_id": "c:@S@Node@FI@b",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 383,
+                  "column": 5
+                }
+              }
+            ]
+          },
+          {
+            "event": "exit",
+            "line": 385,
+            "witness": {
+              "flag": true
+            },
+            "rooted": false,
+            "instances": [
+              1,
+              2
+            ],
+            "edges": [
+              {
+                "from": 1,
+                "to": 2,
+                "field_id": "c:@S@Node@FI@a",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 376,
+                  "column": 5
+                }
+              },
+              {
+                "from": 2,
+                "to": 1,
+                "field_id": "c:@S@Node@FI@b",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 378,
+                  "column": 5
+                }
+              }
+            ]
+          },
+          {
+            "event": "exit",
+            "line": 385,
+            "witness": {
+              "flag": true
+            },
+            "rooted": false,
+            "instances": [
+              3
+            ],
+            "edges": [
+              {
+                "from": 3,
+                "to": 3,
+                "field_id": "c:@S@Node@FI@c",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 379,
+                  "column": 5
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "extra_shortcut": {
+      "weights": [
+        2,
+        1,
+        3
+      ],
+      "legal_masks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "feasible_masks": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "optimal_masks": [
+        2
+      ],
+      "oracle_cost": 1,
+      "native": {
+        "0": [
+          {
+            "flag": 0,
+            "live": 4,
+            "destroyed": 0
+          },
+          {
+            "flag": 1,
+            "live": 4,
+            "destroyed": 0
+          }
+        ],
+        "1": [
+          {
+            "flag": 0,
+            "live": 3,
+            "destroyed": 1
+          },
+          {
+            "flag": 1,
+            "live": 3,
+            "destroyed": 1
+          }
+        ],
+        "2": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "3": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "4": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "5": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "6": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "7": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ]
+      },
+      "joint_repair": {
+        "engine": "maxsmt",
+        "scope": "observed_rootless_cycles",
+        "status": "structural_optimum",
+        "fixed_trace": true,
+        "trace_limitation": null,
+        "reason": null,
+        "minimum_cost": 1,
+        "selected": [
+          "c:@S@Node@FI@b"
+        ],
+        "fields": [
+          {
+            "field_id": "c:@S@Node@FI@a",
+            "field": "Node::a",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 19,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 2
+          },
+          {
+            "field_id": "c:@S@Node@FI@b",
+            "field": "Node::b",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 24,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 1
+          },
+          {
+            "field_id": "c:@S@Node@FI@c",
+            "field": "Node::c",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 29,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 3
+          }
+        ],
+        "graph_obligations": 1,
+        "evidence": [
+          {
+            "event": "exit",
+            "line": 400,
+            "witness": {
+              "flag": false
+            },
+            "rooted": false,
+            "instances": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "edges": [
+              {
+                "from": 1,
+                "to": 2,
+                "field_id": "c:@S@Node@FI@a",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 395,
+                  "column": 5
+                }
+              },
+              {
+                "from": 1,
+                "to": 3,
+                "field_id": "c:@S@Node@FI@c",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 399,
+                  "column": 5
+                }
+              },
+              {
+                "from": 2,
+                "to": 3,
+                "field_id": "c:@S@Node@FI@a",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 396,
+                  "column": 5
+                }
+              },
+              {
+                "from": 3,
+                "to": 4,
+                "field_id": "c:@S@Node@FI@b",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 397,
+                  "column": 5
+                }
+              },
+              {
+                "from": 4,
+                "to": 1,
+                "field_id": "c:@S@Node@FI@c",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 398,
+                  "column": 5
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "fixed_chain": {
+      "weights": [
+        null,
+        2,
+        1
+      ],
+      "legal_masks": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "feasible_masks": [
+        6
+      ],
+      "optimal_masks": [
+        6
+      ],
+      "oracle_cost": 3,
+      "native": {
+        "0": [
+          {
+            "flag": 0,
+            "live": 3,
+            "destroyed": 1
+          },
+          {
+            "flag": 1,
+            "live": 3,
+            "destroyed": 1
+          }
+        ],
+        "1": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "2": [
+          {
+            "flag": 0,
+            "live": 2,
+            "destroyed": 2
+          },
+          {
+            "flag": 1,
+            "live": 2,
+            "destroyed": 2
+          }
+        ],
+        "3": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "4": [
+          {
+            "flag": 0,
+            "live": 3,
+            "destroyed": 1
+          },
+          {
+            "flag": 1,
+            "live": 3,
+            "destroyed": 1
+          }
+        ],
+        "5": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "6": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "7": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ]
+      },
+      "joint_repair": {
+        "engine": "maxsmt",
+        "scope": "observed_rootless_cycles",
+        "status": "structural_optimum",
+        "fixed_trace": true,
+        "trace_limitation": null,
+        "reason": null,
+        "minimum_cost": 3,
+        "selected": [
+          "c:@S@Node@FI@b",
+          "c:@S@Node@FI@c"
+        ],
+        "fields": [
+          {
+            "field_id": "c:@S@Node@FI@a",
+            "field": "Node::a",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 19,
+              "column": 27
+            },
+            "allowed": false,
+            "cost": null
+          },
+          {
+            "field_id": "c:@S@Node@FI@b",
+            "field": "Node::b",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 24,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 2
+          },
+          {
+            "field_id": "c:@S@Node@FI@c",
+            "field": "Node::c",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 29,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 1
+          }
+        ],
+        "graph_obligations": 1,
+        "evidence": [
+          {
+            "event": "exit",
+            "line": 414,
+            "witness": {
+              "flag": false
+            },
+            "rooted": false,
+            "instances": [
+              1,
+              2,
+              3
+            ],
+            "edges": [
+              {
+                "from": 1,
+                "to": 2,
+                "field_id": "c:@S@Node@FI@a",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 410,
+                  "column": 5
+                }
+              },
+              {
+                "from": 2,
+                "to": 3,
+                "field_id": "c:@S@Node@FI@a",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 411,
+                  "column": 5
+                }
+              },
+              {
+                "from": 3,
+                "to": 1,
+                "field_id": "c:@S@Node@FI@b",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 412,
+                  "column": 5
+                }
+              },
+              {
+                "from": 3,
+                "to": 2,
+                "field_id": "c:@S@Node@FI@c",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 413,
+                  "column": 5
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "branch_self": {
+      "weights": [
+        1,
+        1,
+        1
+      ],
+      "legal_masks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "feasible_masks": [
+        1,
+        3,
+        5,
+        7
+      ],
+      "optimal_masks": [
+        1
+      ],
+      "oracle_cost": 1,
+      "native": {
+        "0": [
+          {
+            "flag": 0,
+            "live": 1,
+            "destroyed": 3
+          },
+          {
+            "flag": 1,
+            "live": 3,
+            "destroyed": 1
+          }
+        ],
+        "1": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "2": [
+          {
+            "flag": 0,
+            "live": 1,
+            "destroyed": 3
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "3": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "4": [
+          {
+            "flag": 0,
+            "live": 1,
+            "destroyed": 3
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "5": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "6": [
+          {
+            "flag": 0,
+            "live": 1,
+            "destroyed": 3
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "7": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ]
+      },
+      "joint_repair": {
+        "engine": "maxsmt",
+        "scope": "observed_rootless_cycles",
+        "status": "structural_optimum",
+        "fixed_trace": true,
+        "trace_limitation": null,
+        "reason": null,
+        "minimum_cost": 1,
+        "selected": [
+          "c:@S@Node@FI@a"
+        ],
+        "fields": [
+          {
+            "field_id": "c:@S@Node@FI@a",
+            "field": "Node::a",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 19,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 1
+          },
+          {
+            "field_id": "c:@S@Node@FI@b",
+            "field": "Node::b",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 24,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 1
+          },
+          {
+            "field_id": "c:@S@Node@FI@c",
+            "field": "Node::c",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 29,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 1
+          }
+        ],
+        "graph_obligations": 2,
+        "evidence": [
+          {
+            "event": "exit",
+            "line": 432,
+            "witness": {
+              "flag": false
+            },
+            "rooted": false,
+            "instances": [
+              3
+            ],
+            "edges": [
+              {
+                "from": 3,
+                "to": 3,
+                "field_id": "c:@S@Node@FI@a",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 430,
+                  "column": 5
+                }
+              }
+            ]
+          },
+          {
+            "event": "exit",
+            "line": 432,
+            "witness": {
+              "flag": true
+            },
+            "rooted": false,
+            "instances": [
+              1,
+              2,
+              3
+            ],
+            "edges": [
+              {
+                "from": 1,
+                "to": 2,
+                "field_id": "c:@S@Node@FI@a",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 424,
+                  "column": 5
+                }
+              },
+              {
+                "from": 2,
+                "to": 3,
+                "field_id": "c:@S@Node@FI@b",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 425,
+                  "column": 5
+                }
+              },
+              {
+                "from": 3,
+                "to": 1,
+                "field_id": "c:@S@Node@FI@c",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 427,
+                  "column": 5
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "double_fixed": {
+      "weights": [
+        4,
+        null,
+        null
+      ],
+      "legal_masks": [
+        0,
+        1
+      ],
+      "feasible_masks": [
+        1
+      ],
+      "optimal_masks": [
+        1
+      ],
+      "oracle_cost": 4,
+      "native": {
+        "0": [
+          {
+            "flag": 0,
+            "live": 4,
+            "destroyed": 0
+          },
+          {
+            "flag": 1,
+            "live": 4,
+            "destroyed": 0
+          }
+        ],
+        "1": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "2": [
+          {
+            "flag": 0,
+            "live": 2,
+            "destroyed": 2
+          },
+          {
+            "flag": 1,
+            "live": 2,
+            "destroyed": 2
+          }
+        ],
+        "3": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "4": [
+          {
+            "flag": 0,
+            "live": 2,
+            "destroyed": 2
+          },
+          {
+            "flag": 1,
+            "live": 2,
+            "destroyed": 2
+          }
+        ],
+        "5": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "6": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "7": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ]
+      },
+      "joint_repair": {
+        "engine": "maxsmt",
+        "scope": "observed_rootless_cycles",
+        "status": "structural_optimum",
+        "fixed_trace": true,
+        "trace_limitation": null,
+        "reason": null,
+        "minimum_cost": 4,
+        "selected": [
+          "c:@S@Node@FI@a"
+        ],
+        "fields": [
+          {
+            "field_id": "c:@S@Node@FI@a",
+            "field": "Node::a",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 19,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 4
+          },
+          {
+            "field_id": "c:@S@Node@FI@b",
+            "field": "Node::b",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 24,
+              "column": 27
+            },
+            "allowed": false,
+            "cost": null
+          },
+          {
+            "field_id": "c:@S@Node@FI@c",
+            "field": "Node::c",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 29,
+              "column": 27
+            },
+            "allowed": false,
+            "cost": null
+          }
+        ],
+        "graph_obligations": 2,
+        "evidence": [
+          {
+            "event": "exit",
+            "line": 446,
+            "witness": {
+              "flag": false
+            },
+            "rooted": false,
+            "instances": [
+              1,
+              2
+            ],
+            "edges": [
+              {
+                "from": 1,
+                "to": 2,
+                "field_id": "c:@S@Node@FI@b",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 442,
+                  "column": 5
+                }
+              },
+              {
+                "from": 2,
+                "to": 1,
+                "field_id": "c:@S@Node@FI@a",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 443,
+                  "column": 5
+                }
+              }
+            ]
+          },
+          {
+            "event": "exit",
+            "line": 446,
+            "witness": {
+              "flag": false
+            },
+            "rooted": false,
+            "instances": [
+              3,
+              4
+            ],
+            "edges": [
+              {
+                "from": 3,
+                "to": 4,
+                "field_id": "c:@S@Node@FI@c",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 444,
+                  "column": 5
+                }
+              },
+              {
+                "from": 4,
+                "to": 3,
+                "field_id": "c:@S@Node@FI@a",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 445,
+                  "column": 5
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "disjoint_paths": {
+      "weights": [
+        1,
+        1,
+        3
+      ],
+      "legal_masks": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "feasible_masks": [
+        5,
+        6,
+        7
+      ],
+      "optimal_masks": [
+        5,
+        6
+      ],
+      "oracle_cost": 4,
+      "native": {
+        "0": [
+          {
+            "flag": 0,
+            "live": 2,
+            "destroyed": 2
+          },
+          {
+            "flag": 1,
+            "live": 3,
+            "destroyed": 1
+          }
+        ],
+        "1": [
+          {
+            "flag": 0,
+            "live": 2,
+            "destroyed": 2
+          },
+          {
+            "flag": 1,
+            "live": 1,
+            "destroyed": 3
+          }
+        ],
+        "2": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 1,
+            "destroyed": 3
+          }
+        ],
+        "3": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 1,
+            "destroyed": 3
+          }
+        ],
+        "4": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 2,
+            "destroyed": 2
+          }
+        ],
+        "5": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "6": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "7": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ]
+      },
+      "joint_repair": {
+        "engine": "maxsmt",
+        "scope": "observed_rootless_cycles",
+        "status": "structural_optimum",
+        "fixed_trace": true,
+        "trace_limitation": null,
+        "reason": null,
+        "minimum_cost": 4,
+        "selected": [
+          "c:@S@Node@FI@a",
+          "c:@S@Node@FI@c"
+        ],
+        "fields": [
+          {
+            "field_id": "c:@S@Node@FI@a",
+            "field": "Node::a",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 19,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 1
+          },
+          {
+            "field_id": "c:@S@Node@FI@b",
+            "field": "Node::b",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 24,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 1
+          },
+          {
+            "field_id": "c:@S@Node@FI@c",
+            "field": "Node::c",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 29,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 3
+          }
+        ],
+        "graph_obligations": 3,
+        "evidence": [
+          {
+            "event": "exit",
+            "line": 466,
+            "witness": {
+              "flag": false
+            },
+            "rooted": false,
+            "instances": [
+              1,
+              2
+            ],
+            "edges": [
+              {
+                "from": 1,
+                "to": 2,
+                "field_id": "c:@S@Node@FI@b",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 463,
+                  "column": 5
+                }
+              },
+              {
+                "from": 2,
+                "to": 1,
+                "field_id": "c:@S@Node@FI@c",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 464,
+                  "column": 5
+                }
+              }
+            ]
+          },
+          {
+            "event": "exit",
+            "line": 466,
+            "witness": {
+              "flag": true
+            },
+            "rooted": false,
+            "instances": [
+              1,
+              2
+            ],
+            "edges": [
+              {
+                "from": 1,
+                "to": 2,
+                "field_id": "c:@S@Node@FI@a",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 458,
+                  "column": 5
+                }
+              },
+              {
+                "from": 2,
+                "to": 1,
+                "field_id": "c:@S@Node@FI@b",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 459,
+                  "column": 5
+                }
+              }
+            ]
+          },
+          {
+            "event": "exit",
+            "line": 466,
+            "witness": {
+              "flag": true
+            },
+            "rooted": false,
+            "instances": [
+              3
+            ],
+            "edges": [
+              {
+                "from": 3,
+                "to": 3,
+                "field_id": "c:@S@Node@FI@c",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 460,
+                  "column": 5
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "controls": {
+    "guard_observer": {
+      "native": {
+        "0": [
+          {
+            "flag": 0,
+            "live": 3,
+            "destroyed": 1
+          },
+          {
+            "flag": 1,
+            "live": 3,
+            "destroyed": 1
+          }
+        ],
+        "1": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "2": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "3": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "4": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "5": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "6": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ],
+        "7": [
+          {
+            "flag": 0,
+            "live": 0,
+            "destroyed": 4
+          },
+          {
+            "flag": 1,
+            "live": 0,
+            "destroyed": 4
+          }
+        ]
+      },
+      "joint_repair": {
+        "engine": "maxsmt",
+        "scope": "observed_rootless_cycles",
+        "status": "requires_reexecution",
+        "fixed_trace": false,
+        "trace_limitation": "ownership read or unsupported expression on line 481",
+        "reason": "ownership read or unsupported expression on line 481",
+        "minimum_cost": null,
+        "selected": [],
+        "fields": [
+          {
+            "field_id": "c:@S@Node@FI@a",
+            "field": "Node::a",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 19,
+              "column": 27
+            },
+            "allowed": false,
+            "cost": null
+          },
+          {
+            "field_id": "c:@S@Node@FI@b",
+            "field": "Node::b",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 24,
+              "column": 27
+            },
+            "allowed": false,
+            "cost": null
+          },
+          {
+            "field_id": "c:@S@Node@FI@c",
+            "field": "Node::c",
+            "declaration": {
+              "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+              "line": 29,
+              "column": 27
+            },
+            "allowed": true,
+            "cost": 1
+          }
+        ],
+        "graph_obligations": 1,
+        "evidence": [
+          {
+            "event": "exit",
+            "line": 486,
+            "witness": {
+              "flag": false
+            },
+            "rooted": false,
+            "instances": [
+              1,
+              2
+            ],
+            "edges": [
+              {
+                "from": 1,
+                "to": 2,
+                "field_id": "c:@S@Node@FI@a",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 483,
+                  "column": 5
+                }
+              },
+              {
+                "from": 2,
+                "to": 1,
+                "field_id": "c:@S@Node@FI@b",
+                "write": {
+                  "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                  "line": 484,
+                  "column": 5
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "budget": {
+      "engine": "maxsmt",
+      "scope": "observed_rootless_cycles",
+      "status": "inconclusive",
+      "fixed_trace": true,
+      "trace_limitation": null,
+      "reason": "max_states",
+      "minimum_cost": null,
+      "selected": [],
+      "fields": [
+        {
+          "field_id": "c:@S@Node@FI@a",
+          "field": "Node::a",
+          "declaration": {
+            "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+            "line": 19,
+            "column": 27
+          },
+          "allowed": true,
+          "cost": 1
+        },
+        {
+          "field_id": "c:@S@Node@FI@b",
+          "field": "Node::b",
+          "declaration": {
+            "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+            "line": 24,
+            "column": 27
+          },
+          "allowed": true,
+          "cost": 2
+        },
+        {
+          "field_id": "c:@S@Node@FI@c",
+          "field": "Node::c",
+          "declaration": {
+            "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+            "line": 29,
+            "column": 27
+          },
+          "allowed": true,
+          "cost": 3
+        }
+      ],
+      "graph_obligations": 0,
+      "evidence": []
+    },
+    "opaque": {
+      "engine": "maxsmt",
+      "scope": "observed_rootless_cycles",
+      "status": "inconclusive",
+      "fixed_trace": false,
+      "trace_limitation": "unavailable helper on line 487",
+      "reason": "opaque effects at boundary",
+      "minimum_cost": null,
+      "selected": [],
+      "fields": [
+        {
+          "field_id": "c:@S@Node@FI@a",
+          "field": "Node::a",
+          "declaration": {
+            "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+            "line": 19,
+            "column": 27
+          },
+          "allowed": true,
+          "cost": 1
+        },
+        {
+          "field_id": "c:@S@Node@FI@b",
+          "field": "Node::b",
+          "declaration": {
+            "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+            "line": 24,
+            "column": 27
+          },
+          "allowed": true,
+          "cost": 2
+        },
+        {
+          "field_id": "c:@S@Node@FI@c",
+          "field": "Node::c",
+          "declaration": {
+            "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+            "line": 29,
+            "column": 27
+          },
+          "allowed": true,
+          "cost": 3
+        }
+      ],
+      "graph_obligations": 1,
+      "evidence": [
+        {
+          "event": "exit",
+          "line": 488,
+          "witness": {},
+          "rooted": false,
+          "instances": [
+            1
+          ],
+          "edges": [
+            {
+              "from": 1,
+              "to": 1,
+              "field_id": "c:@S@Node@FI@a",
+              "write": {
+                "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                "line": 488,
+                "column": 48
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "derived_cost": {
+      "engine": "maxsmt",
+      "scope": "observed_rootless_cycles",
+      "status": "structural_optimum",
+      "fixed_trace": true,
+      "trace_limitation": null,
+      "reason": null,
+      "minimum_cost": 4,
+      "selected": [
+        "c:@S@Node@FI@b",
+        "c:@S@Node@FI@c"
+      ],
+      "fields": [
+        {
+          "field_id": "c:@S@Node@FI@a",
+          "field": "Node::a",
+          "declaration": {
+            "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+            "line": 19,
+            "column": 27
+          },
+          "allowed": true,
+          "cost": 7
+        },
+        {
+          "field_id": "c:@S@Node@FI@b",
+          "field": "Node::b",
+          "declaration": {
+            "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+            "line": 24,
+            "column": 27
+          },
+          "allowed": true,
+          "cost": 2
+        },
+        {
+          "field_id": "c:@S@Node@FI@c",
+          "field": "Node::c",
+          "declaration": {
+            "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+            "line": 29,
+            "column": 27
+          },
+          "allowed": true,
+          "cost": 2
+        }
+      ],
+      "graph_obligations": 1,
+      "evidence": [
+        {
+          "event": "exit",
+          "line": 59,
+          "witness": {
+            "flag": false
+          },
+          "rooted": false,
+          "instances": [
+            1,
+            2
+          ],
+          "edges": [
+            {
+              "from": 1,
+              "to": 2,
+              "field_id": "c:@S@Node@FI@a",
+              "write": {
+                "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                "line": 56,
+                "column": 5
+              }
+            },
+            {
+              "from": 2,
+              "to": 1,
+              "field_id": "c:@S@Node@FI@b",
+              "write": {
+                "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                "line": 57,
+                "column": 5
+              }
+            },
+            {
+              "from": 2,
+              "to": 1,
+              "field_id": "c:@S@Node@FI@c",
+              "write": {
+                "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                "line": 58,
+                "column": 5
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "implicit_forbid": {
+      "engine": "maxsmt",
+      "scope": "observed_rootless_cycles",
+      "status": "no_structural_solution",
+      "fixed_trace": true,
+      "trace_limitation": null,
+      "reason": null,
+      "minimum_cost": null,
+      "selected": [],
+      "fields": [
+        {
+          "field_id": "c:@S@Node@FI@a",
+          "field": "Node::a",
+          "declaration": {
+            "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+            "line": 19,
+            "column": 27
+          },
+          "allowed": true,
+          "cost": 1
+        },
+        {
+          "field_id": "c:@S@Node@FI@b",
+          "field": "Node::b",
+          "declaration": {
+            "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+            "line": 24,
+            "column": 27
+          },
+          "allowed": false,
+          "cost": null
+        }
+      ],
+      "graph_obligations": 1,
+      "evidence": [
+        {
+          "event": "exit",
+          "line": 46,
+          "witness": {
+            "flag": false
+          },
+          "rooted": false,
+          "instances": [
+            1
+          ],
+          "edges": [
+            {
+              "from": 1,
+              "to": 1,
+              "field_id": "c:@S@Node@FI@a",
+              "write": {
+                "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                "line": 44,
+                "column": 5
+              }
+            },
+            {
+              "from": 1,
+              "to": 1,
+              "field_id": "c:@S@Node@FI@b",
+              "write": {
+                "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                "line": 45,
+                "column": 5
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "returned_all": {
+      "engine": "maxsmt",
+      "scope": "all_observed_cycles",
+      "status": "structural_optimum",
+      "fixed_trace": true,
+      "trace_limitation": null,
+      "reason": null,
+      "minimum_cost": 1,
+      "selected": [
+        "c:@S@Node@FI@a"
+      ],
+      "fields": [
+        {
+          "field_id": "c:@S@Node@FI@a",
+          "field": "Node::a",
+          "declaration": {
+            "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+            "line": 19,
+            "column": 27
+          },
+          "allowed": true,
+          "cost": 1
+        },
+        {
+          "field_id": "c:@S@Node@FI@b",
+          "field": "Node::b",
+          "declaration": {
+            "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+            "line": 24,
+            "column": 27
+          },
+          "allowed": false,
+          "cost": null
+        },
+        {
+          "field_id": "c:@S@Node@FI@c",
+          "field": "Node::c",
+          "declaration": {
+            "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+            "line": 29,
+            "column": 27
+          },
+          "allowed": false,
+          "cost": null
+        }
+      ],
+      "graph_obligations": 1,
+      "evidence": [
+        {
+          "event": "exit",
+          "line": 489,
+          "witness": {},
+          "rooted": true,
+          "instances": [
+            1
+          ],
+          "edges": [
+            {
+              "from": 1,
+              "to": 1,
+              "field_id": "c:@S@Node@FI@a",
+              "write": {
+                "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+                "line": 489,
+                "column": 50
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "returned_default": {
+      "engine": "maxsmt",
+      "scope": "observed_rootless_cycles",
+      "status": "no_observed_cycles",
+      "fixed_trace": true,
+      "trace_limitation": null,
+      "reason": null,
+      "minimum_cost": 0,
+      "selected": [],
+      "fields": [
+        {
+          "field_id": "c:@S@Node@FI@a",
+          "field": "Node::a",
+          "declaration": {
+            "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+            "line": 19,
+            "column": 27
+          },
+          "allowed": true,
+          "cost": 1
+        },
+        {
+          "field_id": "c:@S@Node@FI@b",
+          "field": "Node::b",
+          "declaration": {
+            "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+            "line": 24,
+            "column": 27
+          },
+          "allowed": false,
+          "cost": null
+        },
+        {
+          "field_id": "c:@S@Node@FI@c",
+          "field": "Node::c",
+          "declaration": {
+            "file": "C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{dc1248c3-79a1-4f14-9073-955d4e912bf7}\\Temp\\tmp2n_0yib2\\joint.cpp",
+            "line": 29,
+            "column": 27
+          },
+          "allowed": false,
+          "cost": null
+        }
+      ],
+      "graph_obligations": 0,
+      "evidence": []
+    },
+    "optimizer_timeout": {
+      "status": "inconclusive",
+      "reason": "canceled",
+      "native_budget_ms": 1,
+      "obligations": 149,
+      "predicate_queries": 0
+    }
+  }
+}

@@ -1,0 +1,1006 @@
+{
+  "tool_sha256": "a7673ab08835d1d4168dd700ebbf12571d358a7ff26ceaa8f595a01f862099f2",
+  "archive_sha256": "1586508029a7d0670dfcb2d97575dcdc242d3868a259742b69f100801ab4e16b",
+  "baseline_database": "f711d289d4865b350572ee941d7a4f910095a9cffccf71ae7f8345a433402cef",
+  "runs": {
+    "original": {
+      "protocol": {
+        "scope": "reviewed_single_worker_fifo",
+        "flush_tail": "worker-local flush handle released before caller continues",
+        "metrics": {
+          "pool_expired_at_release": 1,
+          "worker_stopped_at_release": 1,
+          "accepted": 1,
+          "late": 0,
+          "shutdown_errors": 1,
+          "queued_logger_alive": 1,
+          "queued_delivered": 1
+        },
+        "contracts": [
+          {
+            "contract": "pool_expired_at_release",
+            "line": 27,
+            "field": "thread_pool_",
+            "field_kind": "weak_ptr",
+            "declaration": {
+              "file": "/tmp/shutdown-714wri_n/spdlog-1.14.1/include/spdlog/async_logger.h",
+              "line": 67,
+              "column": 41
+            },
+            "verdict": "satisfied"
+          },
+          {
+            "contract": "queued_logger_alive",
+            "line": 45,
+            "field": "worker_ptr",
+            "field_kind": "shared_ptr",
+            "declaration": {
+              "file": "/tmp/shutdown-714wri_n/spdlog-1.14.1/include/spdlog/details/thread_pool.h",
+              "line": 30,
+              "column": 22
+            },
+            "verdict": "satisfied"
+          }
+        ],
+        "events": [
+          {
+            "pool": 3,
+            "event": "worker_started",
+            "line": 17,
+            "detail": ""
+          },
+          {
+            "pool": 3,
+            "event": "enqueued",
+            "line": 23,
+            "detail": "accepted"
+          },
+          {
+            "pool": 3,
+            "event": "delivered",
+            "line": 24,
+            "detail": "accepted"
+          },
+          {
+            "pool": 3,
+            "event": "flush_acknowledged",
+            "line": 24,
+            "detail": ""
+          },
+          {
+            "pool": 3,
+            "event": "enqueue_terminate",
+            "line": 26,
+            "detail": ""
+          },
+          {
+            "pool": 3,
+            "event": "worker_exit",
+            "line": 26,
+            "detail": ""
+          },
+          {
+            "pool": 3,
+            "event": "stop_callback",
+            "line": 26,
+            "detail": ""
+          },
+          {
+            "pool": 3,
+            "event": "release_callback_capture",
+            "line": 26,
+            "detail": ""
+          },
+          {
+            "pool": 3,
+            "event": "join_returned",
+            "line": 26,
+            "detail": ""
+          },
+          {
+            "pool": 3,
+            "event": "release_members",
+            "line": 26,
+            "detail": "threads_, q_"
+          },
+          {
+            "pool": 6,
+            "event": "worker_started",
+            "line": 38,
+            "detail": ""
+          },
+          {
+            "pool": 6,
+            "event": "enqueued",
+            "line": 43,
+            "detail": "queued"
+          },
+          {
+            "pool": 6,
+            "event": "gate_opened",
+            "line": 46,
+            "detail": ""
+          },
+          {
+            "pool": 6,
+            "event": "delivered",
+            "line": 47,
+            "detail": "queued"
+          },
+          {
+            "pool": 6,
+            "event": "flush_acknowledged",
+            "line": 47,
+            "detail": ""
+          },
+          {
+            "pool": 6,
+            "event": "enqueue_terminate",
+            "line": 50,
+            "detail": ""
+          },
+          {
+            "pool": 6,
+            "event": "worker_exit",
+            "line": 50,
+            "detail": ""
+          },
+          {
+            "pool": 6,
+            "event": "join_returned",
+            "line": 50,
+            "detail": ""
+          },
+          {
+            "pool": 6,
+            "event": "release_members",
+            "line": 50,
+            "detail": "threads_, q_"
+          }
+        ]
+      }
+    },
+    "original_without_first_flush": {
+      "protocol": {
+        "scope": "reviewed_single_worker_fifo",
+        "flush_tail": "worker-local flush handle released before caller continues",
+        "metrics": {
+          "pool_expired_at_release": 1,
+          "worker_stopped_at_release": 1,
+          "accepted": 1,
+          "late": 0,
+          "shutdown_errors": 1,
+          "queued_logger_alive": 1,
+          "queued_delivered": 1
+        },
+        "contracts": [
+          {
+            "contract": "pool_expired_at_release",
+            "line": 27,
+            "field": "thread_pool_",
+            "field_kind": "weak_ptr",
+            "declaration": {
+              "file": "/tmp/shutdown-714wri_n/spdlog-1.14.1/include/spdlog/async_logger.h",
+              "line": 67,
+              "column": 41
+            },
+            "verdict": "satisfied"
+          },
+          {
+            "contract": "queued_logger_alive",
+            "line": 45,
+            "field": "worker_ptr",
+            "field_kind": "shared_ptr",
+            "declaration": {
+              "file": "/tmp/shutdown-714wri_n/spdlog-1.14.1/include/spdlog/details/thread_pool.h",
+              "line": 30,
+              "column": 22
+            },
+            "verdict": "satisfied"
+          }
+        ],
+        "events": [
+          {
+            "pool": 3,
+            "event": "worker_started",
+            "line": 17,
+            "detail": ""
+          },
+          {
+            "pool": 3,
+            "event": "enqueued",
+            "line": 23,
+            "detail": "accepted"
+          },
+          {
+            "pool": 3,
+            "event": "enqueue_terminate",
+            "line": 26,
+            "detail": ""
+          },
+          {
+            "pool": 3,
+            "event": "delivered",
+            "line": 26,
+            "detail": "accepted"
+          },
+          {
+            "pool": 3,
+            "event": "worker_exit",
+            "line": 26,
+            "detail": ""
+          },
+          {
+            "pool": 3,
+            "event": "stop_callback",
+            "line": 26,
+            "detail": ""
+          },
+          {
+            "pool": 3,
+            "event": "release_callback_capture",
+            "line": 26,
+            "detail": ""
+          },
+          {
+            "pool": 3,
+            "event": "join_returned",
+            "line": 26,
+            "detail": ""
+          },
+          {
+            "pool": 3,
+            "event": "release_members",
+            "line": 26,
+            "detail": "threads_, q_"
+          },
+          {
+            "pool": 6,
+            "event": "worker_started",
+            "line": 38,
+            "detail": ""
+          },
+          {
+            "pool": 6,
+            "event": "enqueued",
+            "line": 43,
+            "detail": "queued"
+          },
+          {
+            "pool": 6,
+            "event": "gate_opened",
+            "line": 46,
+            "detail": ""
+          },
+          {
+            "pool": 6,
+            "event": "delivered",
+            "line": 47,
+            "detail": "queued"
+          },
+          {
+            "pool": 6,
+            "event": "flush_acknowledged",
+            "line": 47,
+            "detail": ""
+          },
+          {
+            "pool": 6,
+            "event": "enqueue_terminate",
+            "line": 50,
+            "detail": ""
+          },
+          {
+            "pool": 6,
+            "event": "worker_exit",
+            "line": 50,
+            "detail": ""
+          },
+          {
+            "pool": 6,
+            "event": "join_returned",
+            "line": 50,
+            "detail": ""
+          },
+          {
+            "pool": 6,
+            "event": "release_members",
+            "line": 50,
+            "detail": "threads_, q_"
+          }
+        ]
+      },
+      "native": {
+        "released_after_drain": 1,
+        "sink_released": 1,
+        "pool_expired_at_release": 1,
+        "worker_stopped_at_release": 1,
+        "worker_stopped_final": 1,
+        "accepted": 1,
+        "late": 0,
+        "shutdown_errors": 1,
+        "queued_logger_alive": 1,
+        "queued_delivered": 1,
+        "queued_logger_expired_final": 1
+      }
+    },
+    "pool_owner": {
+      "protocol": {
+        "scope": "reviewed_single_worker_fifo",
+        "flush_tail": "worker-local flush handle released before caller continues",
+        "metrics": {
+          "pool_expired_at_release": 0,
+          "worker_stopped_at_release": 0,
+          "accepted": 1,
+          "late": 1,
+          "shutdown_errors": 0,
+          "queued_logger_alive": 1,
+          "queued_delivered": 1
+        },
+        "contracts": [
+          {
+            "contract": "pool_expired_at_release",
+            "line": 27,
+            "field": "thread_pool_",
+            "field_kind": "shared_ptr",
+            "declaration": {
+              "file": "/tmp/shutdown-714wri_n/spdlog-1.14.1/include/spdlog/async_logger.h",
+              "line": 67,
+              "column": 43
+            },
+            "verdict": "violated"
+          },
+          {
+            "contract": "queued_logger_alive",
+            "line": 45,
+            "field": "worker_ptr",
+            "field_kind": "shared_ptr",
+            "declaration": {
+              "file": "/tmp/shutdown-714wri_n/spdlog-1.14.1/include/spdlog/details/thread_pool.h",
+              "line": 30,
+              "column": 22
+            },
+            "verdict": "satisfied"
+          }
+        ],
+        "events": [
+          {
+            "pool": 3,
+            "event": "worker_started",
+            "line": 17,
+            "detail": ""
+          },
+          {
+            "pool": 3,
+            "event": "enqueued",
+            "line": 23,
+            "detail": "accepted"
+          },
+          {
+            "pool": 3,
+            "event": "delivered",
+            "line": 24,
+            "detail": "accepted"
+          },
+          {
+            "pool": 3,
+            "event": "flush_acknowledged",
+            "line": 24,
+            "detail": ""
+          },
+          {
+            "pool": 3,
+            "event": "enqueued",
+            "line": 30,
+            "detail": "late"
+          },
+          {
+            "pool": 3,
+            "event": "delivered",
+            "line": 31,
+            "detail": "late"
+          },
+          {
+            "pool": 3,
+            "event": "flush_acknowledged",
+            "line": 31,
+            "detail": ""
+          },
+          {
+            "pool": 3,
+            "event": "enqueue_terminate",
+            "line": 33,
+            "detail": ""
+          },
+          {
+            "pool": 3,
+            "event": "worker_exit",
+            "line": 33,
+            "detail": ""
+          },
+          {
+            "pool": 3,
+            "event": "stop_callback",
+            "line": 33,
+            "detail": ""
+          },
+          {
+            "pool": 3,
+            "event": "release_callback_capture",
+            "line": 33,
+            "detail": ""
+          },
+          {
+            "pool": 3,
+            "event": "join_returned",
+            "line": 33,
+            "detail": ""
+          },
+          {
+            "pool": 3,
+            "event": "release_members",
+            "line": 33,
+            "detail": "threads_, q_"
+          },
+          {
+            "pool": 7,
+            "event": "worker_started",
+            "line": 38,
+            "detail": ""
+          },
+          {
+            "pool": 7,
+            "event": "enqueued",
+            "line": 43,
+            "detail": "queued"
+          },
+          {
+            "pool": 7,
+            "event": "gate_opened",
+            "line": 46,
+            "detail": ""
+          },
+          {
+            "pool": 7,
+            "event": "delivered",
+            "line": 47,
+            "detail": "queued"
+          },
+          {
+            "pool": 7,
+            "event": "flush_acknowledged",
+            "line": 47,
+            "detail": ""
+          },
+          {
+            "pool": 7,
+            "event": "enqueue_terminate",
+            "line": 50,
+            "detail": ""
+          },
+          {
+            "pool": 7,
+            "event": "worker_exit",
+            "line": 50,
+            "detail": ""
+          },
+          {
+            "pool": 7,
+            "event": "join_returned",
+            "line": 50,
+            "detail": ""
+          },
+          {
+            "pool": 7,
+            "event": "release_members",
+            "line": 50,
+            "detail": "threads_, q_"
+          }
+        ]
+      }
+    },
+    "pool_owner_without_first_flush": {
+      "protocol": {
+        "scope": "reviewed_single_worker_fifo",
+        "flush_tail": "worker-local flush handle released before caller continues",
+        "metrics": {
+          "pool_expired_at_release": 0,
+          "worker_stopped_at_release": 0,
+          "accepted": 1,
+          "late": 1,
+          "shutdown_errors": 0,
+          "queued_logger_alive": 1,
+          "queued_delivered": 1
+        },
+        "contracts": [
+          {
+            "contract": "pool_expired_at_release",
+            "line": 27,
+            "field": "thread_pool_",
+            "field_kind": "shared_ptr",
+            "declaration": {
+              "file": "/tmp/shutdown-714wri_n/spdlog-1.14.1/include/spdlog/async_logger.h",
+              "line": 67,
+              "column": 43
+            },
+            "verdict": "violated"
+          },
+          {
+            "contract": "queued_logger_alive",
+            "line": 45,
+            "field": "worker_ptr",
+            "field_kind": "shared_ptr",
+            "declaration": {
+              "file": "/tmp/shutdown-714wri_n/spdlog-1.14.1/include/spdlog/details/thread_pool.h",
+              "line": 30,
+              "column": 22
+            },
+            "verdict": "satisfied"
+          }
+        ],
+        "events": [
+          {
+            "pool": 3,
+            "event": "worker_started",
+            "line": 17,
+            "detail": ""
+          },
+          {
+            "pool": 3,
+            "event": "enqueued",
+            "line": 23,
+            "detail": "accepted"
+          },
+          {
+            "pool": 3,
+            "event": "enqueued",
+            "line": 30,
+            "detail": "late"
+          },
+          {
+            "pool": 3,
+            "event": "delivered",
+            "line": 31,
+            "detail": "accepted"
+          },
+          {
+            "pool": 3,
+            "event": "delivered",
+            "line": 31,
+            "detail": "late"
+          },
+          {
+            "pool": 3,
+            "event": "flush_acknowledged",
+            "line": 31,
+            "detail": ""
+          },
+          {
+            "pool": 3,
+            "event": "enqueue_terminate",
+            "line": 33,
+            "detail": ""
+          },
+          {
+            "pool": 3,
+            "event": "worker_exit",
+            "line": 33,
+            "detail": ""
+          },
+          {
+            "pool": 3,
+            "event": "stop_callback",
+            "line": 33,
+            "detail": ""
+          },
+          {
+            "pool": 3,
+            "event": "release_callback_capture",
+            "line": 33,
+            "detail": ""
+          },
+          {
+            "pool": 3,
+            "event": "join_returned",
+            "line": 33,
+            "detail": ""
+          },
+          {
+            "pool": 3,
+            "event": "release_members",
+            "line": 33,
+            "detail": "threads_, q_"
+          },
+          {
+            "pool": 7,
+            "event": "worker_started",
+            "line": 38,
+            "detail": ""
+          },
+          {
+            "pool": 7,
+            "event": "enqueued",
+            "line": 43,
+            "detail": "queued"
+          },
+          {
+            "pool": 7,
+            "event": "gate_opened",
+            "line": 46,
+            "detail": ""
+          },
+          {
+            "pool": 7,
+            "event": "delivered",
+            "line": 47,
+            "detail": "queued"
+          },
+          {
+            "pool": 7,
+            "event": "flush_acknowledged",
+            "line": 47,
+            "detail": ""
+          },
+          {
+            "pool": 7,
+            "event": "enqueue_terminate",
+            "line": 50,
+            "detail": ""
+          },
+          {
+            "pool": 7,
+            "event": "worker_exit",
+            "line": 50,
+            "detail": ""
+          },
+          {
+            "pool": 7,
+            "event": "join_returned",
+            "line": 50,
+            "detail": ""
+          },
+          {
+            "pool": 7,
+            "event": "release_members",
+            "line": 50,
+            "detail": "threads_, q_"
+          }
+        ]
+      },
+      "native": {
+        "released_after_drain": 1,
+        "sink_released": 1,
+        "pool_expired_at_release": 0,
+        "worker_stopped_at_release": 0,
+        "worker_stopped_final": 1,
+        "accepted": 1,
+        "late": 1,
+        "shutdown_errors": 0,
+        "queued_logger_alive": 1,
+        "queued_delivered": 1,
+        "queued_logger_expired_final": 1
+      }
+    },
+    "queued_borrow": {
+      "protocol": {
+        "scope": "reviewed_single_worker_fifo",
+        "flush_tail": "worker-local flush handle released before caller continues",
+        "metrics": {
+          "pool_expired_at_release": 1,
+          "worker_stopped_at_release": 1,
+          "accepted": 1,
+          "late": 0,
+          "shutdown_errors": 1,
+          "queued_logger_alive": 0,
+          "queued_delivered": 0
+        },
+        "contracts": [
+          {
+            "contract": "pool_expired_at_release",
+            "line": 27,
+            "field": "thread_pool_",
+            "field_kind": "weak_ptr",
+            "declaration": {
+              "file": "/tmp/shutdown-714wri_n/spdlog-1.14.1/include/spdlog/async_logger.h",
+              "line": 67,
+              "column": 41
+            },
+            "verdict": "satisfied"
+          },
+          {
+            "contract": "queued_logger_alive",
+            "line": 45,
+            "field": "worker_ptr",
+            "field_kind": "weak_ptr",
+            "declaration": {
+              "file": "/tmp/shutdown-714wri_n/spdlog-1.14.1/include/spdlog/details/thread_pool.h",
+              "line": 30,
+              "column": 33
+            },
+            "verdict": "violated"
+          }
+        ],
+        "events": [
+          {
+            "pool": 3,
+            "event": "worker_started",
+            "line": 17,
+            "detail": ""
+          },
+          {
+            "pool": 3,
+            "event": "enqueued",
+            "line": 23,
+            "detail": "accepted"
+          },
+          {
+            "pool": 3,
+            "event": "delivered",
+            "line": 24,
+            "detail": "accepted"
+          },
+          {
+            "pool": 3,
+            "event": "flush_acknowledged",
+            "line": 24,
+            "detail": ""
+          },
+          {
+            "pool": 3,
+            "event": "enqueue_terminate",
+            "line": 26,
+            "detail": ""
+          },
+          {
+            "pool": 3,
+            "event": "worker_exit",
+            "line": 26,
+            "detail": ""
+          },
+          {
+            "pool": 3,
+            "event": "stop_callback",
+            "line": 26,
+            "detail": ""
+          },
+          {
+            "pool": 3,
+            "event": "release_callback_capture",
+            "line": 26,
+            "detail": ""
+          },
+          {
+            "pool": 3,
+            "event": "join_returned",
+            "line": 26,
+            "detail": ""
+          },
+          {
+            "pool": 3,
+            "event": "release_members",
+            "line": 26,
+            "detail": "threads_, q_"
+          },
+          {
+            "pool": 6,
+            "event": "worker_started",
+            "line": 38,
+            "detail": ""
+          },
+          {
+            "pool": 6,
+            "event": "enqueued",
+            "line": 43,
+            "detail": "queued"
+          },
+          {
+            "pool": 6,
+            "event": "gate_opened",
+            "line": 46,
+            "detail": ""
+          },
+          {
+            "pool": 6,
+            "event": "expired_executor",
+            "line": 47,
+            "detail": "queued"
+          },
+          {
+            "pool": 6,
+            "event": "flush_acknowledged",
+            "line": 47,
+            "detail": ""
+          },
+          {
+            "pool": 6,
+            "event": "enqueue_terminate",
+            "line": 50,
+            "detail": ""
+          },
+          {
+            "pool": 6,
+            "event": "worker_exit",
+            "line": 50,
+            "detail": ""
+          },
+          {
+            "pool": 6,
+            "event": "join_returned",
+            "line": 50,
+            "detail": ""
+          },
+          {
+            "pool": 6,
+            "event": "release_members",
+            "line": 50,
+            "detail": "threads_, q_"
+          }
+        ]
+      }
+    },
+    "queued_borrow_without_first_flush": {
+      "protocol": {
+        "scope": "reviewed_single_worker_fifo",
+        "flush_tail": "worker-local flush handle released before caller continues",
+        "metrics": {
+          "pool_expired_at_release": 1,
+          "worker_stopped_at_release": 1,
+          "accepted": 1,
+          "late": 0,
+          "shutdown_errors": 1,
+          "queued_logger_alive": 0,
+          "queued_delivered": 0
+        },
+        "contracts": [
+          {
+            "contract": "pool_expired_at_release",
+            "line": 27,
+            "field": "thread_pool_",
+            "field_kind": "weak_ptr",
+            "declaration": {
+              "file": "/tmp/shutdown-714wri_n/spdlog-1.14.1/include/spdlog/async_logger.h",
+              "line": 67,
+              "column": 41
+            },
+            "verdict": "satisfied"
+          },
+          {
+            "contract": "queued_logger_alive",
+            "line": 45,
+            "field": "worker_ptr",
+            "field_kind": "weak_ptr",
+            "declaration": {
+              "file": "/tmp/shutdown-714wri_n/spdlog-1.14.1/include/spdlog/details/thread_pool.h",
+              "line": 30,
+              "column": 33
+            },
+            "verdict": "violated"
+          }
+        ],
+        "events": [
+          {
+            "pool": 3,
+            "event": "worker_started",
+            "line": 17,
+            "detail": ""
+          },
+          {
+            "pool": 3,
+            "event": "enqueued",
+            "line": 23,
+            "detail": "accepted"
+          },
+          {
+            "pool": 3,
+            "event": "enqueue_terminate",
+            "line": 26,
+            "detail": ""
+          },
+          {
+            "pool": 3,
+            "event": "delivered",
+            "line": 26,
+            "detail": "accepted"
+          },
+          {
+            "pool": 3,
+            "event": "worker_exit",
+            "line": 26,
+            "detail": ""
+          },
+          {
+            "pool": 3,
+            "event": "stop_callback",
+            "line": 26,
+            "detail": ""
+          },
+          {
+            "pool": 3,
+            "event": "release_callback_capture",
+            "line": 26,
+            "detail": ""
+          },
+          {
+            "pool": 3,
+            "event": "join_returned",
+            "line": 26,
+            "detail": ""
+          },
+          {
+            "pool": 3,
+            "event": "release_members",
+            "line": 26,
+            "detail": "threads_, q_"
+          },
+          {
+            "pool": 6,
+            "event": "worker_started",
+            "line": 38,
+            "detail": ""
+          },
+          {
+            "pool": 6,
+            "event": "enqueued",
+            "line": 43,
+            "detail": "queued"
+          },
+          {
+            "pool": 6,
+            "event": "gate_opened",
+            "line": 46,
+            "detail": ""
+          },
+          {
+            "pool": 6,
+            "event": "expired_executor",
+            "line": 47,
+            "detail": "queued"
+          },
+          {
+            "pool": 6,
+            "event": "flush_acknowledged",
+            "line": 47,
+            "detail": ""
+          },
+          {
+            "pool": 6,
+            "event": "enqueue_terminate",
+            "line": 50,
+            "detail": ""
+          },
+          {
+            "pool": 6,
+            "event": "worker_exit",
+            "line": 50,
+            "detail": ""
+          },
+          {
+            "pool": 6,
+            "event": "join_returned",
+            "line": 50,
+            "detail": ""
+          },
+          {
+            "pool": 6,
+            "event": "release_members",
+            "line": 50,
+            "detail": "threads_, q_"
+          }
+        ]
+      },
+      "native": {
+        "released_after_drain": 1,
+        "sink_released": 1,
+        "pool_expired_at_release": 1,
+        "worker_stopped_at_release": 1,
+        "worker_stopped_final": 1,
+        "accepted": 1,
+        "late": 0,
+        "shutdown_errors": 1,
+        "queued_logger_alive": 0,
+        "queued_delivered": 0,
+        "queued_logger_expired_final": 1
+      }
+    }
+  }
+}
