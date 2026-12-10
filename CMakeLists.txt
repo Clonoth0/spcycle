@@ -16,6 +16,9 @@ if(NOT Z3_LIBRARY)
 endif()
 add_library(spcycle_core STATIC
   src/repair/joint_repair.cpp
+  src/summaries/library_summary.cpp
+  src/summaries/closure_model.cpp
+  src/repair/exit_reset.cpp
   src/constraints/constraint_backend.cpp
   src/summaries/container_model.cpp
   src/summaries/container_transfers.cpp
@@ -38,6 +41,18 @@ endif()
 target_include_directories(spcycle_core PUBLIC "${CLANG_INCLUDE}")
 target_link_libraries(spcycle_core PUBLIC "${CLANG_LIBRARY}")
 if(MINGW)
+  # libclang runs inside spcycle.exe, away from the Clang driver and its builtin headers.
+  get_filename_component(clang_lib_dir "${CLANG_LIBRARY}" DIRECTORY)
+  find_program(SPCYCLE_CLANG_DRIVER NAMES clang HINTS "${clang_lib_dir}/../bin" "${LLVM_ROOT}/bin" NO_DEFAULT_PATH)
+  if(SPCYCLE_CLANG_DRIVER)
+    execute_process(COMMAND "${SPCYCLE_CLANG_DRIVER}" -print-resource-dir
+      OUTPUT_VARIABLE clang_resource_dir OUTPUT_STRIP_TRAILING_WHITESPACE RESULT_VARIABLE resource_result)
+    if(resource_result EQUAL 0 AND IS_DIRECTORY "${clang_resource_dir}/include")
+      file(TO_CMAKE_PATH "${clang_resource_dir}" clang_resource_dir)
+      set_property(SOURCE src/frontend/compilation_db.cpp APPEND PROPERTY COMPILE_DEFINITIONS
+        "SPCYCLE_CLANG_RESOURCE_DIR=\"${clang_resource_dir}\"")
+    endif()
+  endif()
   target_compile_options(spcycle_core PRIVATE -Wa,-mbig-obj)
   # Leave headroom for libclang and deeply nested predicates in unoptimized builds.
   target_link_options(spcycle PRIVATE -municode -Wl,--stack,16777216)
@@ -57,6 +72,7 @@ if(BUILD_TESTING)
   add_test(NAME original_contracts COMMAND usage_original)
   add_test(NAME weak_contracts COMMAND usage_weakened)
   find_package(Python3 REQUIRED COMPONENTS Interpreter)
+  add_test(NAME m3_callback_regression COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tests/m3_regression.py" "$<TARGET_FILE:spcycle>" "${CMAKE_CXX_COMPILER}")
   add_test(NAME improvement_regression COMMAND "${Python3_EXECUTABLE}" "${CMAKE_CURRENT_SOURCE_DIR}/tests/improvements.py" "$<TARGET_FILE:spcycle>")
   add_test(NAME field_usage_regression COMMAND "${Python3_EXECUTABLE}"
     "${CMAKE_CURRENT_SOURCE_DIR}/tests/usage_regression.py" "$<TARGET_FILE:spcycle>"

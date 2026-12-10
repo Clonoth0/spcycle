@@ -9,7 +9,9 @@ public:
     std::set<std::string> used;
     std::string limitation;
     const bool variant;
-    explicit RepairTrace(Cursor entry,bool verify=false): variant(verify) {
+    const bool callback_edits;
+    const LibrarySummaries* library;
+    explicit RepairTrace(Cursor entry,bool verify=false,bool callbacks=false,const LibrarySummaries* summaries=nullptr): variant(verify), callback_edits(callbacks),library(summaries) {
         auto unit=clang_getTranslationUnitCursor(clang_Cursor_getTranslationUnit(entry));
         catalogue(unit);
         for (int i=0;i<clang_Cursor_getNumArguments(entry);++i)
@@ -131,6 +133,15 @@ private:
         if (clang_Cursor_isNull(c)) return;
         auto fn=clang_getCursorReferenced(c);
         switch (c.kind) {
+        case CXCursor_LambdaExpr:
+            if (callback_edits) {
+                for (auto child:children(c)) {
+                    if (child.kind==CXCursor_CompoundStmt) statement(child);
+                    else if (clang_isExpression(child.kind)) expression(child);
+                }
+                return;
+            }
+            break;
         case CXCursor_MemberRefExpr:
             if (variant && fn.kind==CXCursor_FieldDecl && handle(fn)) { destination(c); return; }
             break;
@@ -144,6 +155,11 @@ private:
             for (auto part:children(c)) expression(part);
             return;
         case CXCursor_CallExpr:
+            if (callback_edits && fn.kind==CXCursor_Constructor &&
+                (pointer_kind(c)=="function" || (library && library->receiver(clang_getCursorType(c))))) {
+                for (int i=0;i<clang_Cursor_getNumArguments(c);++i) expression(clang_Cursor_getArgument(c,i));
+                return;
+            }
             if (auto inner=elided_handle_value(c); !clang_Cursor_isNull(inner)) { expression(inner); return; }
             if (variant && fn.kind==CXCursor_CXXMethod && clang_CXXMethod_isStatic(fn) && pointer_kind(c)=="shared_ptr") {
                 factory(c,fn); return;
@@ -203,7 +219,9 @@ private:
             return;
         case CXCursor_VarDecl: {
             auto t=clang_getCanonicalType(clang_getCursorType(c));
-            if (!local(c) || (!handle(c) && !integer_type(t))) reject(c,"unproven local lifetime");
+            auto init=expression_call(clang_Cursor_getVarDeclInitializer(c));
+            bool callable=callback_edits && (init.kind==CXCursor_LambdaExpr || pointer_kind(t)=="function" || (library && library->receiver(t)));
+            if (!local(c) || (!handle(c) && !integer_type(t) && !callable)) reject(c,"unproven local lifetime");
             expression(clang_Cursor_getVarDeclInitializer(c));
             return;
         }
@@ -223,6 +241,15 @@ private:
         case CXCursor_NullStmt: return;
         case CXCursor_CallExpr: {
             auto fn=clang_getCursorReferenced(c);
+            if (callback_edits && library && library->lookup(fn)) {
+                method_object(c,false);
+                for (int i=0;i<clang_Cursor_getNumArguments(c);++i) expression(clang_Cursor_getArgument(c,i));
+                return;
+            }
+            if (callback_edits && name(fn)=="operator()" && clang_Cursor_getNumArguments(c)==1 &&
+                pointer_kind(clang_Cursor_getArgument(c,0))=="function") {
+                expression(clang_Cursor_getArgument(c,0)); return;
+            }
             if (variant && (bt_method(c,"Blackboard","set") || bt_method(c,"Blackboard","unset"))) {
                 bool set=bt_method(c,"Blackboard","set");
                 if (clang_Cursor_getNumArguments(c)!=(set?2:1)) { reject(c,"unsupported Blackboard overload"); return; }

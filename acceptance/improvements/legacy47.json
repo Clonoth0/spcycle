@@ -1,0 +1,596 @@
+{
+  "analyzer_sha256": "120af640748c6dfa793db362e9441a6f2ecdb798d2406762f0efad50ae4cc1c0",
+  "inputs": {
+    "examples/symbolic_cases.cpp": "814e2b3d3c2959f1d29e28b7f3ddf43f87f613a8e27dea6bbecdabca85d8bec9",
+    "examples/cycles.cpp": "0273f236e762491de1e42901bbe6ff81fe0bd61ed4d079490dffdb0e47f01e72",
+    "acceptance/oracle.txt": "1c87e1d4a98d91e176c6c42d3a535835ba8f5ae9a97ee0c95db5f18e15b97e03"
+  },
+  "modes": {
+    "interval": {
+      "totals": {
+        "TP": 19,
+        "TN": 25,
+        "FP": 0,
+        "FN": 0,
+        "unknown": 3
+      },
+      "runs": [
+        {
+          "entry": "two_allocations",
+          "truth": false,
+          "verdict": "clear",
+          "reason": null
+        },
+        {
+          "entry": "two_allocations_ring",
+          "truth": true,
+          "verdict": "cycle",
+          "reason": null
+        },
+        {
+          "entry": "rolling_chain",
+          "truth": false,
+          "verdict": "clear",
+          "reason": null
+        },
+        {
+          "entry": "last_self",
+          "truth": true,
+          "verdict": "cycle",
+          "reason": null
+        },
+        {
+          "entry": "different_returns",
+          "truth": false,
+          "verdict": "clear",
+          "reason": null
+        },
+        {
+          "entry": "alias_guard",
+          "truth": true,
+          "verdict": "cycle",
+          "reason": null
+        },
+        {
+          "entry": "impossible_alias",
+          "truth": false,
+          "verdict": "clear",
+          "reason": null
+        },
+        {
+          "entry": "incompatible_guards",
+          "truth": false,
+          "verdict": "clear",
+          "reason": null
+        },
+        {
+          "entry": "compatible_guards",
+          "truth": true,
+          "verdict": "cycle",
+          "reason": null
+        },
+        {
+          "entry": "clear_before_exit",
+          "truth": false,
+          "verdict": "clear",
+          "reason": null
+        },
+        {
+          "entry": "escapes",
+          "truth": null,
+          "verdict": "unknown",
+          "reason": "opaque effects at boundary"
+        },
+        {
+          "entry": "integer_guard",
+          "truth": true,
+          "verdict": "cycle",
+          "reason": null
+        },
+        {
+          "entry": "impossible_range",
+          "truth": false,
+          "verdict": "clear",
+          "reason": null
+        },
+        {
+          "entry": "narrow_range",
+          "truth": true,
+          "verdict": "cycle",
+          "reason": null
+        },
+        {
+          "entry": "nonlinear",
+          "truth": null,
+          "verdict": "unknown",
+          "reason": "expected a bool parameter or literal on line 94"
+        },
+        {
+          "entry": "self_cycle",
+          "truth": true,
+          "verdict": "cycle",
+          "reason": null
+        },
+        {
+          "entry": "weak_self",
+          "truth": false,
+          "verdict": "clear",
+          "reason": null
+        },
+        {
+          "entry": "cleared",
+          "truth": false,
+          "verdict": "clear",
+          "reason": null
+        },
+        {
+          "entry": "weak_back",
+          "truth": false,
+          "verdict": "clear",
+          "reason": null
+        },
+        {
+          "entry": "three_cycle",
+          "truth": true,
+          "verdict": "cycle",
+          "reason": null
+        },
+        {
+          "entry": "three_chain",
+          "truth": false,
+          "verdict": "clear",
+          "reason": null
+        },
+        {
+          "entry": "no_field_write",
+          "truth": false,
+          "verdict": "clear",
+          "reason": null
+        },
+        {
+          "entry": "exclusive",
+          "truth": false,
+          "verdict": "clear",
+          "reason": null
+        },
+        {
+          "entry": "branch_cycle",
+          "truth": true,
+          "verdict": "cycle",
+          "reason": null
+        },
+        {
+          "entry": "return_owner",
+          "truth": false,
+          "verdict": "clear",
+          "reason": null
+        },
+        {
+          "entry": "field_alias",
+          "truth": false,
+          "verdict": "clear",
+          "reason": null
+        },
+        {
+          "entry": "sibling_field",
+          "truth": true,
+          "verdict": "cycle",
+          "reason": null
+        },
+        {
+          "entry": "overwritten",
+          "truth": false,
+          "verdict": "clear",
+          "reason": null
+        },
+        {
+          "entry": "no_single_cut",
+          "truth": true,
+          "verdict": "cycle",
+          "reason": null
+        },
+        {
+          "entry": "separate_components",
+          "truth": true,
+          "verdict": "cycle",
+          "reason": null
+        },
+        {
+          "entry": "shared_return_field",
+          "truth": true,
+          "verdict": "cycle",
+          "reason": null
+        },
+        {
+          "entry": "direct",
+          "truth": false,
+          "verdict": "clear",
+          "reason": null
+        },
+        {
+          "entry": "mutual",
+          "truth": true,
+          "verdict": "cycle",
+          "reason": null
+        },
+        {
+          "entry": "linked_calls",
+          "truth": true,
+          "verdict": "cycle",
+          "reason": null
+        },
+        {
+          "entry": "unlinked_calls",
+          "truth": false,
+          "verdict": "clear",
+          "reason": null
+        },
+        {
+          "entry": "self_argument",
+          "truth": true,
+          "verdict": "cycle",
+          "reason": null
+        },
+        {
+          "entry": "aliased_slots",
+          "truth": true,
+          "verdict": "cycle",
+          "reason": null
+        },
+        {
+          "entry": "copied_slots",
+          "truth": false,
+          "verdict": "clear",
+          "reason": null
+        },
+        {
+          "entry": "reset_field_ref",
+          "truth": false,
+          "verdict": "clear",
+          "reason": null
+        },
+        {
+          "entry": "reset_field_copy",
+          "truth": true,
+          "verdict": "cycle",
+          "reason": null
+        },
+        {
+          "entry": "shared_exit_direct",
+          "truth": false,
+          "verdict": "clear",
+          "reason": null
+        },
+        {
+          "entry": "nested",
+          "truth": false,
+          "verdict": "clear",
+          "reason": null
+        },
+        {
+          "entry": "nested_mutual",
+          "truth": true,
+          "verdict": "cycle",
+          "reason": null
+        },
+        {
+          "entry": "allocated_in_helper",
+          "truth": false,
+          "verdict": "clear",
+          "reason": null
+        },
+        {
+          "entry": "shared_exit_nested",
+          "truth": false,
+          "verdict": "clear",
+          "reason": null
+        },
+        {
+          "entry": "repeated_site",
+          "truth": false,
+          "verdict": "clear",
+          "reason": null
+        },
+        {
+          "entry": "opaque_escape",
+          "truth": false,
+          "verdict": "unknown",
+          "reason": "opaque effects at boundary"
+        }
+      ]
+    },
+    "smt": {
+      "totals": {
+        "TP": 19,
+        "TN": 25,
+        "FP": 0,
+        "FN": 0,
+        "unknown": 3
+      },
+      "runs": [
+        {
+          "entry": "two_allocations",
+          "truth": false,
+          "verdict": "clear",
+          "reason": null
+        },
+        {
+          "entry": "two_allocations_ring",
+          "truth": true,
+          "verdict": "cycle",
+          "reason": null
+        },
+        {
+          "entry": "rolling_chain",
+          "truth": false,
+          "verdict": "clear",
+          "reason": null
+        },
+        {
+          "entry": "last_self",
+          "truth": true,
+          "verdict": "cycle",
+          "reason": null
+        },
+        {
+          "entry": "different_returns",
+          "truth": false,
+          "verdict": "clear",
+          "reason": null
+        },
+        {
+          "entry": "alias_guard",
+          "truth": true,
+          "verdict": "cycle",
+          "reason": null
+        },
+        {
+          "entry": "impossible_alias",
+          "truth": false,
+          "verdict": "clear",
+          "reason": null
+        },
+        {
+          "entry": "incompatible_guards",
+          "truth": false,
+          "verdict": "clear",
+          "reason": null
+        },
+        {
+          "entry": "compatible_guards",
+          "truth": true,
+          "verdict": "cycle",
+          "reason": null
+        },
+        {
+          "entry": "clear_before_exit",
+          "truth": false,
+          "verdict": "clear",
+          "reason": null
+        },
+        {
+          "entry": "escapes",
+          "truth": null,
+          "verdict": "unknown",
+          "reason": "opaque effects at boundary"
+        },
+        {
+          "entry": "integer_guard",
+          "truth": true,
+          "verdict": "cycle",
+          "reason": null
+        },
+        {
+          "entry": "impossible_range",
+          "truth": false,
+          "verdict": "clear",
+          "reason": null
+        },
+        {
+          "entry": "narrow_range",
+          "truth": true,
+          "verdict": "cycle",
+          "reason": null
+        },
+        {
+          "entry": "nonlinear",
+          "truth": null,
+          "verdict": "unknown",
+          "reason": "reachable undefined behavior"
+        },
+        {
+          "entry": "self_cycle",
+          "truth": true,
+          "verdict": "cycle",
+          "reason": null
+        },
+        {
+          "entry": "weak_self",
+          "truth": false,
+          "verdict": "clear",
+          "reason": null
+        },
+        {
+          "entry": "cleared",
+          "truth": false,
+          "verdict": "clear",
+          "reason": null
+        },
+        {
+          "entry": "weak_back",
+          "truth": false,
+          "verdict": "clear",
+          "reason": null
+        },
+        {
+          "entry": "three_cycle",
+          "truth": true,
+          "verdict": "cycle",
+          "reason": null
+        },
+        {
+          "entry": "three_chain",
+          "truth": false,
+          "verdict": "clear",
+          "reason": null
+        },
+        {
+          "entry": "no_field_write",
+          "truth": false,
+          "verdict": "clear",
+          "reason": null
+        },
+        {
+          "entry": "exclusive",
+          "truth": false,
+          "verdict": "clear",
+          "reason": null
+        },
+        {
+          "entry": "branch_cycle",
+          "truth": true,
+          "verdict": "cycle",
+          "reason": null
+        },
+        {
+          "entry": "return_owner",
+          "truth": false,
+          "verdict": "clear",
+          "reason": null
+        },
+        {
+          "entry": "field_alias",
+          "truth": false,
+          "verdict": "clear",
+          "reason": null
+        },
+        {
+          "entry": "sibling_field",
+          "truth": true,
+          "verdict": "cycle",
+          "reason": null
+        },
+        {
+          "entry": "overwritten",
+          "truth": false,
+          "verdict": "clear",
+          "reason": null
+        },
+        {
+          "entry": "no_single_cut",
+          "truth": true,
+          "verdict": "cycle",
+          "reason": null
+        },
+        {
+          "entry": "separate_components",
+          "truth": true,
+          "verdict": "cycle",
+          "reason": null
+        },
+        {
+          "entry": "shared_return_field",
+          "truth": true,
+          "verdict": "cycle",
+          "reason": null
+        },
+        {
+          "entry": "direct",
+          "truth": false,
+          "verdict": "clear",
+          "reason": null
+        },
+        {
+          "entry": "mutual",
+          "truth": true,
+          "verdict": "cycle",
+          "reason": null
+        },
+        {
+          "entry": "linked_calls",
+          "truth": true,
+          "verdict": "cycle",
+          "reason": null
+        },
+        {
+          "entry": "unlinked_calls",
+          "truth": false,
+          "verdict": "clear",
+          "reason": null
+        },
+        {
+          "entry": "self_argument",
+          "truth": true,
+          "verdict": "cycle",
+          "reason": null
+        },
+        {
+          "entry": "aliased_slots",
+          "truth": true,
+          "verdict": "cycle",
+          "reason": null
+        },
+        {
+          "entry": "copied_slots",
+          "truth": false,
+          "verdict": "clear",
+          "reason": null
+        },
+        {
+          "entry": "reset_field_ref",
+          "truth": false,
+          "verdict": "clear",
+          "reason": null
+        },
+        {
+          "entry": "reset_field_copy",
+          "truth": true,
+          "verdict": "cycle",
+          "reason": null
+        },
+        {
+          "entry": "shared_exit_direct",
+          "truth": false,
+          "verdict": "clear",
+          "reason": null
+        },
+        {
+          "entry": "nested",
+          "truth": false,
+          "verdict": "clear",
+          "reason": null
+        },
+        {
+          "entry": "nested_mutual",
+          "truth": true,
+          "verdict": "cycle",
+          "reason": null
+        },
+        {
+          "entry": "allocated_in_helper",
+          "truth": false,
+          "verdict": "clear",
+          "reason": null
+        },
+        {
+          "entry": "shared_exit_nested",
+          "truth": false,
+          "verdict": "clear",
+          "reason": null
+        },
+        {
+          "entry": "repeated_site",
+          "truth": false,
+          "verdict": "clear",
+          "reason": null
+        },
+        {
+          "entry": "opaque_escape",
+          "truth": false,
+          "verdict": "unknown",
+          "reason": "opaque effects at boundary"
+        }
+      ]
+    }
+  }
+}

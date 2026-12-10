@@ -15,6 +15,7 @@ void PathState::statement(Cursor stmt) {
             return;
         }
     }
+    if (!signals && callback_statement(stmt)) return;
     if (!containers.empty() && container_statement(stmt)) return;
     if(store_scalar_borrow(stmt)) return;
     if(signals && signal_statement(stmt)) return;
@@ -34,6 +35,7 @@ void PathState::statement(Cursor stmt) {
             auto init = clang_Cursor_getVarDeclInitializer(var);
             if (clang_Cursor_getStorageClass(var) == CX_SC_Static)
                 throw std::runtime_error("static local ownership is unsupported");
+            if (!signals && callback_declaration(var)) continue;
             if (bt_impl && bt_method(expression_call(init),"Blackboard","getAnyLocked")) {
                 lock_entry(var,expression_call(init)); continue;
             }
@@ -168,6 +170,7 @@ void PathState::release() {
     for (const auto& [site, targets] : escaped)
         for (const auto& target : targets) ++incoming[target];
     std::set<OwnerGroup> held;
+    callback_roots(held);
     for (const auto& item:containers) item.second.retain(held);
     for (const auto& obj:held) ++incoming[obj];
     for (const auto& obj : outer_roots) ++incoming[obj];
@@ -363,6 +366,7 @@ std::vector<PathState> PathState::constrain(Cursor expr, bool truth, size_t& que
 }
 
 void PathState::opaque_call(Cursor call) {
+    if (mentions_callback(call)) throw std::runtime_error("opaque callback escape on line "+std::to_string(position(call,true)));
     if (!containers.empty() && mentions_container(call)) throw std::runtime_error("opaque container escape on line "+std::to_string(position(call,true)));
     escape_tree_operands(call,position(call));
     auto& targets = escaped[position(call)];
@@ -476,6 +480,9 @@ void PathState::apply_exit(const PathState& output, const Writebacks& writes, Cu
 }
 
 void PathState::drop(unsigned id) {
+    ++generations[id];
+    callbacks.erase(id);
+    callback_slots.erase(id);
     containers.erase(id);
     scalar_aliases.erase(id);
     scalars.erase(id);

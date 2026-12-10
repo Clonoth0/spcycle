@@ -191,7 +191,8 @@ with tempfile.TemporaryDirectory() as tmp:
         assert result["search"]["status"]==expected
         assert result["search"]["blocking_clauses"]==int(tag=="limit") and not result["search"]["selected"]
         controls[tag]=result
-    reused=analyze("fixed_back",["--reuse-counterexamples"])
+    # Exercise point blocking here so a second superset reaches the previous-input oracle.
+    reused=analyze("fixed_back",["--point-blocking","--reuse-counterexamples"])
     assert reused["search"]["status"]=="NO_REPAIR_IN_CURRENT_SPACE"
     assert any(r["blocked"] and not r["verification"]["states"] for r in reused["search"]["iterations"])
     controls["reuse"]=reused

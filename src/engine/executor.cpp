@@ -1,5 +1,6 @@
 #include "engine/path_state.hpp"
 #include "frontend/cfg.hpp"
+#include "repair/exit_reset.hpp"
 #include "frontend/compilation_db.hpp"
 
 void ControlFlow::run(Cursor entry_function, Cursor body, const Limits& limits, unsigned boundary, bool json, Clock::time_point start, VariantCheck* variant) {
@@ -69,7 +70,7 @@ void ControlFlow::run(Cursor entry_function, Cursor body, const Limits& limits, 
             work.push_front(std::move(task));
         else work.push_back(std::move(task));
     };
-    if (entry >= 0) enqueue(entry, PathState(calls, factories, entry_function, smt ? &*smt : nullptr, deadline,variant,limits.fenced_through!=0 || spdlog_entry,limits.board_impl,caches,signal_model.slots.empty()?nullptr:&signal_model), {});
+    if (entry >= 0) enqueue(entry, PathState(calls, factories, entry_function, smt ? &*smt : nullptr, deadline,variant,limits.fenced_through!=0 || spdlog_entry,limits.board_impl,caches,signal_model.slots.empty()?nullptr:&signal_model,limits.summaries.get()), {});
     std::map<std::string, std::string> witnesses;
     std::set<size_t> live_counts;
     std::set<std::string> lifetime_snapshots;
@@ -155,6 +156,20 @@ void ControlFlow::run(Cursor entry_function, Cursor body, const Limits& limits, 
             try {
                 if (variant && (block.event==Event::Call || block.event==Event::Statement || block.event==Event::Return))
                     state.necessary_access(position(block.cursor,true),diagnostics);
+                if (block.event==Event::Statement) {
+                    Cursor target=state.pending_callback(block.cursor);
+                    if (!clang_Cursor_isNull(target)) {
+                        const auto key="lambda:"+std::to_string(position(target));
+                        auto [it,fresh]=procedure_entries.try_emplace(key,-1);
+                        if (fresh) it->second=scope(target,-1,-1,true);
+                        PathState::Writebacks writes;
+                        auto bound=state.enter_callback(block.cursor,writes);
+                        auto frame=std::make_shared<Frame>(Frame{block.next,true,block.cursor,std::move(state),std::move(writes),stack});
+                        ++pushes;
+                        enqueue(it->second,std::move(bound),std::move(frame));
+                        continue;
+                    }
+                }
                 if (block.event == Event::Call) {
                     auto fn = clang_getCursorDefinition(clang_getCursorReferenced(block.cursor));
                     if (clang_Cursor_isNull(fn) || !clang_Location_isFromMainFile(clang_getCursorLocation(fn))) {
@@ -184,7 +199,7 @@ void ControlFlow::run(Cursor entry_function, Cursor body, const Limits& limits, 
                 if (block.event == Event::Branch || block.event == Event::While) {
                     // Both successors have the identical frame, heap and scalar environment.
                 // For a total side-effect-free guard their disjunction is the original prefix.
-                if (limits.state_merge && block.event==Event::Branch && block.next==block.alternate &&
+                if (limits.state_merge && signal_model.slots.empty() && block.event==Event::Branch && block.next==block.alternate &&
                     state.total_scalar_guard(block.cursor)) {
                     ++merged;
                     enqueue(block.next,std::move(state),stack);
@@ -456,7 +471,9 @@ void analyze_entry(const std::string& source, const std::string& db, const std::
             try { load_board_implementation(board,index,db,api); }
             catch (const std::runtime_error& e) { board.limitation=e.what(); }
         }
-        ControlFlow().run(entry_function, body, limits, boundary, json, start);
+        if (limits.exit_reset)
+            synthesize_exit_reset(index,entry_function,body,source,cargs,limits,start);
+        else ControlFlow().run(entry_function, body, limits, boundary, json, start);
     }
     clang_disposeTranslationUnit(tu);
     clang_disposeIndex(index);

@@ -1,0 +1,36 @@
+[
+  {
+    "match": {
+      "qualified_name": "training::Receiver::keep"
+    },
+    "effects": [
+      {
+        "op": "replace",
+        "slot": "this.listener",
+        "value": "arg0"
+      }
+    ]
+  },
+  {
+    "match": {
+      "qualified_name": "training::Receiver::forget"
+    },
+    "effects": [
+      {
+        "op": "clear",
+        "slot": "this.listener"
+      }
+    ]
+  },
+  {
+    "match": {
+      "qualified_name": "training::Receiver::notify"
+    },
+    "effects": [
+      {
+        "op": "invoke_if_present",
+        "slot": "this.listener"
+      }
+    ]
+  }
+]

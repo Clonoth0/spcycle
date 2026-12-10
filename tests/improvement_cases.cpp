@@ -1,6 +1,7 @@
 #include <deque>
 #include <list>
 #include <map>
+#include <string>
 #include <memory>
 #include <vector>
 #include <unordered_map>
@@ -38,6 +39,27 @@ void keyed_overwrite() {
     map[1]=b;
     map.erase(1);
 }
+void string_map_cycle() {
+    std::map<std::string,std::shared_ptr<Node>> table;
+    auto a=std::make_shared<Node>();
+    table["left"]=a;
+    table["right"]=a;
+    table.erase("left");
+    a.reset();
+    auto x=table.at("right");
+    x->next=x;
+}
+void symbolic_key(int k) {
+    std::map<int,std::shared_ptr<Node>> table;
+    auto a=std::make_shared<Node>();
+    table[k]=a;
+}
+void use_container(const std::vector<std::shared_ptr<Node>>& slots);
+void unknown_container_user() {
+    std::vector<std::shared_ptr<Node>> v;
+    v.push_back(std::make_shared<Node>());
+    use_container(v);
+}
 void empty_read() {
     std::deque<std::shared_ptr<Node>> queue;
     auto x=queue.front();
@@ -50,8 +72,15 @@ void symbolic_bound(int n) {
 void budgeted_loop(int n) {
     for(int i=0;i<n;++i) {}
 }
+void redundant_guard(bool first, bool second) {
+    if (first) ;
+    if (second) ;
+    auto a=std::make_shared<Node>();
+    a->next=a;
+}
 #ifdef NATIVE_REPLAY
 #include <iostream>
+void use_container(const std::vector<std::shared_ptr<Node>>&) {}
 int main() {
     // Separate executable uses real weak probes to check the sample operations.
     std::weak_ptr<Node> watch;

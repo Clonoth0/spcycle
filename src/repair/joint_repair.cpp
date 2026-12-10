@@ -2,6 +2,7 @@
 
 void JointRepair::solve(bool complete,const std::string& limitation,Clock::time_point deadline,unsigned timeout_ms,bool propose,
            const Choices& blocked,const Choices& cores) {
+    apply_usage();
     selected.clear(); optimum.reset(); reason.clear();
     if (!complete || opaque) {
         outcome="inconclusive"; reason=limitation.empty()?"opaque effects at repair boundary":limitation; return;
@@ -10,7 +11,6 @@ void JointRepair::solve(bool complete,const std::string& limitation,Clock::time_
     const bool changes_trace=!trace.limitation.empty();
     if (changes_trace && !propose) { outcome="requires_reexecution"; reason=trace.limitation; return; }
 
-    apply_usage();
     z3::context ctx;
     z3::optimize opt(ctx);
     std::map<std::string,z3::expr> edit;

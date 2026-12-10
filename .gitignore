@@ -1,1 +1,37 @@
+# Build directories & compiled binaries
 /build*/
+*.exe
+*.dll
+*.so
+*.dylib
+*.a
+*.lib
+*.o
+*.obj
+*.pdb
+
+# Python caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# LaTeX auxiliary files (keep slides.tex and slides.pdf)
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.nav
+*.out
+*.snm
+*.synctex.gz
+*.toc
+*.vrb
+
+# OS / editor clutter
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+tmp.txt

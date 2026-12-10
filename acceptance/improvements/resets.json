@@ -1,0 +1,102 @@
+{
+  "analyzer_sha256": "120af640748c6dfa793db362e9441a6f2ecdb798d2406762f0efad50ae4cc1c0",
+  "source_sha256": "05073fa9e73cdcf3927b1006374f368cc23cfa4d0d2011a22e6918b2ef08f4cc",
+  "cases": [
+    {
+      "entry": "edit_02_0",
+      "status": "NO_REPAIR_IN_CURRENT_SPACE",
+      "rounds": 15,
+      "original": [
+        [
+          15,
+          11,
+          32786
+        ],
+        [
+          11,
+          11,
+          32786
+        ]
+      ],
+      "target_bit": 2,
+      "reason": "target already dead at required checkpoint"
+    },
+    {
+      "entry": "edit_02_1",
+      "status": "NO_REPAIR_IN_CURRENT_SPACE",
+      "rounds": 15,
+      "original": [
+        [
+          15,
+          3,
+          18
+        ],
+        [
+          11,
+          3,
+          18
+        ]
+      ],
+      "target_bit": 2,
+      "reason": "target already dead at required checkpoint"
+    },
+    {
+      "entry": "edit_02_2",
+      "status": "NO_REPAIR_IN_CURRENT_SPACE",
+      "rounds": 15,
+      "original": [
+        [
+          15,
+          3,
+          18
+        ],
+        [
+          11,
+          3,
+          18
+        ]
+      ],
+      "target_bit": 2,
+      "reason": "target already dead at required checkpoint"
+    },
+    {
+      "entry": "edit_08_2",
+      "edit": {
+        "offset": 8653,
+        "text": "if (n1) n1->c.reset(); "
+      },
+      "rounds": 2,
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "post": "NOT_APPLICABLE",
+      "native": [
+        {
+          "drop": false,
+          "original": [
+            15,
+            15,
+            6722
+          ],
+          "patched": [
+            15,
+            0,
+            0
+          ]
+        },
+        {
+          "drop": true,
+          "original": [
+            15,
+            15,
+            6722
+          ],
+          "patched": [
+            15,
+            0,
+            0
+          ]
+        }
+      ],
+      "unchanged_controls": 58
+    }
+  ]
+}

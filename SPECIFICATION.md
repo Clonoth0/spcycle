@@ -1,5 +1,29 @@
 ﻿# spcycle 智能指针所有权符号执行分析器规格说明
 
+## M3 回调与库摘要
+
+分析器根据 Clang 的 lambda 捕获声明建立按值槽和按引用槽。按值槽在创建闭包时复制，强槽在释放检查中贡献根，弱槽可以过期。支持显式捕获的局部共享指针、弱指针、已建模整数，以及从局部强句柄构造弱句柄的初始化捕获。按引用捕获的局部共享指针或整数带有帧标识和作用域代数。引用过期时的派发返回未决。
+
+局部 `std::function<void()>` 支持构造、复制、赋值、以 `nullptr` 清空和离开作用域。派发为回调体创建 CFG 帧，共用入口的状态、调用深度、求解和时间预算。返回时写回捕获引用所做的修改。空函数对象直接调用返回未决。参数化派发、可变闭包、默认捕获、任意仿函数及跨线程回调仍有覆盖缺口。
+
+可选参数 `--library-summaries FILE_OR_DIR` 加载单个 JSON 文件或目录中的 JSON 文件。每项用 `match.qualified_name` 匹配解析后的非静态成员声明，声明一个 `effects` 效果，`slot` 采用 `this.字段名`。模型按局部接收者实例分配槽；使用者需要确认默认构造时槽为空、析构时释放，且摘要覆盖方法的相关副作用。相同方法重复登记会报错。
+
+| op | 生效条件与转移 |
+|---|---|
+| `replace` | `value=arg0`，接受一个按值或按 const 引用传入的 `std::function<void()>`。复制到该实例的槽，释放原槽 |
+| `clear` | 无参 void 方法，释放指定槽 |
+| `invoke_if_present` | 无参 void 方法，空槽跳过。非空槽将回调压入调用栈 |
+
+未提供摘要的上游协议继续使用原有已审模型或报告未决。单槽协议尚不能表达追加订阅、通过令牌断开某个槽以及并发派发。开发样例见 [m3_library.json](tests/m3_library.json)，首次留出协议和实测结果见 [M3 复验记录](acceptance/m3/复验.md)。
+
+
+## 出口插入显式清理
+
+调用 `--repair exit-reset --format json` 时，分析器先检查原入口的回收和业务契约。原入口通过时返回 `NOT_APPLICABLE`。入口须为主翻译单元中可重新定位的 void 函数。候选取自函数最外层的局部强句柄以及源码中经它直接访问的强指针字段。每个原子都是一条带非空保护的 `if (owner) owner->field.reset();`，插入点为函数末尾右花括号之前。提前返回的路径按原控制流执行。
+
+Z3 按清理语句条数从少到多选解。对每个组合，分析器在内存中编辑原翻译单元，沿用编译数据库的参数，重新解析并从入口按同一组契约执行。找到通过验证的最小组合时，JSON 返回 `VERIFIED_WITHIN_BOUNDS` 和可应用的文件名、字节偏移、原锚点及替换文本。每轮的原子和结果保存在 `attempts`。穷尽候选返回 `NO_REPAIR_IN_CURRENT_SPACE`，达到轮数返回 `ITERATION_LIMIT`，预算不足、模型缺失和求解未决返回 `UNVERIFIED`。这些状态仅覆盖这一个插入位置和已登记契约。使用 `--max-repair-iterations` 控制搜索轮数。原生验证由验收驱动在临时源码副本上编译并执行。字段类型改写和出口插入目前需要分别选择修复模式。
+
+
 ## Blackboard 显式清理前的自动回收期限
 
 在默认入口模式下，分析器识别一种可从源程序读出的回收期望：函数尾部 reset 一个强句柄，保存 weak 观察器的 expired() 结果，经同一观察器 lock() 成功时调用 Blackboard::unset(字面量键)，最后返回已保存的结果。匹配使用 Clang 声明与游标位置。外部显式期限或回收规则继续按调用方的选择执行。
@@ -89,7 +113,7 @@ JSON 对象 `solver_profile` 提供 `path_queries`（Z3 路径查询次数）、
 
 ```text
 spcycle -p BUILD [--entry NAME] [--contracts FILE] [--constraint-engine interval|smt] [--dump-smt DIR] [--max-call-depth D] [--max-loop-iterations L] [--solver-timeout-ms MS] [--analysis-timeout-s S] [--boundary-line N] [--spdlog-fenced-through LINE]
-        [--verify-repair | --verify-fields FILE] [--behavior-contracts FILE] [--repair maxsmt|maxsmt-cegis] [--replay-stdio] [--reuse-counterexamples] [--max-repair-iterations N] [--repair-cost FILE] [--repair-scope retained|all] [--max-states B] [--format text|json] [--engine symbolic] SOURCE
+        [--verify-repair | --verify-fields FILE] [--behavior-contracts FILE] [--repair maxsmt|maxsmt-cegis|exit-reset] [--replay-stdio] [--reuse-counterexamples] [--max-repair-iterations N] [--repair-cost FILE] [--repair-scope retained|all] [--max-states B] [--format text|json] [--engine symbolic] SOURCE
 ```
 
 | 参数 | 类型和默认值 | 解释 |
@@ -103,7 +127,12 @@ spcycle -p BUILD [--entry NAME] [--contracts FILE] [--constraint-engine interval
 | --boundary-line | 正整数，默认函数出口 | 选定入口主文件中的语句结束行或作用域结束行。同一行可命中多个事件，精确实验应将目标单独写在一行 |
 | --max-states | 正整数，默认 10000 | 一次请求累计可接纳的 CFG 工单数，含入口 |
 | --format | text（默认）或 json | 文本用于审查。JSON 向标准输出写一个 UTF-8 对象，含判定状态、路径证据和源码位置 |
-| --constraint-engine | interval（默认）或 smt | 选择同一显式栈执行器使用的约束后端 |
+| --constraint-engine | smt（默认）或 interval | 选择同一显式栈执行器使用的约束后端 |
+| --search | bfs（默认）、dfs、coverage | FIFO、深度优先或新 CFG 块优先，均受相同预算限制 |
+| --state-merge | 可选 | 合并纯标量条件的两个相同 CFG 后继，布尔条件须无副作用且无待检 UB |
+| --no-conflict-learning / --no-model-reuse | 可独立指定 | 关闭 UNSAT 核心包含检查或整路径 SAT 模型复用；以 solver_profile.path_queries 统计实际调用 |
+| --point-blocking | 可选 | 每轮只阻塞重放确认的完整赋值，供 CEGIS 消融 |
+| --ignore-static-usage | 可选 | 关闭通用字段的 MustOwn 禁改和 LikelyBorrow 同代价优先，保留库协议与显式清单限制 |
 | --dump-smt | 可选目录，仅 SMT 模式 | 每次 check 导出独立的 SMT-LIB 文件，注释记录源码行、后端结果和符号对应的形参名 |
 | --engine | 可省略，唯一合法值为 symbolic | 保留显式指定符号执行的调用兼容性。其他值按参数错误处理 |
 
@@ -289,7 +318,7 @@ both   cycle_release release_by "file:include/behaviortree_cpp/blackboard.h@65:4
 }
 ```
 
-迁移已有脚本时去掉 --context-depth。默认预算与显式栈截止规则见[实施方案](实施方案.md)。
+迁移已有脚本时去掉 --context-depth。默认预算与显式栈截止规则见[实施方案](docs/实施方案.md)。
 
 ## 9. 验收与反例
 

@@ -1,0 +1,335 @@
+{
+  "platforms": {
+    "Linux": {
+      "analyzer_sha256": "120af640748c6dfa793db362e9441a6f2ecdb798d2406762f0efad50ae4cc1c0",
+      "tests": 30,
+      "seconds": "165",
+      "cases": [
+        {
+          "name": "core_unit",
+          "seconds": 0.0462148,
+          "passed": true
+        },
+        {
+          "name": "symbolic_runtime",
+          "seconds": 0.00843346,
+          "passed": true
+        },
+        {
+          "name": "runtime_lifetime",
+          "seconds": 0.00577666,
+          "passed": true
+        },
+        {
+          "name": "original_contracts",
+          "seconds": 0.00785552,
+          "passed": true
+        },
+        {
+          "name": "weak_contracts",
+          "seconds": 0.0070417,
+          "passed": true
+        },
+        {
+          "name": "improvement_regression",
+          "seconds": 8.6233,
+          "passed": true
+        },
+        {
+          "name": "field_usage_regression",
+          "seconds": 1.59637,
+          "passed": true
+        },
+        {
+          "name": "raw_scalar_borrow_regression",
+          "seconds": 0.70671,
+          "passed": true
+        },
+        {
+          "name": "blackboard_regression",
+          "seconds": 7.96063,
+          "passed": true
+        },
+        {
+          "name": "symbolic_regression",
+          "seconds": 2.76049,
+          "passed": true
+        },
+        {
+          "name": "maxsmt_regression",
+          "seconds": 14.7275,
+          "passed": true
+        },
+        {
+          "name": "cegis_regression",
+          "seconds": 13.1294,
+          "passed": true
+        },
+        {
+          "name": "repair_verification_regression",
+          "seconds": 5.41629,
+          "passed": true
+        },
+        {
+          "name": "recovery_contract_regression",
+          "seconds": 5.22359,
+          "passed": true
+        },
+        {
+          "name": "spdlog_shutdown_regression",
+          "seconds": 24.3766,
+          "passed": true
+        },
+        {
+          "name": "spdlog_cache_regression",
+          "seconds": 69.0278,
+          "passed": true
+        },
+        {
+          "name": "bt_cache_regression",
+          "seconds": 116.784,
+          "passed": true
+        },
+        {
+          "name": "cache_history_regression",
+          "seconds": 41.6163,
+          "passed": true
+        },
+        {
+          "name": "conditional_cache_regression",
+          "seconds": 17.648,
+          "passed": true
+        },
+        {
+          "name": "signals2_regression",
+          "seconds": 35.0176,
+          "passed": true
+        },
+        {
+          "name": "signals2_dispatch_regression",
+          "seconds": 36.5502,
+          "passed": true
+        },
+        {
+          "name": "signals2_reentrant_regression",
+          "seconds": 46.2662,
+          "passed": true
+        },
+        {
+          "name": "constructor_regression",
+          "seconds": 7.98346,
+          "passed": true
+        },
+        {
+          "name": "factory_contract_regression",
+          "seconds": 1.69713,
+          "passed": true
+        },
+        {
+          "name": "owner_group_regression",
+          "seconds": 10.4425,
+          "passed": true
+        },
+        {
+          "name": "ssa_regression",
+          "seconds": 7.71082,
+          "passed": true
+        },
+        {
+          "name": "smt_regression",
+          "seconds": 1.18647,
+          "passed": true
+        },
+        {
+          "name": "frontend_regression",
+          "seconds": 2.29502,
+          "passed": true
+        },
+        {
+          "name": "protocol_regression",
+          "seconds": 1.62695,
+          "passed": true
+        },
+        {
+          "name": "analysis_regression",
+          "seconds": 14.7537,
+          "passed": true
+        }
+      ]
+    },
+    "Windows": {
+      "analyzer_sha256": "d72f3ac7daa6a576f38604283610ef28ba16daf99f4be02ae71e0b9b11cba769",
+      "tests": 22,
+      "seconds": "86",
+      "cases": [
+        {
+          "name": "core_unit",
+          "seconds": 0.0688656,
+          "passed": true
+        },
+        {
+          "name": "symbolic_runtime",
+          "seconds": 0.1259,
+          "passed": true
+        },
+        {
+          "name": "runtime_lifetime",
+          "seconds": 0.129216,
+          "passed": true
+        },
+        {
+          "name": "original_contracts",
+          "seconds": 0.127127,
+          "passed": true
+        },
+        {
+          "name": "weak_contracts",
+          "seconds": 0.130406,
+          "passed": true
+        },
+        {
+          "name": "improvement_regression",
+          "seconds": 11.6069,
+          "passed": true
+        },
+        {
+          "name": "field_usage_regression",
+          "seconds": 2.08254,
+          "passed": true
+        },
+        {
+          "name": "raw_scalar_borrow_regression",
+          "seconds": 1.39003,
+          "passed": true
+        },
+        {
+          "name": "blackboard_regression",
+          "seconds": 12.5971,
+          "passed": true
+        },
+        {
+          "name": "symbolic_regression",
+          "seconds": 4.22541,
+          "passed": true
+        },
+        {
+          "name": "maxsmt_regression",
+          "seconds": 24.9196,
+          "passed": true
+        },
+        {
+          "name": "cegis_regression",
+          "seconds": 20.0559,
+          "passed": true
+        },
+        {
+          "name": "repair_verification_regression",
+          "seconds": 8.55316,
+          "passed": true
+        },
+        {
+          "name": "recovery_contract_regression",
+          "seconds": 9.37686,
+          "passed": true
+        },
+        {
+          "name": "constructor_regression",
+          "seconds": 12.0756,
+          "passed": true
+        },
+        {
+          "name": "factory_contract_regression",
+          "seconds": 2.95458,
+          "passed": true
+        },
+        {
+          "name": "owner_group_regression",
+          "seconds": 16.7461,
+          "passed": true
+        },
+        {
+          "name": "ssa_regression",
+          "seconds": 13.1471,
+          "passed": true
+        },
+        {
+          "name": "smt_regression",
+          "seconds": 2.01537,
+          "passed": true
+        },
+        {
+          "name": "frontend_regression",
+          "seconds": 3.42525,
+          "passed": true
+        },
+        {
+          "name": "protocol_regression",
+          "seconds": 2.58135,
+          "passed": true
+        },
+        {
+          "name": "analysis_regression",
+          "seconds": 22.9984,
+          "passed": true
+        }
+      ]
+    }
+  },
+  "sha256": {
+    "acceptance/improvements/compare.py": "6e21110d092de53e2fc25804e366396a6ada5807fbc96ba8e179a74162a9c3fd",
+    "acceptance/improvements/conflicts.py": "11b1704cd061829fe64e2bd660ebb81700fe2fe5d7f9d1567891152b449c3087",
+    "acceptance/improvements/incremental.py": "2cb4e6d1b7cb48e876ab25095b5f5ad537b7c143bf78d2ebdff90a6a7c88f3a6",
+    "acceptance/improvements/resets.py": "ee4b3a0c9f7a34485fec4a727a178b205d84c14c32c7dde557c4a43efca798a4",
+    "CMakeLists.txt": "d4f6330f4ab8123abbe646e35ac43c43272fb99e84026ca2fe4ba32d0474d16c",
+    "src/blackboard.hpp": "b95d43b8be9facc13449b50a8eb7c6729703fc28c59c7c2317beec5aea675096",
+    "src/blackboard_cleanup.hpp": "341b9e23bb4d2f12a77b3ee6aafad23ef323c09d423d5e5b8b2e08f7546b3d4e",
+    "src/blackboard_implementation.hpp": "d50bce549b4237a9badaf7a1bc1bea2957193710718fbb2fb8a2a9119ce383fd",
+    "src/blackboard_transfers.inc": "8eac06b4444e6c85d7584ddc09115a1ce56667aadbd0fc321818de9df1851de3",
+    "src/cache_ast.hpp": "4dcb4357a5a964a5f6737b8ac434bbea29e29072f8c7190addf38757a6e58c46",
+    "src/cegis.hpp": "dc6b12976aba764464cd6dbfbbb88b2cfc7ec9d105df2ace99b5f50aa3d57654",
+    "src/cli/main.cpp": "5e1a4791f3759c2ea9df9141e05c3f13125fff3002301200d761d9f9ae14f3b2",
+    "src/constraints/constraint_backend.cpp": "ff9c5271316ab66afb6bec6d07e2f9ddd1c7bab3d3556950c92cb6a7dfb826a4",
+    "src/constraints/constraint_backend.hpp": "2d7fecf937a8af4533b0cd7baf04ee7cacf321bb34c42b2baa786c06cae9ce8e",
+    "src/constructor.hpp": "ecef670aaa68361201b85c05585ef0ed2a2bf897b5784f1b481ea8ac44945091",
+    "src/core/cursor.cpp": "2b1b21a41a008cff2b1c0f244e100ce55e6accce0408be7bb06837d5502cc5a7",
+    "src/core/cursor.hpp": "7fd0178f244a54edc81893c895a6a67a7c07d43783498ed8620b1effc907278d",
+    "src/core/json_output.hpp": "b661b04d9fae525175221fce963ae81e623656acbba4e07dfa069ac7bdf35015",
+    "src/core/limits.hpp": "13de20ed1ec14ef9c5440685a5fde866626659912f20a068af9f30d2a7c376b6",
+    "src/core/types.hpp": "ece4065b0de1c3c451974245b7e17902fa8daae2da024729b7110c7b9e625c5b",
+    "src/diagnostics.hpp": "76e4d53c430ba3e7eba506eea2267a930466c00528f07cafd9e58efcaf805c40",
+    "src/engine/executor.cpp": "c940e66c5a97f1708b602237bf4de7fdd29bac6b1b9e0da07903c0c8e6604ed8",
+    "src/engine/executor.hpp": "f638de02b0c3016f2e2c662b2bbe3f745ff60b199f37cc13c86a54ce9d28c6ed",
+    "src/engine/ownership_graph.cpp": "34e330bc30d05ec051f76ae5f9f897c6d545fadef96d165537a0876c673bce37",
+    "src/engine/ownership_graph.hpp": "63384237cfa1a27140eebb657cb347d66e0d0d9fae8102311608a74e4fce4c44",
+    "src/engine/path_state.cpp": "a7c2e7e180c6833bcae35cb1f3e7d9db6fcc9378089d402a7c0426d7941b38f0",
+    "src/engine/path_state.hpp": "dc0c0f9f9c6d9dcb939d6e2ff1b4ac7e55cd3a0aecc3092c557ce816a4d6a5f5",
+    "src/field_usage.hpp": "b3731fe9bded8fd530d360d97ca15507184d78e867c0b400c8054287eb121f9d",
+    "src/frontend/cfg.cpp": "f1b61f1da0c491d163344d58baf09a2e041c8bb327b0c4b4692e0c890e2202aa",
+    "src/frontend/cfg.hpp": "fb4993a4347c9bffa9be5267e017dd077a177d766012f7ae5861c70fe1190a4b",
+    "src/frontend/compilation_db.cpp": "16f769ca8fd7fea3e65133499876631a36bcf421fb0c71e1bfedd46f3c097d03",
+    "src/frontend/compilation_db.hpp": "570b125c011f03c40156c82a4faf9dd9a41ad87f47b8b3f2e15ce1a1fb491d5c",
+    "src/joint_repair.hpp": "32b795a5c61df0c2440d78c1069a8355cf7ab6bfc06175eec7d52f721573a1d8",
+    "src/recovery_contracts.hpp": "65681aeae5d27f2e6f134d7d7215fa8ad23ba977e7ff45309e64fef3126d58f8",
+    "src/repair/exit_reset.cpp": "00dbcf5179caf199c535d1958cb3a8fbeb060ae3c70972f0cfa554b8dbafcc19",
+    "src/repair/exit_reset.hpp": "f9455ec5fab7a86359c47ccb99cf40e7b656456b595e60c2edc70b962b3b7a73",
+    "src/repair/joint_repair.cpp": "1d23d8bbe8d2baf64501a7b650dcb4791417b16c95abe86d59a5dcdaa9cf7b42",
+    "src/repair_trace.hpp": "03092b038ba7649c4442f4f859be2576149c719137fcb914eb60c87b76c129fc",
+    "src/repair_verification.hpp": "96f7cac2bd834b1753e52bc268ce9ca7a030ad7f8c4856036597328e0ea64288",
+    "src/signals2_model.hpp": "22dca850f5522d0f863e021c57a12e15f9840e63038b35ba045ea9c9734913a8",
+    "src/signals2_transfers.inc": "1c6b6a01eb0eaed7ec397d4b3003d0757012d926b61cd6aa1aca55d5de9b60b0",
+    "src/smt_integers.hpp": "68f9a58e6f709ebd39adf8a73660d51bf561c722c625f8bb76012abd28a6c28e",
+    "src/smt_solver.hpp": "148d41ac14b0bc2053d1fe8eaeb87d1aee9330d105e9569902c59f0621f6b4b4",
+    "src/spdlog_cache_sites.hpp": "ec1f69538eeb287feed420f8d51261cf5281d5e2f6c310ec4f915001dd966ec1",
+    "src/spdlog_cache_state.inc": "7c17c70aef969725851f31fb474c268d08524ec4de83cd6aa5057e03dc5f466a",
+    "src/spdlog_schedule.hpp": "2683bf1a27f141ea770b67156011808fbe5980e8e42f2527414162affd66277d",
+    "src/spdlog_transfers.inc": "20433c130614aa6e509d9ff473b949e7f5ead1791100f7b6c2a801c9a2271cf6",
+    "src/static_factory.hpp": "651e18bebaf8c82511f10ce902cfb3a11d5db2de3da436b28118122ae835e583",
+    "src/summaries/container_model.cpp": "3b631be2114cddfaad43746135184c04236ec3dd1edc9abd7a1208b41b64c85b",
+    "src/summaries/container_model.hpp": "f208ba4bc37098c54f21dc1862308b26649fb151729329ed441482c650852e78",
+    "src/summaries/container_transfers.cpp": "e64c6207211e2b5b7d0bf42d01b9a97aa9e134283d5de979c31ca2a814b53f95",
+    "src/symbolic_constraints.hpp": "c4f1fdbd9f5e4f8a04c2d3c79e7410f0bef9cfa1e035a4a0127583cf1667d30d",
+    "tests/core_unit.cpp": "550d00aa34175681e49d7ec8562fc1117dda65bb3b0fab21f4b11372f611b2c7",
+    "tests/improvement_cases.cpp": "ef1ca76dfdceb50f2586ef19259130bf2fe1daf6667d97dc26aee4b14cb103f0",
+    "tests/improvements.py": "61c9df88d90347cd88a73e0de2572104d39c87a2d4335f29d2cdefe3f65602f4"
+  }
+}

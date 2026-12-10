@@ -23,15 +23,18 @@ struct SolverProfile {
     }
     auto microseconds() const { return std::chrono::duration_cast<std::chrono::microseconds>(elapsed).count(); }
 };
+#include "summaries/library_summary.hpp"
 struct BlackboardImplementation;
 enum class SearchOrder { BreadthFirst, DepthFirst, Coverage };
 struct Limits {
+    std::shared_ptr<const LibrarySummaries> summaries;
     SearchOrder search = SearchOrder::BreadthFirst;
     bool learn_conflicts = true;
     bool reuse_models = true;
     bool state_merge = false;
     bool static_usage = true;
     bool generalize_repairs = true;
+    bool exit_reset = false;
     const BlackboardImplementation* board_impl=nullptr;
     bool independent_guards=false, propose_only=false;
     std::shared_ptr<SolverProfile> profile=std::make_shared<SolverProfile>();

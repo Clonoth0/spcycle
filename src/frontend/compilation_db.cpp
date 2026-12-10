@@ -20,6 +20,9 @@ std::vector<std::string> flags(const std::string& dir, const std::string& file) 
     std::vector<std::string> args{"-working-directory", cwd};
 #ifdef __MINGW32__
     args.push_back("--target=x86_64-w64-windows-gnu");
+#ifdef SPCYCLE_CLANG_RESOURCE_DIR
+    args.push_back("-resource-dir=" SPCYCLE_CLANG_RESOURCE_DIR);
+#endif
 #endif
     for (unsigned i=1; i<clang_CompileCommand_getNumArgs(cmd); ++i) {
         auto arg = str(clang_CompileCommand_getArg(cmd,i));

@@ -104,6 +104,7 @@ Value clear_cache(const CacheKey& key,const char* event) {
 
 std::set<OwnerGroup> persistent_roots() const {
     auto roots=outer_roots;
+    callback_roots(roots);
     for (const auto& item:containers) item.second.retain(roots);
     for (const auto& [key,slot]:cache_slots) {
         const auto& effect=cache_effects.at(key.site);

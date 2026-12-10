@@ -21,6 +21,8 @@ int execute(const std::vector<std::string>& argv) {
             auto mode=argv[++i];
             if (mode!="interval" && mode!="smt") throw std::runtime_error("expected --constraint-engine interval or smt");
             limits.smt = mode=="smt";
+        } else if (arg=="--library-summaries" && i+1<argv.size()) {
+            limits.summaries=std::make_shared<LibrarySummaries>(fs::u8path(argv[++i]));
         } else if (arg=="--state-merge") {
             limits.state_merge=true;
         } else if (arg=="--point-blocking") {
@@ -53,6 +55,8 @@ int execute(const std::vector<std::string>& argv) {
             limits.behavior_file=fs::u8path(argv[++i]);
         } else if (arg=="--repair" && i+1<argv.size()) {
             auto method=argv[++i];
+            if (limits.joint_repair || limits.exit_reset) throw std::runtime_error("duplicate --repair");
+            if (method=="exit-reset") { limits.exit_reset=true; continue; }
             if (method!="maxsmt" && method!="maxsmt-cegis") throw std::runtime_error("expected maxsmt or maxsmt-cegis");
             limits.cegis=(method=="maxsmt-cegis");
             if (limits.cegis) limits.verify=true;
@@ -97,11 +101,14 @@ int execute(const std::vector<std::string>& argv) {
     if (limits.replay_stdio && format!="json") throw std::runtime_error("--replay-stdio requires --format json");
     if (limits.cegis && !limits.candidate_file.empty()) throw std::runtime_error("--verify-fields and maxsmt-cegis are separate modes");
     if (limits.verify && !limits.joint_repair && limits.candidate_file.empty()) throw std::runtime_error("--verify-repair requires --repair maxsmt or --verify-fields");
-    if (!limits.verify && !limits.behavior_file.empty()) throw std::runtime_error("--behavior-contracts requires verification");
-    if (!limits.verify && !limits.joint_repair && limits.include_rooted_cycles.has_value()) throw std::runtime_error("--repair-scope requires --repair maxsmt");
+    if (limits.exit_reset && (!limits.smt || format!="json" || boundary || limits.fenced_through ||
+        limits.verify || limits.independent_guards || !limits.repair_cost.empty() || !limits.dump_smt.empty()))
+        throw std::runtime_error("exit-reset requires SMT JSON at entry exit without a field-cost file or query dump");
+    if (!limits.verify && !limits.exit_reset && !limits.behavior_file.empty()) throw std::runtime_error("--behavior-contracts requires verification");
+    if (!limits.verify && !limits.joint_repair && !limits.exit_reset && limits.include_rooted_cycles.has_value()) throw std::runtime_error("--repair-scope requires --repair maxsmt");
     if (!limits.verify && !limits.joint_repair && !limits.repair_cost.empty()) throw std::runtime_error("--repair-cost requires --repair maxsmt");
     if (!limits.smt && !limits.dump_smt.empty()) throw std::runtime_error("--dump-smt requires --constraint-engine smt");
-    if (source.empty() || db.empty()) throw std::runtime_error("usage: spcycle [--search bfs|dfs|coverage] [--no-conflict-learning] [--no-model-reuse] [--ignore-static-usage] [--point-blocking] [--state-merge] [--max-repair-iterations N] [--replay-stdio] [--reuse-counterexamples] [--verify-repair | --verify-fields FILE] [--behavior-contracts FILE] [--repair maxsmt] [--repair-scope retained|all] [--repair-cost FILE] [--contracts FILE] [--constraint-engine interval|smt] [--dump-smt DIR] [--engine symbolic] [--max-states N] -p BUILD --entry NAME [--max-call-depth D] [--max-loop-iterations L] [--solver-timeout-ms MS] [--analysis-timeout-s S] [--boundary-line N] [--format text|json] SOURCE");
+    if (source.empty() || db.empty()) throw std::runtime_error("usage: spcycle [--search bfs|dfs|coverage] [--no-conflict-learning] [--no-model-reuse] [--ignore-static-usage] [--point-blocking] [--state-merge] [--library-summaries PATH] [--max-repair-iterations N] [--replay-stdio] [--reuse-counterexamples] [--verify-repair | --verify-fields FILE] [--behavior-contracts FILE] [--repair maxsmt|maxsmt-cegis|exit-reset] [--repair-scope retained|all] [--repair-cost FILE] [--contracts FILE] [--constraint-engine interval|smt] [--dump-smt DIR] [--engine symbolic] [--max-states N] -p BUILD --entry NAME [--max-call-depth D] [--max-loop-iterations L] [--solver-timeout-ms MS] [--analysis-timeout-s S] [--boundary-line N] [--format text|json] SOURCE");
     analyze_entry(fs::absolute(fs::u8path(source)).u8string(), db, entry, limits, boundary, format=="json", start);
     return 0;
 }

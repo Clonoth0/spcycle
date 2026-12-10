@@ -19,6 +19,29 @@ ContainerSlots* PathState::local_container(Cursor call) {
     return it==containers.end()?nullptr:&it->second;
 }
 
+namespace {
+std::string string_key(Cursor c) {
+    c=expression_call(c);
+    if (c.kind==CXCursor_CallExpr && clang_getCursorReferenced(c).kind==CXCursor_Constructor &&
+        pointer_kind(c)=="basic_string") {
+        int argc=clang_Cursor_getNumArguments(c);
+        if (argc>=1 && argc<=2) {
+            if (argc==2) {
+                Cursor default_arg=clang_Cursor_getArgument(c,1);
+                if (!clang_equalLocations(clang_getCursorLocation(default_arg),clang_getNullLocation()))
+                    throw std::runtime_error("unsupported explicit string constructor argument");
+            }
+            c=expression_call(clang_Cursor_getArgument(c,0));
+        }
+    }
+    auto spelling=name(c);
+    if (c.kind!=CXCursor_StringLiteral || spelling.size()<2 || spelling.front()!='"' ||
+        spelling.back()!='"' || spelling.find('\\')!=std::string::npos)
+        throw std::runtime_error("expected a plain string literal container key on line "+std::to_string(position(c,true)));
+    return spelling.substr(1,spelling.size()-2);
+}
+}
+
 Value* PathState::element_slot(Cursor expression) {
     auto call=expression_call(expression);
     auto slots=local_container(call);
@@ -31,13 +54,16 @@ Value* PathState::element_slot(Cursor expression) {
     if (op!="at" && op!="operator[]") return nullptr;
     const auto subscript=op=="operator[]";
     auto base=subscript?clang_Cursor_getArgument(call,0):method_base(call);
-    auto key=constant_container_key(clang_Cursor_getArgument(call,subscript?1:0));
-    if (container_kind(clang_getCursorType(base))==ContainerKind::IntegerMap) {
-        if (subscript) return &slots->integers[key];
-        auto it=slots->integers.find(key);
-        if (it==slots->integers.end()) throw std::runtime_error("map::at missing key");
+    auto index=clang_Cursor_getArgument(call,subscript?1:0);
+    const auto kind=container_kind(clang_getCursorType(base));
+    if (kind==ContainerKind::IntegerMap || kind==ContainerKind::StringMap) {
+        ContainerSlots::Key key=kind==ContainerKind::StringMap ? ContainerSlots::Key(string_key(index)) : ContainerSlots::Key(constant_container_key(index));
+        if (subscript) return &slots->keyed[key];
+        auto it=slots->keyed.find(key);
+        if (it==slots->keyed.end()) throw std::runtime_error("map::at missing key");
         return &it->second;
     }
+    const auto key=constant_container_key(index);
     if (key<0 || static_cast<size_t>(key)>=slots->sequence.size()) throw std::runtime_error("sequence index out of range");
     return &slots->sequence[static_cast<size_t>(key)];
 }
@@ -59,7 +85,7 @@ bool PathState::container_statement(Cursor stmt) {
     auto op=name(fn);
     if (auto slots=local_container(stmt)) {
         int argc=clang_Cursor_getNumArguments(stmt);
-        if (op=="clear" && argc==0) { slots->sequence.clear(); slots->integers.clear(); }
+        if (op=="clear" && argc==0) { slots->sequence.clear(); slots->keyed.clear(); }
         else if ((op=="pop_back" || op=="pop_front") && argc==0) {
             if (slots->sequence.empty()) throw std::runtime_error("pop from empty sequence");
             if (op=="pop_back") slots->sequence.pop_back();
@@ -68,8 +94,12 @@ bool PathState::container_statement(Cursor stmt) {
             auto arg=clang_Cursor_getArgument(stmt,0);
             if (pointer_kind(arg)!="shared_ptr") throw std::runtime_error("unsupported sequence insertion");
             slots->sequence.push_back(consume(arg,fn,locals));
-        } else if (op=="erase" && argc==1 && container_kind(clang_getCursorType(method_base(stmt)))==ContainerKind::IntegerMap) {
-            slots->integers.erase(constant_container_key(clang_Cursor_getArgument(stmt,0)));
+        } else if (op=="erase" && argc==1) {
+            auto kind=container_kind(clang_getCursorType(method_base(stmt)));
+            auto arg=clang_Cursor_getArgument(stmt,0);
+            if (kind==ContainerKind::IntegerMap) slots->keyed.erase(constant_container_key(arg));
+            else if (kind==ContainerKind::StringMap) slots->keyed.erase(string_key(arg));
+            else throw std::runtime_error("unsupported sequence iterator erase");
         } else throw std::runtime_error("unsupported container operation "+op+" on line "+std::to_string(position(stmt,true)));
         return true;
     }

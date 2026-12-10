@@ -1,0 +1,11 @@
+{
+  "boost_version": "1_82",
+  "sha256": {
+    "behaviortree-4.6.2.tar.gz": "b0e7e53b27feae894e2df3f3faadfdd49f2108ebccfb1bd7cc0d405ffc56cecd",
+    "spdlog-v1.14.1.tar.gz": "1586508029a7d0670dfcb2d97575dcdc242d3868a259742b69f100801ab4e16b",
+    "signal.h": "328d061dd55c21e742c93b15f2562de73dbd0ecfbf857e3d9cf1931bcd5bd470",
+    "callback_sink.h": "0d32dd82dfc3cf2e9349ec04038a7f0efadc092ce40b784fdbad01439cfbf8bf",
+    "signals2.hpp": "23e19356176d219859a2fbd5d3037a73dd6ac1d4efec7e2938e6784e93b2134e",
+    "version.hpp": "9eb70021357d758f917ca6d492be19936f7be11578c58723234f42bda1f52f00"
+  }
+}

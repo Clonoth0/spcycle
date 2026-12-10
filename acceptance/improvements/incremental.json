@@ -1,0 +1,26 @@
+{
+  "operation": "touch src/cli/main.cpp and rebuild executable",
+  "samples_s": {
+    "monolithic": [
+      16.422,
+      14.76,
+      16.494
+    ],
+    "split": [
+      1.913,
+      2.1,
+      2.076
+    ]
+  },
+  "reduction": 0.8735842162952138,
+  "compiler": "13.3.0",
+  "cmake_args": [
+    "-DCLANG_INCLUDE=/mnt/d/LLVM/include",
+    "-DCLANG_LIBRARY=/usr/lib/llvm-18/lib/libclang.so.1",
+    "-DCMAKE_BUILD_TYPE=",
+    "-DCMAKE_CXX_COMPILER=/usr/bin/c++",
+    "-DCMAKE_CXX_FLAGS=-O0 -g0",
+    "-DZ3_INCLUDE=/usr/include",
+    "-DZ3_LIBRARY=/usr/lib/x86_64-linux-gnu/libz3.so"
+  ]
+}

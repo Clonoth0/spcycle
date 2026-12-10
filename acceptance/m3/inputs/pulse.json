@@ -1,0 +1,36 @@
+[
+  {
+    "match": {
+      "qualified_name": "pulse::Mailbox::install"
+    },
+    "effects": [
+      {
+        "op": "replace",
+        "slot": "this.pending",
+        "value": "arg0"
+      }
+    ]
+  },
+  {
+    "match": {
+      "qualified_name": "pulse::Mailbox::cancel"
+    },
+    "effects": [
+      {
+        "op": "clear",
+        "slot": "this.pending"
+      }
+    ]
+  },
+  {
+    "match": {
+      "qualified_name": "pulse::Mailbox::deliver"
+    },
+    "effects": [
+      {
+        "op": "invoke_if_present",
+        "slot": "this.pending"
+      }
+    ]
+  }
+]

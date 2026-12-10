@@ -310,6 +310,23 @@ private:
     std::set<unsigned> trees; // locals whose Tree aggregate retains a root blackboard
     std::map<unsigned,bool> bool_snapshots;
     std::map<unsigned,std::optional<StoredAddress>> raw_addresses;
+    struct Closure {
+        Cursor body=clang_getNullCursor();
+        Slots strong, weak;
+        ScalarEnv values;
+        std::map<unsigned,unsigned> borrowed; // local declaration -> generation at capture
+        Context origin;
+    };
+    const LibrarySummaries* summaries=nullptr;
+    std::map<unsigned,Closure> callbacks;
+    std::map<unsigned,std::map<std::string,Closure>> callback_slots;
+    std::map<unsigned,unsigned> generations;
+    Closure make_closure(Cursor);
+    const Closure* invocation(Cursor) const;
+    bool callback_declaration(Cursor);
+    bool callback_statement(Cursor);
+    void callback_roots(std::set<OwnerGroup>&) const;
+    bool mentions_callback(Cursor) const;
     std::map<unsigned,ContainerSlots> containers;
     ContainerSlots* local_container(Cursor);
     Value* element_slot(Cursor);
@@ -775,7 +792,7 @@ private:
         if (pointer_kind(expr)=="shared_ptr") return true;
         if (expr.kind==CXCursor_DeclRefExpr) {
             auto id=position(clang_getCursorReferenced(expr));
-            if ((locals.count(id) && !trees.count(id)) || references.count(id)) return true;
+            if (containers.count(id) || (locals.count(id) && !trees.count(id)) || references.count(id)) return true;
         }
         for (auto child : children(expr)) if (mentions_owner(child)) return true;
         return false;
@@ -826,8 +843,9 @@ private:
     }
 
 public:
-    PathState(CallBounds& bounds, FactorySummaries& cache, Cursor entry, SmtSolver* solver, Clock::time_point deadline,VariantCheck* verification,bool fenced=false,const BlackboardImplementation* board=nullptr,const CacheModel* caches=nullptr,const signals2_model::Model* signal_model=nullptr)
+    PathState(CallBounds& bounds, FactorySummaries& cache, Cursor entry, SmtSolver* solver, Clock::time_point deadline,VariantCheck* verification,bool fenced=false,const BlackboardImplementation* board=nullptr,const CacheModel* caches=nullptr,const signals2_model::Model* signal_model=nullptr,const LibrarySummaries* library=nullptr)
         : variant(verification), smt(solver), smt_path(solver ? solver->initial() : SmtPath{}), entry_deadline(deadline), calls(&bounds), entry_function(entry), factories(&cache) {
+        summaries=library;
         spdlog_protocol=fenced;
         bt_impl=board;
         signals=signal_model;
@@ -953,7 +971,10 @@ public:
     struct Writebacks {
         std::map<unsigned,unsigned> owners, scalars; // callee cell -> caller cell
     };
+    Cursor pending_callback(Cursor) const;
+    PathState enter_callback(Cursor,Writebacks&) const;
     PathState enter(Cursor call, Cursor fn, Writebacks& writebacks) {
+        if (mentions_callback(call)) throw std::runtime_error("callback passed to unsupported helper");
         ScalarEnv scalar_args;
         std::map<unsigned,unsigned> scalar_borrowed, aliases;
         Slots weak_arguments;
@@ -1047,6 +1068,9 @@ public:
         PathState result = *this;
         for (const auto& item:containers) item.second.retain(result.outer_roots);
         result.containers.clear();
+        callback_roots(result.outer_roots);
+        result.callbacks.clear();
+        result.callback_slots.clear();
         result.outer_roots.insert(lock_temporaries.begin(),lock_temporaries.end());
         for (const auto& [id, obj] : locals)
             if (obj.group && !borrowed.count(id)) result.outer_roots.insert(*obj.group);

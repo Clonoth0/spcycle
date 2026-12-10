@@ -238,11 +238,11 @@ attach(a, b); attach(b, a);
   arr/.style={->,thick,Ink}]
   \node[stage,fill=white] (in) at (0,0) {\textbf{输入}\\\code{C++17} 源码\\编译库与契约};
   \node[stage] (fe) at (3.25,0) {\textbf{前端与 CFG}\\libclang AST\\显式清理 \code{Leave}};
-  \node[stage] (se) at (6.6,0) {\textbf{符号执行引擎}\\显式栈 + 控制块堆\\区间 / Z3 SSA+BV};
+  \node[stage] (se) at (6.6,0) {\textbf{符号执行引擎}\\显式栈 + 堆/容器/闭包\\默认 Z3（核心学习+复用）};
   \node[stage] (bd) at (10.0,0) {\textbf{释放边界判定}\\级联析构 + SCC\\根可达与见证};
   \draw[arr] (in) -- (fe); \draw[arr] (fe) -- (se); \draw[arr] (se) -- (bd);
 
-  \node[loopbox] (ms) at (1.75,-1.56) {\textbf{MaxSMT 联合选解}\\拓扑序无环 + 最小代价};
+  \node[loopbox] (ms) at (1.75,-1.56) {\textbf{MaxSMT / 出口拆环}\\拓扑序无环 + \code{UseIndex}};
   \node[loopbox] (rv) at (6.25,-1.56) {\textbf{反事实符号重执行}\\弱化 + \code{lock()} 验契约};
   \node[loopbox,draw=Rust,fill=Warm] (or) at (10.75,-1.56) {\textbf{原生 Oracle 核验}\\重放确认反例 $\sigma$};
   \draw[->,thick,Teal] (bd.south) -- ++(0,-0.32) -| node[pos=0.25,above,font=\scriptsize,text=Teal]{SCC 与期限义务} (ms.north);
@@ -250,10 +250,10 @@ attach(a, b); attach(b, a);
   \draw[->,thick,Teal] (rv) -- node[above,font=\scriptsize]{违例 $\sigma$} (or);
   \node[draw=Teal,fill=Pale,rounded corners=2pt,inner sep=2.2pt,font=\scriptsize,text=Teal] (ok) at (6.25,-2.32) {\textbf{无反例} $\Rightarrow$ \code{VERIFIED_WITHIN_BOUNDS}};
   \draw[->,thick,Teal] (rv.south) -- (ok.north);
-  \draw[->,thick,Rust] (or.south) -- ++(0,-0.84) -| node[pos=0.25,below,font=\scriptsize,text=Rust]{原生确认反例：向 MaxSMT 加入阻塞子句，迭代重选} (ms.south);
+  \draw[->,thick,Rust] (or.south) -- ++(0,-0.84) -| node[pos=0.25,below,font=\scriptsize,text=Rust]{确认反例：提取极小冲突核心加入阻塞子句，迭代重选} (ms.south);
 \end{tikzpicture}
 \end{center}
-\src{对齐第 1 讲（第 15、23--28、36 页）、第 7--9 讲、第 11/13/14/16/17 讲；主入口 \code{src/main.cpp}}
+\src{对齐第 1、7--9、11/13/14/16/17 讲；架构已拆分为 \code{spcycle_core}（13 编译单元）+ \code{src/cli/main.cpp}}
 \note{[2:05–2:40] 用课程语言定型两个问题：检测因莱斯定理不可判定，采用符号执行做有界下近似，超界就老实返回“不知道”；修复直接套用第 17 讲程序合成框架。下方架构图串起上层检测流水线与下层 CEGIS 修复闭环。}
 \end{frame}
 
@@ -280,9 +280,9 @@ C++ 语句 / 事件 & 状态转换规则（沿单条可行路径执行） \\
 \end{center}
 \vspace{1.2mm}
 \callout[SoftBlue]{
-\scriptsize\textbf{上下文敏感过程间调用与显式清理（第 7 讲）}：AST 降低为 CFG 时为正常落出与提前 \code{return} 生成显式 \code{Leave} 清理边；每次直接调用压入独立栈帧 $\langle\mathit{resume},\,\mathit{caller},\,\mathit{writebacks}\rangle$（默认深度上限 $k=16$），返回仅恢复栈顶帧并写回左值引用——避免上下文非敏感 Super CFG 混叠两次调用制造假自环（如 \code{shared_exit_direct}）。
+\scriptsize\textbf{过程间栈、容器与声明式回调摘要（第 7 讲）}：AST 降低为显式 \code{Leave} 清理边；直接调用压入独立栈帧（默认深度 $k=16$）精准写回引用，避免 Super CFG 假环。同时支持\good{局部标准容器}（\code{vector/map} 等）、\good{显式捕获 lambda / \code{std::function<void()>}} 以及 JSON 声明式回调槽（\code{--library-summaries}）。
 }
-\src{仿第 7 讲（第 6--14 页）、第 9 讲（第 22、28 页）、第 14 讲（第 13 页）；实现见 \code{src/main.cpp}}
+\src{仿第 7、9、14 讲；实现见 \code{src/engine/executor.cpp}、\code{src/summaries/\{container,closure,library_summary\}*}}
 \note{[2:40–3:20] 模仿第 9 讲的转换函数表看核心语义：单路径内每个 make\_shared 创建独立实例，因此局部和字段赋值都是精确强更新；同时拆分控制块与存储地址以支持别名构造。过程间采用受深度 k 限制的显式调用栈，精确匹配调用与返回，消除第 7 讲提到的上下文非敏感假环。}
 \end{frame}
 
@@ -292,10 +292,10 @@ C++ 语句 / 事件 & 状态转换规则（沿单条可行路径执行） \\
 \begin{frame}{实现 II：路径约束（区间 vs SMT）与释放边界 SCC}
 \begin{columns}[T,onlytextwidth]
 \begin{column}{.48\textwidth}
-\subh{1. 双约束后端（第 11、13、14、16 讲）}
+\subh{1. 默认 SMT、冲突学习与探索调度（第 11、13、14、16 讲）}
 \callout[SoftBlue]{\scriptsize
-\textbf{非关系区间后端（\code{interval}）}：为单个 32 位 \code{int} 维护离散闭区间并集（如 $[4,4]\cup[6,6]$），无法表达 $x>y$ 等双变量关系，遇关系谓词保守未决。\gap
-\textbf{累计 SMT 后端（\code{smt}）}：沿路径维护\good{整数 SSA} 版本，按 Clang 类型编为 8--64 位 \good{Z3 BitVec}，用增量假设选择器 Eager 判可行性；同步检查 C++17 有符号溢出、除零与非法移位 UB，可达 UB 标未决。
+\textbf{默认累计 SMT 后端（\code{smt}）}：沿路径维护\good{整数 SSA} 版本，编为 8--64 位 \good{Z3 BitVec} 并同步查 C++17 UB；支持 \code{--search bfs|dfs|coverage} 调度。\gap
+\textbf{UNSAT Core 学习 + SAT 模型复用}：缓存已证 UNSAT 核心并做包含裁剪，避免重复求解；缓存近期 SAT 模型直接验证整条路径（36 路径任务总查询\good{降低 39.0\%}）。保留非关系区间域（\code{interval}）供消融对照。
 }
 \end{column}
 \begin{column}{.48\textwidth}
@@ -341,13 +341,13 @@ C++ 语句 / 事件 & 状态转换规则（沿单条可行路径执行） \\
   \item \textbf{无环硬约束}：对 SCC 内每条强边 $(u \xrightarrow{f} v)$，要求
   \[ e_f \;\lor\; (r_u < r_v) \]
   （残余强图存在拓扑序 $\iff$ 所有已证环被彻底打断）；
-  \item \textbf{禁改约束}：不可改或 \code{must_own} 字段加 $\neg e_f$；
-  \item \textbf{优化目标}：Z3 \code{Optimize} 最小化加权总代价 $\sum_f w_f e_f$。
+  \item \textbf{用途联动}：默认接入 \code{UseIndex} 禁止弱化 \code{MustOwn} 字段，\code{LikelyBorrow} 作等代价优先；
+  \item \textbf{出口拆环}：支持 \code{--repair exit-reset} 为必须强保活的环在出口合成最小 \code{reset()} 集合。
 \end{itemize}
 }
 \end{column}
 \begin{column}{.47\textwidth}
-\subh{2. CEGIS 验证与反例阻塞（第 17 讲 p. 14）}
+\subh{2. CEGIS 验证与冲突核心泛化（第 17 讲 p. 14）}
 \begin{center}
 \begin{tikzpicture}[>=Stealth,
   nodebox/.style={draw=Ink,fill=SoftBlue,rounded corners=2.5pt,minimum width=3.9cm,minimum height=.62cm,align=center,font=\scriptsize}]
@@ -356,14 +356,14 @@ C++ 语句 / 事件 & 状态转换规则（沿单条可行路径执行） \\
   \node[nodebox,fill=Warm,draw=Rust] (nat) at (0,-2.44) {\textbf{原生 Oracle 重放确认反例 $\sigma$}\\（确认提前析构或丢写）};
   \draw[->,thick,Ink] (gen) -- node[right,font=\tiny]{候选 $S$} (ver);
   \draw[->,thick,Rust] (ver) -- node[right,font=\tiny]{发现违例 $\sigma$} (nat);
-  \draw[->,thick,Rust] (nat.west) -- ++(-0.55,0) |- node[pos=0.25,left,font=\tiny,align=center,text=Rust]{阻塞\\当前 $S$} (gen.west);
+  \draw[->,thick,Rust] (nat.west) -- ++(-0.55,0) |- node[pos=0.25,left,font=\tiny,align=center,text=Rust]{冲突核心\\$\bigvee\neg e_f$} (gen.west);
   \draw[->,thick,Teal] (ver.east) -- ++(0.32,0) node[right,font=\tiny,align=left,text=Teal]{\textbf{无反例}\\输出 $S^*$};
 \end{tikzpicture}
 \end{center}
-{\scriptsize 历史已确认反例优先复用；真实开源库另行应用物理源码补丁、重编并多进程原生复验。}
+{\scriptsize 对固定轨迹的活性违约以删除法抽取\good{极小冲突核心 $C$} 一次排除多组组合（8 字段基准 8$\to$2 轮，\good{-75\%}）；控制流依赖读时回退点式阻塞。}
 \end{column}
 \end{columns}
-\src{对应第 17 讲 CEGIS 架构（第 14 页）；实现见 \code{src/joint_repair.hpp}、\code{src/cegis.hpp}}
+\src{对应第 17 讲 CEGIS 架构（第 14 页）；实现见 \code{src/repair/joint_repair.cpp}、\code{src/cegis.hpp}、\code{src/repair/exit_reset.cpp}}
 \note{[3:55–4:30] 修复模块采用第 17 讲的 CEGIS 框架：MaxSMT 用节点拓扑序编码强约束，一次性给出最小代价断环候选；反事实符号重执行与原生 Oracle 负责验证契约，确认反例后加入阻塞子句继续重选，直到找到安全解或确认空间无解。}
 \end{frame}
 
@@ -412,7 +412,7 @@ void opaque_escape() {
 \callout{\scriptsize\textbf{分析效果}：同一工厂 \code{make_node()} 生成独立实例；同一 \code{attach} 在两次调用间保持独立栈帧；遇到无源码定义的 \code{external_hold} 主动降级为“不知道”，不盲目断言。}
 \end{column}
 \end{columns}
-\src{源码 \code{examples/cycles.cpp}，原生析构对照 \code{runtime_lifetime}；复现见 \code{开发交接.md} 第 1 节}
+\src{源码 \code{examples/cycles.cpp}，原生析构对照 \code{runtime_lifetime}；复现见 \code{docs/开发交接.md}}
 \note{[4:30–5:00] 接下来用四个实际样例看运行效果。第一个是 cycles.cpp：同源的三个函数清晰展示了“是（confirmed retained）”、“否（complete 且无环）”和“不知道（外部外逸降级）”三种标准输出。}
 \end{frame}
 
@@ -535,69 +535,69 @@ B1 非关系区间 & 6/36 & 0 & \bad{30} \\
 \par\vspace{2mm}
 \begin{tabular}{@{}lrr@{}}
 \toprule
-修复策略（26 可修 / 30 任务） & 安全解 & 误弱化 \\
+修复策略（30 冻结任务） & 安全解 & 误弱化 \\
 \midrule
 B4 仅验首选 & 15/26 & 0/15 \\
-\textbf{B5 原生反例 CEGIS} & \good{26/26} & \good{0/26} \\
+B5 原生反例 CEGIS & \good{26/26} & \good{0/26} \\
+\textbf{+ \code{exit-reset} 出口拆环} & \good{27/30} & \good{0/27} \\
 \bottomrule
 \end{tabular}
 \gap
-\callout[SoftBlue]{\scriptsize CEGIS 找回 \good{11 个}安全备选且全达最低安全代价；31 压力入口中位耗时 B2 277 ms、B5 291 ms；CTest Linux 28/28、Win 20/20。}
+\callout[SoftBlue]{\scriptsize\textbf{M1--M2 加速实测}：CLI 增量编译 \good{-87.4\%}（16.4$\to$2.1s）；SMT 查询 \good{-39.0\%}（346$\to$211）；CEGIS 轮次 \good{-75\%}（8$\to$2）；CTest \good{Linux 31/31、Win 23/23}。}
 \end{column}
 \begin{column}{.50\textwidth}
-\subh{B. 真实开源库：物理补丁与诚实口径对照}
-\scriptsize\renewcommand{\arraystretch}{1.14}\setlength{\tabcolsep}{4pt}
+\subh{B. 真实开源库与 M3 留出：诚实口径对照}
+\scriptsize\renewcommand{\arraystretch}{1.14}\setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{@{}lrrr@{}}
 \toprule
-真实库样本组 & 首次留出 & 未决 & 补齐后实修 \\
+样本组 & 首次留出 & 未决 & 补齐后实修 \\
 \midrule
 原 BT 4.6.2 / spdlog 1.14.1 & — & — & \good{12/12} \\
 BT / spdlog 新缓存变体 & 2/6 & 4/6 & \good{6/6} \\
-Signals2 基本派发（2 阳 2 控） & \bad{0/2} & 4/4 & \good{2/2} \\
-Signals2 修改订阅（3 阳 3 控） & \bad{0/3} & 6/6 & \good{3/3} \\
-Signals2 递归派发（3 阳 3 控） & \bad{0/3} & 6/6 & \good{3/3} \\
+Signals2 三组（8 阳 8 控） & \bad{0/8} & 16/16 & \good{8/8} \\
+\textbf{M3 新留出（4 阳 4 控）} & \bad{1/4} & 6/8 & 待收口 \\
 \bottomrule
 \end{tabular}
 \gap
 \callout[Warm]{\scriptsize
-\textbf{真实库实效}：spdlog 双向修复（弱化 \code{thread_pool_} 停机回调 0$\to$1，强化 \code{worker_ptr} 队列交付 0$\to$1）；Signals2 递归派发 3 份物理补丁经 216 次原生重放逐项核对析构时序（8/8 合法对照 0 误报）。\\
-\textbf{诚实归因}：首次留出 0/2、0/3 暴露了手写指纹/窄模板摘要遇新用法即保守退回 \code{inconclusive} 的泛化边界。
+\textbf{真实库实效}：26/26 已知阳性全部物理补丁重编并通过原生重放（8/8 合法对照 0 误报）；M3 新留出中自定义事件总线 \code{pulse::Mailbox} 靠 JSON 摘要 + \code{exit-reset} 零样本检出并物理修通（0 误报）。\\
+\textbf{诚实归因}：M3 其余 3 组（6/8）保守未决，精确暴露了返回订阅句柄、带参回调与旧 \code{Signals2} 桥接 3 个缺口。
 }
 \end{column}
 \end{columns}
-\src{消融 \code{acceptance/phase8/scores.json}；首次留出 \code{phase18/20/22/24}；复测 \code{acceptance/phase25/scorecard.json}}
-\note{[6:25–7:10] 最后看定量评测与真实库效果。左边受控消融验证了累计 SMT（36/36）和 CEGIS 反例重选（26/26）的独立增益。右边三个真实开源库上，补齐摘要后 26 个阳性全部完成物理源码补丁重编与原生重放；同时我们严格单列了冻结旧版的首次独立留出成绩，坦诚展示当前摘要的泛化边界。}
+\src{消融 \code{acceptance/phase8/scores.json}；M1/M2 \code{acceptance/improvements/验收.md}；M3 \code{acceptance/m3/复验.md}}
+\note{[6:25–7:10] 最后看定量评测。左边受控消融证明累计 SMT（36/36）、CEGIS（26/26）与 exit-reset（27/30）的独立增益，同时 M1-M2 带来增量编译降 87\%、SMT 查询降 39\%、CEGIS 轮次降 75\%，CTest 达到 Linux 31/31、Win 23/23。右边我们坚持诚实口径：除已知库 26/26 实修外，也坦诚给出 M3 声明式摘要在 8 个未见入口上的首次留出成绩 1/4（0 误报，6/8 未决）。}
 \end{frame}
 
 % ==============================================================================
 % Slide 13: 局限、改进路线与总结 [0:30]
 % ==============================================================================
-\begin{frame}{当前局限、改进路线与总结（对照《软件分析》前沿）}
+\begin{frame}{当前局限、下一步路线与总结（对照《软件分析》前沿）}
 \begin{columns}[T,onlytextwidth]
 \begin{column}{.48\textwidth}
 \callout[Warm]{
-\warnh{1. 库摘要泛化不足（P0，第 7--8、15 讲）}
-真实库依赖文件指纹与窄 AST 模板。\\
-\good{改进}：升级为通用容器、\code{lambda}/\code{std::function} 闭包与声明式摘要，探索符号抽象自动提炼摘要。
+\warnh{1. M3 摘要与闭包/容器泛化收口（P0，第 7--8 讲）}
+现有声明式摘要仅覆盖单槽 \code{void} 方法与零参回调，M3 留出仅 1/4。\\
+\good{下一步}：补齐带参回调（\code{const T\&}）、构造/多槽/返回句柄摘要、桥接 \code{Signals2}，并将容器扩至对象字段与符号键。
 }
 \vspace{1.4mm}
 \callout[Warm]{
-\warnh{2. 符号执行剪枝与混合抽象（P1，第 1、14、16 讲）}
-当前为纯 FIFO BFS + 有界循环展开，无惰性堆初始化。\\
-\good{改进}：引入 UNSAT Core 冲突学习、堆同构状态合并、Concolic 回退与区间/八边形预分析处理无界循环。
+\warnh{2. 状态归并与无界循环抽象（P1，第 1、14、16 讲）}
+现有 \code{--state-merge} 仅并同后继纯标量分支，循环仍受有界展开限制。\\
+\good{下一步}：引入一般堆同构合并、抽象解释循环不变量、Concolic 回退与入口堆惰性初始化。
 }
 \end{column}
 \begin{column}{.48\textwidth}
 \callout[Warm]{
-\warnh{3. CEGIS 阻塞粒度与修复空间（P1，第 12、17 讲）}
-当前点式阻塞仅排单个完整赋值，且仅支持字段弱化。\\
-\good{改进}：提取极小冲突核心一次剪枝多组失败组合，并扩展支持显式 \code{reset()} 拆环语句合成。
+\warnh{3. 统一混合修复空间（P1，第 17--18 讲）}
+\code{--repair exit-reset} 暂独立于 \code{maxsmt-cegis}，仅支持 \code{void} 出口插桩。\\
+\good{下一步}：与字段弱化联合最小化代价，支持提前 \code{return}/业务关闭点插桩并直连原生 Oracle 闭环。
 }
 \vspace{1.4mm}
 \callout[Warm]{
-\warnh{4. 控制流覆盖与工程拆分（P0/P2，第 10 讲）}
-暂缺虚分发（CHA/RTA）、跨 TU 分析、\code{enable_shared_from_this} 与析构拆环。\\
-\good{改进}：拆分单文件 \code{main.cpp}（2683 行），并将 CLI 默认后端切换为 \code{smt}。
+\warnh{4. M4 多态控制流与现代 C++（P2，第 10 讲）}
+过程间分析仍限于单 TU 可见直接函数。\\
+\good{下一步}：接入 CHA/RTA 虚分发与跨 TU 函数摘要，补齐 \code{enable_shared_from_this}、\code{unique_ptr}、自定义析构拆环与异常展开。
 }
 \end{column}
 \end{columns}
@@ -605,33 +605,35 @@ Signals2 递归派发（3 阳 3 控） & \bad{0/3} & 6/6 & \good{3/3} \\
 \begin{center}
 {\large\color{Teal}\bfseries 谢谢各位老师与同学！欢迎提问与指正}
 \end{center}
-\src{详细改进路线见 \code{完善方案.md}；完整复现与演示见 \code{README.md}}
-\note{[7:10–7:40] 总结四项对照课程的真实局限与改进路线：库摘要泛化、UNSAT Core 与混合抽象、CEGIS 冲突核心与显式拆环、以及多态控制流与模块化拆分，详细规划见仓库的完善方案。汇报到此结束，约 7 分 40 秒，欢迎提问！}
+\src{详细路线见 \code{docs/完善方案.md}；完整复现与演示见 \code{README.md}}
+\note{[7:10–7:40] 总结 M1-M3 之后仍待攻克的四项真实边界：补齐 M3 留出暴露的 3 个摘要/闭包缺口、引入堆同构合并与抽象解释循环不变量、将 exit-reset 与 maxsmt-cegis 统一优化、以及推进 M4 多态与跨 TU 覆盖。汇报到此结束，约 7 分 40 秒，欢迎提问！}
 \end{frame}
 
 % ==============================================================================
 % Slide 14: 备查页（Q&A 专用）
 % ==============================================================================
-\begin{frame}{备查（Q\&A）：十分钟现场演示、默认预算与证据索引}
+\begin{frame}{备查（Q\&A）：现场演示主线、默认预算与证据索引}
 \begin{columns}[T,onlytextwidth]
 \begin{column}{.50\textwidth}
-\subh{两条现场演示主线（详见 \code{README.md}）}
-\begin{enumerate}\setlength\itemsep{1.5mm}
+\subh{三条现场演示主线（详见 \code{README.md}）}
+\footnotesize
+\begin{enumerate}\setlength\itemsep{1.0mm}
   \item \textbf{路径精度与见证重放}：在 \code{tests/smt_cases.cpp} 运行 \code{exclusive_pair} 与 \code{feasible_pair}，将 JSON 的 \code{witness} 交给 \code{smt_replay} 原生复现 \code{clear} / \code{cycle}。
   \item \textbf{CEGIS 拒绝错误弱化}：在 \code{tests/variant_cases.cpp} 运行 \code{required_live}（配合 \code{cegis_replay.py}），查看 \code{cegis.iterations} 中第 1 轮拒绝 \code{a}、第 2 轮选中代价 5 的 \code{b}。
+  \item \textbf{声明式摘要与出口拆环}：用 \code{--library-summaries tests/m3_library.json --repair exit-reset} 运行 \code{tests/m3_callbacks.cpp}。
 \end{enumerate}
 \end{column}
 \begin{column}{.46\textwidth}
 \subh{默认预算与核查索引}
 \callout{
 \scriptsize
-\textbf{默认预算}：活动栈深 16，循环展开 5，状态上限 10\,000，单次求解 1000 ms，单入口 60 s。\gap
+\textbf{默认预算}：默认 \code{smt}（核心学习+复用）；栈深 16，循环 5，状态 10\,000，求解 1000 ms，总时限 60 s。\gap
 \textbf{机器可读证据}：\\
 $\bullet$ 受控消融：\code{acceptance/phase8/scores.json}\\
-$\bullet$ 性能预算：\code{acceptance/phase8/性能与预算.md}\\
-$\bullet$ 递归真值：\code{acceptance/phase24/native-truth.json}\\
-$\bullet$ 汇总计分：\code{acceptance/phase25/scorecard.json}\\
-$\bullet$ 详细路线：\code{完善方案.md}
+$\bullet$ M1/M2 验收：\code{acceptance/improvements/验收.md}\\
+$\bullet$ M3 留出：\code{acceptance/m3/复验.md}\\
+$\bullet$ 真实库汇总：\code{acceptance/phase25/scorecard.json}\\
+$\bullet$ 详细路线：\code{docs/完善方案.md}
 }
 \end{column}
 \end{columns}

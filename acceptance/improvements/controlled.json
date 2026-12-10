@@ -1,0 +1,489 @@
+{
+  "binary": "120af640748c6dfa793db362e9441a6f2ecdb798d2406762f0efad50ae4cc1c0",
+  "summary": {
+    "path_correct": 36,
+    "queries_off": 346,
+    "queries_cores_only": 311,
+    "queries_on": 211,
+    "verified": 26,
+    "no_solution": 4
+  },
+  "paths": [
+    {
+      "entry": "path_range_0_clear",
+      "positive": false,
+      "off": 8,
+      "cores_only": 8,
+      "on": 5,
+      "reused_sat": 3,
+      "pruned_by_core": 0
+    },
+    {
+      "entry": "path_range_0_ring",
+      "positive": true,
+      "off": 8,
+      "cores_only": 8,
+      "on": 5,
+      "reused_sat": 3,
+      "pruned_by_core": 0
+    },
+    {
+      "entry": "path_range_1_clear",
+      "positive": false,
+      "off": 8,
+      "cores_only": 8,
+      "on": 5,
+      "reused_sat": 3,
+      "pruned_by_core": 0
+    },
+    {
+      "entry": "path_range_1_ring",
+      "positive": true,
+      "off": 8,
+      "cores_only": 8,
+      "on": 5,
+      "reused_sat": 3,
+      "pruned_by_core": 0
+    },
+    {
+      "entry": "path_range_2_clear",
+      "positive": false,
+      "off": 8,
+      "cores_only": 8,
+      "on": 5,
+      "reused_sat": 3,
+      "pruned_by_core": 0
+    },
+    {
+      "entry": "path_range_2_ring",
+      "positive": true,
+      "off": 8,
+      "cores_only": 8,
+      "on": 5,
+      "reused_sat": 3,
+      "pruned_by_core": 0
+    },
+    {
+      "entry": "path_relation_0_clear",
+      "positive": false,
+      "off": 8,
+      "cores_only": 8,
+      "on": 5,
+      "reused_sat": 3,
+      "pruned_by_core": 0
+    },
+    {
+      "entry": "path_relation_0_ring",
+      "positive": true,
+      "off": 12,
+      "cores_only": 9,
+      "on": 6,
+      "reused_sat": 3,
+      "pruned_by_core": 3
+    },
+    {
+      "entry": "path_relation_1_clear",
+      "positive": false,
+      "off": 14,
+      "cores_only": 9,
+      "on": 6,
+      "reused_sat": 3,
+      "pruned_by_core": 5
+    },
+    {
+      "entry": "path_relation_1_ring",
+      "positive": true,
+      "off": 10,
+      "cores_only": 9,
+      "on": 6,
+      "reused_sat": 3,
+      "pruned_by_core": 1
+    },
+    {
+      "entry": "path_relation_2_clear",
+      "positive": false,
+      "off": 10,
+      "cores_only": 9,
+      "on": 6,
+      "reused_sat": 3,
+      "pruned_by_core": 1
+    },
+    {
+      "entry": "path_relation_2_ring",
+      "positive": true,
+      "off": 10,
+      "cores_only": 9,
+      "on": 6,
+      "reused_sat": 3,
+      "pruned_by_core": 1
+    },
+    {
+      "entry": "path_cast_0_clear",
+      "positive": false,
+      "off": 10,
+      "cores_only": 9,
+      "on": 6,
+      "reused_sat": 3,
+      "pruned_by_core": 1
+    },
+    {
+      "entry": "path_cast_0_ring",
+      "positive": true,
+      "off": 10,
+      "cores_only": 9,
+      "on": 6,
+      "reused_sat": 3,
+      "pruned_by_core": 1
+    },
+    {
+      "entry": "path_cast_1_clear",
+      "positive": false,
+      "off": 10,
+      "cores_only": 9,
+      "on": 6,
+      "reused_sat": 3,
+      "pruned_by_core": 1
+    },
+    {
+      "entry": "path_cast_1_ring",
+      "positive": true,
+      "off": 14,
+      "cores_only": 10,
+      "on": 7,
+      "reused_sat": 3,
+      "pruned_by_core": 4
+    },
+    {
+      "entry": "path_cast_2_clear",
+      "positive": false,
+      "off": 10,
+      "cores_only": 9,
+      "on": 6,
+      "reused_sat": 3,
+      "pruned_by_core": 1
+    },
+    {
+      "entry": "path_cast_2_ring",
+      "positive": true,
+      "off": 10,
+      "cores_only": 9,
+      "on": 6,
+      "reused_sat": 3,
+      "pruned_by_core": 1
+    },
+    {
+      "entry": "path_bits_0_clear",
+      "positive": false,
+      "off": 8,
+      "cores_only": 8,
+      "on": 5,
+      "reused_sat": 3,
+      "pruned_by_core": 0
+    },
+    {
+      "entry": "path_bits_0_ring",
+      "positive": true,
+      "off": 8,
+      "cores_only": 8,
+      "on": 5,
+      "reused_sat": 3,
+      "pruned_by_core": 0
+    },
+    {
+      "entry": "path_bits_1_clear",
+      "positive": false,
+      "off": 8,
+      "cores_only": 8,
+      "on": 5,
+      "reused_sat": 3,
+      "pruned_by_core": 0
+    },
+    {
+      "entry": "path_bits_1_ring",
+      "positive": true,
+      "off": 8,
+      "cores_only": 8,
+      "on": 5,
+      "reused_sat": 3,
+      "pruned_by_core": 0
+    },
+    {
+      "entry": "path_bits_2_clear",
+      "positive": false,
+      "off": 10,
+      "cores_only": 9,
+      "on": 6,
+      "reused_sat": 3,
+      "pruned_by_core": 1
+    },
+    {
+      "entry": "path_bits_2_ring",
+      "positive": true,
+      "off": 10,
+      "cores_only": 9,
+      "on": 6,
+      "reused_sat": 3,
+      "pruned_by_core": 1
+    },
+    {
+      "entry": "path_call_0_clear",
+      "positive": false,
+      "off": 8,
+      "cores_only": 8,
+      "on": 6,
+      "reused_sat": 2,
+      "pruned_by_core": 0
+    },
+    {
+      "entry": "path_call_0_ring",
+      "positive": true,
+      "off": 8,
+      "cores_only": 8,
+      "on": 6,
+      "reused_sat": 2,
+      "pruned_by_core": 0
+    },
+    {
+      "entry": "path_call_1_clear",
+      "positive": false,
+      "off": 12,
+      "cores_only": 10,
+      "on": 10,
+      "reused_sat": 0,
+      "pruned_by_core": 2
+    },
+    {
+      "entry": "path_call_1_ring",
+      "positive": true,
+      "off": 8,
+      "cores_only": 8,
+      "on": 6,
+      "reused_sat": 2,
+      "pruned_by_core": 0
+    },
+    {
+      "entry": "path_call_2_clear",
+      "positive": false,
+      "off": 13,
+      "cores_only": 9,
+      "on": 7,
+      "reused_sat": 2,
+      "pruned_by_core": 4
+    },
+    {
+      "entry": "path_call_2_ring",
+      "positive": true,
+      "off": 9,
+      "cores_only": 9,
+      "on": 7,
+      "reused_sat": 2,
+      "pruned_by_core": 0
+    },
+    {
+      "entry": "path_defined_0_clear",
+      "positive": false,
+      "off": 8,
+      "cores_only": 8,
+      "on": 5,
+      "reused_sat": 3,
+      "pruned_by_core": 0
+    },
+    {
+      "entry": "path_defined_0_ring",
+      "positive": true,
+      "off": 8,
+      "cores_only": 8,
+      "on": 5,
+      "reused_sat": 3,
+      "pruned_by_core": 0
+    },
+    {
+      "entry": "path_defined_1_clear",
+      "positive": false,
+      "off": 10,
+      "cores_only": 9,
+      "on": 6,
+      "reused_sat": 3,
+      "pruned_by_core": 1
+    },
+    {
+      "entry": "path_defined_1_ring",
+      "positive": true,
+      "off": 10,
+      "cores_only": 9,
+      "on": 6,
+      "reused_sat": 3,
+      "pruned_by_core": 1
+    },
+    {
+      "entry": "path_defined_2_clear",
+      "positive": false,
+      "off": 10,
+      "cores_only": 9,
+      "on": 6,
+      "reused_sat": 3,
+      "pruned_by_core": 1
+    },
+    {
+      "entry": "path_defined_2_ring",
+      "positive": true,
+      "off": 14,
+      "cores_only": 10,
+      "on": 7,
+      "reused_sat": 3,
+      "pruned_by_core": 4
+    }
+  ],
+  "repairs": [
+    {
+      "entry": "edit_00_0",
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "cost": 6
+    },
+    {
+      "entry": "edit_00_1",
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "cost": 3
+    },
+    {
+      "entry": "edit_00_2",
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "cost": 3
+    },
+    {
+      "entry": "edit_01_0",
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "cost": 3
+    },
+    {
+      "entry": "edit_01_1",
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "cost": 3
+    },
+    {
+      "entry": "edit_01_2",
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "cost": 1
+    },
+    {
+      "entry": "edit_02_0",
+      "status": "NO_REPAIR_IN_CURRENT_SPACE",
+      "cost": null
+    },
+    {
+      "entry": "edit_02_1",
+      "status": "NO_REPAIR_IN_CURRENT_SPACE",
+      "cost": null
+    },
+    {
+      "entry": "edit_02_2",
+      "status": "NO_REPAIR_IN_CURRENT_SPACE",
+      "cost": null
+    },
+    {
+      "entry": "edit_03_0",
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "cost": 8
+    },
+    {
+      "entry": "edit_03_1",
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "cost": 5
+    },
+    {
+      "entry": "edit_03_2",
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "cost": 5
+    },
+    {
+      "entry": "edit_04_0",
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "cost": 8
+    },
+    {
+      "entry": "edit_04_1",
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "cost": 5
+    },
+    {
+      "entry": "edit_04_2",
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "cost": 5
+    },
+    {
+      "entry": "edit_05_0",
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "cost": 8
+    },
+    {
+      "entry": "edit_05_1",
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "cost": 6
+    },
+    {
+      "entry": "edit_05_2",
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "cost": 8
+    },
+    {
+      "entry": "edit_06_0",
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "cost": 8
+    },
+    {
+      "entry": "edit_06_1",
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "cost": 8
+    },
+    {
+      "entry": "edit_06_2",
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "cost": 4
+    },
+    {
+      "entry": "edit_07_0",
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "cost": 6
+    },
+    {
+      "entry": "edit_07_1",
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "cost": 1
+    },
+    {
+      "entry": "edit_07_2",
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "cost": 1
+    },
+    {
+      "entry": "edit_08_0",
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "cost": 1
+    },
+    {
+      "entry": "edit_08_1",
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "cost": 1
+    },
+    {
+      "entry": "edit_08_2",
+      "status": "NO_REPAIR_IN_CURRENT_SPACE",
+      "cost": null
+    },
+    {
+      "entry": "edit_09_0",
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "cost": 1
+    },
+    {
+      "entry": "edit_09_1",
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "cost": 5
+    },
+    {
+      "entry": "edit_09_2",
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "cost": 4
+    }
+  ]
+}
