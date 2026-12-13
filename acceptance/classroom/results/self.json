@@ -1,0 +1,334 @@
+{
+  "row": {
+    "case": "self",
+    "alive": [
+      1,
+      1
+    ],
+    "positive": true,
+    "spcycle": true,
+    "csa_warnings": 0,
+    "lsan": [
+      true,
+      true
+    ]
+  },
+  "clang": "",
+  "lsan": [
+    {
+      "exit": 23,
+      "report": "\n=================================================================\n==26091==ERROR: LeakSanitizer: detected memory leaks\n\nDirect leak of 48 byte(s) in 1 object(s) allocated from:\n    #0 0x7de94ba16222 in operator new(unsigned long) ../../../../src/libsanitizer/lsan/lsan_interceptors.cpp:248\n    #1 0x401f52 in std::__new_allocator<std::_Sp_counted_ptr_inplace<Node, std::allocator<void>, (__gnu_cxx::_Lock_policy)2> >::allocate(unsigned long, void const*) /usr/include/c++/13/bits/new_allocator.h:151\n    #2 0x401cd8 in std::allocator_traits<std::allocator<std::_Sp_counted_ptr_inplace<Node, std::allocator<void>, (__gnu_cxx::_Lock_policy)2> > >::allocate(std::allocator<std::_Sp_counted_ptr_inplace<Node, std::allocator<void>, (__gnu_cxx::_Lock_policy)2> >&, unsigned long) /usr/include/c++/13/bits/alloc_traits.h:482\n    #3 0x401cd8 in std::__allocated_ptr<std::allocator<std::_Sp_counted_ptr_inplace<Node, std::allocator<void>, (__gnu_cxx::_Lock_policy)2> > > std::__allocate_guarded<std::allocator<std::_Sp_counted_ptr_inplace<Node, std::allocator<void>, (__gnu_cxx::_Lock_policy)2> > >(std::allocator<std::_Sp_counted_ptr_inplace<Node, std::allocator<void>, (__gnu_cxx::_Lock_policy)2> >&) /usr/include/c++/13/bits/allocated_ptr.h:98\n    #4 0x401bc0 in std::__shared_count<(__gnu_cxx::_Lock_policy)2>::__shared_count<Node, std::allocator<void>>(Node*&, std::_Sp_alloc_shared_tag<std::allocator<void> >) /usr/include/c++/13/bits/shared_ptr_base.h:969\n    #5 0x401b47 in std::__shared_ptr<Node, (__gnu_cxx::_Lock_policy)2>::__shared_ptr<std::allocator<void>>(std::_Sp_alloc_shared_tag<std::allocator<void> >) /usr/include/c++/13/bits/shared_ptr_base.h:1712\n    #6 0x401a28 in std::shared_ptr<Node>::shared_ptr<std::allocator<void>>(std::_Sp_alloc_shared_tag<std::allocator<void> >) /usr/include/c++/13/bits/shared_ptr.h:464\n    #7 0x4017b3 in std::shared_ptr<std::enable_if<!std::is_array<Node>::value, Node>::type> std::make_shared<Node>() /usr/include/c++/13/bits/shared_ptr.h:1010\n    #8 0x40127e in exercise(bool) /tmp/tmpxj9c332b/self.cpp:17\n    #9 0x40135f in main /tmp/tmpxj9c332b/self.cpp:23\n    #10 0x7de94b22a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)\n    #11 0x7de94b22a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)\n    #12 0x401134 in _start (/tmp/tmpxj9c332b/lsan+0x401134) (BuildId: 84e28a840e4f414eb2798c4cc0ca157747edd9f0)\n\nSUMMARY: LeakSanitizer: 48 byte(s) leaked in 1 allocation(s).\n"
+    },
+    {
+      "exit": 23,
+      "report": "\n=================================================================\n==26093==ERROR: LeakSanitizer: detected memory leaks\n\nDirect leak of 48 byte(s) in 1 object(s) allocated from:\n    #0 0x7f4f68216222 in operator new(unsigned long) ../../../../src/libsanitizer/lsan/lsan_interceptors.cpp:248\n    #1 0x401f52 in std::__new_allocator<std::_Sp_counted_ptr_inplace<Node, std::allocator<void>, (__gnu_cxx::_Lock_policy)2> >::allocate(unsigned long, void const*) /usr/include/c++/13/bits/new_allocator.h:151\n    #2 0x401cd8 in std::allocator_traits<std::allocator<std::_Sp_counted_ptr_inplace<Node, std::allocator<void>, (__gnu_cxx::_Lock_policy)2> > >::allocate(std::allocator<std::_Sp_counted_ptr_inplace<Node, std::allocator<void>, (__gnu_cxx::_Lock_policy)2> >&, unsigned long) /usr/include/c++/13/bits/alloc_traits.h:482\n    #3 0x401cd8 in std::__allocated_ptr<std::allocator<std::_Sp_counted_ptr_inplace<Node, std::allocator<void>, (__gnu_cxx::_Lock_policy)2> > > std::__allocate_guarded<std::allocator<std::_Sp_counted_ptr_inplace<Node, std::allocator<void>, (__gnu_cxx::_Lock_policy)2> > >(std::allocator<std::_Sp_counted_ptr_inplace<Node, std::allocator<void>, (__gnu_cxx::_Lock_policy)2> >&) /usr/include/c++/13/bits/allocated_ptr.h:98\n    #4 0x401bc0 in std::__shared_count<(__gnu_cxx::_Lock_policy)2>::__shared_count<Node, std::allocator<void>>(Node*&, std::_Sp_alloc_shared_tag<std::allocator<void> >) /usr/include/c++/13/bits/shared_ptr_base.h:969\n    #5 0x401b47 in std::__shared_ptr<Node, (__gnu_cxx::_Lock_policy)2>::__shared_ptr<std::allocator<void>>(std::_Sp_alloc_shared_tag<std::allocator<void> >) /usr/include/c++/13/bits/shared_ptr_base.h:1712\n    #6 0x401a28 in std::shared_ptr<Node>::shared_ptr<std::allocator<void>>(std::_Sp_alloc_shared_tag<std::allocator<void> >) /usr/include/c++/13/bits/shared_ptr.h:464\n    #7 0x4017b3 in std::shared_ptr<std::enable_if<!std::is_array<Node>::value, Node>::type> std::make_shared<Node>() /usr/include/c++/13/bits/shared_ptr.h:1010\n    #8 0x40127e in exercise(bool) /tmp/tmpxj9c332b/self.cpp:17\n    #9 0x40135f in main /tmp/tmpxj9c332b/self.cpp:23\n    #10 0x7f4f67a2a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)\n    #11 0x7f4f67a2a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)\n    #12 0x401134 in _start (/tmp/tmpxj9c332b/lsan+0x401134) (BuildId: 84e28a840e4f414eb2798c4cc0ca157747edd9f0)\n\nSUMMARY: LeakSanitizer: 48 byte(s) leaked in 1 allocation(s).\n"
+    }
+  ],
+  "analysis": {
+    "entry": "exercise",
+    "source": "/tmp/tmpxj9c332b/self.cpp",
+    "engine": "symbolic",
+    "explored_states": 5,
+    "predicate_queries": 0,
+    "analysis_status": "complete",
+    "limitation": null,
+    "solver_profile": {
+      "path_queries": 0,
+      "optimization_queries": 0,
+      "solver_us": 0
+    },
+    "merged_branches": 0,
+    "execution_model": "explicit_stack",
+    "constraint_backend": "smt",
+    "undefined_behavior": [],
+    "smt_statistics": {
+      "sat": 0,
+      "unsat": 0,
+      "reused_sat": 0,
+      "pruned_by_core": 0,
+      "unknown": 0,
+      "timeout": 0,
+      "last_reason_unknown": "",
+      "version": "4.8.12.0"
+    },
+    "limits": {
+      "max_call_depth": 16,
+      "max_loop_iterations": 5,
+      "max_states": 10000,
+      "solver_timeout_ms": 1000,
+      "analysis_timeout_s": 60
+    },
+    "cutoffs": [],
+    "peak_call_depth": 1,
+    "analysis_scope": "entry",
+    "requested_boundary_line": null,
+    "constructor_bindings": [],
+    "degradations": [],
+    "boundary_reached": true,
+    "diagnostics": [
+      {
+        "witness": {
+          "flag": false
+        },
+        "smt_conditions": [],
+        "boundary_line": 21,
+        "confidence": "strong",
+        "ownership": "retained",
+        "roots": [],
+        "uncertainty": [],
+        "conditions": [],
+        "objects": [
+          {
+            "id": 0,
+            "allocation": {
+              "file": "/tmp/tmpxj9c332b/self.cpp",
+              "line": 17,
+              "column": 12
+            },
+            "instance": 1,
+            "context": []
+          }
+        ],
+        "edges": [
+          {
+            "from": 0,
+            "to": 0,
+            "field_id": "c:@S@Node@FI@next",
+            "source_subobject": [],
+            "stored_pointer": {
+              "allocation_instance": 1,
+              "offset_bytes": 0,
+              "subobject": []
+            },
+            "write": {
+              "file": "/tmp/tmpxj9c332b/self.cpp",
+              "line": 20,
+              "column": 5
+            },
+            "call_lines": []
+          }
+        ],
+        "candidates": [
+          {
+            "rank": 1,
+            "field_id": "c:@S@Node@FI@next",
+            "field": "Node::next",
+            "declaration": {
+              "file": "/tmp/tmpxj9c332b/self.cpp",
+              "line": 7,
+              "column": 27
+            },
+            "uses": [
+              {
+                "file": "/tmp/tmpxj9c332b/self.cpp",
+                "line": 14,
+                "column": 29
+              },
+              {
+                "file": "/tmp/tmpxj9c332b/self.cpp",
+                "line": 15,
+                "column": 21
+              },
+              {
+                "file": "/tmp/tmpxj9c332b/self.cpp",
+                "line": 20,
+                "column": 8
+              }
+            ],
+            "coverage": "all",
+            "remaining_cyclic_objects": 0,
+            "reason": "weakening this declaration leaves the component acyclic",
+            "ownership_class": "Unknown",
+            "use_evidence": [
+              {
+                "kind": "read",
+                "reason": "value loaded from candidate field",
+                "location": {
+                  "file": "/tmp/tmpxj9c332b/self.cpp",
+                  "line": 15,
+                  "column": 21
+                }
+              },
+              {
+                "kind": "unknown",
+                "reason": "field uses may exist outside this translation unit",
+                "location": {
+                  "file": "/tmp/tmpxj9c332b/self.cpp",
+                  "line": 7,
+                  "column": 27
+                }
+              },
+              {
+                "kind": "write",
+                "reason": "owner slot assigned",
+                "location": {
+                  "file": "/tmp/tmpxj9c332b/self.cpp",
+                  "line": 14,
+                  "column": 29
+                }
+              },
+              {
+                "kind": "write",
+                "reason": "owner slot assigned",
+                "location": {
+                  "file": "/tmp/tmpxj9c332b/self.cpp",
+                  "line": 20,
+                  "column": 8
+                }
+              },
+              {
+                "kind": "write",
+                "reason": "owner slot reset",
+                "location": {
+                  "file": "/tmp/tmpxj9c332b/self.cpp",
+                  "line": 15,
+                  "column": 18
+                }
+              }
+            ],
+            "recommend_weak_ptr": false,
+            "decision_reason": "ownership evidence: Unknown",
+            "released_at_boundary": [],
+            "edit_guidance": null,
+            "requires_review": true
+          }
+        ],
+        "suppressed_candidates": []
+      }
+    ],
+    "spdlog_protocol": [],
+    "blackboard_protocol": [],
+    "joint_repair": null,
+    "cegis": null,
+    "repair_verification": null,
+    "recovery_contracts": [
+      {
+        "id": "local_exit",
+        "basis": "non_escaping_local_exit",
+        "allocation_line": null,
+        "selector_kind": "inferred",
+        "allocation_file": null,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "confirmed"
+      }
+    ],
+    "signals2_protocol": [],
+    "automatic_release_points": [],
+    "release_boundaries": [
+      {
+        "event": "exit",
+        "line": 21,
+        "witness": {
+          "flag": false
+        },
+        "opaque": false,
+        "cycle_cores": [
+          [
+            1
+          ]
+        ],
+        "objects": [
+          {
+            "instance": 1,
+            "allocation": {
+              "file": "/tmp/tmpxj9c332b/self.cpp",
+              "line": 17,
+              "column": 12
+            },
+            "factory_call": null,
+            "ownership": "rootless_cycle",
+            "cycle_member": true,
+            "roots": [],
+            "retaining_cycles": [
+              {
+                "core": [
+                  1
+                ],
+                "path": [
+                  1
+                ]
+              }
+            ]
+          },
+          {
+            "instance": 2,
+            "allocation": {
+              "file": "/tmp/tmpxj9c332b/self.cpp",
+              "line": 18,
+              "column": 12
+            },
+            "factory_call": null,
+            "ownership": "released",
+            "cycle_member": false,
+            "roots": [],
+            "retaining_cycles": []
+          },
+          {
+            "instance": 3,
+            "allocation": {
+              "file": "/tmp/tmpxj9c332b/self.cpp",
+              "line": 19,
+              "column": 12
+            },
+            "factory_call": null,
+            "ownership": "released",
+            "cycle_member": false,
+            "roots": [],
+            "retaining_cycles": []
+          }
+        ],
+        "strong_edges": [
+          {
+            "from": 1,
+            "to": 1,
+            "field": "next",
+            "field_id": "c:@S@Node@FI@next",
+            "write": {
+              "file": "/tmp/tmpxj9c332b/self.cpp",
+              "line": 20,
+              "column": 5
+            }
+          }
+        ],
+        "checks": [
+          {
+            "id": "local_exit",
+            "released": [
+              2,
+              3
+            ],
+            "live_at_deadline": [
+              1
+            ],
+            "permitted_root": [],
+            "uncertain": []
+          }
+        ]
+      }
+    ],
+    "lifetime_snapshots": [
+      {
+        "line": 21,
+        "live_instances": [
+          1
+        ],
+        "released_instances": [
+          2,
+          3
+        ]
+      }
+    ],
+    "live_groups": [
+      1
+    ],
+    "objects": 3,
+    "witnesses": 1,
+    "frame_pushes": 0,
+    "frame_returns": 0
+  }
+}

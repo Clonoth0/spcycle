@@ -1,0 +1,9 @@
+{
+  "entry": "exercise",
+  "repair_grammar": "scope_exit_reset",
+  "status": "UNVERIFIED",
+  "reason": "unproven local lifetime on line 30",
+  "attempts": [],
+  "edits": [],
+  "explored_states": 0
+}

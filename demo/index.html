@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>spcycle · 智能指针生命周期</title>
+<style>
+:root{--ink:#102d42;--teal:#006d63;--muted:#506576;--rust:#a43b19;--line:#ccdadf;--paper:#f5f8f8;font:clamp(13px,min(1.31vw,2.22vh),25px)/1.48 'Microsoft YaHei','Noto Sans CJK SC',sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}body{margin:0}main{max-width:86rem;padding:1rem 2.2rem;margin:auto}
+header,nav,.controls,.mode,.segment,.panelhead,footer{display:flex;align-items:center;gap:.7rem}
+header,nav,.controls,.panelhead{justify-content:space-between}header{margin-bottom:1.15rem}h1,h2,p{margin:0}h1{font-size:1.68rem;letter-spacing:-.02em}h1 span{color:var(--teal);font:bold 1.55rem Consolas,monospace;padding-right:.8rem}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);border-radius:.4rem;background:white;color:var(--ink);padding:.4rem .8rem;font-weight:600}
+button:hover{border-color:var(--teal)}button:focus-visible{outline:3px solid #dc8f2c}button:disabled{opacity:.4;cursor:default}
+button[aria-pressed=true],#next{background:var(--ink);border-color:var(--ink);color:white}#play{color:white;background:var(--teal);border-color:var(--teal)}
+.segment{gap:.26rem}nav{margin-bottom:.85rem}.mode{gap:.45rem}.mode button{padding:.5rem 1.05rem}.mode small{font-weight:400;margin-left:.35rem}
+.panels{display:grid;grid-template-columns:46% 54%;border:1px solid var(--line);border-radius:.65rem;background:white;overflow:hidden}
+.source{border-right:1px solid var(--line);padding:1rem 0}.heap{padding:1rem 1.4rem .6rem}.source .panelhead{padding:0 1.35rem .8rem}.panelhead{font-weight:700;font-size:1.07rem}.sub,footer{font-size:.87rem;color:var(--muted);font-weight:400}
+code,pre,.line,#diff{font-family:Consolas,'Courier New',monospace}.line{width:100%;display:block;text-align:left;font-size:1.12rem;line-height:1.91;padding:0 0 0 1rem;background:none;border:none;border-radius:0;border-left:.26rem solid transparent;font-weight:500;white-space:pre}
+.line span{display:inline-block;width:2.3rem;color:#627787;font-size:.86rem}.line:hover{background:#eef4f6}.line.now{background:#d9f2ed;border-left-color:var(--teal);color:#00584d;font-weight:700}.line.fail{background:#fbe6db;border-color:var(--rust);color:var(--rust)}
+#diff{margin:.85rem 1.35rem 0;border-top:1px solid var(--line);padding-top:.8rem;font-size:1rem;color:var(--teal);font-weight:bold}
+svg{width:100%;max-height:17rem;display:block;margin:auto;overflow:visible}svg text{font:600 19px 'Microsoft YaHei',sans-serif;fill:var(--ink);text-anchor:middle}
+svg .var{font:700 22px Consolas,monospace}svg .count{font:600 18px 'Microsoft YaHei',sans-serif}svg .letter{font:bold 35px Consolas,monospace}
+.node circle{stroke:var(--ink);fill:#eef5f7;stroke-width:2.7}.node.dead circle{fill:#f5f6f7;stroke:#bfcdd3;stroke-dasharray:6 5}.node.dead text{fill:#677780}
+path.edge{fill:none;stroke:var(--ink);stroke-width:3.5;marker-end:url(#strong)}.link.weak path{stroke:var(--teal);stroke-dasharray:9 6;marker-end:url(#weak)}.link.weak text{fill:var(--teal)}.legend{display:flex;gap:1.25rem;justify-content:center;font-size:.9rem;color:var(--muted)}
+#status{padding:1rem 1.4rem;background:var(--ink);color:white;grid-column:1/-1;display:flex;gap:1.3rem;align-items:center;justify-content:space-between;min-height:6.2rem}
+#status.bad{background:#833316}#status.good{background:#005c54}h2{font-size:1.35rem;margin-bottom:.16rem}#status p{font-size:1rem;color:#fff}
+#stats{border-left:1px solid #ffffff60;padding-left:1.65rem;white-space:nowrap;font-size:1.03rem}
+.controls{margin:1rem 0}#dots{display:flex;gap:.25rem;align-items:center;flex:1;max-width:31rem}#dots button{border-radius:0;height:.6rem;background:#cedade;padding:0;flex:1;border:0}#dots button.reached{background:var(--teal)}#dots button[aria-current=step]{height:1rem}
+footer{justify-content:space-between}dialog{border:none;border-radius:.7rem;padding:1.8rem;width:min(52rem,95vw);color:var(--ink)}dialog::backdrop{background:#102d42a8}table{width:100%;border-collapse:collapse;margin:1rem auto}th,td{padding:.55rem;border-bottom:1px solid var(--line);text-align:center}td:first-child,th:first-child{text-align:left}.goodText{color:var(--teal);font-weight:bold}.badText{color:var(--rust);font-weight:bold}
+details{margin-top:1rem}summary{cursor:pointer}pre{max-height:30vh;overflow:auto;font-size:.8rem;background:var(--paper);padding:.65rem;white-space:pre-wrap;word-break:break-all}
+@media(min-width:931px) and (max-height:680px){main{padding:.45rem 2rem}header,nav{margin-bottom:.5rem}.controls{margin:.6rem 0}svg{max-height:15rem}.line{line-height:1.78}}
+@media(max-width:930px){main{padding:1rem}.panels{grid-template-columns:1fr}.source{border-right:0}.controls,header,nav,footer,.mode,#status{flex-wrap:wrap}.line{font-size:clamp(12px,2.45vw,18px)}.mode small{display:none}#stats{padding:0;border:0}#dots{min-width:8rem}.source{overflow-x:auto}}
+
+#phases{display:none}
+.guided #phases{display:flex;gap:.25rem;flex:1;flex-wrap:wrap;justify-content:center}
+.guided #phases button{font-size:.86rem;padding:.35rem .46rem}
+.guided #dots,.guided #play,.guided #reset{display:none}
+.guided #stats{min-width:9em}
+#workflow[aria-pressed=true],#phases button[aria-pressed=true]{background:var(--teal)}
+#detail{max-height:95vh;overflow:auto}
+@media(max-width:700px){h1{font-size:1.26rem}.segment button{padding:.4rem .55rem}}
+</style></head><body><main>
+<header><h1><span>spcycle</span>哪条引用可以改弱？</h1><div class="segment"><button id="workflow">完整流程</button><button id="compare">三版对照</button><button id="full">全屏</button></div></header>
+<nav><div class="mode" id="modes"><button data-mode="original">原程序</button><button data-mode="a">弱化 a <small id="ca"></small></button><button data-mode="b">弱化 b <small id="cb"></small></button></div>
+<div class="segment"><code>drop</code><button id="yes">true</button><button id="no">false</button></div></nav>
+<div class="panels">
+<section class="source"><div class="panelhead"><code>required_live(bool drop)</code><span class="sub">执行到高亮行之后</span></div><div id="code"></div><div id="diff"></div></section>
+<section class="heap"><div class="panelhead">对象与所有权<span class="sub">检查点要求对象 T 存活</span></div>
+<svg viewBox="0 0 570 266" role="img" aria-label="H 和 T 的所有权关系与原生强引用数">
+<defs><marker id="strong" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#102d42"/></marker>
+<marker id="weak" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#006d63"/></marker></defs>
+<g id="rootH"><text class="var" x="118" y="28">h</text><path class="edge" d="M118 39 V89"/></g>
+<g id="rootT"><text class="var" x="452" y="28">t</text><path class="edge" d="M452 39 V89"/></g>
+<g id="H" class="node"><circle cx="118" cy="148" r="53"/><text class="letter" x="118" y="159">H</text><text class="count" x="118" y="239" id="hc"></text></g>
+<g id="T" class="node"><circle cx="452" cy="148" r="53"/><text class="letter" x="452" y="159">T</text><text class="count" x="452" y="239" id="tc"></text></g>
+<g id="a" class="link"><path class="edge" d="M168 125 H398"/><text x="285" y="109" id="al"></text></g>
+<g id="b" class="link"><path class="edge" d="M402 171 H172"/><text x="285" y="202" id="bl"></text></g>
+</svg><div class="legend"><span>实线代表强引用</span><span style="color:var(--teal)">虚线代表弱引用</span></div></section>
+<section id="status" aria-live="polite"><div><h2 id="title"></h2><p id="reason"></p></div><div id="stats"></div></section></div>
+<div class="controls"><button id="prev">上一步</button><span id="step"></span><div id="phases"></div><div id="dots"></div><button id="next">下一步</button><button id="play">自动讲解</button><button id="reset">重置</button></div>
+<footer><span>按 ← → 单步，按 1 / 2 / 3 切换版本并返回自由回放</span><span>spcycle 求解记录与 C++ 实测数据　全程离线</span></footer>
+</main>
+
+<dialog id="detail"><div class="panelhead"><h2 id="heading"></h2><button id="close">关闭</button></div>
+<table><thead><tr><th>版本</th><th>返回值</th><th>检查点 T</th><th>退出存活数</th><th>析构次数</th></tr></thead><tbody id="rows"></tbody></table>
+<p id="result"></p><details id="raw"><summary>查看反例、两轮选解与原生观测</summary><pre id="json"></pre></details></dialog>
+<script id="evidence" type="application/json">{"tool":"9ecd7b45c6c9ec70157e289c35ca3c783fc6bdd3ea687defb25fde78c0a99192","source":"54c705b9ba9903425db5f0981637cdd75e98b051bc476edc58e9bb3ca3b24a8f","compiler":"12.2.0","runs":{"original":{"0":{"result":0,"live":2,"destroyed":0,"atCheck":true,"frames":[[1,0,0],[1,1,0],[1,2,0],[2,2,0],[2,2,0],[2,2,0],[1,1,0]]},"1":{"result":0,"live":2,"destroyed":0,"atCheck":true,"frames":[[1,0,0],[1,1,0],[1,2,0],[2,2,0],[2,1,0],[2,1,0],[1,1,0]]}},"a":{"0":{"result":0,"live":0,"destroyed":2,"atCheck":true,"frames":[[1,0,0],[1,1,0],[1,1,0],[2,1,0],[2,1,0],[2,1,0],[0,0,2]]},"1":{"result":0,"live":0,"destroyed":2,"atCheck":false,"frames":[[1,0,0],[1,1,0],[1,1,0],[2,1,0],[1,0,1],[1,0,1],[0,0,2]]}},"b":{"0":{"result":0,"live":0,"destroyed":2,"atCheck":true,"frames":[[1,0,0],[1,1,0],[1,2,0],[1,2,0],[1,2,0],[1,2,0],[0,0,2]]},"1":{"result":0,"live":0,"destroyed":2,"atCheck":true,"frames":[[1,0,0],[1,1,0],[1,2,0],[1,2,0],[1,1,0],[1,1,0],[0,0,2]]}}},"cycles":[{"witness":{"drop":false},"boundary":100,"roots":[],"ownership":"retained","writes":[95,96]},{"witness":{"drop":true},"boundary":100,"roots":[],"ownership":"retained","writes":[95,96]}],"witness":[-2147483647,-2147483648],"cegis":{"status":"VERIFIED_WITHIN_BOUNDS","reason":null,"selected":["c:@S@Node@FI@b"],"minimum_verified_cost":5,"blocking_clauses":1,"solver_checks":[{"round":1,"status":"structural_optimum","reason":""},{"round":2,"status":"structural_optimum","reason":""}],"iterations":[{"round":1,"selected":["c:@S@Node@FI@a"],"fields":["Node::a"],"cost":1,"verification":{"status":"REJECTED","reason":null,"origin":"maxsmt-cegis","selected":["c:@S@Node@FI@a"],"behavior_contracts":["target_required"],"states":14,"predicate_queries":2,"cutoffs":[],"exit_paths":2,"counterexamples":[{"kind":"live_before","contract":"target_required","line":98,"witness":{"drop":true},"detail":"instance 2 released before required access"}],"lock_reads":[],"automatic_release_points":[],"signals2_reexecution":[],"spdlog_reexecution":[],"blackboard_reexecution":[],"paths":[{"witness":{"drop":false},"events":[],"lifetime":{"line":100,"live_instances":[],"released_instances":[1,2]}},{"witness":{"drop":true},"events":[],"lifetime":{"line":100,"live_instances":[],"released_instances":[1,2]}}],"release_boundaries":[{"event":"exit","line":100,"witness":{"drop":false},"opaque":false,"cycle_cores":[],"objects":[{"instance":1,"allocation":{"file":"C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{b1dc5ad9-8238-4976-a493-119238694fcd}\\Temp\\tmp3z1au3jm\\variant_cases.cpp","line":93,"column":14},"factory_call":null,"ownership":"released","cycle_member":false,"roots":[],"retaining_cycles":[]},{"instance":2,"allocation":{"file":"C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{b1dc5ad9-8238-4976-a493-119238694fcd}\\Temp\\tmp3z1au3jm\\variant_cases.cpp","line":94,"column":14},"factory_call":null,"ownership":"released","cycle_member":false,"roots":[],"retaining_cycles":[]}],"strong_edges":[],"checks":[{"id":"local_exit","released":[1,2],"live_at_deadline":[],"permitted_root":[],"uncertain":[]}]},{"event":"exit","line":100,"witness":{"drop":true},"opaque":false,"cycle_cores":[],"objects":[{"instance":1,"allocation":{"file":"C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{b1dc5ad9-8238-4976-a493-119238694fcd}\\Temp\\tmp3z1au3jm\\variant_cases.cpp","line":93,"column":14},"factory_call":null,"ownership":"released","cycle_member":false,"roots":[],"retaining_cycles":[]},{"instance":2,"allocation":{"file":"C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{b1dc5ad9-8238-4976-a493-119238694fcd}\\Temp\\tmp3z1au3jm\\variant_cases.cpp","line":94,"column":14},"factory_call":null,"ownership":"released","cycle_member":false,"roots":[],"retaining_cycles":[]}],"strong_edges":[],"checks":[{"id":"local_exit","released":[1,2],"live_at_deadline":[],"permitted_root":[],"uncertain":[]}]}],"recovery_contracts":[{"id":"local_exit","basis":"non_escaping_local_exit","allocation_line":null,"selector_kind":"inferred","allocation_file":null,"allocation_column":null,"deadline":"exit","deadline_line":null,"deadline_reached":true,"target_matched":true,"complete":true,"verdict":"satisfied"}]},"feedback":[{"request":{"type":"replay_request","round":1,"entry":"required_live","selected":["c:@S@Node@FI@a"],"fields":["Node::a"],"counterexample":{"kind":"live_before","contract":"target_required","line":98,"witness":{"drop":true},"detail":"instance 2 released before required access"},"previous_input":false},"reply":"confirmed"}],"conflict_core":["c:@S@Node@FI@a"],"core_replays":[],"blocked":true},{"round":2,"selected":["c:@S@Node@FI@b"],"fields":["Node::b"],"cost":5,"verification":{"status":"VERIFIED_WITHIN_BOUNDS","reason":null,"origin":"maxsmt-cegis","selected":["c:@S@Node@FI@b"],"behavior_contracts":["target_required"],"states":14,"predicate_queries":2,"cutoffs":[],"exit_paths":2,"counterexamples":[],"lock_reads":[],"automatic_release_points":[],"signals2_reexecution":[],"spdlog_reexecution":[],"blackboard_reexecution":[],"paths":[{"witness":{"drop":false},"events":[],"lifetime":{"line":100,"live_instances":[],"released_instances":[1,2]}},{"witness":{"drop":true},"events":[],"lifetime":{"line":100,"live_instances":[],"released_instances":[1,2]}}],"release_boundaries":[{"event":"exit","line":100,"witness":{"drop":false},"opaque":false,"cycle_cores":[],"objects":[{"instance":1,"allocation":{"file":"C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{b1dc5ad9-8238-4976-a493-119238694fcd}\\Temp\\tmp3z1au3jm\\variant_cases.cpp","line":93,"column":14},"factory_call":null,"ownership":"released","cycle_member":false,"roots":[],"retaining_cycles":[]},{"instance":2,"allocation":{"file":"C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{b1dc5ad9-8238-4976-a493-119238694fcd}\\Temp\\tmp3z1au3jm\\variant_cases.cpp","line":94,"column":14},"factory_call":null,"ownership":"released","cycle_member":false,"roots":[],"retaining_cycles":[]}],"strong_edges":[],"checks":[{"id":"local_exit","released":[1,2],"live_at_deadline":[],"permitted_root":[],"uncertain":[]}]},{"event":"exit","line":100,"witness":{"drop":true},"opaque":false,"cycle_cores":[],"objects":[{"instance":1,"allocation":{"file":"C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{b1dc5ad9-8238-4976-a493-119238694fcd}\\Temp\\tmp3z1au3jm\\variant_cases.cpp","line":93,"column":14},"factory_call":null,"ownership":"released","cycle_member":false,"roots":[],"retaining_cycles":[]},{"instance":2,"allocation":{"file":"C:\\Users\\DELL\\AppData\\Local\\Packages\\openai.codex_2p2nqsd0c76g0\\AC\\#!sandbox.{b1dc5ad9-8238-4976-a493-119238694fcd}\\Temp\\tmp3z1au3jm\\variant_cases.cpp","line":94,"column":14},"factory_call":null,"ownership":"released","cycle_member":false,"roots":[],"retaining_cycles":[]}],"strong_edges":[],"checks":[{"id":"local_exit","released":[1,2],"live_at_deadline":[],"permitted_root":[],"uncertain":[]}]}],"recovery_contracts":[{"id":"local_exit","basis":"non_escaping_local_exit","allocation_line":null,"selector_kind":"inferred","allocation_file":null,"allocation_column":null,"deadline":"exit","deadline_line":null,"deadline_reached":true,"target_matched":true,"complete":true,"verdict":"satisfied"}]},"feedback":[],"conflict_core":[],"core_replays":[],"blocked":false}]},"evidence":[{"request":{"type":"replay_request","round":1,"entry":"required_live","selected":["c:@S@Node@FI@a"],"fields":["Node::a"],"counterexample":{"kind":"live_before","contract":"target_required","line":98,"witness":{"drop":true},"detail":"instance 2 released before required access"},"previous_input":false},"verdict":"confirmed","observation":{"original":{"result":0,"events":0,"exit_live":2,"destroyed":0,"alive_at_access":1},"weak_a":{"result":0,"events":0,"exit_live":0,"destroyed":2,"alive_at_access":0}}}],"code":["auto h = std::make_shared\u003cNode>();","auto t = std::make_shared\u003cNode>();","h->a = t;","t->b = h;","if (drop) t.reset();","checkpoint();","return 0;"]}</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), data=JSON.parse($('evidence').textContent);
+const versions=['original','a','b'], labels=['原程序','弱化 a','弱化 b'], rounds=data.cegis.iterations;
+let mode='original', bit=1, pos=3, timer=null, cursor=0;
+function text(id,v){$(id).textContent=v}
+function show(id,v){$(id).style.display=v?'':'none'}
+function jump(i){if(guided>=0)stepGuide(-1);stop();pos=Math.min(6,Math.max(0,i));paint()}
+function change(v){if(guided>=0)stepGuide(-1);stop();mode=v;paint()}
+for(const [i,line] of data.code.entries()){
+ const el=document.createElement('button'), n=document.createElement('span');
+ el.className='line';n.textContent=93+i;el.append(n,line);el.onclick=()=>jump(i);$('code').append(el);
+ const dot=document.createElement('button');dot.setAttribute('aria-label','第 '+(i+1)+' 步');
+ dot.onclick=()=>jump(i);$('dots').append(dot);
+}
+for(const b of $('modes').children)b.onclick=()=>change(b.dataset.mode);
+rounds.forEach(r=>text('c'+r.fields[0].split('::').pop(),'代价 '+r.cost));
+function paint(){
+ const r=data.runs[mode][bit], [h,t,d]=r.frames[pos], end=pos===6, fail=pos>=4&&!r.atCheck;
+ for(const b of $('modes').children)b.setAttribute('aria-pressed',mode===b.dataset.mode);
+ $('yes').setAttribute('aria-pressed',bit===1);$('no').setAttribute('aria-pressed',bit===0);
+ Array.from($('code').children).forEach((e,i)=>{
+   e.className='line'+(i===pos?' now'+(fail?' fail':''):'');
+   $('dots').children[i].className=i<=pos?'reached':'';
+   $('dots').children[i].setAttribute('aria-current',i===pos?'step':'false');
+ });
+ text('diff',mode==='original'?'std::shared_ptr<Node> a, b;':'std::weak_ptr<Node> '+mode+';');
+ show('rootH',!end);show('rootT',pos>=1 && !end && (!bit||pos<4));
+ for(const [id,count] of [['H',h],['T',t]]){
+   const absent=id==='T'&&!pos;
+   $(id).classList.toggle('dead',count===0);
+   text(id.toLowerCase()+'c',absent?'尚未分配':count?'强引用数 '+count:'已析构');
+ }
+ for(const [e,on,alive] of [['a',pos>=2&&h,t],['b',pos>=3&&t,h]]){
+   show(e,on);$(e).classList.toggle('weak',mode===e);
+   text(e+'l',e+(mode===e?(alive?'  弱引用':'  已过期'):'  强引用'));
+ }
+ const info=[
+ ['创建对象 H','局部变量 h 持有第一个强引用。'],
+ ['创建对象 T','h 和 t 各自持有一个对象。'],
+ ['给字段 a 赋值',mode==='a'?'a 只观察 T，T 的强引用数保持为 1。':'h 指向的对象现在也持有 T。'],
+ [mode==='original'?'两个对象互相持有':'强环已经断开',mode==='original'?'两个局部变量退出作用域后，字段 a 和 b 仍会相互保活。':'还要验证 T 能否活到检查点。'],
+ [bit?'局部变量 t 已重置':'跳过 t.reset()',!bit?'局部变量 t 继续持有 T。':t?'字段 a 仍在保活 T。':'T 失去最后一个强引用，提前析构。'],
+ [r.atCheck?'检查点通过':'检查点违约',r.atCheck?'原生弱观察指针确认 T 仍存活。':'返回值仍为 0，但业务要求存活的 T 已经析构。'],
+ [r.live?'退出后仍有强环':fail?'对象都已释放，但 T 析构过早':'当前输入通过两项检查',
+ r.live?'局部变量已经离域，两个对象的强引用数仍各为 1。':fail?'分析器阻塞了这个改法，继续寻找可行解。':mode==='a'?'切换到 drop=true，可看到这个候选的反例。':'两个输入均通过验证。分析器选择 b，代价为 '+data.cegis.minimum_verified_cost+'。']
+ ][pos];
+ text('title',info[0]);text('reason',info[1]);
+ $('status').className=fail||(end&&r.live)?'bad':pos>=5?'good':'';
+ text('stats','已析构 '+d+' / 2'+(end?'　返回值 '+r.result:''));
+ text('step',(pos+1)+' / 7');$('prev').disabled=!pos;$('next').disabled=end;paintGuide();
+}
+function stop(){clearTimeout(timer);timer=null;cursor=0;text('play','自动讲解')}
+function play(){
+ if(timer){clearTimeout(timer);timer=null;text('play','继续讲解');return}
+ const script=[[0,0,2200],[0,1,2100],[0,2,2400],[0,3,3900],[0,4,3100],[0,5,2900],[0,6,5100],
+ [1,3,4800],[1,4,5100],[1,5,5100],[1,6,4100],[2,3,4700],[2,4,4500],[2,5,4100],[2,6,5100]];
+ bit=1;
+ function advance(){
+  if(cursor===script.length){stop();compare();return}
+  const [m,j,delay]=script[cursor++];mode=versions[m];pos=j;paint();timer=setTimeout(advance,delay);text('play','暂停讲解');
+ }
+ advance();
+}
+function compare(all=false){
+ stop();text('heading',all?'六次原生运行，只有弱化 b 全部通过':'三个版本的原生结果，drop = '+!!bit);
+ $('rows').replaceChildren();
+ for(const input of (all?[0,1]:[bit])) versions.forEach((v,i)=>{
+   const r=data.runs[v][input],tr=$('rows').insertRow();
+   [labels[i]+(all?' · drop='+!!input:''),r.result,r.atCheck?'存活':'提前析构',r.live,r.destroyed].forEach((val,k)=>{
+      const td=tr.insertCell();td.textContent=val;
+      if(k===2||k===3)td.className=(k===2?r.atCheck:!r.live)?'goodText':'badText';
+   });
+ });
+ text('result','第 1 轮弱化 a，原生重放确认 drop=true 时 T 提前析构。第 2 轮弱化 b，两个输入都满足存活和释放要求。');
+ text('json',JSON.stringify({status:data.cegis.status,rounds:rounds.map(r=>({fields:r.fields,cost:r.cost,status:r.verification.status,blocked:r.blocked})),originalDiagnostics:data.cycles,native:data.evidence,runs:data.runs,toolSHA256:data.tool,sourceSHA256:data.source},null,2));
+ $('raw').open=false;$('detail').showModal()
+}
+$('close').onclick=()=>$('detail').close();$('compare').onclick=()=>compare(guided>=0);
+$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
+$('play').onclick=play;
+$('reset').onclick=()=>{bit=1;mode='original';jump(0)};
+$('yes').onclick=()=>{bit=1;jump(pos)};$('no').onclick=()=>{bit=0;jump(pos)};
+$('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+document.onfullscreenchange=()=>text('full',document.fullscreenElement?'退出全屏':'全屏');
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey||$('detail').open)return;
+ if(e.key==='ArrowRight')move(1);
+ else if(e.key==='ArrowLeft')move(-1);
+ else if(['1','2','3'].includes(e.key))change(versions[Number(e.key)-1]);
+ else return;
+ e.preventDefault();
+});
+
+
+// Each stop uses an actual recorded native frame. The diagnostic and repair
+// facts are extracted from the analyzer by replay.py.
+const original=data.cycles[0], rejected=data.evidence[0].request.counterexample;
+const guide=[
+ ['输入与要求','original',1,1,'入口 required_live 的参数 drop 可以取真或假。要求第 94 行的 T 活到第 98 行，返回后两个对象都释放。'],
+ ['按路径建图','original',1,3,'每次分配建立一个独立计数的节点。局部 h、t 是根。第 95 行写入 H → T，第 96 行写入 T → H。覆盖替换旧边，清空删除对应边。'],
+ ['原程序检查点','original',1,5,'drop=true 时，第 97 行只清空 t。H 仍通过 a 持有 T。若 drop=false，t 也还在。两条路径都通过检查点。'],
+ ['出口诊断','original',1,6,'第 '+original.boundary+' 行退出后，两种输入都留下无根强环。分析器把字段写入定位到第 '+original.writes.join('、')+' 行。'],
+ ['选择修复','a',0,5,'本例手动设 a 的代价为 '+rounds[0].cost+'，b 为 '+rounds[1].cost+'，让 MaxSMT 先试 a。drop=false 时，t 仍然持有 T。'],
+ ['反例重放','a',1,5,'从入口换成 drop='+rejected.witness.drop+' 再执行。第 '+rejected.line+' 行前 T 已析构。编译运行确认反例，排除只改 a 的方案。'],
+ ['重新选解','b',1,5,'第二轮选择代价为 '+rounds[1].cost+' 的 b。这次即使清空 t，H 仍持有 T。两种输入都通过检查点。'],
+ ['编译验证','b',1,6,'把 Node::b 改为 weak_ptr。函数退出后 H 先析构，a 随之释放 T。两个输入都满足契约。点击“六次运行”查看完整对照。']
+];
+let guided=-1;
+function stepGuide(i){
+ stop();
+ guided=Math.max(-1,Math.min(guide.length-1,i));
+ const active=guided>=0;
+ $('workflow').setAttribute('aria-pressed',active);
+ text('compare',active?'六次运行':'三版对照');
+ text('workflow',active?'退出流程':'完整流程');
+ document.querySelector('main').classList.toggle('guided',active);
+ if(active){
+   const [,version,input,frame]=guide[guided];
+   mode=version;bit=input;pos=frame;
+ }
+ paint();
+}
+function paintGuide(){
+ const active=guided>=0;
+ if(active){
+   const [title,,,,detail]=guide[guided];
+   text('title',title);text('reason',detail);
+   text('step',(guided+1)+' / '+guide.length);
+   $('prev').disabled=!guided;
+   $('next').disabled=false;
+   $('status').className=guided===5||guided===3?'bad':guided>=6?'good':'';
+ }
+ text('next',active&&guided===guide.length-1?'六次运行':'下一步');
+ for(const [i,item] of guide.entries()){
+   const button=$('phases').children[i];
+   button.setAttribute('aria-pressed',guided===i);
+ }
+}
+for(const [i,[title]] of guide.entries()){
+ const button=document.createElement('button');
+ button.textContent=title;button.onclick=()=>stepGuide(i);
+ $('phases').append(button);
+}
+function move(delta){
+ if(guided<0)jump(pos+delta);
+ else if(guided===guide.length-1 && delta>0)compare(true);
+ else stepGuide(Math.max(0,guided+delta));
+}
+$('workflow').onclick=()=>stepGuide(guided<0?0:-1);
+paint();
+</script></body></html>

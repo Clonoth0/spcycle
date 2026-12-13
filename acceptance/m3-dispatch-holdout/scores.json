@@ -1,0 +1,119 @@
+{
+  "utc": "2026-12-10T15:12:04.044843+00:00",
+  "binary": "e5e3c21a46c831279e9197fab09d5313b40b70e64351155095053f6aeea91b32",
+  "registration": "0875d754c7f066842c5dc74f74cf8a9d60f50858c026e194e435a3b7518461b0",
+  "truth": "f022ac64aeb95feaa3c4fdc4e225454a17287b0df1cb13d4b0f04d09a466c874",
+  "rows": [
+    {
+      "id": "remove_writer_first",
+      "family": "signals",
+      "positive": true,
+      "detection": "unknown",
+      "reason": "unsupported borrowed capture on line 15",
+      "repair_selected": false,
+      "actual_repair": false
+    },
+    {
+      "id": "remove_canceller_first",
+      "family": "signals",
+      "positive": false,
+      "detection": "unknown",
+      "reason": "unsupported borrowed capture on line 15",
+      "repair_selected": false,
+      "actual_repair": false
+    },
+    {
+      "id": "install_second_emission",
+      "family": "signals",
+      "positive": true,
+      "detection": "unknown",
+      "reason": "unsupported borrowed capture on line 27",
+      "repair_selected": false,
+      "actual_repair": false
+    },
+    {
+      "id": "install_single_emission",
+      "family": "signals",
+      "positive": false,
+      "detection": "unknown",
+      "reason": "unsupported borrowed capture on line 27",
+      "repair_selected": false,
+      "actual_repair": false
+    },
+    {
+      "id": "severity_warn",
+      "family": "sink",
+      "positive": true,
+      "detection": "unknown",
+      "reason": "unsupported protocol dispatch arguments on line 29",
+      "repair_selected": false,
+      "actual_repair": false
+    },
+    {
+      "id": "severity_debug",
+      "family": "sink",
+      "positive": false,
+      "detection": "unknown",
+      "reason": "unsupported protocol dispatch arguments on line 29",
+      "repair_selected": false,
+      "actual_repair": false
+    },
+    {
+      "id": "thread_accept_zero",
+      "family": "sink",
+      "positive": true,
+      "detection": "unknown",
+      "reason": "callback message payload read or unsupported argument on line 27",
+      "repair_selected": false,
+      "actual_repair": false
+    },
+    {
+      "id": "thread_reject_zero",
+      "family": "sink",
+      "positive": false,
+      "detection": "unknown",
+      "reason": "callback message payload read or unsupported argument on line 27",
+      "repair_selected": false,
+      "actual_repair": false
+    }
+  ],
+  "groups": {
+    "all": {
+      "positives": 4,
+      "negatives": 4,
+      "hits": 0,
+      "actual_repairs": 0,
+      "selected": 0,
+      "false_positives": 0,
+      "confirmed_clear": 0,
+      "unknown_positive": 4,
+      "unknown_negative": 4
+    },
+    "signals": {
+      "positives": 2,
+      "negatives": 2,
+      "hits": 0,
+      "actual_repairs": 0,
+      "selected": 0,
+      "false_positives": 0,
+      "confirmed_clear": 0,
+      "unknown_positive": 2,
+      "unknown_negative": 2
+    },
+    "sink": {
+      "positives": 2,
+      "negatives": 2,
+      "hits": 0,
+      "actual_repairs": 0,
+      "selected": 0,
+      "false_positives": 0,
+      "confirmed_clear": 0,
+      "unknown_positive": 2,
+      "unknown_negative": 2
+    }
+  },
+  "gates": {
+    "hits": false,
+    "actual_repairs": false
+  }
+}

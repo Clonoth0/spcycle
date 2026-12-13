@@ -1,0 +1,21 @@
+{
+  "utc": "2026-12-12T06:42:19.616499+00:00",
+  "files": {
+    "acceptance/m3-generalization/inputs/bt.cpp": "7660d2b3da3e589e3de190fa75b834e3ce8bff8463bff83bfe0f819e662b1121",
+    "acceptance/m3-generalization/inputs/bus.cpp": "7399fdeb31ad792c7aa635b7110ada6bf07a2aa677a26df67debf1d7f6c6deb5",
+    "acceptance/m3-generalization/inputs/signals.cpp": "8188ed9782d007f28d544039fb3158251cc541b810bd123b861e693bf3f07084",
+    "acceptance/m3-generalization/inputs/spd.cpp": "490e07fab55aa0225ba9f06bf183a94f4d7d4bfe0b34e93e936a7fc98b51e7c4",
+    "acceptance/m3-generalization/inputs/watch.hpp": "656488ef8b48f0fe4b3339b3b9852923e51420576b9a8ab3a334610f8ea24c14",
+    "acceptance/m3-generalization/freeze.json": "681a87a730b7ae91dab8cc450b1c46b9436b57a226e88c31c831de928a319fbb",
+    "acceptance/m3-generalization/registry.json": "7f3d290d029a27a50a5b034c881a17521234ab1fa97373019d697532e1c7b9ba",
+    "acceptance/m3-generalization/experiment.py": "21a606a62e7dc889ef412d98e75a2ae9df10f9d6646b0dc163f18d0708cbc853",
+    "acceptance/m3-dispatch-holdout/experiment.py": "b2046d22cb8ca4ef31e3c50579a97abe9b584d79ea2b58a5615971771615398b"
+  },
+  "compiler": "13.3.0",
+  "headers": {
+    "signal.h": "328d061dd55c21e742c93b15f2562de73dbd0ecfbf857e3d9cf1931bcd5bd470",
+    "callback_sink.h": "0d32dd82dfc3cf2e9349ec04038a7f0efadc092ce40b784fdbad01439cfbf8bf",
+    "signals2.hpp": "23e19356176d219859a2fbd5d3037a73dd6ac1d4efec7e2938e6784e93b2134e",
+    "version.hpp": "9eb70021357d758f917ca6d492be19936f7be11578c58723234f42bda1f52f00"
+  }
+}

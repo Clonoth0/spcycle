@@ -101,7 +101,7 @@ public:
                  const std::map<unsigned,bool>& guards, const std::map<unsigned,std::string>& names,
                  const std::map<unsigned,IntegerDomain>& integers,
                  const std::map<std::string,std::string>* model, const std::vector<std::string>& path_formulas,
-                 const Slots& locals, Value returned, const std::set<OwnerGroup>& outer_roots,
+                 const Slots& locals, const Slots& statics, Value returned, const std::set<OwnerGroup>& outer_roots,
                  const Escapes& escaped, const std::set<OwnerGroup>& maybe_external) {
         using namespace json_output;
         for (const auto& [site, targets] : escaped) {
@@ -164,6 +164,9 @@ public:
                 for (const auto& [slot, value] : locals)
                     if (value.group && upstream.count(ids.at(*value.group)))
                         roots.push_back(obj({{"kind",quote("local")},{"location",at(slot)}}));
+                for (const auto& [slot, value] : statics)
+                    if (value.group && upstream.count(ids.at(*value.group)))
+                        roots.push_back(obj({{"kind",quote("static_local")},{"location",at(slot)}}));
                 if (returned.group && upstream.count(ids.at(*returned.group))) roots.push_back(obj({{"kind",quote("return")}}));
                 for (const auto& [site, targets] : escaped)
                     for (const auto& target : targets) if (upstream.count(ids.at(target)))
@@ -220,6 +223,7 @@ public:
                     std::vector<size_t> incoming(nodes.size());
                     for (const auto& a : arcs) if (a.field!=field) ++incoming[a.to];
                     for (const auto& [id,v] : locals) if (v.group) ++incoming[ids.at(*v.group)];
+                    for (const auto& [id,v] : statics) if (v.group) ++incoming[ids.at(*v.group)];
                     if (returned.group) ++incoming[ids.at(*returned.group)];
                     for (const auto& v : outer_roots) ++incoming[ids.at(v)];
                     std::vector<size_t> pending;

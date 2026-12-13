@@ -8,6 +8,8 @@ struct IntegerType {
 inline std::optional<IntegerType> integer_type(CXType raw) {
     auto t = clang_getCanonicalType(raw);
     if (clang_isVolatileQualifiedType(t)) return {};
+    if (t.kind==CXType_Enum && str(clang_getTypeSpelling(clang_getCursorType(clang_getTypeDeclaration(t))))=="spdlog::level::level_enum")
+        t=clang_getEnumDeclIntegerType(clang_getTypeDeclaration(t));
     if (t.kind == CXType_Bool) return IntegerType{1,false};
     bool sign;
     switch (t.kind) {

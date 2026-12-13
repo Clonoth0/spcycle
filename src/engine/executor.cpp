@@ -139,6 +139,18 @@ void ControlFlow::run(Cursor entry_function, Cursor body, const Limits& limits, 
                 enqueue(block.next,std::move(state),stack);
                 continue;
             }
+            if (block.event==Event::SequenceLoop) {
+                auto& index=state.iterations[position(block.cursor)];
+                if (state.bind_sequence_element(block.cursor,index)) {
+                    if (index==limits.max_loop_iterations) { cutoffs.insert("max_loop_iterations"); continue; }
+                    ++index;
+                    enqueue(block.next,std::move(state),stack);
+                } else {
+                    state.iterations.erase(position(block.cursor));
+                    enqueue(block.alternate,std::move(state),stack);
+                }
+                continue;
+            }
             if (block.event == Event::CountedLoop) {
                 auto& i = state.iterations[position(block.cursor)];
                 if (i < block.trips) {
@@ -157,18 +169,22 @@ void ControlFlow::run(Cursor entry_function, Cursor body, const Limits& limits, 
                 if (variant && (block.event==Event::Call || block.event==Event::Statement || block.event==Event::Return))
                     state.necessary_access(position(block.cursor,true),diagnostics);
                 if (block.event==Event::Statement) {
-                    Cursor target=state.pending_callback(block.cursor);
+                    bool more=false;
+                    unsigned serial=0;
+                    Cursor target=state.pending_callback(block.cursor,more,serial);
                     if (!clang_Cursor_isNull(target)) {
                         const auto key="lambda:"+std::to_string(position(target));
                         auto [it,fresh]=procedure_entries.try_emplace(key,-1);
                         if (fresh) it->second=scope(target,-1,-1,true);
                         PathState::Writebacks writes;
                         auto bound=state.enter_callback(block.cursor,writes);
-                        auto frame=std::make_shared<Frame>(Frame{block.next,true,block.cursor,std::move(state),std::move(writes),stack});
+                        state.advance_dispatch(more,serial);
+                        auto frame=std::make_shared<Frame>(Frame{more?id:block.next,!more,block.cursor,std::move(state),std::move(writes),stack});
                         ++pushes;
                         enqueue(it->second,std::move(bound),std::move(frame));
                         continue;
                     }
+                    state.advance_dispatch(false,0);
                 }
                 if (block.event == Event::Call) {
                     auto fn = clang_getCursorDefinition(clang_getCursorReferenced(block.cursor));

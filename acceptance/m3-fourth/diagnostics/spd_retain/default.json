@@ -1,0 +1,341 @@
+{
+  "entry": "main",
+  "source": "/tmp/tmpdmafmu_1/spd.cpp",
+  "engine": "symbolic",
+  "explored_states": 24,
+  "predicate_queries": 8,
+  "analysis_status": "complete",
+  "limitation": null,
+  "solver_profile": {
+    "path_queries": 9,
+    "optimization_queries": 0,
+    "solver_us": 2574
+  },
+  "merged_branches": 0,
+  "execution_model": "explicit_stack",
+  "constraint_backend": "smt",
+  "undefined_behavior": [],
+  "smt_statistics": {
+    "sat": 4,
+    "unsat": 7,
+    "reused_sat": 2,
+    "pruned_by_core": 0,
+    "unknown": 0,
+    "timeout": 0,
+    "last_reason_unknown": "",
+    "version": "4.8.12.0"
+  },
+  "limits": {
+    "max_call_depth": 16,
+    "max_loop_iterations": 5,
+    "max_states": 10000,
+    "solver_timeout_ms": 1000,
+    "analysis_timeout_s": 60
+  },
+  "cutoffs": [],
+  "peak_call_depth": 3,
+  "analysis_scope": "entry",
+  "requested_boundary_line": null,
+  "constructor_bindings": [],
+  "degradations": [],
+  "boundary_reached": true,
+  "diagnostics": [
+    {
+      "witness": {},
+      "smt_conditions": [
+        "(= ssa_201_1 #x00000000)",
+        "(= ssa_221_2 #x00000000)",
+        "(= ssa_201_3 (bvadd ssa_201_1 #x00000001))",
+        "(= #x00000002 #x00000002)",
+        "(not (= #x00000002 #x00000005))",
+        "(= ssa_201_4 (bvadd ssa_201_3 #x00000001))",
+        "(not (= #x00000005 #x00000002))",
+        "(= #x00000005 #x00000005)",
+        "(= ssa_221_5 (bvadd ssa_221_2 #x00000001))"
+      ],
+      "boundary_line": 34,
+      "confidence": "strong",
+      "ownership": "retained",
+      "roots": [],
+      "uncertainty": [],
+      "conditions": [],
+      "objects": [
+        {
+          "id": 0,
+          "allocation": {
+            "file": "/tmp/tmpdmafmu_1/spd.cpp",
+            "line": 5,
+            "column": 20
+          },
+          "instance": 1,
+          "context": [
+            {
+              "file": "/tmp/tmpdmafmu_1/spd.cpp",
+              "line": 32,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "id": 1,
+          "allocation": {
+            "file": "/tmp/tmpdmafmu_1/spd.cpp",
+            "line": 6,
+            "column": 20
+          },
+          "instance": 2,
+          "context": [
+            {
+              "file": "/tmp/tmpdmafmu_1/spd.cpp",
+              "line": 32,
+              "column": 5
+            }
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "from": 0,
+          "to": 1,
+          "field_id": "c:@S@Endpoint@FI@link",
+          "source_subobject": [],
+          "stored_pointer": {
+            "allocation_instance": 2,
+            "offset_bytes": 0,
+            "subobject": []
+          },
+          "write": {
+            "file": "/tmp/tmpdmafmu_1/spd.cpp",
+            "line": 13,
+            "column": 49
+          },
+          "call_lines": [
+            32,
+            23
+          ]
+        },
+        {
+          "from": 1,
+          "to": 0,
+          "field_id": "c:@S@Endpoint@FI@link",
+          "source_subobject": [],
+          "stored_pointer": {
+            "allocation_instance": 1,
+            "offset_bytes": 0,
+            "subobject": []
+          },
+          "write": {
+            "file": "/tmp/tmpdmafmu_1/spd.cpp",
+            "line": 16,
+            "column": 17
+          },
+          "call_lines": [
+            32,
+            26
+          ]
+        }
+      ],
+      "candidates": [
+        {
+          "rank": 1,
+          "field_id": "c:@S@Endpoint@FI@link",
+          "field": "Endpoint::link",
+          "declaration": {
+            "file": "/mnt/e/tjm/\u8f6f\u5206/project/acceptance/m3-fourth/inputs/trace.hpp",
+            "line": 10,
+            "column": 31
+          },
+          "uses": [
+            {
+              "file": "/tmp/tmpdmafmu_1/spd.cpp",
+              "line": 13,
+              "column": 58
+            },
+            {
+              "file": "/tmp/tmpdmafmu_1/spd.cpp",
+              "line": 16,
+              "column": 26
+            }
+          ],
+          "coverage": "all",
+          "remaining_cyclic_objects": 0,
+          "reason": "weakening this declaration leaves the component acyclic",
+          "ownership_class": "Unknown",
+          "use_evidence": [
+            {
+              "kind": "unknown",
+              "reason": "closure may retain the value",
+              "location": {
+                "file": "/tmp/tmpdmafmu_1/spd.cpp",
+                "line": 13,
+                "column": 58
+              }
+            },
+            {
+              "kind": "unknown",
+              "reason": "closure may retain the value",
+              "location": {
+                "file": "/tmp/tmpdmafmu_1/spd.cpp",
+                "line": 16,
+                "column": 26
+              }
+            },
+            {
+              "kind": "unknown",
+              "reason": "field uses may exist outside this translation unit",
+              "location": {
+                "file": "/mnt/e/tjm/\u8f6f\u5206/project/acceptance/m3-fourth/inputs/trace.hpp",
+                "line": 10,
+                "column": 31
+              }
+            }
+          ],
+          "recommend_weak_ptr": false,
+          "decision_reason": "ownership evidence: Unknown",
+          "released_at_boundary": [],
+          "edit_guidance": null,
+          "requires_review": true
+        }
+      ],
+      "suppressed_candidates": []
+    }
+  ],
+  "spdlog_protocol": [],
+  "blackboard_protocol": [],
+  "joint_repair": null,
+  "cegis": null,
+  "repair_verification": null,
+  "recovery_contracts": [
+    {
+      "id": "local_exit",
+      "basis": "non_escaping_local_exit",
+      "allocation_line": null,
+      "selector_kind": "inferred",
+      "allocation_file": null,
+      "allocation_column": null,
+      "deadline": "exit",
+      "deadline_line": null,
+      "deadline_reached": true,
+      "target_matched": true,
+      "complete": true,
+      "verdict": "confirmed"
+    }
+  ],
+  "signals2_protocol": [],
+  "automatic_release_points": [],
+  "release_boundaries": [
+    {
+      "event": "exit",
+      "line": 34,
+      "witness": {},
+      "opaque": false,
+      "cycle_cores": [
+        [
+          1,
+          2
+        ]
+      ],
+      "objects": [
+        {
+          "instance": 1,
+          "allocation": {
+            "file": "/tmp/tmpdmafmu_1/spd.cpp",
+            "line": 5,
+            "column": 20
+          },
+          "factory_call": null,
+          "ownership": "rootless_cycle",
+          "cycle_member": true,
+          "roots": [],
+          "retaining_cycles": [
+            {
+              "core": [
+                1,
+                2
+              ],
+              "path": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "instance": 2,
+          "allocation": {
+            "file": "/tmp/tmpdmafmu_1/spd.cpp",
+            "line": 6,
+            "column": 20
+          },
+          "factory_call": null,
+          "ownership": "rootless_cycle",
+          "cycle_member": true,
+          "roots": [],
+          "retaining_cycles": [
+            {
+              "core": [
+                1,
+                2
+              ],
+              "path": [
+                2
+              ]
+            }
+          ]
+        }
+      ],
+      "strong_edges": [
+        {
+          "from": 1,
+          "to": 2,
+          "field": "link",
+          "field_id": "c:@S@Endpoint@FI@link",
+          "write": {
+            "file": "/tmp/tmpdmafmu_1/spd.cpp",
+            "line": 13,
+            "column": 49
+          }
+        },
+        {
+          "from": 2,
+          "to": 1,
+          "field": "link",
+          "field_id": "c:@S@Endpoint@FI@link",
+          "write": {
+            "file": "/tmp/tmpdmafmu_1/spd.cpp",
+            "line": 16,
+            "column": 17
+          }
+        }
+      ],
+      "checks": [
+        {
+          "id": "local_exit",
+          "released": [],
+          "live_at_deadline": [
+            1,
+            2
+          ],
+          "permitted_root": [],
+          "uncertain": []
+        }
+      ]
+    }
+  ],
+  "lifetime_snapshots": [
+    {
+      "line": 34,
+      "live_instances": [
+        1,
+        2
+      ],
+      "released_instances": []
+    }
+  ],
+  "live_groups": [
+    2
+  ],
+  "objects": 2,
+  "witnesses": 1,
+  "frame_pushes": 3,
+  "frame_returns": 3
+}

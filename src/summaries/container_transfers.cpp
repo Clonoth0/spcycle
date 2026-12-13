@@ -1,21 +1,38 @@
 #include "engine/path_state.hpp"
 
-ContainerSlots* PathState::local_container(Cursor call) {
-    if (call.kind!=CXCursor_CallExpr) return nullptr;
+unsigned PathState::container_receiver(Cursor call) const {
+    call=expression_call(call);
+    if (call.kind!=CXCursor_CallExpr) return 0;
     auto method=clang_getCursorReferenced(call);
-    if (!in_std(method) || method.kind!=CXCursor_CXXMethod) return nullptr;
+    if (!in_std(method) || method.kind!=CXCursor_CXXMethod) return 0;
     Cursor base;
     if (name(method)=="operator[]") base=clang_Cursor_getArgument(call,0);
     else {
         auto parts=children(call);
-        if (parts.empty() || parts.front().kind!=CXCursor_MemberRefExpr) return nullptr;
+        if (parts.empty() || parts.front().kind!=CXCursor_MemberRefExpr) return 0;
         auto receiver_parts=children(parts.front());
-        if (receiver_parts.empty()) return nullptr;
+        if (receiver_parts.empty()) return 0;
         base=receiver_parts.back();
     }
-    base=expression_call(base);
-    if (base.kind!=CXCursor_DeclRefExpr) return nullptr;
-    auto it=containers.find(position(clang_getCursorReferenced(base)));
+    return sequence_source(base);
+}
+
+unsigned PathState::sequence_source(Cursor expr) const {
+    auto base=expression_call(expr);
+    if (base.kind==CXCursor_DeclRefExpr) return position(clang_getCursorReferenced(base));
+    if (base.kind!=CXCursor_MemberRefExpr || member_sequences.empty()) return 0;
+    auto parts=children(base);
+    if (parts.size()!=1) return 0;
+    auto instance=expression_call(parts.front());
+    if (instance.kind!=CXCursor_DeclRefExpr) return 0;
+    auto record=member_sequences.find(position(clang_getCursorReferenced(instance)));
+    if (record==member_sequences.end()) return 0;
+    auto field=record->second.find(field_id(clang_getCursorReferenced(base)));
+    return field==record->second.end()?0:field->second;
+}
+
+ContainerSlots* PathState::local_container(Cursor call) {
+    auto it=containers.find(container_receiver(call));
     return it==containers.end()?nullptr:&it->second;
 }
 
@@ -84,6 +101,7 @@ bool PathState::container_statement(Cursor stmt) {
     auto fn=clang_getCursorReferenced(stmt);
     auto op=name(fn);
     if (auto slots=local_container(stmt)) {
+        require_stable_range(container_receiver(stmt),stmt);
         int argc=clang_Cursor_getNumArguments(stmt);
         if (op=="clear" && argc==0) { slots->sequence.clear(); slots->keyed.clear(); }
         else if ((op=="pop_back" || op=="pop_front") && argc==0) {
@@ -106,12 +124,17 @@ bool PathState::container_statement(Cursor stmt) {
     if (op=="operator=" && in_std(fn) && clang_Cursor_getNumArguments(stmt)==2) {
         auto lhs=clang_Cursor_getArgument(stmt,0);
         if (auto slot=element_slot(lhs)) {
+            require_stable_range(container_receiver(lhs),stmt);
             *slot=consume(clang_Cursor_getArgument(stmt,1),fn,locals);
             return true;
         }
     }
     if (op=="reset" && in_std(fn) && clang_Cursor_getNumArguments(stmt)==0) {
-        if (auto slot=element_slot(method_base(stmt))) { *slot={}; return true; }
+        if (auto slot=element_slot(method_base(stmt))) {
+            require_stable_range(container_receiver(method_base(stmt)),stmt);
+            *slot={};
+            return true;
+        }
     }
     return false;
 }

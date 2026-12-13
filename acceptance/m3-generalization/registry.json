@@ -1,0 +1,587 @@
+{
+  "design": "Section 2.4. 9 paired variants, one single-threaded self-cycle target per entry. No user-supplied summaries. Default main, default budgets. Test cases share templates within families.",
+  "observations": "After each publication: cumulative events, cumulative writes, alive, destructor count. Then alive and destructor count on return. Native output must agree twice. M3_NATIVE adds observations only.",
+  "scoring": "Use the previous registered measure() and counts(). Complete and retained is a hit. Only verified exit-reset edits in void exercise, applied to source, default main clear, recompiled and replayed with exact observations count as repaired. Unknown counts against unconditional hit and repair rates. Require all negatives decided and no false positives.",
+  "threshold_percent": 70,
+  "cases": [
+    {
+      "id": "bus_rounds_retain",
+      "family": "bus",
+      "defines": [
+        "ROUNDS"
+      ],
+      "positive": true,
+      "expected_original": [
+        1,
+        1,
+        1,
+        0,
+        2,
+        2,
+        1,
+        0,
+        1,
+        0
+      ],
+      "required_after_edit": [
+        1,
+        1,
+        1,
+        0,
+        2,
+        2,
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "bus_rounds_control",
+      "family": "bus",
+      "defines": [
+        "ROUNDS",
+        "CONTROL"
+      ],
+      "positive": false,
+      "expected_original": [
+        1,
+        1,
+        1,
+        0,
+        2,
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "required_after_edit": [
+        1,
+        1,
+        1,
+        0,
+        2,
+        1,
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "bus_archive_retain",
+      "family": "bus",
+      "defines": [
+        "ARCHIVE"
+      ],
+      "positive": true,
+      "expected_original": [
+        1,
+        0,
+        1,
+        0,
+        2,
+        1,
+        1,
+        0,
+        1,
+        0
+      ],
+      "required_after_edit": [
+        1,
+        0,
+        1,
+        0,
+        2,
+        1,
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "bus_archive_control",
+      "family": "bus",
+      "defines": [
+        "ARCHIVE",
+        "CONTROL"
+      ],
+      "positive": false,
+      "expected_original": [
+        1,
+        0,
+        1,
+        0,
+        2,
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      "required_after_edit": [
+        1,
+        0,
+        1,
+        0,
+        2,
+        0,
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "bus_replace_retain",
+      "family": "bus",
+      "defines": [
+        "REPLACE"
+      ],
+      "positive": true,
+      "expected_original": [
+        1,
+        1,
+        1,
+        0,
+        2,
+        2,
+        1,
+        0,
+        1,
+        0
+      ],
+      "required_after_edit": [
+        1,
+        1,
+        1,
+        0,
+        2,
+        2,
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "bus_replace_control",
+      "family": "bus",
+      "defines": [
+        "REPLACE",
+        "CONTROL"
+      ],
+      "positive": false,
+      "expected_original": [
+        1,
+        1,
+        1,
+        0,
+        3,
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "required_after_edit": [
+        1,
+        1,
+        1,
+        0,
+        3,
+        1,
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "bus_order_retain",
+      "family": "bus",
+      "defines": [
+        "ORDER"
+      ],
+      "positive": true,
+      "expected_original": [
+        1,
+        0,
+        1,
+        0,
+        2,
+        1,
+        1,
+        0,
+        1,
+        0
+      ],
+      "required_after_edit": [
+        1,
+        0,
+        1,
+        0,
+        2,
+        1,
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "bus_order_control",
+      "family": "bus",
+      "defines": [
+        "ORDER",
+        "CONTROL"
+      ],
+      "positive": false,
+      "expected_original": [
+        1,
+        0,
+        1,
+        0,
+        2,
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "required_after_edit": [
+        1,
+        0,
+        1,
+        0,
+        2,
+        1,
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "signals_route_retain",
+      "family": "signals",
+      "defines": [
+        "ROUTE"
+      ],
+      "positive": true,
+      "expected_original": [
+        1,
+        1,
+        1,
+        0,
+        2,
+        2,
+        1,
+        0,
+        1,
+        0
+      ],
+      "required_after_edit": [
+        1,
+        1,
+        1,
+        0,
+        2,
+        2,
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "signals_route_control",
+      "family": "signals",
+      "defines": [
+        "ROUTE",
+        "CONTROL"
+      ],
+      "positive": false,
+      "expected_original": [
+        1,
+        1,
+        1,
+        0,
+        2,
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "required_after_edit": [
+        1,
+        1,
+        1,
+        0,
+        2,
+        1,
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "signals_renew_retain",
+      "family": "signals",
+      "defines": [
+        "RENEW"
+      ],
+      "positive": true,
+      "expected_original": [
+        1,
+        1,
+        1,
+        0,
+        2,
+        2,
+        1,
+        0,
+        1,
+        0
+      ],
+      "required_after_edit": [
+        1,
+        1,
+        1,
+        0,
+        2,
+        2,
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "signals_renew_control",
+      "family": "signals",
+      "defines": [
+        "RENEW",
+        "CONTROL"
+      ],
+      "positive": false,
+      "expected_original": [
+        1,
+        1,
+        1,
+        0,
+        2,
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "required_after_edit": [
+        1,
+        1,
+        1,
+        0,
+        2,
+        1,
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "signals_switch_retain",
+      "family": "signals",
+      "defines": [
+        "SWITCH"
+      ],
+      "positive": true,
+      "expected_original": [
+        1,
+        0,
+        1,
+        0,
+        2,
+        1,
+        1,
+        0,
+        1,
+        0
+      ],
+      "required_after_edit": [
+        1,
+        0,
+        1,
+        0,
+        2,
+        1,
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "signals_switch_control",
+      "family": "signals",
+      "defines": [
+        "SWITCH",
+        "CONTROL"
+      ],
+      "positive": false,
+      "expected_original": [
+        1,
+        0,
+        1,
+        0,
+        2,
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      "required_after_edit": [
+        1,
+        0,
+        1,
+        0,
+        2,
+        0,
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "bt_retain",
+      "family": "bt",
+      "defines": [],
+      "positive": true,
+      "expected_original": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        2,
+        1,
+        0,
+        1,
+        0
+      ],
+      "required_after_edit": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        2,
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "bt_control",
+      "family": "bt",
+      "defines": [
+        "CONTROL"
+      ],
+      "positive": false,
+      "expected_original": [
+        1,
+        1,
+        1,
+        0,
+        2,
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "required_after_edit": [
+        1,
+        1,
+        1,
+        0,
+        2,
+        1,
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "spd_retain",
+      "family": "spd",
+      "defines": [],
+      "positive": true,
+      "expected_original": [
+        1,
+        1,
+        1,
+        0,
+        2,
+        2,
+        1,
+        0,
+        1,
+        0
+      ],
+      "required_after_edit": [
+        1,
+        1,
+        1,
+        0,
+        2,
+        2,
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "spd_control",
+      "family": "spd",
+      "defines": [
+        "CONTROL"
+      ],
+      "positive": false,
+      "expected_original": [
+        1,
+        1,
+        1,
+        0,
+        2,
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "required_after_edit": [
+        1,
+        1,
+        1,
+        0,
+        2,
+        1,
+        1,
+        0,
+        0,
+        1
+      ]
+    }
+  ]
+}

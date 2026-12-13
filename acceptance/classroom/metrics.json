@@ -1,0 +1,384 @@
+{
+  "binary": "3276b678dfa967c10c2431e895259497bdfcf8c95c1000b7abceec55320560e1",
+  "positive": 7,
+  "positive_runs": 9,
+  "scores": {
+    "spcycle": {
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "tn": 7
+    },
+    "csa": {
+      "tp": 0,
+      "fp": 0,
+      "fn": 7,
+      "tn": 7
+    },
+    "gcc": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 6,
+      "tn": 7
+    },
+    "clang_false": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 4,
+      "tn": 7
+    },
+    "clang": {
+      "tp": 7,
+      "fp": 0,
+      "fn": 0,
+      "tn": 7
+    }
+  },
+  "cases": [
+    {
+      "case": "self",
+      "alive": [
+        1,
+        1
+      ],
+      "witnesses": [
+        false
+      ],
+      "gcc": [
+        true,
+        true
+      ],
+      "clang": [
+        true,
+        true
+      ]
+    },
+    {
+      "case": "self_clear",
+      "alive": [
+        0,
+        0
+      ],
+      "witnesses": [],
+      "gcc": [
+        false,
+        false
+      ],
+      "clang": [
+        false,
+        false
+      ]
+    },
+    {
+      "case": "pair",
+      "alive": [
+        2,
+        2
+      ],
+      "witnesses": [
+        false
+      ],
+      "gcc": [
+        false,
+        false
+      ],
+      "clang": [
+        true,
+        true
+      ]
+    },
+    {
+      "case": "overwrite",
+      "alive": [
+        0,
+        0
+      ],
+      "witnesses": [],
+      "gcc": [
+        false,
+        false
+      ],
+      "clang": [
+        false,
+        false
+      ]
+    },
+    {
+      "case": "trigger",
+      "alive": [
+        0,
+        2
+      ],
+      "witnesses": [
+        true
+      ],
+      "gcc": [
+        false,
+        false
+      ],
+      "clang": [
+        false,
+        true
+      ]
+    },
+    {
+      "case": "exclusive",
+      "alive": [
+        0,
+        0
+      ],
+      "witnesses": [],
+      "gcc": [
+        false,
+        false
+      ],
+      "clang": [
+        false,
+        false
+      ]
+    },
+    {
+      "case": "reverse",
+      "alive": [
+        2,
+        0
+      ],
+      "witnesses": [
+        false
+      ],
+      "gcc": [
+        false,
+        false
+      ],
+      "clang": [
+        true,
+        false
+      ]
+    },
+    {
+      "case": "weak",
+      "alive": [
+        0,
+        0
+      ],
+      "witnesses": [],
+      "gcc": [
+        false,
+        false
+      ],
+      "clang": [
+        false,
+        false
+      ]
+    },
+    {
+      "case": "helper",
+      "alive": [
+        0,
+        2
+      ],
+      "witnesses": [
+        true
+      ],
+      "gcc": [
+        false,
+        false
+      ],
+      "clang": [
+        false,
+        true
+      ]
+    },
+    {
+      "case": "detach",
+      "alive": [
+        0,
+        0
+      ],
+      "witnesses": [],
+      "gcc": [
+        false,
+        false
+      ],
+      "clang": [
+        false,
+        false
+      ]
+    },
+    {
+      "case": "alias",
+      "alive": [
+        0,
+        1
+      ],
+      "witnesses": [
+        true
+      ],
+      "gcc": [
+        false,
+        false
+      ],
+      "clang": [
+        false,
+        true
+      ]
+    },
+    {
+      "case": "alias_clear",
+      "alive": [
+        0,
+        0
+      ],
+      "witnesses": [],
+      "gcc": [
+        false,
+        false
+      ],
+      "clang": [
+        false,
+        false
+      ]
+    },
+    {
+      "case": "ring3",
+      "alive": [
+        0,
+        3
+      ],
+      "witnesses": [
+        true
+      ],
+      "gcc": [
+        false,
+        false
+      ],
+      "clang": [
+        false,
+        true
+      ]
+    },
+    {
+      "case": "ring3_clear",
+      "alive": [
+        0,
+        0
+      ],
+      "witnesses": [],
+      "gcc": [
+        false,
+        false
+      ],
+      "clang": [
+        false,
+        false
+      ]
+    }
+  ],
+  "lifetime": [
+    {
+      "edit": "original",
+      "drop": false,
+      "value": 0,
+      "live": 1,
+      "destroyed": 0,
+      "leak": true,
+      "exit": 23
+    },
+    {
+      "edit": "original",
+      "drop": true,
+      "value": 0,
+      "live": 1,
+      "destroyed": 0,
+      "leak": true,
+      "exit": 23
+    },
+    {
+      "edit": "a",
+      "drop": false,
+      "value": 0,
+      "live": 1,
+      "destroyed": 2,
+      "leak": false,
+      "exit": 0
+    },
+    {
+      "edit": "a",
+      "drop": true,
+      "value": 0,
+      "live": 0,
+      "destroyed": 2,
+      "leak": false,
+      "exit": 0
+    },
+    {
+      "edit": "b",
+      "drop": false,
+      "value": 0,
+      "live": 1,
+      "destroyed": 2,
+      "leak": false,
+      "exit": 0
+    },
+    {
+      "edit": "b",
+      "drop": true,
+      "value": 0,
+      "live": 1,
+      "destroyed": 2,
+      "leak": false,
+      "exit": 0
+    }
+  ],
+  "limit": [
+    {
+      "n": 10,
+      "states": 8187,
+      "status": "complete",
+      "queries": 4093,
+      "cutoffs": [],
+      "ms": 7975.45,
+      "boundary": true,
+      "diagnostics": 512
+    },
+    {
+      "n": 11,
+      "states": 10000,
+      "status": "inconclusive",
+      "queries": 6141,
+      "cutoffs": [
+        "max_states"
+      ],
+      "ms": 10401.21,
+      "boundary": false,
+      "diagnostics": 0
+    }
+  ],
+  "mapped": {
+    "repo": "VKarpick/checkers",
+    "commit_url": "https://github.com/VKarpick/checkers/commit/26431bc405daca6eebdf3b2266775df98baa9cc6",
+    "path": "checkers/src/tree/node.h",
+    "blobs": {
+      "before": "dca5e6dca0cfa3e8aab2da59047e3067ff6bf350",
+      "after": "aa4fa074dea4c8b99c5e97173e52914109dfde76"
+    },
+    "field": "TreeNode::parent",
+    "mapped": "Node<T>::parent_",
+    "method": "manual field mapping and scripted source edit",
+    "native": [
+      [
+        2,
+        1,
+        0,
+        0
+      ],
+      [
+        2,
+        1,
+        0,
+        0
+      ]
+    ],
+    "sha256": "d62b55ebaf30a10262946193b8a154170fd0be7a4d7628335af0ee63c7df93c3"
+  }
+}

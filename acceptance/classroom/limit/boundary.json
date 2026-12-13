@@ -1,0 +1,27 @@
+{
+  "binary": "3276b678dfa967c10c2431e895259497bdfcf8c95c1000b7abceec55320560e1",
+  "rows": [
+    {
+      "n": 10,
+      "states": 8187,
+      "status": "complete",
+      "queries": 4093,
+      "cutoffs": [],
+      "ms": 7975.45,
+      "boundary": true,
+      "diagnostics": 512
+    },
+    {
+      "n": 11,
+      "states": 10000,
+      "status": "inconclusive",
+      "queries": 6141,
+      "cutoffs": [
+        "max_states"
+      ],
+      "ms": 10401.21,
+      "boundary": false,
+      "diagnostics": 0
+    }
+  ]
+}

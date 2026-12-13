@@ -32,5 +32,9 @@
         "slot": "this.listener"
       }
     ]
-  }
+  },
+  {"match":{"qualified_name":"training::Queue::add"},"effects":[{"op":"container_push","slot":"this.events","value":"arg0"}]},
+  {"match":{"qualified_name":"training::Queue::send"},"effects":[{"op":"invoke_all","slot":"this.events"}]},
+  {"match":{"qualified_name":"training::Queue::remove"},"effects":[{"op":"pop_front","slot":"this.events"}]},
+  {"match":{"qualified_name":"training::Queue::close"},"effects":[{"op":"clear","slot":"this.events"}]}
 ]

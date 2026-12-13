@@ -1,4 +1,5 @@
 #pragma once
+#include "summaries/callback_protocol.hpp"
 
 // Synchronous Boost.Signals2 signal<void()> with default combiner, ordinary
 // connections and bounded aggregate callback bodies. Resolve types/calls through USRs.
@@ -196,7 +197,13 @@ struct Model : CacheModel {
         }
     }
     void inspect(Cursor entry) {
-        walk(entry,[&](Cursor c){if(method(c,"signal","connect"))connect(c);});
+        bool named=false;
+        walk(entry,[&](Cursor c){
+            if (!method(c,"signal","connect")) return;
+            if (!clang_Cursor_isNull(callback_protocol::named_boost_target(c))) named=true;
+            else connect(c);
+        });
+        if (named && !slots.empty()) throw std::runtime_error("mixed aggregate and named Signals2 slots");
         if(slots.empty()) return;
         // In the probe protocol an expiry contributes a decimal digit to the
         // returned observation. A live external owner makes it a liveness

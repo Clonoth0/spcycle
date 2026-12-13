@@ -6,7 +6,7 @@
 #include <string>
 
 struct CallbackEffect {
-    enum Operation { Replace, Clear, Invoke } operation;
+    enum Operation { Replace, Clear, Invoke, Append, InvokeAll, PopFront } operation;
     std::string slot;
 };
 class LibrarySummaries {

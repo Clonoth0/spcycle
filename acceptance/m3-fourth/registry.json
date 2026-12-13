@@ -1,0 +1,694 @@
+{
+  "design": "Fourth M3 holdout. Nine paired synchronous scenarios. Two Endpoint objects, two opposed links. Two observations of (rounds, delivered, request alive, service alive, destroyed) and final (request alive, service alive, destroyed). Macros ending in CONTROL designate a negative. No extra summary or flags.",
+  "scoring": "Default main. Incomplete means unknown. Only verified exercise exit-reset byte edits, default post-analysis clear and two native runs with exact required_after_edit qualify. Denominator is all nine positives. All controls must be confirmed clear.",
+  "threshold_percent": 70,
+  "cases": [
+    {
+      "id": "bus_forward_retain",
+      "family": "bus",
+      "defines": [
+        "FORWARD"
+      ],
+      "positive": true,
+      "expected_original": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "required_after_edit": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        2
+      ]
+    },
+    {
+      "id": "bus_forward_control",
+      "family": "bus",
+      "defines": [
+        "FORWARD",
+        "CONTROL"
+      ],
+      "positive": false,
+      "expected_original": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        2,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        2
+      ],
+      "required_after_edit": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        2,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        2
+      ]
+    },
+    {
+      "id": "bus_second_copy_retain",
+      "family": "bus",
+      "defines": [
+        "SECOND_COPY"
+      ],
+      "positive": true,
+      "expected_original": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        2,
+        2,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "required_after_edit": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        2,
+        2,
+        1,
+        1,
+        0,
+        0,
+        0,
+        2
+      ]
+    },
+    {
+      "id": "bus_second_copy_control",
+      "family": "bus",
+      "defines": [
+        "SECOND_COPY",
+        "CONTROL"
+      ],
+      "positive": false,
+      "expected_original": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        2,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        2
+      ],
+      "required_after_edit": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        2,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        2
+      ]
+    },
+    {
+      "id": "bus_revoke_retain",
+      "family": "bus",
+      "defines": [
+        "REVOKE"
+      ],
+      "positive": true,
+      "expected_original": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "required_after_edit": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        2
+      ]
+    },
+    {
+      "id": "bus_revoke_control",
+      "family": "bus",
+      "defines": [
+        "REVOKE",
+        "CONTROL"
+      ],
+      "positive": false,
+      "expected_original": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        2
+      ],
+      "required_after_edit": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        2
+      ]
+    },
+    {
+      "id": "bus_early_drop_retain",
+      "family": "bus",
+      "defines": [
+        "EARLY_DROP"
+      ],
+      "positive": true,
+      "expected_original": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "required_after_edit": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        2
+      ]
+    },
+    {
+      "id": "bus_early_drop_control",
+      "family": "bus",
+      "defines": [
+        "EARLY_DROP",
+        "CONTROL"
+      ],
+      "positive": false,
+      "expected_original": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        2
+      ],
+      "required_after_edit": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        2
+      ]
+    },
+    {
+      "id": "signals_pair_retain",
+      "family": "signals",
+      "defines": [
+        "PAIR"
+      ],
+      "positive": true,
+      "expected_original": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        2,
+        2,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "required_after_edit": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        2,
+        2,
+        1,
+        1,
+        0,
+        0,
+        0,
+        2
+      ]
+    },
+    {
+      "id": "signals_pair_control",
+      "family": "signals",
+      "defines": [
+        "PAIR",
+        "CONTROL"
+      ],
+      "positive": false,
+      "expected_original": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        2,
+        1,
+        1,
+        0,
+        0,
+        0,
+        2
+      ],
+      "required_after_edit": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        2,
+        1,
+        1,
+        0,
+        0,
+        0,
+        2
+      ]
+    },
+    {
+      "id": "signals_teardown_retain",
+      "family": "signals",
+      "defines": [
+        "TEARDOWN"
+      ],
+      "positive": true,
+      "expected_original": [
+        2,
+        0,
+        1,
+        1,
+        0,
+        2,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "required_after_edit": [
+        2,
+        0,
+        1,
+        1,
+        0,
+        2,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        2
+      ]
+    },
+    {
+      "id": "signals_teardown_control",
+      "family": "signals",
+      "defines": [
+        "TEARDOWN",
+        "CONTROL"
+      ],
+      "positive": false,
+      "expected_original": [
+        2,
+        0,
+        1,
+        1,
+        0,
+        2,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        2
+      ],
+      "required_after_edit": [
+        2,
+        0,
+        1,
+        1,
+        0,
+        2,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        2
+      ]
+    },
+    {
+      "id": "signals_reattach_retain",
+      "family": "signals",
+      "defines": [
+        "REATTACH"
+      ],
+      "positive": true,
+      "expected_original": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        2,
+        2,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "required_after_edit": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        2,
+        2,
+        1,
+        1,
+        0,
+        0,
+        0,
+        2
+      ]
+    },
+    {
+      "id": "signals_reattach_control",
+      "family": "signals",
+      "defines": [
+        "REATTACH",
+        "CONTROL"
+      ],
+      "positive": false,
+      "expected_original": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        2,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        2
+      ],
+      "required_after_edit": [
+        1,
+        1,
+        1,
+        1,
+        0,
+        2,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        2
+      ]
+    },
+    {
+      "id": "bt_retain",
+      "family": "bt",
+      "defines": [],
+      "positive": true,
+      "expected_original": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "required_after_edit": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        2
+      ]
+    },
+    {
+      "id": "bt_control",
+      "family": "bt",
+      "defines": [
+        "CONTROL"
+      ],
+      "positive": false,
+      "expected_original": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        2
+      ],
+      "required_after_edit": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        2
+      ]
+    },
+    {
+      "id": "spd_retain",
+      "family": "spd",
+      "defines": [],
+      "positive": true,
+      "expected_original": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        2,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "required_after_edit": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        2,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        2
+      ]
+    },
+    {
+      "id": "spd_control",
+      "family": "spd",
+      "defines": [
+        "CONTROL"
+      ],
+      "positive": false,
+      "expected_original": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        2,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        2
+      ],
+      "required_after_edit": [
+        1,
+        0,
+        1,
+        1,
+        0,
+        2,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        2
+      ]
+    }
+  ]
+}

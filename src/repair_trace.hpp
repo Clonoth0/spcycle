@@ -73,7 +73,9 @@ private:
             for (auto part:children(child)) if (clang_isExpression(part.kind)) reject(part,"member initializer");
         }
     }
-    static bool local(Cursor d) {
+    std::set<unsigned> range_locals;
+    bool local(Cursor d) const {
+        if (d.kind==CXCursor_VarDecl && range_locals.count(position(d))) return true;
         if (d.kind==CXCursor_ParmDecl) return true;
         return d.kind==CXCursor_VarDecl && clang_getCursorSemanticParent(d).kind==CXCursor_FunctionDecl &&
                clang_Cursor_getStorageClass(d)!=CX_SC_Static && clang_Cursor_getStorageClass(d)!=CX_SC_Extern;
@@ -143,10 +145,18 @@ private:
             }
             break;
         case CXCursor_MemberRefExpr:
+            if (callback_edits && callback_protocol::function_sequence(clang_getCursorType(c))) {
+                for (auto child:children(c)) expression(child);
+                return;
+            }
+            if (callback_edits && callback_protocol::message_field(c)) {
+                for (auto child:children(c)) expression(child);
+                return;
+            }
             if (variant && fn.kind==CXCursor_FieldDecl && handle(fn)) { destination(c); return; }
             break;
         case CXCursor_DeclRefExpr:
-            if (!local(fn)) reject(c,"nonlocal variable read");
+            if (!local(fn) && !(callback_edits && fn.kind==CXCursor_EnumConstantDecl)) reject(c,"nonlocal variable read");
             return;
         case CXCursor_IntegerLiteral: case CXCursor_CXXNullPtrLiteralExpr: case CXCursor_CXXBoolLiteralExpr:
             return;
@@ -155,6 +165,47 @@ private:
             for (auto part:children(c)) expression(part);
             return;
         case CXCursor_CallExpr:
+            if (callback_edits && callback_protocol::connection_copy(c)) {
+                expression(clang_Cursor_getArgument(c,0));
+                return;
+            }
+            if (callback_edits && fn.kind==CXCursor_Constructor &&
+                callback_protocol::function_sequence(clang_getCursorType(c))) {
+                for (int i=0;i<clang_Cursor_getNumArguments(c);++i) expression(clang_Cursor_getArgument(c,i));
+                return;
+            }
+            if (callback_edits && fn.kind==CXCursor_CXXMethod && in_std(fn) &&
+                callback_protocol::function_sequence(clang_getCursorType(clang_getCursorSemanticParent(fn)))) {
+                auto op=name(fn);
+                if (op=="operator[]") {
+                    expression(clang_Cursor_getArgument(c,0));
+                    expression(clang_Cursor_getArgument(c,1));
+                    return;
+                }
+                if (op=="front" || op=="back" || op=="at" || op=="clear" || op=="pop_back" ||
+                    op=="pop_front" || op=="push_back" || op=="emplace_back" || op=="erase") {
+                    method_object(c,false);
+                    // The executor validates erase(begin()) against the same instance.
+                    if (op!="erase")
+                        for (int i=0;i<clang_Cursor_getNumArguments(c);++i) expression(clang_Cursor_getArgument(c,i));
+                    return;
+                }
+            }
+            if (auto protocol=callback_protocol::action(c);
+                callback_edits && (protocol==callback_protocol::Action::Subscribe || protocol==callback_protocol::Action::Connect)) {
+                method_object(c,false);
+                auto target=protocol==callback_protocol::Action::Connect ? callback_protocol::named_boost_target(c) : clang_Cursor_getArgument(c,0);
+                if (clang_Cursor_isNull(target)) reject(c,"unsupported subscription target");
+                else expression(target);
+                return;
+            }
+            if (callback_edits && fn.kind==CXCursor_Constructor && callback_protocol::receiver(clang_getCursorType(c))) {
+                for (int i=0;i<clang_Cursor_getNumArguments(c);++i) {
+                    auto arg=clang_Cursor_getArgument(c,i);
+                    if (position(arg)) expression(arg);
+                }
+                return;
+            }
             if (callback_edits && fn.kind==CXCursor_Constructor &&
                 (pointer_kind(c)=="function" || (library && library->receiver(clang_getCursorType(c))))) {
                 for (int i=0;i<clang_Cursor_getNumArguments(c);++i) expression(clang_Cursor_getArgument(c,i));
@@ -210,21 +261,42 @@ private:
         }
         reject(lhs,"write base is not an independent owner");
     }
+    static bool callback_receiver(Cursor receiver) {
+        if (pointer_kind(receiver)=="function") return true;
+        auto decl=clang_getCursorReferenced(expression_call(receiver));
+        return decl.kind==CXCursor_VarDecl &&
+               expression_call(clang_Cursor_getVarDeclInitializer(decl)).kind==CXCursor_LambdaExpr;
+    }
     void statement(Cursor c) {
         c=expression_call(c);
         auto parts=children(c);
         switch (c.kind) {
+        case CXCursor_TypeAliasDecl: case CXCursor_TypedefDecl:
+            return;
         case CXCursor_CompoundStmt: case CXCursor_DeclStmt:
             for (auto part:parts) statement(part);
             return;
         case CXCursor_VarDecl: {
             auto t=clang_getCanonicalType(clang_getCursorType(c));
             auto init=expression_call(clang_Cursor_getVarDeclInitializer(c));
-            bool callable=callback_edits && (init.kind==CXCursor_LambdaExpr || pointer_kind(t)=="function" || (library && library->receiver(t)));
+            if (callback_edits && local(c) && !callback_protocol::container_fields(c).empty()) return;
+            bool callable=callback_edits && (init.kind==CXCursor_LambdaExpr || callback_protocol::function_sequence(t) || callback_protocol::receiver(t) ||
+                callback_protocol::connection_copy(init) || callback_protocol::action(init)==callback_protocol::Action::Connect || pointer_kind(t)=="function" || (library && library->receiver(t)));
             if (!local(c) || (!handle(c) && !integer_type(t) && !callable)) reject(c,"unproven local lifetime");
             expression(clang_Cursor_getVarDeclInitializer(c));
             return;
         }
+        case CXCursor_CXXForRangeStmt:
+            if (!callback_edits || parts.size()!=3 ||
+                !callback_protocol::function_sequence(clang_getCursorType(parts[1]))) {
+                reject(c,"unsupported range traversal");
+                return;
+            }
+            expression(parts[1]);
+            range_locals.insert(position(parts[0]));
+            statement(parts[2]);
+            range_locals.erase(position(parts[0]));
+            return;
         case CXCursor_IfStmt:
             if (variant && (parts.size()==3 || parts.size()==4) &&
                 (parts.front().kind==CXCursor_VarDecl || parts.front().kind==CXCursor_DeclStmt)) {
@@ -241,14 +313,31 @@ private:
         case CXCursor_NullStmt: return;
         case CXCursor_CallExpr: {
             auto fn=clang_getCursorReferenced(c);
+            if (callback_edits) {
+                if (name(fn)=="operator=" && in_std(fn) && clang_Cursor_getNumArguments(c)==2 &&
+                    pointer_kind(clang_Cursor_getArgument(c,0))=="function") {
+                    expression(clang_Cursor_getArgument(c,0));
+                    expression(clang_Cursor_getArgument(c,1));
+                    return;
+                }
+                auto op=callback_protocol::action(c);
+                if (op==callback_protocol::Action::Emit) { expression(clang_Cursor_getArgument(c,0)); return; }
+                if (op==callback_protocol::Action::Notify || op==callback_protocol::Action::Disconnect ||
+                    op==callback_protocol::Action::DisconnectAll ||
+                    op==callback_protocol::Action::Flush || (op==callback_protocol::Action::Log &&
+                        callback_protocol::message(clang_Cursor_getArgument(c,0)))) {
+                    method_object(c,false); return;
+                }
+            }
             if (callback_edits && library && library->lookup(fn)) {
                 method_object(c,false);
                 for (int i=0;i<clang_Cursor_getNumArguments(c);++i) expression(clang_Cursor_getArgument(c,i));
                 return;
             }
-            if (callback_edits && name(fn)=="operator()" && clang_Cursor_getNumArguments(c)==1 &&
-                pointer_kind(clang_Cursor_getArgument(c,0))=="function") {
-                expression(clang_Cursor_getArgument(c,0)); return;
+            if (callback_edits && name(fn)=="operator()" && clang_Cursor_getNumArguments(c)>=1 &&
+                callback_receiver(clang_Cursor_getArgument(c,0))) {
+                for (int i=0;i<clang_Cursor_getNumArguments(c);++i) expression(clang_Cursor_getArgument(c,i));
+                return;
             }
             if (variant && (bt_method(c,"Blackboard","set") || bt_method(c,"Blackboard","unset"))) {
                 bool set=bt_method(c,"Blackboard","set");

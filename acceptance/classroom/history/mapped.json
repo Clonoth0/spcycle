@@ -1,0 +1,27 @@
+{
+  "repo": "VKarpick/checkers",
+  "commit_url": "https://github.com/VKarpick/checkers/commit/26431bc405daca6eebdf3b2266775df98baa9cc6",
+  "path": "checkers/src/tree/node.h",
+  "blobs": {
+    "before": "dca5e6dca0cfa3e8aab2da59047e3067ff6bf350",
+    "after": "aa4fa074dea4c8b99c5e97173e52914109dfde76"
+  },
+  "field": "TreeNode::parent",
+  "mapped": "Node<T>::parent_",
+  "method": "manual field mapping and scripted source edit",
+  "native": [
+    [
+      2,
+      1,
+      0,
+      0
+    ],
+    [
+      2,
+      1,
+      0,
+      0
+    ]
+  ],
+  "sha256": "d62b55ebaf30a10262946193b8a154170fd0be7a4d7628335af0ee63c7df93c3"
+}

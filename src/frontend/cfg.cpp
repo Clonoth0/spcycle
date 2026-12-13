@@ -188,6 +188,18 @@ int ControlFlow::lower(Cursor stmt, int next, int on_return) {
         return emit_statement(stmt,next);
     case CXCursor_CompoundStmt:
         return scope(stmt, next, on_return, false);
+    case CXCursor_CXXForRangeStmt: {
+        if (parts.size()!=3 || parts[0].kind!=CXCursor_VarDecl)
+            throw std::runtime_error("unsupported range-for declaration");
+        int head=add({Event::SequenceLoop,stmt,-1,next});
+        Block leave{Event::Leave,stmt,head};
+        leave.drop={position(parts[0])};
+        int step=add(leave);
+        leave.next=on_return;
+        int unwind=add(leave);
+        blocks[head].next=lower(parts[2],step,unwind);
+        return head;
+    }
     case CXCursor_ForStmt:
         return counted(stmt,parts,next,on_return);
     case CXCursor_WhileStmt: {

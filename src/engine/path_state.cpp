@@ -1,5 +1,27 @@
 #include "engine/path_state.hpp"
 
+static bool persistent_local(Cursor var) {
+    return clang_Cursor_getStorageClass(var)==CX_SC_Static || clang_getCursorTLSKind(var)!=CXTLS_None;
+}
+
+void PathState::declare_static_owner(Cursor var) {
+    // Only the first visit initializes the cell. Do not evaluate dynamic
+    // initializers on every call or model thread storage as process storage.
+    auto type=clang_getCanonicalType(clang_getCursorType(var));
+    auto init=clang_Cursor_getVarDeclInitializer(var);
+    auto ctor=expression_call(init);
+    bool empty=clang_Cursor_isNull(init) ||
+        (ctor.kind==CXCursor_CallExpr && clang_getCursorReferenced(ctor).kind==CXCursor_Constructor &&
+         (clang_Cursor_getNumArguments(ctor)==0 ||
+          (clang_Cursor_getNumArguments(ctor)==1 &&
+           expression_call(clang_Cursor_getArgument(ctor,0)).kind==CXCursor_CXXNullPtrLiteralExpr)));
+    if (pointer_kind(type)!="shared_ptr" || !empty || clang_getCursorTLSKind(var)!=CXTLS_None ||
+        !clang_Location_isFromMainFile(clang_getCursorLocation(var)) ||
+        !clang_Cursor_isNull(clang_getSpecializedCursorTemplate(clang_getCursorSemanticParent(var))))
+        throw std::runtime_error("unsupported static local ownership on line "+std::to_string(position(var,true)));
+    static_owners.try_emplace(position(var));
+}
+
 void PathState::statement(Cursor stmt) {
     if(signals) {
         auto c=expression_call(stmt);
@@ -24,17 +46,26 @@ void PathState::statement(Cursor stmt) {
         auto term=smt->translate(stmt,scalars,call_results);
         if (term) { checked(*term); return; }
     }
+    if (stmt.kind==CXCursor_VarDecl && persistent_local(stmt)) {
+        declare_static_owner(stmt);
+        return;
+    }
     if (stmt.kind==CXCursor_VarDecl && !(smt && integer_type(stmt))) {
         bind_owner(position(stmt),clang_getCanonicalType(clang_getCursorType(stmt)),clang_Cursor_getVarDeclInitializer(stmt));
         return;
     }
     if (stmt.kind == CXCursor_DeclStmt || stmt.kind == CXCursor_VarDecl) {
         for (auto var : stmt.kind == CXCursor_VarDecl ? Children{stmt} : children(stmt)) {
+            // A type alias creates no storage. The declaration using it is
+            // classified separately by its canonical type.
+            if (var.kind==CXCursor_TypeAliasDecl || var.kind==CXCursor_TypedefDecl) continue;
             if (var.kind != CXCursor_VarDecl)
                 throw std::runtime_error("expected local shared_ptr");
             auto init = clang_Cursor_getVarDeclInitializer(var);
-            if (clang_Cursor_getStorageClass(var) == CX_SC_Static)
-                throw std::runtime_error("static local ownership is unsupported");
+            if (persistent_local(var)) {
+                declare_static_owner(var);
+                continue;
+            }
             if (!signals && callback_declaration(var)) continue;
             if (bt_impl && bt_method(expression_call(init),"Blackboard","getAnyLocked")) {
                 lock_entry(var,expression_call(init)); continue;
@@ -167,6 +198,7 @@ void PathState::release() {
             for (const auto& edge : edges) ++incoming[edge.target];
     }
     for (const auto& [slot, obj] : locals) if (obj.group) ++incoming[*obj.group];
+    for (const auto& [slot, obj] : static_owners) if (obj.group) ++incoming[*obj.group];
     for (const auto& [site, targets] : escaped)
         for (const auto& target : targets) ++incoming[target];
     std::set<OwnerGroup> held;
@@ -248,12 +280,13 @@ void PathState::report(const std::string& event,unsigned line, std::map<std::str
     OwnershipGraph view(graph);
     auto input=input_model();
     auto roots=persistent_roots();
-    checks.observe(event,line,view,allocated,locals,returned,return_site,roots,escaped,diagnostics,
+    checks.observe(event,line,view,allocated,locals,static_owners,returned,return_site,roots,escaped,diagnostics,
                    input,variant);
     if (!structural && !repair && !variant) return;
     std::set<OwnerGroup> rooted;
     std::vector<OwnerGroup> pending;
     for (const auto& [slot, obj] : locals) if (obj.group) pending.push_back(*obj.group);
+    for (const auto& [slot, obj] : static_owners) if (obj.group) pending.push_back(*obj.group);
     pending.insert(pending.end(), roots.begin(), roots.end());
     if (returned.group) pending.push_back(*returned.group);
     while (!pending.empty()) {
@@ -280,7 +313,7 @@ void PathState::report(const std::string& event,unsigned line, std::map<std::str
     }
     diagnostics.collect(line, view, rooted, guards, guard_names, integer_inputs,
                         smt ? &smt_path.witness : nullptr, smt ? smt->conditions(smt_path) : std::vector<std::string>{},
-                        locals, returned, roots, escaped, maybe_external);
+                        locals, static_owners, returned, roots, escaped, maybe_external);
     std::map<OwnerGroup, int> color;
     std::vector<OwnerGroup> stack;
     std::vector<Edge> path;
@@ -454,8 +487,20 @@ void PathState::transfer_return(Cursor stmt) {
 }
 
 void PathState::apply_exit(const PathState& output, const Writebacks& writes, Cursor call) {
+    for (auto id:writes.receivers) {
+        for (auto it=callback_registrations.begin();it!=callback_registrations.end();) {
+            if (it->second.receiver==id) it=callback_registrations.erase(it);
+            else ++it;
+        }
+        for (const auto& reg:output.callback_registrations)
+            if (reg.second.receiver==id) callback_registrations.insert(reg);
+    }
+    next_subscription=std::max(next_subscription,output.next_subscription);
+    for (auto id:writes.functions) callbacks.at(id)=output.callbacks.at(id);
+    for (auto id:writes.sequences) callback_sequences.at(id)=output.callback_sequences.at(id);
     events=output.events;
     graph = output.graph;
+    static_owners = output.static_owners;
     field_values=output.field_values;
     scalar_borrows=output.scalar_borrows;
     parents=output.parents;
@@ -480,10 +525,21 @@ void PathState::apply_exit(const PathState& output, const Writebacks& writes, Cu
 }
 
 void PathState::drop(unsigned id) {
+    drop_subscription_local(id);
     ++generations[id];
     callbacks.erase(id);
+    callback_sequences.erase(id);
+    range_sources.erase(id);
+    forwarded_cells.erase(id);
     callback_slots.erase(id);
     containers.erase(id);
+    if (auto record=member_sequences.find(id);record!=member_sequences.end()) {
+        for (const auto& item:record->second) {
+            containers.erase(item.second);
+            callback_sequences.erase(item.second);
+        }
+        member_sequences.erase(record);
+    }
     scalar_aliases.erase(id);
     scalars.erase(id);
     scalar_cells.erase(id);

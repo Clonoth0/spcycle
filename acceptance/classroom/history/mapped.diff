@@ -1,0 +1,11 @@
+--- a/checkers/src/tree/node.h
++++ b/checkers/src/tree/node.h
+@@ -16 +16 @@
+-	std::shared_ptr<Node<T>> getParent() { return parent_; }
++	std::shared_ptr<Node<T>> getParent() { return parent_.lock(); }
+@@ -21 +21 @@
+-		if (parent_ != nullptr) parent_->removeChild(this->shared_from_this());
++		if (auto old = parent_.lock()) old->removeChild(this->shared_from_this());
+@@ -49 +49 @@
+-	std::shared_ptr<Node<T>> parent_{ nullptr };
++	std::weak_ptr<Node<T>> parent_;

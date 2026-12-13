@@ -1,0 +1,96 @@
+{
+  "binary": "9ecd7b45c6c9ec70157e289c35ca3c783fc6bdd3ea687defb25fde78c0a99192",
+  "source": "54c705b9ba9903425db5f0981637cdd75e98b051bc476edc58e9bb3ca3b24a8f",
+  "contracts": "a4d49ed922a80a07e0279af46a2061103f06bc3e4a5d84cd339bc9e5be062dab",
+  "rows": [
+    {
+      "case": "example",
+      "policy": [
+        "allow Node::a 1",
+        "allow Node::b 5",
+        "forbid Node::c"
+      ],
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "attempts": [
+        {
+          "fields": [
+            "Node::a"
+          ],
+          "cost": 1,
+          "blocked": true,
+          "verification": "REJECTED"
+        },
+        {
+          "fields": [
+            "Node::b"
+          ],
+          "cost": 5,
+          "blocked": false,
+          "verification": "VERIFIED_WITHIN_BOUNDS"
+        }
+      ]
+    },
+    {
+      "case": "reversed",
+      "policy": [
+        "allow Node::a 5",
+        "allow Node::b 1"
+      ],
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "attempts": [
+        {
+          "fields": [
+            "Node::b"
+          ],
+          "cost": 1,
+          "blocked": false,
+          "verification": "VERIFIED_WITHIN_BOUNDS"
+        }
+      ]
+    },
+    {
+      "case": "sites",
+      "policy": [
+        "sites Node::a 0 0",
+        "sites Node::b 2 1"
+      ],
+      "status": "VERIFIED_WITHIN_BOUNDS",
+      "attempts": [
+        {
+          "fields": [
+            "Node::a"
+          ],
+          "cost": 1,
+          "blocked": true,
+          "verification": "REJECTED"
+        },
+        {
+          "fields": [
+            "Node::b"
+          ],
+          "cost": 8,
+          "blocked": false,
+          "verification": "VERIFIED_WITHIN_BOUNDS"
+        }
+      ]
+    },
+    {
+      "case": "forbidden",
+      "policy": [
+        "allow Node::a 1",
+        "forbid Node::b"
+      ],
+      "status": "NO_REPAIR_IN_CURRENT_SPACE",
+      "attempts": [
+        {
+          "fields": [
+            "Node::a"
+          ],
+          "cost": 1,
+          "blocked": true,
+          "verification": "REJECTED"
+        }
+      ]
+    }
+  ]
+}

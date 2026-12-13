@@ -1,0 +1,198 @@
+[
+  {
+    "case": "self",
+    "alive": [
+      1,
+      1
+    ],
+    "positive": true,
+    "spcycle": true,
+    "csa_warnings": 0,
+    "lsan": [
+      true,
+      true
+    ]
+  },
+  {
+    "case": "self_clear",
+    "alive": [
+      0,
+      0
+    ],
+    "positive": false,
+    "spcycle": false,
+    "csa_warnings": 0,
+    "lsan": [
+      false,
+      false
+    ]
+  },
+  {
+    "case": "pair",
+    "alive": [
+      2,
+      2
+    ],
+    "positive": true,
+    "spcycle": true,
+    "csa_warnings": 0,
+    "lsan": [
+      false,
+      false
+    ]
+  },
+  {
+    "case": "overwrite",
+    "alive": [
+      0,
+      0
+    ],
+    "positive": false,
+    "spcycle": false,
+    "csa_warnings": 0,
+    "lsan": [
+      false,
+      false
+    ]
+  },
+  {
+    "case": "trigger",
+    "alive": [
+      0,
+      2
+    ],
+    "positive": true,
+    "spcycle": true,
+    "csa_warnings": 0,
+    "lsan": [
+      false,
+      false
+    ]
+  },
+  {
+    "case": "exclusive",
+    "alive": [
+      0,
+      0
+    ],
+    "positive": false,
+    "spcycle": false,
+    "csa_warnings": 0,
+    "lsan": [
+      false,
+      false
+    ]
+  },
+  {
+    "case": "reverse",
+    "alive": [
+      2,
+      0
+    ],
+    "positive": true,
+    "spcycle": true,
+    "csa_warnings": 0,
+    "lsan": [
+      false,
+      false
+    ]
+  },
+  {
+    "case": "weak",
+    "alive": [
+      0,
+      0
+    ],
+    "positive": false,
+    "spcycle": false,
+    "csa_warnings": 0,
+    "lsan": [
+      false,
+      false
+    ]
+  },
+  {
+    "case": "helper",
+    "alive": [
+      0,
+      2
+    ],
+    "positive": true,
+    "spcycle": true,
+    "csa_warnings": 0,
+    "lsan": [
+      false,
+      false
+    ]
+  },
+  {
+    "case": "detach",
+    "alive": [
+      0,
+      0
+    ],
+    "positive": false,
+    "spcycle": false,
+    "csa_warnings": 0,
+    "lsan": [
+      false,
+      false
+    ]
+  },
+  {
+    "case": "alias",
+    "alive": [
+      0,
+      1
+    ],
+    "positive": true,
+    "spcycle": true,
+    "csa_warnings": 0,
+    "lsan": [
+      false,
+      false
+    ]
+  },
+  {
+    "case": "alias_clear",
+    "alive": [
+      0,
+      0
+    ],
+    "positive": false,
+    "spcycle": false,
+    "csa_warnings": 0,
+    "lsan": [
+      false,
+      false
+    ]
+  },
+  {
+    "case": "ring3",
+    "alive": [
+      0,
+      3
+    ],
+    "positive": true,
+    "spcycle": true,
+    "csa_warnings": 0,
+    "lsan": [
+      false,
+      false
+    ]
+  },
+  {
+    "case": "ring3_clear",
+    "alive": [
+      0,
+      0
+    ],
+    "positive": false,
+    "spcycle": false,
+    "csa_warnings": 0,
+    "lsan": [
+      false,
+      false
+    ]
+  }
+]

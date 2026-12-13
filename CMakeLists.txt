@@ -18,6 +18,8 @@ add_library(spcycle_core STATIC
   src/repair/joint_repair.cpp
   src/summaries/library_summary.cpp
   src/summaries/closure_model.cpp
+  src/summaries/callback_sequence.cpp
+  src/summaries/callback_protocol.cpp
   src/repair/exit_reset.cpp
   src/constraints/constraint_backend.cpp
   src/summaries/container_model.cpp
@@ -92,10 +94,15 @@ if(BUILD_TESTING)
     "${CMAKE_CURRENT_SOURCE_DIR}/tests/variant_regression.py" "$<TARGET_FILE:spcycle>" "${CMAKE_CXX_COMPILER}")
   add_library(recovery_cases OBJECT tests/recovery_cases.cpp)
   add_executable(recovery_replay tests/recovery_replay.cpp)
+  add_test(NAME static_owner_regression COMMAND "${Python3_EXECUTABLE}"
+    "${CMAKE_CURRENT_SOURCE_DIR}/tests/static_owner_regression.py" "$<TARGET_FILE:spcycle>")
   add_test(NAME recovery_contract_regression COMMAND "${Python3_EXECUTABLE}"
     "${CMAKE_CURRENT_SOURCE_DIR}/tests/recovery_regression.py" "$<TARGET_FILE:spcycle>" "$<TARGET_FILE:recovery_replay>")
   # The pinned spdlog database describes a GNU/Linux C++11 threading target.
   if(CMAKE_SYSTEM_NAME STREQUAL "Linux")
+    add_test(NAME subscription_regression COMMAND "${Python3_EXECUTABLE}"
+      "${CMAKE_CURRENT_SOURCE_DIR}/tests/subscription_regression.py" "$<TARGET_FILE:spcycle>" "${CMAKE_CXX_COMPILER}")
+    set_tests_properties(subscription_regression PROPERTIES SKIP_RETURN_CODE 77)
     add_test(NAME spdlog_shutdown_regression COMMAND "${Python3_EXECUTABLE}"
       "${CMAKE_CURRENT_SOURCE_DIR}/tests/spdlog_shutdown.py" "$<TARGET_FILE:spcycle>" "${CMAKE_CXX_COMPILER}")
     add_test(NAME spdlog_cache_regression COMMAND "${Python3_EXECUTABLE}"

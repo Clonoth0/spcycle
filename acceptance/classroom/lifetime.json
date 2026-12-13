@@ -1,0 +1,66 @@
+{
+  "prefix_sha256": "2c05a08544e068a1486744651fa946c28c91b159bb1b854e8455746a9f54ec8f",
+  "compiler": "Ubuntu clang version 18.1.3 (1ubuntu1)",
+  "rows": [
+    {
+      "edit": "original",
+      "drop": false,
+      "value": 0,
+      "live": 1,
+      "destroyed": 0,
+      "leak": true,
+      "exit": 23,
+      "stderr": "\n=================================================================\n==27634==ERROR: LeakSanitizer: detected memory leaks\n\nIndirect leak of 64 byte(s) in 1 object(s) allocated from:\n    #0 0x504891 in operator new(unsigned long) (/tmp/tmpb8th8mes/probe+0x504891) (BuildId: f9e2311eb49aa3053b7b45b39df165cb12d94cda)\n    #1 0x509e07 in std::__new_allocator<std::_Sp_counted_ptr_inplace<Node, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>>::allocate(unsigned long, void const*) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/new_allocator.h:151:27\n    #2 0x5099e3 in std::allocator_traits<std::allocator<std::_Sp_counted_ptr_inplace<Node, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>>>::allocate(std::allocator<std::_Sp_counted_ptr_inplace<Node, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>>&, unsigned long) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/alloc_traits.h:482:20\n    #3 0x5099e3 in std::__allocated_ptr<std::allocator<std::_Sp_counted_ptr_inplace<Node, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>>> std::__allocate_guarded<std::allocator<std::_Sp_counted_ptr_inplace<Node, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>>>(std::allocator<std::_Sp_counted_ptr_inplace<Node, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>>&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/allocated_ptr.h:98:21\n    #4 0x50974f in std::__shared_count<(__gnu_cxx::_Lock_policy)2>::__shared_count<Node, std::allocator<void>>(Node*&, std::_Sp_alloc_shared_tag<std::allocator<void>>) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/shared_ptr_base.h:969:19\n    #5 0x5095b7 in std::__shared_ptr<Node, (__gnu_cxx::_Lock_policy)2>::__shared_ptr<std::allocator<void>>(std::_Sp_alloc_shared_tag<std::allocator<void>>) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/shared_ptr_base.h:1712:14\n    #6 0x509546 in std::shared_ptr<Node>::shared_ptr<std::allocator<void>>(std::_Sp_alloc_shared_tag<std::allocator<void>>) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/shared_ptr.h:464:4\n    #7 0x507cd8 in std::shared_ptr<std::enable_if<!is_array<Node>::value, Node>::type> std::make_shared<Node>() /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/shared_ptr.h:1009:14\n    #8 0x507832 in required_live(bool) /tmp/tmpb8th8mes/probe.cpp:94:14\n    #9 0x507a10 in main /tmp/tmpb8th8mes/probe.cpp:104:17\n    #10 0x78535d82a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)\n    #11 0x78535d82a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)\n    #12 0x42b424 in _start (/tmp/tmpb8th8mes/probe+0x42b424) (BuildId: f9e2311eb49aa3053b7b45b39df165cb12d94cda)\n\nIndirect leak of 64 byte(s) in 1 object(s) allocated from:\n    #0 0x504891 in operator new(unsigned long) (/tmp/tmpb8th8mes/probe+0x504891) (BuildId: f9e2311eb49aa3053b7b45b39df165cb12d94cda)\n    #1 0x509e07 in std::__new_allocator<std::_Sp_counted_ptr_inplace<Node, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>>::allocate(unsigned long, void const*) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/new_allocator.h:151:27\n    #2 0x5099e3 in std::allocator_traits<std::allocator<std::_Sp_counted_ptr_inplace<Node, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>>>::allocate(std::allocator<std::_Sp_counted_ptr_inplace<Node, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>>&, unsigned long) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/alloc_traits.h:482:20\n    #3 0x5099e3 in std::__allocated_ptr<std::allocator<std::_Sp_counted_ptr_inplace<Node, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>>> std::__allocate_guarded<std::allocator<std::_Sp_counted_ptr_inplace<Node, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>>>(std::allocator<std::_Sp_counted_ptr_inplace<Node, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>>&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/allocated_ptr.h:98:21\n    #4 0x50974f in std::__shared_count<(__gnu_cxx::_Lock_policy)2>::__shared_count<Node, std::allocator<void>>(Node*&, std::_Sp_alloc_shared_tag<std::allocator<void>>) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/shared_ptr_base.h:969:19\n    #5 0x5095b7 in std::__shared_ptr<Node, (__gnu_cxx::_Lock_policy)2>::__shared_ptr<std::allocator<void>>(std::_Sp_alloc_shared_tag<std::allocator<void>>) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/shared_ptr_base.h:1712:14\n    #6 0x509546 in std::shared_ptr<Node>::shared_ptr<std::allocator<void>>(std::_Sp_alloc_shared_tag<std::allocator<void>>) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/shared_ptr.h:464:4\n    #7 0x507cd8 in std::shared_ptr<std::enable_if<!is_array<Node>::value, Node>::type> std::make_shared<Node>() /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/shared_ptr.h:1009:14\n    #8 0x50780a in required_live(bool) /tmp/tmpb8th8mes/probe.cpp:93:14\n    #9 0x507a10 in main /tmp/tmpb8th8mes/probe.cpp:104:17\n    #10 0x78535d82a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)\n    #11 0x78535d82a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)\n    #12 0x42b424 in _start (/tmp/tmpb8th8mes/probe+0x42b424) (BuildId: f9e2311eb49aa3053b7b45b39df165cb12d94cda)\n\nSUMMARY: AddressSanitizer: 128 byte(s) leaked in 2 allocation(s).\n"
+    },
+    {
+      "edit": "original",
+      "drop": true,
+      "value": 0,
+      "live": 1,
+      "destroyed": 0,
+      "leak": true,
+      "exit": 23,
+      "stderr": "\n=================================================================\n==27637==ERROR: LeakSanitizer: detected memory leaks\n\nIndirect leak of 64 byte(s) in 1 object(s) allocated from:\n    #0 0x504891 in operator new(unsigned long) (/tmp/tmpb8th8mes/probe+0x504891) (BuildId: f9e2311eb49aa3053b7b45b39df165cb12d94cda)\n    #1 0x509e07 in std::__new_allocator<std::_Sp_counted_ptr_inplace<Node, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>>::allocate(unsigned long, void const*) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/new_allocator.h:151:27\n    #2 0x5099e3 in std::allocator_traits<std::allocator<std::_Sp_counted_ptr_inplace<Node, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>>>::allocate(std::allocator<std::_Sp_counted_ptr_inplace<Node, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>>&, unsigned long) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/alloc_traits.h:482:20\n    #3 0x5099e3 in std::__allocated_ptr<std::allocator<std::_Sp_counted_ptr_inplace<Node, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>>> std::__allocate_guarded<std::allocator<std::_Sp_counted_ptr_inplace<Node, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>>>(std::allocator<std::_Sp_counted_ptr_inplace<Node, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>>&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/allocated_ptr.h:98:21\n    #4 0x50974f in std::__shared_count<(__gnu_cxx::_Lock_policy)2>::__shared_count<Node, std::allocator<void>>(Node*&, std::_Sp_alloc_shared_tag<std::allocator<void>>) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/shared_ptr_base.h:969:19\n    #5 0x5095b7 in std::__shared_ptr<Node, (__gnu_cxx::_Lock_policy)2>::__shared_ptr<std::allocator<void>>(std::_Sp_alloc_shared_tag<std::allocator<void>>) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/shared_ptr_base.h:1712:14\n    #6 0x509546 in std::shared_ptr<Node>::shared_ptr<std::allocator<void>>(std::_Sp_alloc_shared_tag<std::allocator<void>>) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/shared_ptr.h:464:4\n    #7 0x507cd8 in std::shared_ptr<std::enable_if<!is_array<Node>::value, Node>::type> std::make_shared<Node>() /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/shared_ptr.h:1009:14\n    #8 0x507832 in required_live(bool) /tmp/tmpb8th8mes/probe.cpp:94:14\n    #9 0x507a10 in main /tmp/tmpb8th8mes/probe.cpp:104:17\n    #10 0x7f50c682a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)\n    #11 0x7f50c682a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)\n    #12 0x42b424 in _start (/tmp/tmpb8th8mes/probe+0x42b424) (BuildId: f9e2311eb49aa3053b7b45b39df165cb12d94cda)\n\nIndirect leak of 64 byte(s) in 1 object(s) allocated from:\n    #0 0x504891 in operator new(unsigned long) (/tmp/tmpb8th8mes/probe+0x504891) (BuildId: f9e2311eb49aa3053b7b45b39df165cb12d94cda)\n    #1 0x509e07 in std::__new_allocator<std::_Sp_counted_ptr_inplace<Node, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>>::allocate(unsigned long, void const*) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/new_allocator.h:151:27\n    #2 0x5099e3 in std::allocator_traits<std::allocator<std::_Sp_counted_ptr_inplace<Node, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>>>::allocate(std::allocator<std::_Sp_counted_ptr_inplace<Node, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>>&, unsigned long) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/alloc_traits.h:482:20\n    #3 0x5099e3 in std::__allocated_ptr<std::allocator<std::_Sp_counted_ptr_inplace<Node, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>>> std::__allocate_guarded<std::allocator<std::_Sp_counted_ptr_inplace<Node, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>>>(std::allocator<std::_Sp_counted_ptr_inplace<Node, std::allocator<void>, (__gnu_cxx::_Lock_policy)2>>&) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/allocated_ptr.h:98:21\n    #4 0x50974f in std::__shared_count<(__gnu_cxx::_Lock_policy)2>::__shared_count<Node, std::allocator<void>>(Node*&, std::_Sp_alloc_shared_tag<std::allocator<void>>) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/shared_ptr_base.h:969:19\n    #5 0x5095b7 in std::__shared_ptr<Node, (__gnu_cxx::_Lock_policy)2>::__shared_ptr<std::allocator<void>>(std::_Sp_alloc_shared_tag<std::allocator<void>>) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/shared_ptr_base.h:1712:14\n    #6 0x509546 in std::shared_ptr<Node>::shared_ptr<std::allocator<void>>(std::_Sp_alloc_shared_tag<std::allocator<void>>) /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/shared_ptr.h:464:4\n    #7 0x507cd8 in std::shared_ptr<std::enable_if<!is_array<Node>::value, Node>::type> std::make_shared<Node>() /usr/bin/../lib/gcc/x86_64-linux-gnu/13/../../../../include/c++/13/bits/shared_ptr.h:1009:14\n    #8 0x50780a in required_live(bool) /tmp/tmpb8th8mes/probe.cpp:93:14\n    #9 0x507a10 in main /tmp/tmpb8th8mes/probe.cpp:104:17\n    #10 0x7f50c682a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)\n    #11 0x7f50c682a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 36332baa6d9a6dea0fc8a69c4fabb902da2741ed)\n    #12 0x42b424 in _start (/tmp/tmpb8th8mes/probe+0x42b424) (BuildId: f9e2311eb49aa3053b7b45b39df165cb12d94cda)\n\nSUMMARY: AddressSanitizer: 128 byte(s) leaked in 2 allocation(s).\n"
+    },
+    {
+      "edit": "a",
+      "drop": false,
+      "value": 0,
+      "live": 1,
+      "destroyed": 2,
+      "leak": false,
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "edit": "a",
+      "drop": true,
+      "value": 0,
+      "live": 0,
+      "destroyed": 2,
+      "leak": false,
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "edit": "b",
+      "drop": false,
+      "value": 0,
+      "live": 1,
+      "destroyed": 2,
+      "leak": false,
+      "exit": 0,
+      "stderr": ""
+    },
+    {
+      "edit": "b",
+      "drop": true,
+      "value": 0,
+      "live": 1,
+      "destroyed": 2,
+      "leak": false,
+      "exit": 0,
+      "stderr": ""
+    }
+  ]
+}

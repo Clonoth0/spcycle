@@ -161,12 +161,13 @@ public:
         return std::any_of(contracts.begin(),contracts.end(),[&](const auto& c){return c.deadline.matches(event,line);});
     }
     void observe(const std::string& event,unsigned line,const OwnershipGraph& view,
-                 const std::set<OwnerGroup>& allocated,const Slots& locals,const Value& returned,unsigned return_site,
+                 const std::set<OwnerGroup>& allocated,const Slots& locals,const Slots& statics,const Value& returned,unsigned return_site,
                  const std::set<OwnerGroup>& outer,const Escapes& escaped,const Diagnostics& diag,
                  const std::string& model,VariantCheck* variant) {
         using namespace json_output;
         RetentionGraph facts(view);
         for (const auto& [slot,v]:locals) if (v.group) facts.add_root(*v.group,"local",diag.at(slot));
+        for (const auto& [slot,v]:statics) if (v.group) facts.add_root(*v.group,"static_local",diag.at(slot));
         if (returned.group) facts.add_root(*returned.group,"return",diag.at(return_site));
         for (const auto& root:outer) facts.add_root(root,"caller",diag.allocation(root));
         for (const auto& [site,targets]:escaped)

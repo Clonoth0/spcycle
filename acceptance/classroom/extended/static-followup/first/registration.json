@@ -1,0 +1,215 @@
+{
+ "binary": "258b25b952898d3e8fcc6c3d55f766363936b15473410398077f3d396203f51b",
+ "files": {
+  "run.py": "db7322d48f9be14f95e282839c4568a2090c1401427e1f5d0569587008e2153a",
+  "design.py": "b58ae1dadcb9620693dcb380af12c464e15c20387fa0da7e6975950a050504fa",
+  "protocol.md": "bab90b8b459a17139c1a7a2c80826e942b0df88fd27e10d7a98e30127e72a3c9",
+  "retest.py": "9041f280f383f668d58854b2f89f8b8f9defbc09fb1abac5039cca167e67511a"
+ },
+ "compiler": "Ubuntu clang version 18.1.3 (1ubuntu1)\nTarget: x86_64-pc-linux-gnu\nThread model: posix\nInstalledDir: /usr/bin\n",
+ "seeds": [
+  173,
+  571,
+  941
+ ],
+ "budget": 256,
+ "cases": [
+  {
+   "id": "rare_sum_ring",
+   "group": "rare",
+   "positive": true,
+   "source": "#include <memory>\n#ifdef ORACLE\n#include <cstdio>\nstatic int live=0, at_due=-1;\nstatic const void* target;\nstatic bool dead;\n#endif\n#ifdef SCAN\n#include <sanitizer/lsan_interface.h>\n#include <cstdio>\nstatic int scan=-1;\n#endif\nstruct Node {\n    std::shared_ptr<Node> next,alt;\n#ifdef ORACLE\n    Node(){++live;}\n    ~Node(){--live; if(this==target) dead=true;}\n#endif\n};\nusing Ptr=std::shared_ptr<Node>;\nvoid exercise(int x,int y){\n    if(x<0 || y<0 || x>255 || y>255) return;\n    auto p=std::make_shared<Node>();\n    auto q=std::make_shared<Node>();\n    if(x+y==137) p->next=q;\n    if(x-y==23) q->next=p;\n}\n\n#if defined(FUZZ)\n#include <cstdio>\n#include <cstdint>\nextern \"C\" int LLVMFuzzerTestOneInput(const uint8_t* p, size_t n) {\n    int x=n?p[0]:0, y=n>1?p[1]:0;\n    exercise(x,y);\n    std::printf(\"%d\\n\",256*x+y);\n    return 0;\n}\n#elif defined(DRIVER)\n#include <cstdio>\nint main(){\n    int v;\n    while(std::scanf(\"%d\",&v)==1){\n#ifdef ORACLE\n        int old=live;\n#endif\n        exercise(v/256,v%256);\n#ifdef ORACLE\n        if(live!=old) std::printf(\"%d %d\\n\",v,live-old);\n#endif\n    }\n    return 0;\n}\n#endif\n",
+   "contract": ""
+  },
+  {
+   "id": "rare_sum_clear",
+   "group": "rare",
+   "positive": false,
+   "source": "#include <memory>\n#ifdef ORACLE\n#include <cstdio>\nstatic int live=0, at_due=-1;\nstatic const void* target;\nstatic bool dead;\n#endif\n#ifdef SCAN\n#include <sanitizer/lsan_interface.h>\n#include <cstdio>\nstatic int scan=-1;\n#endif\nstruct Node {\n    std::shared_ptr<Node> next,alt;\n#ifdef ORACLE\n    Node(){++live;}\n    ~Node(){--live; if(this==target) dead=true;}\n#endif\n};\nusing Ptr=std::shared_ptr<Node>;\nvoid exercise(int x,int y){\n    if(x<0 || y<0 || x>255 || y>255) return;\n    auto p=std::make_shared<Node>();\n    auto q=std::make_shared<Node>();\n    if(x+y==137) p->next=q;\n    if(x-y==24) q->next=p;\n}\n\n#if defined(FUZZ)\n#include <cstdio>\n#include <cstdint>\nextern \"C\" int LLVMFuzzerTestOneInput(const uint8_t* p, size_t n) {\n    int x=n?p[0]:0, y=n>1?p[1]:0;\n    exercise(x,y);\n    std::printf(\"%d\\n\",256*x+y);\n    return 0;\n}\n#elif defined(DRIVER)\n#include <cstdio>\nint main(){\n    int v;\n    while(std::scanf(\"%d\",&v)==1){\n#ifdef ORACLE\n        int old=live;\n#endif\n        exercise(v/256,v%256);\n#ifdef ORACLE\n        if(live!=old) std::printf(\"%d %d\\n\",v,live-old);\n#endif\n    }\n    return 0;\n}\n#endif\n",
+   "contract": ""
+  },
+  {
+   "id": "rare_double_ring",
+   "group": "rare",
+   "positive": true,
+   "source": "#include <memory>\n#ifdef ORACLE\n#include <cstdio>\nstatic int live=0, at_due=-1;\nstatic const void* target;\nstatic bool dead;\n#endif\n#ifdef SCAN\n#include <sanitizer/lsan_interface.h>\n#include <cstdio>\nstatic int scan=-1;\n#endif\nstruct Node {\n    std::shared_ptr<Node> next,alt;\n#ifdef ORACLE\n    Node(){++live;}\n    ~Node(){--live; if(this==target) dead=true;}\n#endif\n};\nusing Ptr=std::shared_ptr<Node>;\nvoid exercise(int x,int y){\n    if(x<0 || y<0 || x>255 || y>255) return;\n    auto p=std::make_shared<Node>();\n    auto q=std::make_shared<Node>();\n    if(2*x+y==386) p->next=q;\n    if(x+2*y==367) q->next=p;\n}\n\n#if defined(FUZZ)\n#include <cstdio>\n#include <cstdint>\nextern \"C\" int LLVMFuzzerTestOneInput(const uint8_t* p, size_t n) {\n    int x=n?p[0]:0, y=n>1?p[1]:0;\n    exercise(x,y);\n    std::printf(\"%d\\n\",256*x+y);\n    return 0;\n}\n#elif defined(DRIVER)\n#include <cstdio>\nint main(){\n    int v;\n    while(std::scanf(\"%d\",&v)==1){\n#ifdef ORACLE\n        int old=live;\n#endif\n        exercise(v/256,v%256);\n#ifdef ORACLE\n        if(live!=old) std::printf(\"%d %d\\n\",v,live-old);\n#endif\n    }\n    return 0;\n}\n#endif\n",
+   "contract": ""
+  },
+  {
+   "id": "rare_double_clear",
+   "group": "rare",
+   "positive": false,
+   "source": "#include <memory>\n#ifdef ORACLE\n#include <cstdio>\nstatic int live=0, at_due=-1;\nstatic const void* target;\nstatic bool dead;\n#endif\n#ifdef SCAN\n#include <sanitizer/lsan_interface.h>\n#include <cstdio>\nstatic int scan=-1;\n#endif\nstruct Node {\n    std::shared_ptr<Node> next,alt;\n#ifdef ORACLE\n    Node(){++live;}\n    ~Node(){--live; if(this==target) dead=true;}\n#endif\n};\nusing Ptr=std::shared_ptr<Node>;\nvoid exercise(int x,int y){\n    if(x<0 || y<0 || x>255 || y>255) return;\n    auto p=std::make_shared<Node>();\n    auto q=std::make_shared<Node>();\n    if(2*x+y==386) p->next=q;\n    if(x+2*y==368) q->next=p;\n}\n\n#if defined(FUZZ)\n#include <cstdio>\n#include <cstdint>\nextern \"C\" int LLVMFuzzerTestOneInput(const uint8_t* p, size_t n) {\n    int x=n?p[0]:0, y=n>1?p[1]:0;\n    exercise(x,y);\n    std::printf(\"%d\\n\",256*x+y);\n    return 0;\n}\n#elif defined(DRIVER)\n#include <cstdio>\nint main(){\n    int v;\n    while(std::scanf(\"%d\",&v)==1){\n#ifdef ORACLE\n        int old=live;\n#endif\n        exercise(v/256,v%256);\n#ifdef ORACLE\n        if(live!=old) std::printf(\"%d %d\\n\",v,live-old);\n#endif\n    }\n    return 0;\n}\n#endif\n",
+   "contract": ""
+  },
+  {
+   "id": "rare_triple_ring",
+   "group": "rare",
+   "positive": true,
+   "source": "#include <memory>\n#ifdef ORACLE\n#include <cstdio>\nstatic int live=0, at_due=-1;\nstatic const void* target;\nstatic bool dead;\n#endif\n#ifdef SCAN\n#include <sanitizer/lsan_interface.h>\n#include <cstdio>\nstatic int scan=-1;\n#endif\nstruct Node {\n    std::shared_ptr<Node> next,alt;\n#ifdef ORACLE\n    Node(){++live;}\n    ~Node(){--live; if(this==target) dead=true;}\n#endif\n};\nusing Ptr=std::shared_ptr<Node>;\nvoid exercise(int x,int y){\n    if(x<0 || y<0 || x>255 || y>255) return;\n    auto p=std::make_shared<Node>();\n    auto q=std::make_shared<Node>();\n    if(3*x+y==545) p->next=q;\n    if(x-y==79) q->next=p;\n}\n\n#if defined(FUZZ)\n#include <cstdio>\n#include <cstdint>\nextern \"C\" int LLVMFuzzerTestOneInput(const uint8_t* p, size_t n) {\n    int x=n?p[0]:0, y=n>1?p[1]:0;\n    exercise(x,y);\n    std::printf(\"%d\\n\",256*x+y);\n    return 0;\n}\n#elif defined(DRIVER)\n#include <cstdio>\nint main(){\n    int v;\n    while(std::scanf(\"%d\",&v)==1){\n#ifdef ORACLE\n        int old=live;\n#endif\n        exercise(v/256,v%256);\n#ifdef ORACLE\n        if(live!=old) std::printf(\"%d %d\\n\",v,live-old);\n#endif\n    }\n    return 0;\n}\n#endif\n",
+   "contract": ""
+  },
+  {
+   "id": "rare_triple_clear",
+   "group": "rare",
+   "positive": false,
+   "source": "#include <memory>\n#ifdef ORACLE\n#include <cstdio>\nstatic int live=0, at_due=-1;\nstatic const void* target;\nstatic bool dead;\n#endif\n#ifdef SCAN\n#include <sanitizer/lsan_interface.h>\n#include <cstdio>\nstatic int scan=-1;\n#endif\nstruct Node {\n    std::shared_ptr<Node> next,alt;\n#ifdef ORACLE\n    Node(){++live;}\n    ~Node(){--live; if(this==target) dead=true;}\n#endif\n};\nusing Ptr=std::shared_ptr<Node>;\nvoid exercise(int x,int y){\n    if(x<0 || y<0 || x>255 || y>255) return;\n    auto p=std::make_shared<Node>();\n    auto q=std::make_shared<Node>();\n    if(3*x+y==545) p->next=q;\n    if(x-y==80) q->next=p;\n}\n\n#if defined(FUZZ)\n#include <cstdio>\n#include <cstdint>\nextern \"C\" int LLVMFuzzerTestOneInput(const uint8_t* p, size_t n) {\n    int x=n?p[0]:0, y=n>1?p[1]:0;\n    exercise(x,y);\n    std::printf(\"%d\\n\",256*x+y);\n    return 0;\n}\n#elif defined(DRIVER)\n#include <cstdio>\nint main(){\n    int v;\n    while(std::scanf(\"%d\",&v)==1){\n#ifdef ORACLE\n        int old=live;\n#endif\n        exercise(v/256,v%256);\n#ifdef ORACLE\n        if(live!=old) std::printf(\"%d %d\\n\",v,live-old);\n#endif\n    }\n    return 0;\n}\n#endif\n",
+   "contract": ""
+  },
+  {
+   "id": "rare_offset_ring",
+   "group": "rare",
+   "positive": true,
+   "source": "#include <memory>\n#ifdef ORACLE\n#include <cstdio>\nstatic int live=0, at_due=-1;\nstatic const void* target;\nstatic bool dead;\n#endif\n#ifdef SCAN\n#include <sanitizer/lsan_interface.h>\n#include <cstdio>\nstatic int scan=-1;\n#endif\nstruct Node {\n    std::shared_ptr<Node> next,alt;\n#ifdef ORACLE\n    Node(){++live;}\n    ~Node(){--live; if(this==target) dead=true;}\n#endif\n};\nusing Ptr=std::shared_ptr<Node>;\nvoid exercise(int x,int y){\n    if(x<0 || y<0 || x>255 || y>255) return;\n    auto p=std::make_shared<Node>();\n    auto q=std::make_shared<Node>();\n    if(y==x+43) p->next=q;\n    if(x+y==317) q->next=p;\n}\n\n#if defined(FUZZ)\n#include <cstdio>\n#include <cstdint>\nextern \"C\" int LLVMFuzzerTestOneInput(const uint8_t* p, size_t n) {\n    int x=n?p[0]:0, y=n>1?p[1]:0;\n    exercise(x,y);\n    std::printf(\"%d\\n\",256*x+y);\n    return 0;\n}\n#elif defined(DRIVER)\n#include <cstdio>\nint main(){\n    int v;\n    while(std::scanf(\"%d\",&v)==1){\n#ifdef ORACLE\n        int old=live;\n#endif\n        exercise(v/256,v%256);\n#ifdef ORACLE\n        if(live!=old) std::printf(\"%d %d\\n\",v,live-old);\n#endif\n    }\n    return 0;\n}\n#endif\n",
+   "contract": ""
+  },
+  {
+   "id": "rare_offset_clear",
+   "group": "rare",
+   "positive": false,
+   "source": "#include <memory>\n#ifdef ORACLE\n#include <cstdio>\nstatic int live=0, at_due=-1;\nstatic const void* target;\nstatic bool dead;\n#endif\n#ifdef SCAN\n#include <sanitizer/lsan_interface.h>\n#include <cstdio>\nstatic int scan=-1;\n#endif\nstruct Node {\n    std::shared_ptr<Node> next,alt;\n#ifdef ORACLE\n    Node(){++live;}\n    ~Node(){--live; if(this==target) dead=true;}\n#endif\n};\nusing Ptr=std::shared_ptr<Node>;\nvoid exercise(int x,int y){\n    if(x<0 || y<0 || x>255 || y>255) return;\n    auto p=std::make_shared<Node>();\n    auto q=std::make_shared<Node>();\n    if(y==x+43) p->next=q;\n    if(x+y==318) q->next=p;\n}\n\n#if defined(FUZZ)\n#include <cstdio>\n#include <cstdint>\nextern \"C\" int LLVMFuzzerTestOneInput(const uint8_t* p, size_t n) {\n    int x=n?p[0]:0, y=n>1?p[1]:0;\n    exercise(x,y);\n    std::printf(\"%d\\n\",256*x+y);\n    return 0;\n}\n#elif defined(DRIVER)\n#include <cstdio>\nint main(){\n    int v;\n    while(std::scanf(\"%d\",&v)==1){\n#ifdef ORACLE\n        int old=live;\n#endif\n        exercise(v/256,v%256);\n#ifdef ORACLE\n        if(live!=old) std::printf(\"%d %d\\n\",v,live-old);\n#endif\n    }\n    return 0;\n}\n#endif\n",
+   "contract": ""
+  },
+  {
+   "id": "rare_scale_ring",
+   "group": "rare",
+   "positive": true,
+   "source": "#include <memory>\n#ifdef ORACLE\n#include <cstdio>\nstatic int live=0, at_due=-1;\nstatic const void* target;\nstatic bool dead;\n#endif\n#ifdef SCAN\n#include <sanitizer/lsan_interface.h>\n#include <cstdio>\nstatic int scan=-1;\n#endif\nstruct Node {\n    std::shared_ptr<Node> next,alt;\n#ifdef ORACLE\n    Node(){++live;}\n    ~Node(){--live; if(this==target) dead=true;}\n#endif\n};\nusing Ptr=std::shared_ptr<Node>;\nvoid exercise(int x,int y){\n    if(x<0 || y<0 || x>255 || y>255) return;\n    auto p=std::make_shared<Node>();\n    auto q=std::make_shared<Node>();\n    if(x==2*y+7) p->next=q;\n    if(x+y==259) q->next=p;\n}\n\n#if defined(FUZZ)\n#include <cstdio>\n#include <cstdint>\nextern \"C\" int LLVMFuzzerTestOneInput(const uint8_t* p, size_t n) {\n    int x=n?p[0]:0, y=n>1?p[1]:0;\n    exercise(x,y);\n    std::printf(\"%d\\n\",256*x+y);\n    return 0;\n}\n#elif defined(DRIVER)\n#include <cstdio>\nint main(){\n    int v;\n    while(std::scanf(\"%d\",&v)==1){\n#ifdef ORACLE\n        int old=live;\n#endif\n        exercise(v/256,v%256);\n#ifdef ORACLE\n        if(live!=old) std::printf(\"%d %d\\n\",v,live-old);\n#endif\n    }\n    return 0;\n}\n#endif\n",
+   "contract": ""
+  },
+  {
+   "id": "rare_scale_clear",
+   "group": "rare",
+   "positive": false,
+   "source": "#include <memory>\n#ifdef ORACLE\n#include <cstdio>\nstatic int live=0, at_due=-1;\nstatic const void* target;\nstatic bool dead;\n#endif\n#ifdef SCAN\n#include <sanitizer/lsan_interface.h>\n#include <cstdio>\nstatic int scan=-1;\n#endif\nstruct Node {\n    std::shared_ptr<Node> next,alt;\n#ifdef ORACLE\n    Node(){++live;}\n    ~Node(){--live; if(this==target) dead=true;}\n#endif\n};\nusing Ptr=std::shared_ptr<Node>;\nvoid exercise(int x,int y){\n    if(x<0 || y<0 || x>255 || y>255) return;\n    auto p=std::make_shared<Node>();\n    auto q=std::make_shared<Node>();\n    if(x==2*y+7) p->next=q;\n    if(x+y==260) q->next=p;\n}\n\n#if defined(FUZZ)\n#include <cstdio>\n#include <cstdint>\nextern \"C\" int LLVMFuzzerTestOneInput(const uint8_t* p, size_t n) {\n    int x=n?p[0]:0, y=n>1?p[1]:0;\n    exercise(x,y);\n    std::printf(\"%d\\n\",256*x+y);\n    return 0;\n}\n#elif defined(DRIVER)\n#include <cstdio>\nint main(){\n    int v;\n    while(std::scanf(\"%d\",&v)==1){\n#ifdef ORACLE\n        int old=live;\n#endif\n        exercise(v/256,v%256);\n#ifdef ORACLE\n        if(live!=old) std::printf(\"%d %d\\n\",v,live-old);\n#endif\n    }\n    return 0;\n}\n#endif\n",
+   "contract": ""
+  },
+  {
+   "id": "rare_mix_ring",
+   "group": "rare",
+   "positive": true,
+   "source": "#include <memory>\n#ifdef ORACLE\n#include <cstdio>\nstatic int live=0, at_due=-1;\nstatic const void* target;\nstatic bool dead;\n#endif\n#ifdef SCAN\n#include <sanitizer/lsan_interface.h>\n#include <cstdio>\nstatic int scan=-1;\n#endif\nstruct Node {\n    std::shared_ptr<Node> next,alt;\n#ifdef ORACLE\n    Node(){++live;}\n    ~Node(){--live; if(this==target) dead=true;}\n#endif\n};\nusing Ptr=std::shared_ptr<Node>;\nvoid exercise(int x,int y){\n    if(x<0 || y<0 || x>255 || y>255) return;\n    auto p=std::make_shared<Node>();\n    auto q=std::make_shared<Node>();\n    if(x+3*y==614) p->next=q;\n    if(2*x-y==115) q->next=p;\n}\n\n#if defined(FUZZ)\n#include <cstdio>\n#include <cstdint>\nextern \"C\" int LLVMFuzzerTestOneInput(const uint8_t* p, size_t n) {\n    int x=n?p[0]:0, y=n>1?p[1]:0;\n    exercise(x,y);\n    std::printf(\"%d\\n\",256*x+y);\n    return 0;\n}\n#elif defined(DRIVER)\n#include <cstdio>\nint main(){\n    int v;\n    while(std::scanf(\"%d\",&v)==1){\n#ifdef ORACLE\n        int old=live;\n#endif\n        exercise(v/256,v%256);\n#ifdef ORACLE\n        if(live!=old) std::printf(\"%d %d\\n\",v,live-old);\n#endif\n    }\n    return 0;\n}\n#endif\n",
+   "contract": ""
+  },
+  {
+   "id": "rare_mix_clear",
+   "group": "rare",
+   "positive": false,
+   "source": "#include <memory>\n#ifdef ORACLE\n#include <cstdio>\nstatic int live=0, at_due=-1;\nstatic const void* target;\nstatic bool dead;\n#endif\n#ifdef SCAN\n#include <sanitizer/lsan_interface.h>\n#include <cstdio>\nstatic int scan=-1;\n#endif\nstruct Node {\n    std::shared_ptr<Node> next,alt;\n#ifdef ORACLE\n    Node(){++live;}\n    ~Node(){--live; if(this==target) dead=true;}\n#endif\n};\nusing Ptr=std::shared_ptr<Node>;\nvoid exercise(int x,int y){\n    if(x<0 || y<0 || x>255 || y>255) return;\n    auto p=std::make_shared<Node>();\n    auto q=std::make_shared<Node>();\n    if(x+3*y==614) p->next=q;\n    if(2*x-y==116) q->next=p;\n}\n\n#if defined(FUZZ)\n#include <cstdio>\n#include <cstdint>\nextern \"C\" int LLVMFuzzerTestOneInput(const uint8_t* p, size_t n) {\n    int x=n?p[0]:0, y=n>1?p[1]:0;\n    exercise(x,y);\n    std::printf(\"%d\\n\",256*x+y);\n    return 0;\n}\n#elif defined(DRIVER)\n#include <cstdio>\nint main(){\n    int v;\n    while(std::scanf(\"%d\",&v)==1){\n#ifdef ORACLE\n        int old=live;\n#endif\n        exercise(v/256,v%256);\n#ifdef ORACLE\n        if(live!=old) std::printf(\"%d %d\\n\",v,live-old);\n#endif\n    }\n    return 0;\n}\n#endif\n",
+   "contract": ""
+  },
+  {
+   "id": "cache_field_late",
+   "group": "cache",
+   "positive": true,
+   "source": "#include <memory>\n#ifdef ORACLE\n#include <cstdio>\nstatic int live=0, at_due=-1;\nstatic const void* target;\nstatic bool dead;\n#endif\n#ifdef SCAN\n#include <sanitizer/lsan_interface.h>\n#include <cstdio>\nstatic int scan=-1;\n#endif\nstruct Node {\n    std::shared_ptr<Node> next,alt;\n#ifdef ORACLE\n    Node(){++live;}\n    ~Node(){--live; if(this==target) dead=true;}\n#endif\n};\nusing Ptr=std::shared_ptr<Node>;\n\nPtr exercise(){\n    auto t=std::make_shared<Node>(); // TARGET\n#ifdef ORACLE\n    target=t.get();\n#endif\n    auto cache=std::make_shared<Node>();\n    cache->next=t;\n    t.reset(); // DUE\n    return cache;\n}\n#ifdef DRIVER\nstatic Ptr server;\nint main(){\n    server=exercise();\n#ifdef ORACLE\n    at_due=!dead;\n#endif\n#ifdef SCAN\n    scan=__lsan_do_recoverable_leak_check();\n#endif\n#ifdef ORACLE\n    std::printf(\"%d %d %d\\n\",at_due,!dead,live);\n#endif\n#ifdef SCAN\n    std::printf(\"%d\\n\",scan);\n#endif\n    return 0;\n}\n#endif\n",
+   "contract": "deadline exercise release_by 23 exit\n"
+  },
+  {
+   "id": "cache_field_ok",
+   "group": "cache",
+   "positive": false,
+   "source": "#include <memory>\n#ifdef ORACLE\n#include <cstdio>\nstatic int live=0, at_due=-1;\nstatic const void* target;\nstatic bool dead;\n#endif\n#ifdef SCAN\n#include <sanitizer/lsan_interface.h>\n#include <cstdio>\nstatic int scan=-1;\n#endif\nstruct Node {\n    std::shared_ptr<Node> next,alt;\n#ifdef ORACLE\n    Node(){++live;}\n    ~Node(){--live; if(this==target) dead=true;}\n#endif\n};\nusing Ptr=std::shared_ptr<Node>;\n\nPtr exercise(){\n    auto t=std::make_shared<Node>(); // TARGET\n#ifdef ORACLE\n    target=t.get();\n#endif\n    auto cache=std::make_shared<Node>();\n    cache->next=t;\n    cache->next.reset();\n    t.reset(); // DUE\n    return cache;\n}\n#ifdef DRIVER\nstatic Ptr server;\nint main(){\n    server=exercise();\n#ifdef ORACLE\n    at_due=!dead;\n#endif\n#ifdef SCAN\n    scan=__lsan_do_recoverable_leak_check();\n#endif\n#ifdef ORACLE\n    std::printf(\"%d %d %d\\n\",at_due,!dead,live);\n#endif\n#ifdef SCAN\n    std::printf(\"%d\\n\",scan);\n#endif\n    return 0;\n}\n#endif\n",
+   "contract": "deadline exercise release_by 23 exit\n"
+  },
+  {
+   "id": "cache_nested_late",
+   "group": "cache",
+   "positive": true,
+   "source": "#include <memory>\n#ifdef ORACLE\n#include <cstdio>\nstatic int live=0, at_due=-1;\nstatic const void* target;\nstatic bool dead;\n#endif\n#ifdef SCAN\n#include <sanitizer/lsan_interface.h>\n#include <cstdio>\nstatic int scan=-1;\n#endif\nstruct Node {\n    std::shared_ptr<Node> next,alt;\n#ifdef ORACLE\n    Node(){++live;}\n    ~Node(){--live; if(this==target) dead=true;}\n#endif\n};\nusing Ptr=std::shared_ptr<Node>;\n\nPtr exercise(){\n    auto t=std::make_shared<Node>(); // TARGET\n#ifdef ORACLE\n    target=t.get();\n#endif\n    auto cache=std::make_shared<Node>();\n    cache->next=std::make_shared<Node>();\n    cache->next->next=t;\n    t.reset(); // DUE\n    return cache;\n}\n#ifdef DRIVER\nstatic Ptr server;\nint main(){\n    server=exercise();\n#ifdef ORACLE\n    at_due=!dead;\n#endif\n#ifdef SCAN\n    scan=__lsan_do_recoverable_leak_check();\n#endif\n#ifdef ORACLE\n    std::printf(\"%d %d %d\\n\",at_due,!dead,live);\n#endif\n#ifdef SCAN\n    std::printf(\"%d\\n\",scan);\n#endif\n    return 0;\n}\n#endif\n",
+   "contract": "deadline exercise release_by 23 exit\n"
+  },
+  {
+   "id": "cache_nested_ok",
+   "group": "cache",
+   "positive": false,
+   "source": "#include <memory>\n#ifdef ORACLE\n#include <cstdio>\nstatic int live=0, at_due=-1;\nstatic const void* target;\nstatic bool dead;\n#endif\n#ifdef SCAN\n#include <sanitizer/lsan_interface.h>\n#include <cstdio>\nstatic int scan=-1;\n#endif\nstruct Node {\n    std::shared_ptr<Node> next,alt;\n#ifdef ORACLE\n    Node(){++live;}\n    ~Node(){--live; if(this==target) dead=true;}\n#endif\n};\nusing Ptr=std::shared_ptr<Node>;\n\nPtr exercise(){\n    auto t=std::make_shared<Node>(); // TARGET\n#ifdef ORACLE\n    target=t.get();\n#endif\n    auto cache=std::make_shared<Node>();\n    cache->next=std::make_shared<Node>();\n    cache->next->next=t;\n    cache->next->next.reset();\n    t.reset(); // DUE\n    return cache;\n}\n#ifdef DRIVER\nstatic Ptr server;\nint main(){\n    server=exercise();\n#ifdef ORACLE\n    at_due=!dead;\n#endif\n#ifdef SCAN\n    scan=__lsan_do_recoverable_leak_check();\n#endif\n#ifdef ORACLE\n    std::printf(\"%d %d %d\\n\",at_due,!dead,live);\n#endif\n#ifdef SCAN\n    std::printf(\"%d\\n\",scan);\n#endif\n    return 0;\n}\n#endif\n",
+   "contract": "deadline exercise release_by 23 exit\n"
+  },
+  {
+   "id": "cache_copies_late",
+   "group": "cache",
+   "positive": true,
+   "source": "#include <memory>\n#ifdef ORACLE\n#include <cstdio>\nstatic int live=0, at_due=-1;\nstatic const void* target;\nstatic bool dead;\n#endif\n#ifdef SCAN\n#include <sanitizer/lsan_interface.h>\n#include <cstdio>\nstatic int scan=-1;\n#endif\nstruct Node {\n    std::shared_ptr<Node> next,alt;\n#ifdef ORACLE\n    Node(){++live;}\n    ~Node(){--live; if(this==target) dead=true;}\n#endif\n};\nusing Ptr=std::shared_ptr<Node>;\n\nPtr exercise(){\n    auto t=std::make_shared<Node>(); // TARGET\n#ifdef ORACLE\n    target=t.get();\n#endif\n    auto cache=std::make_shared<Node>();\n    cache->next=t;\n    cache->alt=cache->next;\n    cache->next.reset();\n    t.reset(); // DUE\n    return cache;\n}\n#ifdef DRIVER\nstatic Ptr server;\nint main(){\n    server=exercise();\n#ifdef ORACLE\n    at_due=!dead;\n#endif\n#ifdef SCAN\n    scan=__lsan_do_recoverable_leak_check();\n#endif\n#ifdef ORACLE\n    std::printf(\"%d %d %d\\n\",at_due,!dead,live);\n#endif\n#ifdef SCAN\n    std::printf(\"%d\\n\",scan);\n#endif\n    return 0;\n}\n#endif\n",
+   "contract": "deadline exercise release_by 23 exit\n"
+  },
+  {
+   "id": "cache_copies_ok",
+   "group": "cache",
+   "positive": false,
+   "source": "#include <memory>\n#ifdef ORACLE\n#include <cstdio>\nstatic int live=0, at_due=-1;\nstatic const void* target;\nstatic bool dead;\n#endif\n#ifdef SCAN\n#include <sanitizer/lsan_interface.h>\n#include <cstdio>\nstatic int scan=-1;\n#endif\nstruct Node {\n    std::shared_ptr<Node> next,alt;\n#ifdef ORACLE\n    Node(){++live;}\n    ~Node(){--live; if(this==target) dead=true;}\n#endif\n};\nusing Ptr=std::shared_ptr<Node>;\n\nPtr exercise(){\n    auto t=std::make_shared<Node>(); // TARGET\n#ifdef ORACLE\n    target=t.get();\n#endif\n    auto cache=std::make_shared<Node>();\n    cache->next=t;\n    cache->alt=cache->next;\n    cache->next.reset();\n    cache->alt.reset();\n    t.reset(); // DUE\n    return cache;\n}\n#ifdef DRIVER\nstatic Ptr server;\nint main(){\n    server=exercise();\n#ifdef ORACLE\n    at_due=!dead;\n#endif\n#ifdef SCAN\n    scan=__lsan_do_recoverable_leak_check();\n#endif\n#ifdef ORACLE\n    std::printf(\"%d %d %d\\n\",at_due,!dead,live);\n#endif\n#ifdef SCAN\n    std::printf(\"%d\\n\",scan);\n#endif\n    return 0;\n}\n#endif\n",
+   "contract": "deadline exercise release_by 23 exit\n"
+  },
+  {
+   "id": "cache_static_late",
+   "group": "cache",
+   "positive": true,
+   "source": "#include <memory>\n#ifdef ORACLE\n#include <cstdio>\nstatic int live=0, at_due=-1;\nstatic const void* target;\nstatic bool dead;\n#endif\n#ifdef SCAN\n#include <sanitizer/lsan_interface.h>\n#include <cstdio>\nstatic int scan=-1;\n#endif\nstruct Node {\n    std::shared_ptr<Node> next,alt;\n#ifdef ORACLE\n    Node(){++live;}\n    ~Node(){--live; if(this==target) dead=true;}\n#endif\n};\nusing Ptr=std::shared_ptr<Node>;\n\nPtr exercise(){\n    auto t=std::make_shared<Node>(); // TARGET\n#ifdef ORACLE\n    target=t.get();\n#endif\n    auto cache=std::make_shared<Node>();\n    static Ptr saved;\n    saved=t;\n    t.reset(); // DUE\n    return cache;\n}\n#ifdef DRIVER\nstatic Ptr server;\nint main(){\n    server=exercise();\n#ifdef ORACLE\n    at_due=!dead;\n#endif\n#ifdef SCAN\n    scan=__lsan_do_recoverable_leak_check();\n#endif\n#ifdef ORACLE\n    std::printf(\"%d %d %d\\n\",at_due,!dead,live);\n#endif\n#ifdef SCAN\n    std::printf(\"%d\\n\",scan);\n#endif\n    return 0;\n}\n#endif\n",
+   "contract": "deadline exercise release_by 23 exit\n"
+  },
+  {
+   "id": "cache_static_ok",
+   "group": "cache",
+   "positive": false,
+   "source": "#include <memory>\n#ifdef ORACLE\n#include <cstdio>\nstatic int live=0, at_due=-1;\nstatic const void* target;\nstatic bool dead;\n#endif\n#ifdef SCAN\n#include <sanitizer/lsan_interface.h>\n#include <cstdio>\nstatic int scan=-1;\n#endif\nstruct Node {\n    std::shared_ptr<Node> next,alt;\n#ifdef ORACLE\n    Node(){++live;}\n    ~Node(){--live; if(this==target) dead=true;}\n#endif\n};\nusing Ptr=std::shared_ptr<Node>;\n\nPtr exercise(){\n    auto t=std::make_shared<Node>(); // TARGET\n#ifdef ORACLE\n    target=t.get();\n#endif\n    auto cache=std::make_shared<Node>();\n    static Ptr saved;\n    saved=t;\n    saved.reset();\n    t.reset(); // DUE\n    return cache;\n}\n#ifdef DRIVER\nstatic Ptr server;\nint main(){\n    server=exercise();\n#ifdef ORACLE\n    at_due=!dead;\n#endif\n#ifdef SCAN\n    scan=__lsan_do_recoverable_leak_check();\n#endif\n#ifdef ORACLE\n    std::printf(\"%d %d %d\\n\",at_due,!dead,live);\n#endif\n#ifdef SCAN\n    std::printf(\"%d\\n\",scan);\n#endif\n    return 0;\n}\n#endif\n",
+   "contract": "deadline exercise release_by 23 exit\n"
+  },
+  {
+   "id": "phase_lease_late",
+   "group": "phase",
+   "positive": true,
+   "source": "#include <memory>\n#ifdef ORACLE\n#include <cstdio>\nstatic int live=0, at_due=-1;\nstatic const void* target;\nstatic bool dead;\n#endif\n#ifdef SCAN\n#include <sanitizer/lsan_interface.h>\n#include <cstdio>\nstatic int scan=-1;\n#endif\nstruct Node {\n    std::shared_ptr<Node> next,alt;\n#ifdef ORACLE\n    Node(){++live;}\n    ~Node(){--live; if(this==target) dead=true;}\n#endif\n};\nusing Ptr=std::shared_ptr<Node>;\n\nvoid exercise(){\n    auto t=std::make_shared<Node>(); // TARGET\n#ifdef ORACLE\n    target=t.get();\n#endif\n    auto lease=t;\n    t.reset(); // DUE\n#ifdef ORACLE\n    at_due=!dead;\n#endif\n#ifdef SCAN\n    scan=__lsan_do_recoverable_leak_check();\n#endif\n    lease.reset();\n    \n}\n#ifdef DRIVER\nint main(){\n    exercise();\n#ifdef ORACLE\n    std::printf(\"%d %d %d\\n\",at_due,!dead,live);\n#endif\n#ifdef SCAN\n    std::printf(\"%d\\n\",scan);\n#endif\n    return 0;\n}\n#endif\n",
+   "contract": "deadline exercise release_by 23 after:28\n"
+  },
+  {
+   "id": "phase_lease_ok",
+   "group": "phase",
+   "positive": false,
+   "source": "#include <memory>\n#ifdef ORACLE\n#include <cstdio>\nstatic int live=0, at_due=-1;\nstatic const void* target;\nstatic bool dead;\n#endif\n#ifdef SCAN\n#include <sanitizer/lsan_interface.h>\n#include <cstdio>\nstatic int scan=-1;\n#endif\nstruct Node {\n    std::shared_ptr<Node> next,alt;\n#ifdef ORACLE\n    Node(){++live;}\n    ~Node(){--live; if(this==target) dead=true;}\n#endif\n};\nusing Ptr=std::shared_ptr<Node>;\n\nvoid exercise(){\n    auto t=std::make_shared<Node>(); // TARGET\n#ifdef ORACLE\n    target=t.get();\n#endif\n    auto lease=t;\n    lease.reset();\n    t.reset(); // DUE\n#ifdef ORACLE\n    at_due=!dead;\n#endif\n#ifdef SCAN\n    scan=__lsan_do_recoverable_leak_check();\n#endif\n    \n}\n#ifdef DRIVER\nint main(){\n    exercise();\n#ifdef ORACLE\n    std::printf(\"%d %d %d\\n\",at_due,!dead,live);\n#endif\n#ifdef SCAN\n    std::printf(\"%d\\n\",scan);\n#endif\n    return 0;\n}\n#endif\n",
+   "contract": "deadline exercise release_by 23 after:29\n"
+  },
+  {
+   "id": "phase_slot_late",
+   "group": "phase",
+   "positive": true,
+   "source": "#include <memory>\n#ifdef ORACLE\n#include <cstdio>\nstatic int live=0, at_due=-1;\nstatic const void* target;\nstatic bool dead;\n#endif\n#ifdef SCAN\n#include <sanitizer/lsan_interface.h>\n#include <cstdio>\nstatic int scan=-1;\n#endif\nstruct Node {\n    std::shared_ptr<Node> next,alt;\n#ifdef ORACLE\n    Node(){++live;}\n    ~Node(){--live; if(this==target) dead=true;}\n#endif\n};\nusing Ptr=std::shared_ptr<Node>;\n\nvoid exercise(){\n    auto t=std::make_shared<Node>(); // TARGET\n#ifdef ORACLE\n    target=t.get();\n#endif\n    auto slot=std::make_shared<Node>();\n    slot->next=t;\n    t.reset(); // DUE\n#ifdef ORACLE\n    at_due=!dead;\n#endif\n#ifdef SCAN\n    scan=__lsan_do_recoverable_leak_check();\n#endif\n    slot->next.reset();\n    slot.reset();\n}\n#ifdef DRIVER\nint main(){\n    exercise();\n#ifdef ORACLE\n    std::printf(\"%d %d %d\\n\",at_due,!dead,live);\n#endif\n#ifdef SCAN\n    std::printf(\"%d\\n\",scan);\n#endif\n    return 0;\n}\n#endif\n",
+   "contract": "deadline exercise release_by 23 after:29\n"
+  },
+  {
+   "id": "phase_slot_ok",
+   "group": "phase",
+   "positive": false,
+   "source": "#include <memory>\n#ifdef ORACLE\n#include <cstdio>\nstatic int live=0, at_due=-1;\nstatic const void* target;\nstatic bool dead;\n#endif\n#ifdef SCAN\n#include <sanitizer/lsan_interface.h>\n#include <cstdio>\nstatic int scan=-1;\n#endif\nstruct Node {\n    std::shared_ptr<Node> next,alt;\n#ifdef ORACLE\n    Node(){++live;}\n    ~Node(){--live; if(this==target) dead=true;}\n#endif\n};\nusing Ptr=std::shared_ptr<Node>;\n\nvoid exercise(){\n    auto t=std::make_shared<Node>(); // TARGET\n#ifdef ORACLE\n    target=t.get();\n#endif\n    auto slot=std::make_shared<Node>();\n    slot->next=t;\n    slot->next.reset();\n    t.reset(); // DUE\n#ifdef ORACLE\n    at_due=!dead;\n#endif\n#ifdef SCAN\n    scan=__lsan_do_recoverable_leak_check();\n#endif\n    slot.reset();\n}\n#ifdef DRIVER\nint main(){\n    exercise();\n#ifdef ORACLE\n    std::printf(\"%d %d %d\\n\",at_due,!dead,live);\n#endif\n#ifdef SCAN\n    std::printf(\"%d\\n\",scan);\n#endif\n    return 0;\n}\n#endif\n",
+   "contract": "deadline exercise release_by 23 after:30\n"
+  },
+  {
+   "id": "phase_cycle_late",
+   "group": "phase",
+   "positive": true,
+   "source": "#include <memory>\n#ifdef ORACLE\n#include <cstdio>\nstatic int live=0, at_due=-1;\nstatic const void* target;\nstatic bool dead;\n#endif\n#ifdef SCAN\n#include <sanitizer/lsan_interface.h>\n#include <cstdio>\nstatic int scan=-1;\n#endif\nstruct Node {\n    std::shared_ptr<Node> next,alt;\n#ifdef ORACLE\n    Node(){++live;}\n    ~Node(){--live; if(this==target) dead=true;}\n#endif\n};\nusing Ptr=std::shared_ptr<Node>;\n\nvoid exercise(){\n    auto t=std::make_shared<Node>(); // TARGET\n#ifdef ORACLE\n    target=t.get();\n#endif\n    auto peer=std::make_shared<Node>();\n    t->next=peer;\n    peer->next=t;\n    t.reset(); // DUE\n#ifdef ORACLE\n    at_due=!dead;\n#endif\n#ifdef SCAN\n    scan=__lsan_do_recoverable_leak_check();\n#endif\n    peer->next.reset();\n    peer.reset();\n}\n#ifdef DRIVER\nint main(){\n    exercise();\n#ifdef ORACLE\n    std::printf(\"%d %d %d\\n\",at_due,!dead,live);\n#endif\n#ifdef SCAN\n    std::printf(\"%d\\n\",scan);\n#endif\n    return 0;\n}\n#endif\n",
+   "contract": "deadline exercise release_by 23 after:30\n"
+  },
+  {
+   "id": "phase_cycle_ok",
+   "group": "phase",
+   "positive": false,
+   "source": "#include <memory>\n#ifdef ORACLE\n#include <cstdio>\nstatic int live=0, at_due=-1;\nstatic const void* target;\nstatic bool dead;\n#endif\n#ifdef SCAN\n#include <sanitizer/lsan_interface.h>\n#include <cstdio>\nstatic int scan=-1;\n#endif\nstruct Node {\n    std::shared_ptr<Node> next,alt;\n#ifdef ORACLE\n    Node(){++live;}\n    ~Node(){--live; if(this==target) dead=true;}\n#endif\n};\nusing Ptr=std::shared_ptr<Node>;\n\nvoid exercise(){\n    auto t=std::make_shared<Node>(); // TARGET\n#ifdef ORACLE\n    target=t.get();\n#endif\n    auto peer=std::make_shared<Node>();\n    t->next=peer;\n    peer->next=t;\n    peer->next.reset();\n    t.reset(); // DUE\n#ifdef ORACLE\n    at_due=!dead;\n#endif\n#ifdef SCAN\n    scan=__lsan_do_recoverable_leak_check();\n#endif\n    peer.reset();\n}\n#ifdef DRIVER\nint main(){\n    exercise();\n#ifdef ORACLE\n    std::printf(\"%d %d %d\\n\",at_due,!dead,live);\n#endif\n#ifdef SCAN\n    std::printf(\"%d\\n\",scan);\n#endif\n    return 0;\n}\n#endif\n",
+   "contract": "deadline exercise release_by 23 after:31\n"
+  },
+  {
+   "id": "phase_unrooted_late",
+   "group": "phase",
+   "positive": true,
+   "source": "#include <memory>\n#ifdef ORACLE\n#include <cstdio>\nstatic int live=0, at_due=-1;\nstatic const void* target;\nstatic bool dead;\n#endif\n#ifdef SCAN\n#include <sanitizer/lsan_interface.h>\n#include <cstdio>\nstatic int scan=-1;\n#endif\nstruct Node {\n    std::shared_ptr<Node> next,alt;\n#ifdef ORACLE\n    Node(){++live;}\n    ~Node(){--live; if(this==target) dead=true;}\n#endif\n};\nusing Ptr=std::shared_ptr<Node>;\n\nvoid exercise(){\n    auto t=std::make_shared<Node>(); // TARGET\n#ifdef ORACLE\n    target=t.get();\n#endif\n    std::weak_ptr<Node> watch=t;\n    t->next=t;\n    t.reset(); // DUE\n#ifdef ORACLE\n    at_due=!dead;\n#endif\n#ifdef SCAN\n    scan=__lsan_do_recoverable_leak_check();\n#endif\n    if(auto q=watch.lock()){ q->next.reset(); }\n    watch.reset();\n}\n#ifdef DRIVER\nint main(){\n    exercise();\n#ifdef ORACLE\n    std::printf(\"%d %d %d\\n\",at_due,!dead,live);\n#endif\n#ifdef SCAN\n    std::printf(\"%d\\n\",scan);\n#endif\n    return 0;\n}\n#endif\n",
+   "contract": "deadline exercise release_by 23 after:29\n"
+  },
+  {
+   "id": "phase_unrooted_ok",
+   "group": "phase",
+   "positive": false,
+   "source": "#include <memory>\n#ifdef ORACLE\n#include <cstdio>\nstatic int live=0, at_due=-1;\nstatic const void* target;\nstatic bool dead;\n#endif\n#ifdef SCAN\n#include <sanitizer/lsan_interface.h>\n#include <cstdio>\nstatic int scan=-1;\n#endif\nstruct Node {\n    std::shared_ptr<Node> next,alt;\n#ifdef ORACLE\n    Node(){++live;}\n    ~Node(){--live; if(this==target) dead=true;}\n#endif\n};\nusing Ptr=std::shared_ptr<Node>;\n\nvoid exercise(){\n    auto t=std::make_shared<Node>(); // TARGET\n#ifdef ORACLE\n    target=t.get();\n#endif\n    std::weak_ptr<Node> watch=t;\n    t->next=t;\n    t->next.reset();\n    t.reset(); // DUE\n#ifdef ORACLE\n    at_due=!dead;\n#endif\n#ifdef SCAN\n    scan=__lsan_do_recoverable_leak_check();\n#endif\n    watch.reset();\n}\n#ifdef DRIVER\nint main(){\n    exercise();\n#ifdef ORACLE\n    std::printf(\"%d %d %d\\n\",at_due,!dead,live);\n#endif\n#ifdef SCAN\n    std::printf(\"%d\\n\",scan);\n#endif\n    return 0;\n}\n#endif\n",
+   "contract": "deadline exercise release_by 23 after:30\n"
+  }
+ ],
+ "baseline": "3276b678dfa967c10c2431e895259497bdfcf8c95c1000b7abceec55320560e1"
+}

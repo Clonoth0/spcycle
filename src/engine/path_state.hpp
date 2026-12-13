@@ -254,6 +254,10 @@ private:
     }
     std::map<OwnerGroup, Fields> graph;
     FactorySummaries* factories;
+    // One cell per main-file declaration, shared across activations on a
+    // single path. Branches copy the cells along with the rest of PathState.
+    Slots static_owners;
+    void declare_static_owner(Cursor var);
     std::set<OwnerGroup> outer_roots;
     std::map<unsigned, Location> references;
 
@@ -272,6 +276,7 @@ private:
     Value read(Location slot) {
         if (!slot.owner) {
             if (auto w=weak_handles.find(slot.local);w!=weak_handles.end()) return w->second;
+            if (auto it=static_owners.find(slot.local); it!=static_owners.end()) return it->second;
             return locals.at(slot.local);
         }
         auto& values=field_values[*slot.owner];
@@ -293,6 +298,7 @@ private:
     void write(Location slot, Value rhs, Cursor source) {
         if (!slot.owner) {
             if (auto w=weak_handles.find(slot.local);w!=weak_handles.end()) w->second=rhs;
+            else if (auto it=static_owners.find(slot.local); it!=static_owners.end()) it->second=rhs;
             else locals.at(slot.local)=rhs;
             return;
         }
@@ -312,6 +318,7 @@ private:
     std::map<unsigned,std::optional<StoredAddress>> raw_addresses;
     struct Closure {
         Cursor body=clang_getNullCursor();
+        Cursor parameter=clang_getNullCursor();
         Slots strong, weak;
         ScalarEnv values;
         std::map<unsigned,unsigned> borrowed; // local declaration -> generation at capture
@@ -319,15 +326,40 @@ private:
     };
     const LibrarySummaries* summaries=nullptr;
     std::map<unsigned,Closure> callbacks;
-    std::map<unsigned,std::map<std::string,Closure>> callback_slots;
+    std::map<unsigned,std::deque<Closure>> callback_sequences;
+    std::map<unsigned,unsigned> range_sources; // iteration variable -> sequence
+    std::map<unsigned,Context> forwarded_cells;
+    struct SequenceIndex { unsigned source; size_t index; };
+    std::optional<SequenceIndex> sequence_index(Cursor) const;
+    const Closure* sequence_element(Cursor) const;
+    bool sequence_statement(Cursor);
+    void require_stable_range(unsigned,Cursor) const;
+    std::map<unsigned,std::map<std::string,std::deque<Closure>>> callback_slots;
     std::map<unsigned,unsigned> generations;
     Closure make_closure(Cursor);
-    const Closure* invocation(Cursor) const;
+    struct CallbackRegistration {
+        unsigned receiver;
+        callback_protocol::Receiver kind;
+        Closure target;
+    };
+    std::map<unsigned,callback_protocol::Receiver> protocol_receivers;
+    std::map<unsigned,CallbackRegistration> callback_registrations; // increasing IDs preserve connection order
+    std::map<unsigned,unsigned> subscription_tokens;
+    unsigned next_subscription=0, dispatch_after=0, dispatch_limit=0;
+    void drop_subscription_local(unsigned);
+    void isolate_callback_storage();
+    unsigned subscribe(Cursor,unsigned,callback_protocol::Receiver);
+    const Closure* invocation(Cursor,bool* more=nullptr,unsigned* selected_id=nullptr) const;
     bool callback_declaration(Cursor);
     bool callback_statement(Cursor);
-    void callback_roots(std::set<OwnerGroup>&) const;
+    void callback_roots(std::set<OwnerGroup>&,const Closure* borrowed_by=nullptr) const;
     bool mentions_callback(Cursor) const;
     std::map<unsigned,ContainerSlots> containers;
+    // Synthetic slots distinguish the same field on independent local records.
+    std::map<unsigned,std::map<std::string,unsigned>> member_sequences;
+    unsigned next_member=~0u;
+    unsigned sequence_source(Cursor) const;
+    unsigned container_receiver(Cursor) const;
     ContainerSlots* local_container(Cursor);
     Value* element_slot(Cursor);
     static long long constant_container_key(Cursor);
@@ -578,7 +610,7 @@ private:
         }
         if (expr.kind == CXCursor_DeclRefExpr) {
             unsigned id = position(clang_getCursorReferenced(expr));
-            if (locals.count(id) || references.count(id) || weak_handles.count(id)) return read(local_slot(id));
+            if (locals.count(id) || static_owners.count(id) || references.count(id) || weak_handles.count(id)) return read(local_slot(id));
         }
         if (expr.kind == CXCursor_CallExpr) {
             if (auto slot=element_slot(expr)) return *slot;
@@ -740,7 +772,7 @@ private:
         auto decl=clang_getCursorReferenced(expr);
         if (expr.kind==CXCursor_DeclRefExpr) {
             auto id=position(decl);
-            if (bindings.count(id) || references.count(id) || weak_handles.count(id)) return local_slot(id);
+            if (bindings.count(id) || static_owners.count(id) || references.count(id) || weak_handles.count(id)) return local_slot(id);
         }
         auto parts=children(expr);
         if (expr.kind==CXCursor_MemberRefExpr && parts.size()==1) {
@@ -784,7 +816,8 @@ private:
         return false;
     }
     bool mentions_container(Cursor expr) const {
-        if (expr.kind==CXCursor_DeclRefExpr && containers.count(position(clang_getCursorReferenced(expr)))) return true;
+        if (expr.kind==CXCursor_DeclRefExpr && (containers.count(position(clang_getCursorReferenced(expr))) ||
+            member_sequences.count(position(clang_getCursorReferenced(expr))))) return true;
         for (auto child:children(expr)) if (mentions_container(child)) return true;
         return false;
     }
@@ -792,7 +825,7 @@ private:
         if (pointer_kind(expr)=="shared_ptr") return true;
         if (expr.kind==CXCursor_DeclRefExpr) {
             auto id=position(clang_getCursorReferenced(expr));
-            if (containers.count(id) || (locals.count(id) && !trees.count(id)) || references.count(id)) return true;
+            if (containers.count(id) || member_sequences.count(id) || (locals.count(id) && !trees.count(id)) || static_owners.count(id) || references.count(id)) return true;
         }
         for (auto child : children(expr)) if (mentions_owner(child)) return true;
         return false;
@@ -970,11 +1003,18 @@ public:
     // names it. Recursive activations can thus reuse declaration identities.
     struct Writebacks {
         std::map<unsigned,unsigned> owners, scalars; // callee cell -> caller cell
+        std::set<unsigned> receivers, functions, sequences;
     };
-    Cursor pending_callback(Cursor) const;
+    bool bind_sequence_element(Cursor,size_t);
+    Cursor pending_callback(Cursor,bool&,unsigned&) const;
+    void advance_dispatch(bool more,unsigned serial) {
+        if (!dispatch_after) dispatch_limit=next_subscription;
+        dispatch_after=more ? serial : 0;
+    }
     PathState enter_callback(Cursor,Writebacks&) const;
     PathState enter(Cursor call, Cursor fn, Writebacks& writebacks) {
-        if (mentions_callback(call)) throw std::runtime_error("callback passed to unsupported helper");
+        std::map<unsigned,Closure> callback_args;
+        std::map<unsigned,std::deque<Closure>> sequence_args;
         ScalarEnv scalar_args;
         std::map<unsigned,unsigned> scalar_borrowed, aliases;
         Slots weak_arguments;
@@ -1000,6 +1040,21 @@ public:
             }
             bool ref = type.kind == CXType_LValueReference;
             auto target = ref ? clang_getPointeeType(type) : type;
+            if (pointer_kind(target)=="function" || callback_protocol::function_sequence(target)) {
+                if (ref && !clang_isConstQualifiedType(target))
+                    throw std::runtime_error("mutable callback argument");
+                if (pointer_kind(target)=="function") callback_args[id]=make_closure(arg);
+                else {
+                    auto source=expression_call(arg);
+                    if (source.kind==CXCursor_CallExpr && clang_CXXConstructor_isCopyConstructor(clang_getCursorReferenced(source)))
+                        source=clang_Cursor_getArgument(source,0);
+                    auto seq=callback_sequences.find(sequence_source(source));
+                    if (seq==callback_sequences.end()) throw std::runtime_error("unsupported callback sequence argument");
+                    sequence_args[id]=seq->second;
+                }
+                continue;
+            }
+            if (mentions_callback(arg)) throw std::runtime_error("callback passed to unsupported helper");
             if (smt && ref && integer_type(target)) {
                 auto actual=expression_call(arg);
                 auto cell=scalar_cell(position(clang_getCursorReferenced(actual)));
@@ -1046,7 +1101,7 @@ public:
                 if (weakened(slot)) {
                     if (!clang_isConstQualifiedType(target)) throw std::runtime_error("mutable parameter bound to rewritten field");
                     arguments.emplace(id,load_owner(slot,actual));
-                } else if (slot.owner) refs.emplace(id, slot);
+                } else if (slot.owner || static_owners.count(slot.local)) refs.emplace(id, slot);
                 else {
                     auto [cell, first] = borrowed.emplace(slot.local, id);
                     if (first) {
@@ -1069,11 +1124,11 @@ public:
         for (const auto& item:containers) item.second.retain(result.outer_roots);
         result.containers.clear();
         callback_roots(result.outer_roots);
-        result.callbacks.clear();
+        result.callbacks=std::move(callback_args);
         result.callback_slots.clear();
+        result.isolate_callback_storage();
+        result.range_sources.clear();
         result.outer_roots.insert(lock_temporaries.begin(),lock_temporaries.end());
-        for (const auto& [id, obj] : locals)
-            if (obj.group && !borrowed.count(id)) result.outer_roots.insert(*obj.group);
         result.scalar_aliases=std::move(aliases);
         result.scalars = std::move(scalar_args);
         result.scalar_cells.clear();
@@ -1090,6 +1145,31 @@ public:
         result.locals = std::move(arguments);
         result.references = std::move(refs);
         result.bool_arguments = std::move(predicates);
+        result.callback_sequences=std::move(sequence_args);
+        auto forward=[&](const Closure& target) {
+            for (auto [cell,stamp]:target.borrowed) {
+                auto prior=forwarded_cells.find(cell);
+                if ((target.origin!=context && (prior==forwarded_cells.end() || prior->second!=target.origin)) ||
+                    !generations.count(cell) || generations.at(cell)!=stamp)
+                    throw std::runtime_error("dangling callback argument");
+                if (borrowed.count(cell) || scalar_borrowed.count(cell) || ((result.scalar_cells.count(cell) || result.locals.count(cell)) && !result.forwarded_cells.count(cell)))
+                    throw std::runtime_error("callback argument aliases another parameter");
+                if (locals.count(cell)) {
+                    result.locals.emplace(cell,locals.at(cell));
+                    writebacks.owners[cell]=cell;
+                } else if (scalars.count(cell)) {
+                    result.scalars.emplace(cell,scalars.at(cell));
+                    result.scalar_cells.insert(cell);
+                    writebacks.scalars[cell]=cell;
+                } else throw std::runtime_error("unsupported callback argument borrow");
+                result.forwarded_cells.emplace(cell,target.origin);
+            }
+        };
+        for (const auto& [id,f]:result.callbacks) forward(f);
+        for (const auto& [id,seq]:result.callback_sequences) for (const auto& f:seq) forward(f);
+        for (const auto& [id, obj] : locals)
+            if (obj.group && !borrowed.count(id) && !result.forwarded_cells.count(id))
+                result.outer_roots.insert(*obj.group);
         result.context = calls->push(context, call);
         // Diagnostic breadcrumbs are excluded from lattice identity.
         result.call_lines.push_back(position(call,true));
@@ -1133,6 +1213,7 @@ public:
         std::set<OwnerGroup> group{pair.first,pair.second};
         if (!escaped.empty() || group.size()!=2) return {};
         for (const auto& [slot,v]:locals) if (v.group && group.count(*v.group)) return {};
+        for (const auto& [slot,v]:static_owners) if (v.group && group.count(*v.group)) return {};
         for (const auto& g:persistent_roots()) if (group.count(g)) return {};
         if (returned.group && group.count(*returned.group)) return {};
         for (const auto& [from,fields]:graph) if (!group.count(from))
@@ -1140,6 +1221,7 @@ public:
                 if (group.count(edge.target)) return {};
         auto focused=*this;
         focused.locals.clear();
+        focused.static_owners.clear();
         focused.returned={};
         focused.outer_roots.clear();
         focused.cache_slots.clear();

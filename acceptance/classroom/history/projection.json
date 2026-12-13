@@ -1,0 +1,846 @@
+{
+  "entry": "exercise",
+  "source": "/mnt/e/tjm/\u8f6f\u5206/project/acceptance/classroom/projection.cpp",
+  "engine": "symbolic",
+  "explored_states": 8,
+  "predicate_queries": 0,
+  "analysis_status": "complete",
+  "limitation": null,
+  "solver_profile": {
+    "path_queries": 0,
+    "optimization_queries": 2,
+    "solver_us": 1730
+  },
+  "merged_branches": 0,
+  "execution_model": "explicit_stack",
+  "constraint_backend": "smt",
+  "undefined_behavior": [],
+  "smt_statistics": {
+    "sat": 0,
+    "unsat": 0,
+    "reused_sat": 0,
+    "pruned_by_core": 0,
+    "unknown": 0,
+    "timeout": 0,
+    "last_reason_unknown": "",
+    "version": "4.8.12.0"
+  },
+  "limits": {
+    "max_call_depth": 16,
+    "max_loop_iterations": 5,
+    "max_states": 10000,
+    "solver_timeout_ms": 1000,
+    "analysis_timeout_s": 60
+  },
+  "cutoffs": [],
+  "peak_call_depth": 2,
+  "analysis_scope": "entry",
+  "requested_boundary_line": null,
+  "constructor_bindings": [],
+  "degradations": [],
+  "boundary_reached": true,
+  "diagnostics": [
+    {
+      "witness": {},
+      "smt_conditions": [],
+      "boundary_line": 15,
+      "confidence": "strong",
+      "ownership": "retained",
+      "roots": [],
+      "uncertainty": [],
+      "conditions": [],
+      "objects": [
+        {
+          "id": 0,
+          "allocation": {
+            "file": "/mnt/e/tjm/\u8f6f\u5206/project/acceptance/classroom/projection.cpp",
+            "line": 9,
+            "column": 15
+          },
+          "instance": 1,
+          "context": []
+        },
+        {
+          "id": 1,
+          "allocation": {
+            "file": "/mnt/e/tjm/\u8f6f\u5206/project/acceptance/classroom/projection.cpp",
+            "line": 10,
+            "column": 15
+          },
+          "instance": 2,
+          "context": []
+        }
+      ],
+      "edges": [
+        {
+          "from": 0,
+          "to": 1,
+          "field_id": "c:@S@TreeNode@FI@child",
+          "source_subobject": [],
+          "stored_pointer": {
+            "allocation_instance": 2,
+            "offset_bytes": 0,
+            "subobject": []
+          },
+          "write": {
+            "file": "/mnt/e/tjm/\u8f6f\u5206/project/acceptance/classroom/projection.cpp",
+            "line": 12,
+            "column": 5
+          },
+          "call_lines": []
+        },
+        {
+          "from": 1,
+          "to": 0,
+          "field_id": "c:@S@TreeNode@FI@parent",
+          "source_subobject": [],
+          "stored_pointer": {
+            "allocation_instance": 1,
+            "offset_bytes": 0,
+            "subobject": []
+          },
+          "write": {
+            "file": "/mnt/e/tjm/\u8f6f\u5206/project/acceptance/classroom/projection.cpp",
+            "line": 11,
+            "column": 5
+          },
+          "call_lines": []
+        }
+      ],
+      "candidates": [
+        {
+          "rank": 1,
+          "field_id": "c:@S@TreeNode@FI@child",
+          "field": "TreeNode::child",
+          "declaration": {
+            "file": "/mnt/e/tjm/\u8f6f\u5206/project/acceptance/classroom/projection.cpp",
+            "line": 4,
+            "column": 31
+          },
+          "uses": [
+            {
+              "file": "/mnt/e/tjm/\u8f6f\u5206/project/acceptance/classroom/projection.cpp",
+              "line": 12,
+              "column": 11
+            }
+          ],
+          "coverage": "all",
+          "remaining_cyclic_objects": 0,
+          "reason": "weakening this declaration leaves the component acyclic",
+          "ownership_class": "Unknown",
+          "use_evidence": [
+            {
+              "kind": "unknown",
+              "reason": "field uses may exist outside this translation unit",
+              "location": {
+                "file": "/mnt/e/tjm/\u8f6f\u5206/project/acceptance/classroom/projection.cpp",
+                "line": 4,
+                "column": 31
+              }
+            },
+            {
+              "kind": "write",
+              "reason": "owner slot assigned",
+              "location": {
+                "file": "/mnt/e/tjm/\u8f6f\u5206/project/acceptance/classroom/projection.cpp",
+                "line": 12,
+                "column": 11
+              }
+            }
+          ],
+          "recommend_weak_ptr": false,
+          "decision_reason": "ownership evidence: Unknown",
+          "released_at_boundary": [],
+          "edit_guidance": null,
+          "requires_review": true
+        },
+        {
+          "rank": 1,
+          "field_id": "c:@S@TreeNode@FI@parent",
+          "field": "TreeNode::parent",
+          "declaration": {
+            "file": "/mnt/e/tjm/\u8f6f\u5206/project/acceptance/classroom/projection.cpp",
+            "line": 5,
+            "column": 31
+          },
+          "uses": [
+            {
+              "file": "/mnt/e/tjm/\u8f6f\u5206/project/acceptance/classroom/projection.cpp",
+              "line": 11,
+              "column": 11
+            }
+          ],
+          "coverage": "all",
+          "remaining_cyclic_objects": 0,
+          "reason": "weakening this declaration leaves the component acyclic",
+          "ownership_class": "Unknown",
+          "use_evidence": [
+            {
+              "kind": "unknown",
+              "reason": "field uses may exist outside this translation unit",
+              "location": {
+                "file": "/mnt/e/tjm/\u8f6f\u5206/project/acceptance/classroom/projection.cpp",
+                "line": 5,
+                "column": 31
+              }
+            },
+            {
+              "kind": "write",
+              "reason": "owner slot assigned",
+              "location": {
+                "file": "/mnt/e/tjm/\u8f6f\u5206/project/acceptance/classroom/projection.cpp",
+                "line": 11,
+                "column": 11
+              }
+            }
+          ],
+          "recommend_weak_ptr": false,
+          "decision_reason": "ownership evidence: Unknown",
+          "released_at_boundary": [],
+          "edit_guidance": null,
+          "requires_review": true
+        }
+      ],
+      "suppressed_candidates": []
+    }
+  ],
+  "spdlog_protocol": [],
+  "blackboard_protocol": [],
+  "joint_repair": {
+    "engine": "maxsmt",
+    "scope": "observed_rootless_cycles",
+    "status": "structural_optimum",
+    "fixed_trace": true,
+    "trace_limitation": null,
+    "reason": null,
+    "minimum_cost": 1,
+    "selected": [
+      "c:@S@TreeNode@FI@parent"
+    ],
+    "fields": [
+      {
+        "type_edit": null,
+        "action": "weaken",
+        "use_edits": [],
+        "field_id": "c:@S@TreeNode@FI@child",
+        "field": "TreeNode::child",
+        "declaration": {
+          "file": "/mnt/e/tjm/\u8f6f\u5206/project/acceptance/classroom/projection.cpp",
+          "line": 4,
+          "column": 31
+        },
+        "static_usage": "Unknown",
+        "allowed": true,
+        "cost": 1
+      },
+      {
+        "type_edit": null,
+        "action": "weaken",
+        "use_edits": [],
+        "field_id": "c:@S@TreeNode@FI@parent",
+        "field": "TreeNode::parent",
+        "declaration": {
+          "file": "/mnt/e/tjm/\u8f6f\u5206/project/acceptance/classroom/projection.cpp",
+          "line": 5,
+          "column": 31
+        },
+        "static_usage": "Unknown",
+        "allowed": true,
+        "cost": 1
+      }
+    ],
+    "required_protocol_ids": [],
+    "required_cache_ids": [],
+    "graph_obligations": 1,
+    "evidence": [
+      {
+        "event": "exit",
+        "line": 15,
+        "witness": {},
+        "rooted": false,
+        "instances": [
+          1,
+          2
+        ],
+        "edges": [
+          {
+            "from": 1,
+            "to": 2,
+            "field_id": "c:@S@TreeNode@FI@child",
+            "write": {
+              "file": "/mnt/e/tjm/\u8f6f\u5206/project/acceptance/classroom/projection.cpp",
+              "line": 12,
+              "column": 5
+            }
+          },
+          {
+            "from": 2,
+            "to": 1,
+            "field_id": "c:@S@TreeNode@FI@parent",
+            "write": {
+              "file": "/mnt/e/tjm/\u8f6f\u5206/project/acceptance/classroom/projection.cpp",
+              "line": 11,
+              "column": 5
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "cegis": {
+    "status": "VERIFIED_WITHIN_BOUNDS",
+    "reason": null,
+    "selected": [
+      "c:@S@TreeNode@FI@parent"
+    ],
+    "minimum_verified_cost": 1,
+    "blocking_clauses": 1,
+    "solver_checks": [
+      {
+        "round": 1,
+        "status": "structural_optimum",
+        "reason": ""
+      },
+      {
+        "round": 2,
+        "status": "structural_optimum",
+        "reason": ""
+      }
+    ],
+    "iterations": [
+      {
+        "round": 1,
+        "selected": [
+          "c:@S@TreeNode@FI@child"
+        ],
+        "fields": [
+          "TreeNode::child"
+        ],
+        "cost": 1,
+        "verification": {
+          "status": "REJECTED",
+          "reason": null,
+          "origin": "maxsmt-cegis",
+          "selected": [
+            "c:@S@TreeNode@FI@child"
+          ],
+          "behavior_contracts": [
+            "leaf_live"
+          ],
+          "states": 8,
+          "predicate_queries": 0,
+          "cutoffs": [],
+          "exit_paths": 1,
+          "counterexamples": [
+            {
+              "kind": "live_before",
+              "contract": "leaf_live",
+              "line": 14,
+              "witness": {},
+              "detail": "instance 2 released before required access"
+            }
+          ],
+          "lock_reads": [],
+          "automatic_release_points": [],
+          "signals2_reexecution": [],
+          "spdlog_reexecution": [],
+          "blackboard_reexecution": [],
+          "paths": [
+            {
+              "witness": {},
+              "events": [],
+              "lifetime": {
+                "line": 15,
+                "live_instances": [],
+                "released_instances": [
+                  1,
+                  2
+                ]
+              }
+            }
+          ],
+          "release_boundaries": [
+            {
+              "event": "exit",
+              "line": 15,
+              "witness": {},
+              "opaque": false,
+              "cycle_cores": [],
+              "objects": [
+                {
+                  "instance": 1,
+                  "allocation": {
+                    "file": "/mnt/e/tjm/\u8f6f\u5206/project/acceptance/classroom/projection.cpp",
+                    "line": 9,
+                    "column": 15
+                  },
+                  "factory_call": null,
+                  "ownership": "released",
+                  "cycle_member": false,
+                  "roots": [],
+                  "retaining_cycles": []
+                },
+                {
+                  "instance": 2,
+                  "allocation": {
+                    "file": "/mnt/e/tjm/\u8f6f\u5206/project/acceptance/classroom/projection.cpp",
+                    "line": 10,
+                    "column": 15
+                  },
+                  "factory_call": null,
+                  "ownership": "released",
+                  "cycle_member": false,
+                  "roots": [],
+                  "retaining_cycles": []
+                }
+              ],
+              "strong_edges": [],
+              "checks": [
+                {
+                  "id": "local_exit",
+                  "released": [
+                    1,
+                    2
+                  ],
+                  "live_at_deadline": [],
+                  "permitted_root": [],
+                  "uncertain": []
+                }
+              ]
+            }
+          ],
+          "recovery_contracts": [
+            {
+              "id": "local_exit",
+              "basis": "non_escaping_local_exit",
+              "allocation_line": null,
+              "selector_kind": "inferred",
+              "allocation_file": null,
+              "allocation_column": null,
+              "deadline": "exit",
+              "deadline_line": null,
+              "deadline_reached": true,
+              "target_matched": true,
+              "complete": true,
+              "verdict": "satisfied"
+            }
+          ]
+        },
+        "feedback": [
+          {
+            "request": {
+              "type": "replay_request",
+              "round": 1,
+              "entry": "exercise",
+              "selected": [
+                "c:@S@TreeNode@FI@child"
+              ],
+              "fields": [
+                "TreeNode::child"
+              ],
+              "counterexample": {
+                "kind": "live_before",
+                "contract": "leaf_live",
+                "line": 14,
+                "witness": {},
+                "detail": "instance 2 released before required access"
+              },
+              "previous_input": false
+            },
+            "reply": "confirmed"
+          }
+        ],
+        "conflict_core": [
+          "c:@S@TreeNode@FI@child"
+        ],
+        "core_replays": [],
+        "blocked": true
+      },
+      {
+        "round": 2,
+        "selected": [
+          "c:@S@TreeNode@FI@parent"
+        ],
+        "fields": [
+          "TreeNode::parent"
+        ],
+        "cost": 1,
+        "verification": {
+          "status": "VERIFIED_WITHIN_BOUNDS",
+          "reason": null,
+          "origin": "maxsmt-cegis",
+          "selected": [
+            "c:@S@TreeNode@FI@parent"
+          ],
+          "behavior_contracts": [
+            "leaf_live"
+          ],
+          "states": 8,
+          "predicate_queries": 0,
+          "cutoffs": [],
+          "exit_paths": 1,
+          "counterexamples": [],
+          "lock_reads": [],
+          "automatic_release_points": [],
+          "signals2_reexecution": [],
+          "spdlog_reexecution": [],
+          "blackboard_reexecution": [],
+          "paths": [
+            {
+              "witness": {},
+              "events": [],
+              "lifetime": {
+                "line": 15,
+                "live_instances": [],
+                "released_instances": [
+                  1,
+                  2
+                ]
+              }
+            }
+          ],
+          "release_boundaries": [
+            {
+              "event": "exit",
+              "line": 15,
+              "witness": {},
+              "opaque": false,
+              "cycle_cores": [],
+              "objects": [
+                {
+                  "instance": 1,
+                  "allocation": {
+                    "file": "/mnt/e/tjm/\u8f6f\u5206/project/acceptance/classroom/projection.cpp",
+                    "line": 9,
+                    "column": 15
+                  },
+                  "factory_call": null,
+                  "ownership": "released",
+                  "cycle_member": false,
+                  "roots": [],
+                  "retaining_cycles": []
+                },
+                {
+                  "instance": 2,
+                  "allocation": {
+                    "file": "/mnt/e/tjm/\u8f6f\u5206/project/acceptance/classroom/projection.cpp",
+                    "line": 10,
+                    "column": 15
+                  },
+                  "factory_call": null,
+                  "ownership": "released",
+                  "cycle_member": false,
+                  "roots": [],
+                  "retaining_cycles": []
+                }
+              ],
+              "strong_edges": [],
+              "checks": [
+                {
+                  "id": "local_exit",
+                  "released": [
+                    1,
+                    2
+                  ],
+                  "live_at_deadline": [],
+                  "permitted_root": [],
+                  "uncertain": []
+                }
+              ]
+            }
+          ],
+          "recovery_contracts": [
+            {
+              "id": "local_exit",
+              "basis": "non_escaping_local_exit",
+              "allocation_line": null,
+              "selector_kind": "inferred",
+              "allocation_file": null,
+              "allocation_column": null,
+              "deadline": "exit",
+              "deadline_line": null,
+              "deadline_reached": true,
+              "target_matched": true,
+              "complete": true,
+              "verdict": "satisfied"
+            }
+          ]
+        },
+        "feedback": [],
+        "conflict_core": [],
+        "core_replays": [],
+        "blocked": false
+      }
+    ]
+  },
+  "repair_verification": {
+    "status": "VERIFIED_WITHIN_BOUNDS",
+    "reason": null,
+    "origin": "maxsmt-cegis",
+    "selected": [
+      "c:@S@TreeNode@FI@parent"
+    ],
+    "behavior_contracts": [
+      "leaf_live"
+    ],
+    "states": 8,
+    "predicate_queries": 0,
+    "cutoffs": [],
+    "exit_paths": 1,
+    "counterexamples": [],
+    "lock_reads": [],
+    "automatic_release_points": [],
+    "signals2_reexecution": [],
+    "spdlog_reexecution": [],
+    "blackboard_reexecution": [],
+    "paths": [
+      {
+        "witness": {},
+        "events": [],
+        "lifetime": {
+          "line": 15,
+          "live_instances": [],
+          "released_instances": [
+            1,
+            2
+          ]
+        }
+      }
+    ],
+    "release_boundaries": [
+      {
+        "event": "exit",
+        "line": 15,
+        "witness": {},
+        "opaque": false,
+        "cycle_cores": [],
+        "objects": [
+          {
+            "instance": 1,
+            "allocation": {
+              "file": "/mnt/e/tjm/\u8f6f\u5206/project/acceptance/classroom/projection.cpp",
+              "line": 9,
+              "column": 15
+            },
+            "factory_call": null,
+            "ownership": "released",
+            "cycle_member": false,
+            "roots": [],
+            "retaining_cycles": []
+          },
+          {
+            "instance": 2,
+            "allocation": {
+              "file": "/mnt/e/tjm/\u8f6f\u5206/project/acceptance/classroom/projection.cpp",
+              "line": 10,
+              "column": 15
+            },
+            "factory_call": null,
+            "ownership": "released",
+            "cycle_member": false,
+            "roots": [],
+            "retaining_cycles": []
+          }
+        ],
+        "strong_edges": [],
+        "checks": [
+          {
+            "id": "local_exit",
+            "released": [
+              1,
+              2
+            ],
+            "live_at_deadline": [],
+            "permitted_root": [],
+            "uncertain": []
+          }
+        ]
+      }
+    ],
+    "recovery_contracts": [
+      {
+        "id": "local_exit",
+        "basis": "non_escaping_local_exit",
+        "allocation_line": null,
+        "selector_kind": "inferred",
+        "allocation_file": null,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "satisfied"
+      }
+    ]
+  },
+  "recovery_contracts": [
+    {
+      "id": "local_exit",
+      "basis": "non_escaping_local_exit",
+      "allocation_line": null,
+      "selector_kind": "inferred",
+      "allocation_file": null,
+      "allocation_column": null,
+      "deadline": "exit",
+      "deadline_line": null,
+      "deadline_reached": true,
+      "target_matched": true,
+      "complete": true,
+      "verdict": "confirmed"
+    }
+  ],
+  "signals2_protocol": [],
+  "automatic_release_points": [],
+  "release_boundaries": [
+    {
+      "event": "exit",
+      "line": 15,
+      "witness": {},
+      "opaque": false,
+      "cycle_cores": [
+        [
+          1,
+          2
+        ]
+      ],
+      "objects": [
+        {
+          "instance": 1,
+          "allocation": {
+            "file": "/mnt/e/tjm/\u8f6f\u5206/project/acceptance/classroom/projection.cpp",
+            "line": 9,
+            "column": 15
+          },
+          "factory_call": null,
+          "ownership": "rootless_cycle",
+          "cycle_member": true,
+          "roots": [],
+          "retaining_cycles": [
+            {
+              "core": [
+                1,
+                2
+              ],
+              "path": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "instance": 2,
+          "allocation": {
+            "file": "/mnt/e/tjm/\u8f6f\u5206/project/acceptance/classroom/projection.cpp",
+            "line": 10,
+            "column": 15
+          },
+          "factory_call": null,
+          "ownership": "rootless_cycle",
+          "cycle_member": true,
+          "roots": [],
+          "retaining_cycles": [
+            {
+              "core": [
+                1,
+                2
+              ],
+              "path": [
+                2
+              ]
+            }
+          ]
+        }
+      ],
+      "strong_edges": [
+        {
+          "from": 1,
+          "to": 2,
+          "field": "child",
+          "field_id": "c:@S@TreeNode@FI@child",
+          "write": {
+            "file": "/mnt/e/tjm/\u8f6f\u5206/project/acceptance/classroom/projection.cpp",
+            "line": 12,
+            "column": 5
+          }
+        },
+        {
+          "from": 2,
+          "to": 1,
+          "field": "parent",
+          "field_id": "c:@S@TreeNode@FI@parent",
+          "write": {
+            "file": "/mnt/e/tjm/\u8f6f\u5206/project/acceptance/classroom/projection.cpp",
+            "line": 11,
+            "column": 5
+          }
+        }
+      ],
+      "checks": [
+        {
+          "id": "local_exit",
+          "released": [],
+          "live_at_deadline": [
+            1,
+            2
+          ],
+          "permitted_root": [],
+          "uncertain": []
+        }
+      ]
+    }
+  ],
+  "lifetime_snapshots": [
+    {
+      "line": 15,
+      "live_instances": [
+        1,
+        2
+      ],
+      "released_instances": []
+    }
+  ],
+  "live_groups": [
+    2
+  ],
+  "objects": 2,
+  "witnesses": 1,
+  "frame_pushes": 1,
+  "frame_returns": 1,
+  "native_replays": [
+    {
+      "request": {
+        "type": "replay_request",
+        "round": 1,
+        "entry": "exercise",
+        "selected": [
+          "c:@S@TreeNode@FI@child"
+        ],
+        "fields": [
+          "TreeNode::child"
+        ],
+        "counterexample": {
+          "kind": "live_before",
+          "contract": "leaf_live",
+          "line": 14,
+          "witness": {},
+          "detail": "instance 2 released before required access"
+        },
+        "previous_input": false
+      },
+      "verdict": "confirmed",
+      "observation": {
+        "original": [
+          1,
+          1,
+          1
+        ],
+        "edit": [
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  ]
+}

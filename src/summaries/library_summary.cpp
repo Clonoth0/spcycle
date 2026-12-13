@@ -41,6 +41,9 @@ LibrarySummaries::LibrarySummaries(const std::filesystem::path& path) {
                 throw std::runtime_error("invalid receiver slot "+slot);
             CallbackEffect action{CallbackEffect::Clear,slot};
             if (op=="replace" && e.size()==3 && e.at("value")=="arg0") action.operation=CallbackEffect::Replace;
+            else if (op=="container_push" && e.size()==3 && e.at("value")=="arg0") action.operation=CallbackEffect::Append;
+            else if (op=="invoke_all" && e.size()==2) action.operation=CallbackEffect::InvokeAll;
+            else if (op=="pop_front" && e.size()==2) action.operation=CallbackEffect::PopFront;
             else if (op=="invoke_if_present" && e.size()==2) action.operation=CallbackEffect::Invoke;
             else if (op!="clear" || e.size()!=2) throw std::runtime_error("unsupported callback effect "+op);
             if (!methods.emplace(method,action).second) throw std::runtime_error("duplicate summary "+method);
@@ -55,7 +58,7 @@ const CallbackEffect* LibrarySummaries::lookup(Cursor method) const {
     if (method.kind!=CXCursor_CXXMethod) return nullptr;
     auto it=methods.find(full_name(method));
     if (it==methods.end()) return nullptr;
-    bool install=it->second.operation==CallbackEffect::Replace;
+    bool install=it->second.operation==CallbackEffect::Replace || it->second.operation==CallbackEffect::Append;
     if (clang_CXXMethod_isStatic(method) || clang_Cursor_isVariadic(method) ||
         clang_getCursorResultType(method).kind!=CXType_Void || clang_Cursor_getNumArguments(method)!=(install?1:0))
         throw std::runtime_error("library summary does not cover this overload");

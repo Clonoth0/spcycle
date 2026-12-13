@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 425" width="1180" height="425">
+<title>spcycle · 独立布尔条件数与探索开销</title>
+<rect width="1180" height="425" fill="white"/>
+<g font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="15" fill="#102d42">
+<text x="25" y="38" font-size="23" font-weight="bold">独立条件增加时，减少查询仍无法避免路径增长</text>
+<circle cx="688" cy="32" r="5" fill="#a43b19"/>
+<text x="701" y="38" >关闭两项</text>
+<circle cx="833" cy="32" r="5" fill="#57739d"/>
+<text x="846" y="38" >仅冲突学习</text>
+<circle cx="978" cy="32" r="5" fill="#006d63"/>
+<text x="991" y="38" >再加模型复用</text>
+<text x="74" y="91" font-size="19" font-weight="bold">探索状态数</text>
+<path d="M74 324h294" stroke="#c9d9dd"/>
+<text x="65" y="329" text-anchor="end">0</text>
+<path d="M74 274h294" stroke="#c9d9dd"/>
+<text x="65" y="279" text-anchor="end">1050</text>
+<path d="M74 224h294" stroke="#c9d9dd"/>
+<text x="65" y="229" text-anchor="end">2100</text>
+<path d="M74 174h294" stroke="#c9d9dd"/>
+<text x="65" y="179" text-anchor="end">3150</text>
+<path d="M74 124h294" stroke="#c9d9dd"/>
+<text x="65" y="129" text-anchor="end">4200</text>
+<text x="74" y="348" text-anchor="middle">1</text>
+<text x="110" y="348" text-anchor="middle">2</text>
+<text x="146" y="348" text-anchor="middle">3</text>
+<text x="182" y="348" text-anchor="middle">4</text>
+<text x="218" y="348" text-anchor="middle">5</text>
+<text x="254" y="348" text-anchor="middle">6</text>
+<text x="290" y="348" text-anchor="middle">7</text>
+<text x="326" y="348" text-anchor="middle">8</text>
+<text x="362" y="348" text-anchor="middle">9</text>
+<polyline points="74,323.48 110,322.71 146,321.19 182,318.14 218,312.05 254,299.86 290,275.48 326,226.71 362,129.19" stroke="#a43b19" stroke-width="5.0" fill="none"/>
+<circle cx="74" cy="323.48" r="5.0" fill="#a43b19"/>
+<circle cx="110" cy="322.71" r="5.0" fill="#a43b19"/>
+<circle cx="146" cy="321.19" r="5.0" fill="#a43b19"/>
+<circle cx="182" cy="318.14" r="5.0" fill="#a43b19"/>
+<circle cx="218" cy="312.05" r="5.0" fill="#a43b19"/>
+<circle cx="254" cy="299.86" r="5.0" fill="#a43b19"/>
+<circle cx="290" cy="275.48" r="5.0" fill="#a43b19"/>
+<circle cx="326" cy="226.71" r="5.0" fill="#a43b19"/>
+<circle cx="362" cy="129.19" r="5.0" fill="#a43b19"/>
+<polyline points="74,323.48 110,322.71 146,321.19 182,318.14 218,312.05 254,299.86 290,275.48 326,226.71 362,129.19" stroke="#57739d" stroke-width="3.5" fill="none"/>
+<circle cx="74" cy="323.48" r="3.5" fill="#57739d"/>
+<circle cx="110" cy="322.71" r="3.5" fill="#57739d"/>
+<circle cx="146" cy="321.19" r="3.5" fill="#57739d"/>
+<circle cx="182" cy="318.14" r="3.5" fill="#57739d"/>
+<circle cx="218" cy="312.05" r="3.5" fill="#57739d"/>
+<circle cx="254" cy="299.86" r="3.5" fill="#57739d"/>
+<circle cx="290" cy="275.48" r="3.5" fill="#57739d"/>
+<circle cx="326" cy="226.71" r="3.5" fill="#57739d"/>
+<circle cx="362" cy="129.19" r="3.5" fill="#57739d"/>
+<polyline points="74,323.48 110,322.71 146,321.19 182,318.14 218,312.05 254,299.86 290,275.48 326,226.71 362,129.19" stroke="#006d63" stroke-width="2.0" fill="none"/>
+<circle cx="74" cy="323.48" r="2.0" fill="#006d63"/>
+<circle cx="110" cy="322.71" r="2.0" fill="#006d63"/>
+<circle cx="146" cy="321.19" r="2.0" fill="#006d63"/>
+<circle cx="182" cy="318.14" r="2.0" fill="#006d63"/>
+<circle cx="218" cy="312.05" r="2.0" fill="#006d63"/>
+<circle cx="254" cy="299.86" r="2.0" fill="#006d63"/>
+<circle cx="290" cy="275.48" r="2.0" fill="#006d63"/>
+<circle cx="326" cy="226.71" r="2.0" fill="#006d63"/>
+<circle cx="362" cy="129.19" r="2.0" fill="#006d63"/>
+<text x="461" y="91" font-size="19" font-weight="bold">路径求解查询数</text>
+<path d="M461 324h294" stroke="#c9d9dd"/>
+<text x="452" y="329" text-anchor="end">0</text>
+<path d="M461 274h294" stroke="#c9d9dd"/>
+<text x="452" y="279" text-anchor="end">800</text>
+<path d="M461 224h294" stroke="#c9d9dd"/>
+<text x="452" y="229" text-anchor="end">1600</text>
+<path d="M461 174h294" stroke="#c9d9dd"/>
+<text x="452" y="179" text-anchor="end">2400</text>
+<path d="M461 124h294" stroke="#c9d9dd"/>
+<text x="452" y="129" text-anchor="end">3200</text>
+<text x="461" y="348" text-anchor="middle">1</text>
+<text x="497" y="348" text-anchor="middle">2</text>
+<text x="533" y="348" text-anchor="middle">3</text>
+<text x="569" y="348" text-anchor="middle">4</text>
+<text x="605" y="348" text-anchor="middle">5</text>
+<text x="641" y="348" text-anchor="middle">6</text>
+<text x="677" y="348" text-anchor="middle">7</text>
+<text x="713" y="348" text-anchor="middle">8</text>
+<text x="749" y="348" text-anchor="middle">9</text>
+<polyline points="461,323.62 497,322.88 533,321.38 569,318.38 605,312.38 641,300.38 677,276.38 713,228.38 749,132.38" stroke="#a43b19" stroke-width="5.0" fill="none"/>
+<circle cx="461" cy="323.62" r="5.0" fill="#a43b19"/>
+<circle cx="497" cy="322.88" r="5.0" fill="#a43b19"/>
+<circle cx="533" cy="321.38" r="5.0" fill="#a43b19"/>
+<circle cx="569" cy="318.38" r="5.0" fill="#a43b19"/>
+<circle cx="605" cy="312.38" r="5.0" fill="#a43b19"/>
+<circle cx="641" cy="300.38" r="5.0" fill="#a43b19"/>
+<circle cx="677" cy="276.38" r="5.0" fill="#a43b19"/>
+<circle cx="713" cy="228.38" r="5.0" fill="#a43b19"/>
+<circle cx="749" cy="132.38" r="5.0" fill="#a43b19"/>
+<polyline points="461,323.69 497,323.12 533,322.06 569,320.0 605,315.94 641,307.88 677,291.81 713,259.75 749,195.69" stroke="#57739d" stroke-width="3.5" fill="none"/>
+<circle cx="461" cy="323.69" r="3.5" fill="#57739d"/>
+<circle cx="497" cy="323.12" r="3.5" fill="#57739d"/>
+<circle cx="533" cy="322.06" r="3.5" fill="#57739d"/>
+<circle cx="569" cy="320.0" r="3.5" fill="#57739d"/>
+<circle cx="605" cy="315.94" r="3.5" fill="#57739d"/>
+<circle cx="641" cy="307.88" r="3.5" fill="#57739d"/>
+<circle cx="677" cy="291.81" r="3.5" fill="#57739d"/>
+<circle cx="713" cy="259.75" r="3.5" fill="#57739d"/>
+<circle cx="749" cy="195.69" r="3.5" fill="#57739d"/>
+<polyline points="461,323.81 497,323.62 533,322.62 569,320.56 605,316.5 641,308.44 677,292.38 713,260.31 749,196.25" stroke="#006d63" stroke-width="2.0" fill="none"/>
+<circle cx="461" cy="323.81" r="2.0" fill="#006d63"/>
+<circle cx="497" cy="323.62" r="2.0" fill="#006d63"/>
+<circle cx="533" cy="322.62" r="2.0" fill="#006d63"/>
+<circle cx="569" cy="320.56" r="2.0" fill="#006d63"/>
+<circle cx="605" cy="316.5" r="2.0" fill="#006d63"/>
+<circle cx="641" cy="308.44" r="2.0" fill="#006d63"/>
+<circle cx="677" cy="292.38" r="2.0" fill="#006d63"/>
+<circle cx="713" cy="260.31" r="2.0" fill="#006d63"/>
+<circle cx="749" cy="196.25" r="2.0" fill="#006d63"/>
+<text x="848" y="91" font-size="19" font-weight="bold">端到端时间（毫秒）</text>
+<path d="M848 324h294" stroke="#c9d9dd"/>
+<text x="839" y="329" text-anchor="end">0</text>
+<path d="M848 274h294" stroke="#c9d9dd"/>
+<text x="839" y="279" text-anchor="end">1050</text>
+<path d="M848 224h294" stroke="#c9d9dd"/>
+<text x="839" y="229" text-anchor="end">2100</text>
+<path d="M848 174h294" stroke="#c9d9dd"/>
+<text x="839" y="179" text-anchor="end">3150</text>
+<path d="M848 124h294" stroke="#c9d9dd"/>
+<text x="839" y="129" text-anchor="end">4200</text>
+<text x="848" y="348" text-anchor="middle">1</text>
+<text x="884" y="348" text-anchor="middle">2</text>
+<text x="920" y="348" text-anchor="middle">3</text>
+<text x="956" y="348" text-anchor="middle">4</text>
+<text x="992" y="348" text-anchor="middle">5</text>
+<text x="1028" y="348" text-anchor="middle">6</text>
+<text x="1064" y="348" text-anchor="middle">7</text>
+<text x="1100" y="348" text-anchor="middle">8</text>
+<text x="1136" y="348" text-anchor="middle">9</text>
+<polyline points="848,315.05 884,314.23 920,312.54 956,309.39 992,304.24 1028,293.07 1064,263.89 1100,222.9 1136,129.28" stroke="#a43b19" stroke-width="5.0" fill="none"/>
+<circle cx="848" cy="315.05" r="5.0" fill="#a43b19"/>
+<circle cx="884" cy="314.23" r="5.0" fill="#a43b19"/>
+<circle cx="920" cy="312.54" r="5.0" fill="#a43b19"/>
+<circle cx="956" cy="309.39" r="5.0" fill="#a43b19"/>
+<circle cx="992" cy="304.24" r="5.0" fill="#a43b19"/>
+<circle cx="1028" cy="293.07" r="5.0" fill="#a43b19"/>
+<circle cx="1064" cy="263.89" r="5.0" fill="#a43b19"/>
+<circle cx="1100" cy="222.9" r="5.0" fill="#a43b19"/>
+<circle cx="1136" cy="129.28" r="5.0" fill="#a43b19"/>
+<polyline points="848,314.06 884,313.97 920,312.8 956,310.19 992,302.14 1028,292.4 1064,270.57 1100,225.2 1136,130.19" stroke="#57739d" stroke-width="3.5" fill="none"/>
+<circle cx="848" cy="314.06" r="3.5" fill="#57739d"/>
+<circle cx="884" cy="313.97" r="3.5" fill="#57739d"/>
+<circle cx="920" cy="312.8" r="3.5" fill="#57739d"/>
+<circle cx="956" cy="310.19" r="3.5" fill="#57739d"/>
+<circle cx="992" cy="302.14" r="3.5" fill="#57739d"/>
+<circle cx="1028" cy="292.4" r="3.5" fill="#57739d"/>
+<circle cx="1064" cy="270.57" r="3.5" fill="#57739d"/>
+<circle cx="1100" cy="225.2" r="3.5" fill="#57739d"/>
+<circle cx="1136" cy="130.19" r="3.5" fill="#57739d"/>
+<polyline points="848,314.8 884,314.23 920,312.69 956,309.78 992,303.29 1028,293.43 1064,270.29 1100,225.04 1136,131.01" stroke="#006d63" stroke-width="2.0" fill="none"/>
+<circle cx="848" cy="314.8" r="2.0" fill="#006d63"/>
+<circle cx="884" cy="314.23" r="2.0" fill="#006d63"/>
+<circle cx="920" cy="312.69" r="2.0" fill="#006d63"/>
+<circle cx="956" cy="309.78" r="2.0" fill="#006d63"/>
+<circle cx="992" cy="303.29" r="2.0" fill="#006d63"/>
+<circle cx="1028" cy="293.43" r="2.0" fill="#006d63"/>
+<circle cx="1064" cy="270.29" r="2.0" fill="#006d63"/>
+<circle cx="1100" cy="225.04" r="2.0" fill="#006d63"/>
+<circle cx="1136" cy="131.01" r="2.0" fill="#006d63"/>
+<text x="25" y="397" >横轴为独立布尔量 n，每个条件判断两次。首轮各配置取 3 次中位数。状态数完全重合，查询和时间部分重合。</text>
+</g></svg>

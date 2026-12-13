@@ -1,0 +1,1018 @@
+{
+  "interval": {
+    "constraint_engine": "interval",
+    "repair": "maxsmt-cegis",
+    "verify_repair": false,
+    "repair_scope": "all",
+    "analyzer_sha256": "3276b678dfa967c10c2431e895259497bdfcf8c95c1000b7abceec55320560e1",
+    "input_sha256": {
+      "examples/symbolic_cases.cpp": "814e2b3d3c2959f1d29e28b7f3ddf43f87f613a8e27dea6bbecdabca85d8bec9",
+      "examples/cycles.cpp": "0273f236e762491de1e42901bbe6ff81fe0bd61ed4d079490dffdb0e47f01e72",
+      "acceptance/oracle.txt": "1c87e1d4a98d91e176c6c42d3a535835ba8f5ae9a97ee0c95db5f18e15b97e03"
+    },
+    "summary": [
+      {
+        "suite": "symbolic_cases",
+        "backend": "interval",
+        "engine": "symbolic",
+        "TP": 6,
+        "TN": 7,
+        "FP": 0,
+        "FN": 0,
+        "unknown": 2,
+        "ms": 3188
+      },
+      {
+        "suite": "cycles",
+        "backend": "interval",
+        "engine": "symbolic",
+        "TP": 13,
+        "TN": 18,
+        "FP": 0,
+        "FN": 0,
+        "unknown": 1,
+        "ms": 7273
+      }
+    ],
+    "runs": [
+      {
+        "suite": "symbolic_cases",
+        "entry": "two_allocations",
+        "truth": false,
+        "verdict": "clear",
+        "reason": null,
+        "queries": 0,
+        "states": 3,
+        "ms": 205.9
+      },
+      {
+        "suite": "symbolic_cases",
+        "entry": "two_allocations_ring",
+        "truth": true,
+        "verdict": "cycle",
+        "reason": null,
+        "queries": 0,
+        "states": 4,
+        "ms": 221.6
+      },
+      {
+        "suite": "symbolic_cases",
+        "entry": "rolling_chain",
+        "truth": false,
+        "verdict": "clear",
+        "reason": null,
+        "queries": 0,
+        "states": 23,
+        "ms": 207.1
+      },
+      {
+        "suite": "symbolic_cases",
+        "entry": "last_self",
+        "truth": true,
+        "verdict": "cycle",
+        "reason": null,
+        "queries": 0,
+        "states": 13,
+        "ms": 211.1
+      },
+      {
+        "suite": "symbolic_cases",
+        "entry": "different_returns",
+        "truth": false,
+        "verdict": "clear",
+        "reason": null,
+        "queries": 0,
+        "states": 8,
+        "ms": 197.3
+      },
+      {
+        "suite": "symbolic_cases",
+        "entry": "alias_guard",
+        "truth": true,
+        "verdict": "cycle",
+        "reason": null,
+        "queries": 6,
+        "states": 8,
+        "ms": 218.3
+      },
+      {
+        "suite": "symbolic_cases",
+        "entry": "impossible_alias",
+        "truth": false,
+        "verdict": "clear",
+        "reason": null,
+        "queries": 2,
+        "states": 3,
+        "ms": 190.1
+      },
+      {
+        "suite": "symbolic_cases",
+        "entry": "incompatible_guards",
+        "truth": false,
+        "verdict": "clear",
+        "reason": null,
+        "queries": 39,
+        "states": 11,
+        "ms": 231.0
+      },
+      {
+        "suite": "symbolic_cases",
+        "entry": "compatible_guards",
+        "truth": true,
+        "verdict": "cycle",
+        "reason": null,
+        "queries": 24,
+        "states": 13,
+        "ms": 217.8
+      },
+      {
+        "suite": "symbolic_cases",
+        "entry": "clear_before_exit",
+        "truth": false,
+        "verdict": "clear",
+        "reason": null,
+        "queries": 0,
+        "states": 5,
+        "ms": 185.0
+      },
+      {
+        "suite": "symbolic_cases",
+        "entry": "escapes",
+        "truth": null,
+        "verdict": "unknown",
+        "reason": "opaque effects at boundary",
+        "queries": 0,
+        "states": 4,
+        "ms": 254.5
+      },
+      {
+        "suite": "symbolic_cases",
+        "entry": "integer_guard",
+        "truth": true,
+        "verdict": "cycle",
+        "reason": null,
+        "queries": 2,
+        "states": 5,
+        "ms": 242.7
+      },
+      {
+        "suite": "symbolic_cases",
+        "entry": "impossible_range",
+        "truth": false,
+        "verdict": "clear",
+        "reason": null,
+        "queries": 6,
+        "states": 8,
+        "ms": 193.3
+      },
+      {
+        "suite": "symbolic_cases",
+        "entry": "narrow_range",
+        "truth": true,
+        "verdict": "cycle",
+        "reason": null,
+        "queries": 14,
+        "states": 7,
+        "ms": 201.6
+      },
+      {
+        "suite": "symbolic_cases",
+        "entry": "nonlinear",
+        "truth": null,
+        "verdict": "unknown",
+        "reason": "expected a bool parameter or literal on line 94",
+        "queries": 1,
+        "states": 2,
+        "ms": 210.6
+      },
+      {
+        "suite": "cycles",
+        "entry": "self_cycle",
+        "truth": true,
+        "verdict": "cycle",
+        "reason": null,
+        "queries": 0,
+        "states": 3,
+        "ms": 222.9
+      },
+      {
+        "suite": "cycles",
+        "entry": "weak_self",
+        "truth": false,
+        "verdict": "clear",
+        "reason": null,
+        "queries": 0,
+        "states": 3,
+        "ms": 230.9
+      },
+      {
+        "suite": "cycles",
+        "entry": "cleared",
+        "truth": false,
+        "verdict": "clear",
+        "reason": null,
+        "queries": 0,
+        "states": 4,
+        "ms": 235.0
+      },
+      {
+        "suite": "cycles",
+        "entry": "weak_back",
+        "truth": false,
+        "verdict": "clear",
+        "reason": null,
+        "queries": 0,
+        "states": 5,
+        "ms": 271.4
+      },
+      {
+        "suite": "cycles",
+        "entry": "three_cycle",
+        "truth": true,
+        "verdict": "cycle",
+        "reason": null,
+        "queries": 0,
+        "states": 7,
+        "ms": 241.1
+      },
+      {
+        "suite": "cycles",
+        "entry": "three_chain",
+        "truth": false,
+        "verdict": "clear",
+        "reason": null,
+        "queries": 0,
+        "states": 6,
+        "ms": 219.3
+      },
+      {
+        "suite": "cycles",
+        "entry": "no_field_write",
+        "truth": false,
+        "verdict": "clear",
+        "reason": null,
+        "queries": 0,
+        "states": 3,
+        "ms": 215.9
+      },
+      {
+        "suite": "cycles",
+        "entry": "exclusive",
+        "truth": false,
+        "verdict": "clear",
+        "reason": null,
+        "queries": 2,
+        "states": 7,
+        "ms": 264.2
+      },
+      {
+        "suite": "cycles",
+        "entry": "branch_cycle",
+        "truth": true,
+        "verdict": "cycle",
+        "reason": null,
+        "queries": 2,
+        "states": 7,
+        "ms": 247.2
+      },
+      {
+        "suite": "cycles",
+        "entry": "return_owner",
+        "truth": false,
+        "verdict": "clear",
+        "reason": null,
+        "queries": 0,
+        "states": 4,
+        "ms": 205.0
+      },
+      {
+        "suite": "cycles",
+        "entry": "field_alias",
+        "truth": false,
+        "verdict": "clear",
+        "reason": null,
+        "queries": 0,
+        "states": 7,
+        "ms": 233.2
+      },
+      {
+        "suite": "cycles",
+        "entry": "sibling_field",
+        "truth": true,
+        "verdict": "cycle",
+        "reason": null,
+        "queries": 0,
+        "states": 8,
+        "ms": 333.3
+      },
+      {
+        "suite": "cycles",
+        "entry": "overwritten",
+        "truth": false,
+        "verdict": "clear",
+        "reason": null,
+        "queries": 2,
+        "states": 10,
+        "ms": 217.2
+      },
+      {
+        "suite": "cycles",
+        "entry": "no_single_cut",
+        "truth": true,
+        "verdict": "cycle",
+        "reason": null,
+        "queries": 0,
+        "states": 7,
+        "ms": 236.1
+      },
+      {
+        "suite": "cycles",
+        "entry": "separate_components",
+        "truth": true,
+        "verdict": "cycle",
+        "reason": null,
+        "queries": 0,
+        "states": 6,
+        "ms": 220.3
+      },
+      {
+        "suite": "cycles",
+        "entry": "shared_return_field",
+        "truth": true,
+        "verdict": "cycle",
+        "reason": null,
+        "queries": 0,
+        "states": 8,
+        "ms": 215.6
+      },
+      {
+        "suite": "cycles",
+        "entry": "direct",
+        "truth": false,
+        "verdict": "clear",
+        "reason": null,
+        "queries": 0,
+        "states": 4,
+        "ms": 215.1
+      },
+      {
+        "suite": "cycles",
+        "entry": "mutual",
+        "truth": true,
+        "verdict": "cycle",
+        "reason": null,
+        "queries": 0,
+        "states": 5,
+        "ms": 227.6
+      },
+      {
+        "suite": "cycles",
+        "entry": "linked_calls",
+        "truth": true,
+        "verdict": "cycle",
+        "reason": null,
+        "queries": 0,
+        "states": 9,
+        "ms": 221.4
+      },
+      {
+        "suite": "cycles",
+        "entry": "unlinked_calls",
+        "truth": false,
+        "verdict": "clear",
+        "reason": null,
+        "queries": 0,
+        "states": 12,
+        "ms": 201.1
+      },
+      {
+        "suite": "cycles",
+        "entry": "self_argument",
+        "truth": true,
+        "verdict": "cycle",
+        "reason": null,
+        "queries": 0,
+        "states": 5,
+        "ms": 214.3
+      },
+      {
+        "suite": "cycles",
+        "entry": "aliased_slots",
+        "truth": true,
+        "verdict": "cycle",
+        "reason": null,
+        "queries": 0,
+        "states": 11,
+        "ms": 232.8
+      },
+      {
+        "suite": "cycles",
+        "entry": "copied_slots",
+        "truth": false,
+        "verdict": "clear",
+        "reason": null,
+        "queries": 0,
+        "states": 11,
+        "ms": 218.1
+      },
+      {
+        "suite": "cycles",
+        "entry": "reset_field_ref",
+        "truth": false,
+        "verdict": "clear",
+        "reason": null,
+        "queries": 0,
+        "states": 8,
+        "ms": 208.4
+      },
+      {
+        "suite": "cycles",
+        "entry": "reset_field_copy",
+        "truth": true,
+        "verdict": "cycle",
+        "reason": null,
+        "queries": 0,
+        "states": 8,
+        "ms": 242.1
+      },
+      {
+        "suite": "cycles",
+        "entry": "shared_exit_direct",
+        "truth": false,
+        "verdict": "clear",
+        "reason": null,
+        "queries": 0,
+        "states": 13,
+        "ms": 214.7
+      },
+      {
+        "suite": "cycles",
+        "entry": "nested",
+        "truth": false,
+        "verdict": "clear",
+        "reason": null,
+        "queries": 0,
+        "states": 4,
+        "ms": 212.0
+      },
+      {
+        "suite": "cycles",
+        "entry": "nested_mutual",
+        "truth": true,
+        "verdict": "cycle",
+        "reason": null,
+        "queries": 0,
+        "states": 5,
+        "ms": 221.2
+      },
+      {
+        "suite": "cycles",
+        "entry": "allocated_in_helper",
+        "truth": false,
+        "verdict": "clear",
+        "reason": null,
+        "queries": 0,
+        "states": 12,
+        "ms": 202.9
+      },
+      {
+        "suite": "cycles",
+        "entry": "shared_exit_nested",
+        "truth": false,
+        "verdict": "clear",
+        "reason": null,
+        "queries": 0,
+        "states": 17,
+        "ms": 207.8
+      },
+      {
+        "suite": "cycles",
+        "entry": "repeated_site",
+        "truth": false,
+        "verdict": "clear",
+        "reason": null,
+        "queries": 0,
+        "states": 18,
+        "ms": 216.0
+      },
+      {
+        "suite": "cycles",
+        "entry": "opaque_escape",
+        "truth": false,
+        "verdict": "unknown",
+        "reason": "opaque effects at boundary",
+        "queries": 0,
+        "states": 4,
+        "ms": 208.5
+      }
+    ]
+  },
+  "smt": {
+    "constraint_engine": "smt",
+    "repair": "maxsmt-cegis",
+    "verify_repair": false,
+    "repair_scope": "all",
+    "analyzer_sha256": "3276b678dfa967c10c2431e895259497bdfcf8c95c1000b7abceec55320560e1",
+    "input_sha256": {
+      "examples/symbolic_cases.cpp": "814e2b3d3c2959f1d29e28b7f3ddf43f87f613a8e27dea6bbecdabca85d8bec9",
+      "examples/cycles.cpp": "0273f236e762491de1e42901bbe6ff81fe0bd61ed4d079490dffdb0e47f01e72",
+      "acceptance/oracle.txt": "1c87e1d4a98d91e176c6c42d3a535835ba8f5ae9a97ee0c95db5f18e15b97e03"
+    },
+    "summary": [
+      {
+        "suite": "symbolic_cases",
+        "backend": "smt",
+        "engine": "symbolic",
+        "TP": 6,
+        "TN": 7,
+        "FP": 0,
+        "FN": 0,
+        "unknown": 2,
+        "ms": 3266
+      },
+      {
+        "suite": "cycles",
+        "backend": "smt",
+        "engine": "symbolic",
+        "TP": 13,
+        "TN": 18,
+        "FP": 0,
+        "FN": 0,
+        "unknown": 1,
+        "ms": 7554
+      }
+    ],
+    "runs": [
+      {
+        "suite": "symbolic_cases",
+        "entry": "two_allocations",
+        "truth": false,
+        "verdict": "clear",
+        "reason": null,
+        "queries": 0,
+        "states": 3,
+        "ms": 203.8
+      },
+      {
+        "suite": "symbolic_cases",
+        "entry": "two_allocations_ring",
+        "truth": true,
+        "verdict": "cycle",
+        "reason": null,
+        "queries": 0,
+        "states": 4,
+        "ms": 214.8
+      },
+      {
+        "suite": "symbolic_cases",
+        "entry": "rolling_chain",
+        "truth": false,
+        "verdict": "clear",
+        "reason": null,
+        "queries": 0,
+        "states": 23,
+        "ms": 210.8
+      },
+      {
+        "suite": "symbolic_cases",
+        "entry": "last_self",
+        "truth": true,
+        "verdict": "cycle",
+        "reason": null,
+        "queries": 0,
+        "states": 13,
+        "ms": 215.8
+      },
+      {
+        "suite": "symbolic_cases",
+        "entry": "different_returns",
+        "truth": false,
+        "verdict": "clear",
+        "reason": null,
+        "queries": 0,
+        "states": 8,
+        "ms": 196.3
+      },
+      {
+        "suite": "symbolic_cases",
+        "entry": "alias_guard",
+        "truth": true,
+        "verdict": "cycle",
+        "reason": null,
+        "queries": 6,
+        "states": 8,
+        "ms": 233.3
+      },
+      {
+        "suite": "symbolic_cases",
+        "entry": "impossible_alias",
+        "truth": false,
+        "verdict": "clear",
+        "reason": null,
+        "queries": 2,
+        "states": 3,
+        "ms": 190.2
+      },
+      {
+        "suite": "symbolic_cases",
+        "entry": "incompatible_guards",
+        "truth": false,
+        "verdict": "clear",
+        "reason": null,
+        "queries": 6,
+        "states": 8,
+        "ms": 210.3
+      },
+      {
+        "suite": "symbolic_cases",
+        "entry": "compatible_guards",
+        "truth": true,
+        "verdict": "cycle",
+        "reason": null,
+        "queries": 6,
+        "states": 10,
+        "ms": 239.8
+      },
+      {
+        "suite": "symbolic_cases",
+        "entry": "clear_before_exit",
+        "truth": false,
+        "verdict": "clear",
+        "reason": null,
+        "queries": 0,
+        "states": 5,
+        "ms": 207.6
+      },
+      {
+        "suite": "symbolic_cases",
+        "entry": "escapes",
+        "truth": null,
+        "verdict": "unknown",
+        "reason": "opaque effects at boundary",
+        "queries": 0,
+        "states": 4,
+        "ms": 208.8
+      },
+      {
+        "suite": "symbolic_cases",
+        "entry": "integer_guard",
+        "truth": true,
+        "verdict": "cycle",
+        "reason": null,
+        "queries": 2,
+        "states": 5,
+        "ms": 260.8
+      },
+      {
+        "suite": "symbolic_cases",
+        "entry": "impossible_range",
+        "truth": false,
+        "verdict": "clear",
+        "reason": null,
+        "queries": 6,
+        "states": 8,
+        "ms": 215.2
+      },
+      {
+        "suite": "symbolic_cases",
+        "entry": "narrow_range",
+        "truth": true,
+        "verdict": "cycle",
+        "reason": null,
+        "queries": 2,
+        "states": 5,
+        "ms": 230.9
+      },
+      {
+        "suite": "symbolic_cases",
+        "entry": "nonlinear",
+        "truth": null,
+        "verdict": "unknown",
+        "reason": "reachable undefined behavior",
+        "queries": 2,
+        "states": 5,
+        "ms": 227.7
+      },
+      {
+        "suite": "cycles",
+        "entry": "self_cycle",
+        "truth": true,
+        "verdict": "cycle",
+        "reason": null,
+        "queries": 0,
+        "states": 3,
+        "ms": 234.8
+      },
+      {
+        "suite": "cycles",
+        "entry": "weak_self",
+        "truth": false,
+        "verdict": "clear",
+        "reason": null,
+        "queries": 0,
+        "states": 3,
+        "ms": 215.2
+      },
+      {
+        "suite": "cycles",
+        "entry": "cleared",
+        "truth": false,
+        "verdict": "clear",
+        "reason": null,
+        "queries": 0,
+        "states": 4,
+        "ms": 237.2
+      },
+      {
+        "suite": "cycles",
+        "entry": "weak_back",
+        "truth": false,
+        "verdict": "clear",
+        "reason": null,
+        "queries": 0,
+        "states": 5,
+        "ms": 230.2
+      },
+      {
+        "suite": "cycles",
+        "entry": "three_cycle",
+        "truth": true,
+        "verdict": "cycle",
+        "reason": null,
+        "queries": 0,
+        "states": 7,
+        "ms": 235.1
+      },
+      {
+        "suite": "cycles",
+        "entry": "three_chain",
+        "truth": false,
+        "verdict": "clear",
+        "reason": null,
+        "queries": 0,
+        "states": 6,
+        "ms": 217.1
+      },
+      {
+        "suite": "cycles",
+        "entry": "no_field_write",
+        "truth": false,
+        "verdict": "clear",
+        "reason": null,
+        "queries": 0,
+        "states": 3,
+        "ms": 209.3
+      },
+      {
+        "suite": "cycles",
+        "entry": "exclusive",
+        "truth": false,
+        "verdict": "clear",
+        "reason": null,
+        "queries": 2,
+        "states": 7,
+        "ms": 232.0
+      },
+      {
+        "suite": "cycles",
+        "entry": "branch_cycle",
+        "truth": true,
+        "verdict": "cycle",
+        "reason": null,
+        "queries": 2,
+        "states": 7,
+        "ms": 256.2
+      },
+      {
+        "suite": "cycles",
+        "entry": "return_owner",
+        "truth": false,
+        "verdict": "clear",
+        "reason": null,
+        "queries": 0,
+        "states": 4,
+        "ms": 238.6
+      },
+      {
+        "suite": "cycles",
+        "entry": "field_alias",
+        "truth": false,
+        "verdict": "clear",
+        "reason": null,
+        "queries": 0,
+        "states": 7,
+        "ms": 224.5
+      },
+      {
+        "suite": "cycles",
+        "entry": "sibling_field",
+        "truth": true,
+        "verdict": "cycle",
+        "reason": null,
+        "queries": 0,
+        "states": 8,
+        "ms": 227.6
+      },
+      {
+        "suite": "cycles",
+        "entry": "overwritten",
+        "truth": false,
+        "verdict": "clear",
+        "reason": null,
+        "queries": 2,
+        "states": 10,
+        "ms": 234.2
+      },
+      {
+        "suite": "cycles",
+        "entry": "no_single_cut",
+        "truth": true,
+        "verdict": "cycle",
+        "reason": null,
+        "queries": 0,
+        "states": 7,
+        "ms": 232.6
+      },
+      {
+        "suite": "cycles",
+        "entry": "separate_components",
+        "truth": true,
+        "verdict": "cycle",
+        "reason": null,
+        "queries": 0,
+        "states": 6,
+        "ms": 248.2
+      },
+      {
+        "suite": "cycles",
+        "entry": "shared_return_field",
+        "truth": true,
+        "verdict": "cycle",
+        "reason": null,
+        "queries": 0,
+        "states": 8,
+        "ms": 237.6
+      },
+      {
+        "suite": "cycles",
+        "entry": "direct",
+        "truth": false,
+        "verdict": "clear",
+        "reason": null,
+        "queries": 0,
+        "states": 4,
+        "ms": 240.1
+      },
+      {
+        "suite": "cycles",
+        "entry": "mutual",
+        "truth": true,
+        "verdict": "cycle",
+        "reason": null,
+        "queries": 0,
+        "states": 5,
+        "ms": 246.7
+      },
+      {
+        "suite": "cycles",
+        "entry": "linked_calls",
+        "truth": true,
+        "verdict": "cycle",
+        "reason": null,
+        "queries": 0,
+        "states": 9,
+        "ms": 233.5
+      },
+      {
+        "suite": "cycles",
+        "entry": "unlinked_calls",
+        "truth": false,
+        "verdict": "clear",
+        "reason": null,
+        "queries": 0,
+        "states": 12,
+        "ms": 268.5
+      },
+      {
+        "suite": "cycles",
+        "entry": "self_argument",
+        "truth": true,
+        "verdict": "cycle",
+        "reason": null,
+        "queries": 0,
+        "states": 5,
+        "ms": 237.9
+      },
+      {
+        "suite": "cycles",
+        "entry": "aliased_slots",
+        "truth": true,
+        "verdict": "cycle",
+        "reason": null,
+        "queries": 0,
+        "states": 11,
+        "ms": 231.3
+      },
+      {
+        "suite": "cycles",
+        "entry": "copied_slots",
+        "truth": false,
+        "verdict": "clear",
+        "reason": null,
+        "queries": 0,
+        "states": 11,
+        "ms": 227.2
+      },
+      {
+        "suite": "cycles",
+        "entry": "reset_field_ref",
+        "truth": false,
+        "verdict": "clear",
+        "reason": null,
+        "queries": 0,
+        "states": 8,
+        "ms": 234.1
+      },
+      {
+        "suite": "cycles",
+        "entry": "reset_field_copy",
+        "truth": true,
+        "verdict": "cycle",
+        "reason": null,
+        "queries": 0,
+        "states": 8,
+        "ms": 260.7
+      },
+      {
+        "suite": "cycles",
+        "entry": "shared_exit_direct",
+        "truth": false,
+        "verdict": "clear",
+        "reason": null,
+        "queries": 0,
+        "states": 13,
+        "ms": 238.0
+      },
+      {
+        "suite": "cycles",
+        "entry": "nested",
+        "truth": false,
+        "verdict": "clear",
+        "reason": null,
+        "queries": 0,
+        "states": 4,
+        "ms": 228.2
+      },
+      {
+        "suite": "cycles",
+        "entry": "nested_mutual",
+        "truth": true,
+        "verdict": "cycle",
+        "reason": null,
+        "queries": 0,
+        "states": 5,
+        "ms": 255.0
+      },
+      {
+        "suite": "cycles",
+        "entry": "allocated_in_helper",
+        "truth": false,
+        "verdict": "clear",
+        "reason": null,
+        "queries": 0,
+        "states": 12,
+        "ms": 244.7
+      },
+      {
+        "suite": "cycles",
+        "entry": "shared_exit_nested",
+        "truth": false,
+        "verdict": "clear",
+        "reason": null,
+        "queries": 0,
+        "states": 17,
+        "ms": 235.6
+      },
+      {
+        "suite": "cycles",
+        "entry": "repeated_site",
+        "truth": false,
+        "verdict": "clear",
+        "reason": null,
+        "queries": 0,
+        "states": 18,
+        "ms": 226.9
+      },
+      {
+        "suite": "cycles",
+        "entry": "opaque_escape",
+        "truth": false,
+        "verdict": "unknown",
+        "reason": "opaque effects at boundary",
+        "queries": 0,
+        "states": 4,
+        "ms": 235.4
+      }
+    ]
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "entry": "exercise",
+  "repair_grammar": "scope_exit_reset",
+  "status": "VERIFIED_WITHIN_BOUNDS",
+  "reason": "minimum number of insertions in the exit-only grammar",
+  "attempts": [
+    {
+      "round": 1,
+      "atoms": [
+        {
+          "owner": "session",
+          "field": "pending",
+          "field_id": "c:@S@Session@FI@pending"
+        }
+      ],
+      "verification": {
+        "status": "VERIFIED_WITHIN_BOUNDS",
+        "reason": null,
+        "origin": "exit_reset",
+        "selected": [],
+        "behavior_contracts": [],
+        "states": 36,
+        "predicate_queries": 4,
+        "cutoffs": [],
+        "exit_paths": 1,
+        "counterexamples": [],
+        "lock_reads": [],
+        "automatic_release_points": [],
+        "signals2_reexecution": [],
+        "spdlog_reexecution": [],
+        "blackboard_reexecution": [],
+        "paths": [
+          {
+            "witness": {},
+            "events": [],
+            "lifetime": {
+              "line": 68,
+              "live_instances": [],
+              "released_instances": [
+                1
+              ]
+            }
+          }
+        ],
+        "release_boundaries": [
+          {
+            "event": "exit",
+            "line": 68,
+            "witness": {},
+            "opaque": false,
+            "cycle_cores": [],
+            "objects": [
+              {
+                "instance": 1,
+                "allocation": {
+                  "file": "/tmp/tmpxpfv6lyw/bus.cpp",
+                  "line": 6,
+                  "column": 20
+                },
+                "factory_call": null,
+                "ownership": "released",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": []
+              }
+            ],
+            "strong_edges": [],
+            "checks": [
+              {
+                "id": "local_exit",
+                "released": [
+                  1
+                ],
+                "live_at_deadline": [],
+                "permitted_root": [],
+                "uncertain": []
+              }
+            ]
+          }
+        ],
+        "recovery_contracts": [
+          {
+            "id": "local_exit",
+            "basis": "non_escaping_local_exit",
+            "allocation_line": null,
+            "selector_kind": "inferred",
+            "allocation_file": null,
+            "allocation_column": null,
+            "deadline": "exit",
+            "deadline_line": null,
+            "deadline_reached": true,
+            "target_matched": true,
+            "complete": true,
+            "verdict": "satisfied"
+          }
+        ]
+      }
+    }
+  ],
+  "edits": [
+    {
+      "file": "/tmp/tmpxpfv6lyw/bus.cpp",
+      "line": 68,
+      "byte_offset": 1641,
+      "old": "",
+      "new": "if (session) session->pending.reset(); ",
+      "before": "}"
+    }
+  ],
+  "explored_states": 70
+}

@@ -1,0 +1,268 @@
+{
+  "version": 1,
+  "threshold_percent": 70,
+  "detection": "Call the frozen executable on main (implicit) using only -p and --format json. Complete exploration, entry boundary and retained ownership in this single-object probe are required for a positive. Unknown and clear on a positive are misses. False positive denominator is all negatives. A negative is confirmed only when complete and clear.",
+  "repair": "For every reported cycle run the registered M3 exit-reset generator on the void function exercise (sole application function called by main). Only selected byte edits may be applied. Require reanalysis clear at default main, a native rebuild and the exact required observations. Unselected cases have zero repair credit; no manual patch or fallback model. Two gates are unconditional over all positives.",
+  "observations": "After each scheduled emission/log (if absent, sample at the same program point), cumulative controller/route visits, cumulative required writes, weak observer alive, destructor count. After exercise returns, sample alive and destructor count again. For a repaired positive only the post-return pair may change.",
+  "primary_groups": [
+    "all",
+    "signals",
+    "sink"
+  ],
+  "cases": [
+    {
+      "id": "remove_writer_first",
+      "family": "signals",
+      "defines": [
+        "REMOVE",
+        "WRITER_FIRST"
+      ],
+      "positive": true,
+      "expected_original": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0
+      ],
+      "required_after_edit": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "remove_canceller_first",
+      "family": "signals",
+      "defines": [
+        "REMOVE"
+      ],
+      "positive": false,
+      "expected_original": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      "required_after_edit": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "install_second_emission",
+      "family": "signals",
+      "defines": [],
+      "positive": true,
+      "expected_original": [
+        1,
+        0,
+        1,
+        0,
+        2,
+        1,
+        1,
+        0,
+        1,
+        0
+      ],
+      "required_after_edit": [
+        1,
+        0,
+        1,
+        0,
+        2,
+        1,
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "install_single_emission",
+      "family": "signals",
+      "defines": [
+        "ONE_EMISSION"
+      ],
+      "positive": false,
+      "expected_original": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      "required_after_edit": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "severity_warn",
+      "family": "sink",
+      "defines": [
+        "WARN_SECOND"
+      ],
+      "positive": true,
+      "expected_original": [
+        1,
+        0,
+        1,
+        0,
+        2,
+        1,
+        1,
+        0,
+        1,
+        0
+      ],
+      "required_after_edit": [
+        1,
+        0,
+        1,
+        0,
+        2,
+        1,
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "severity_debug",
+      "family": "sink",
+      "defines": [],
+      "positive": false,
+      "expected_original": [
+        1,
+        0,
+        1,
+        0,
+        2,
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      "required_after_edit": [
+        1,
+        0,
+        1,
+        0,
+        2,
+        0,
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "thread_accept_zero",
+      "family": "sink",
+      "defines": [
+        "READ_THREAD",
+        "ACCEPT_ZERO"
+      ],
+      "positive": true,
+      "expected_original": [
+        1,
+        1,
+        1,
+        0,
+        2,
+        2,
+        1,
+        0,
+        1,
+        0
+      ],
+      "required_after_edit": [
+        1,
+        1,
+        1,
+        0,
+        2,
+        2,
+        1,
+        0,
+        0,
+        1
+      ]
+    },
+    {
+      "id": "thread_reject_zero",
+      "family": "sink",
+      "defines": [
+        "READ_THREAD"
+      ],
+      "positive": false,
+      "expected_original": [
+        1,
+        0,
+        1,
+        0,
+        2,
+        0,
+        1,
+        0,
+        0,
+        1
+      ],
+      "required_after_edit": [
+        1,
+        0,
+        1,
+        0,
+        2,
+        0,
+        1,
+        0,
+        0,
+        1
+      ]
+    }
+  ]
+}

@@ -5,6 +5,7 @@
 #include <map>
 #include <z3++.h>
 #include "smt_integers.hpp"
+#include "summaries/callback_protocol.hpp"
 
 // A path owns only indices into the per-entry solver and one coherent model.
 // Paths can be copied/forked without mutating assertions in sibling paths.
@@ -97,6 +98,13 @@ public:
     }
 
     z3::expr boolean(bool value) { return ctx.bool_val(value); }
+    z3::expr bits(uint64_t value,unsigned width) { return ctx.bv_val(value,width); }
+    z3::expr current_thread_id(SmtPath& path,unsigned width) {
+        // The synchronous sink runs in the caller's thread on this path.
+        auto id=ctx.bv_const("spdlog_current_thread_id",width);
+        append(path,id!=0);
+        return id;
+    }
     const ScalarEnv& inputs() const { return parameters; }
     std::map<std::pair<unsigned,std::string>,std::map<std::string,std::string>> undefined;
     std::optional<ScalarExpr> translate(Cursor c, const ScalarEnv& env, const ScalarEnv& results) {
@@ -113,6 +121,13 @@ public:
             x->value = convert_integer(x->value,*from,*type);
             return x;
         }
+        if (c.kind==CXCursor_MemberRefExpr && callback_protocol::message_field(c)) {
+            auto it=env.find(position(c));
+            if (it!=env.end()) return ScalarExpr{it->second,{}};
+            return {};
+        }
+        if (c.kind==CXCursor_DeclRefExpr && clang_getCursorReferenced(c).kind==CXCursor_EnumConstantDecl)
+            return ScalarExpr{bits(clang_getEnumConstantDeclValue(clang_getCursorReferenced(c)),type->bits),{}};
         if (c.kind == CXCursor_DeclRefExpr || c.kind == CXCursor_CallExpr) {
             const auto& table = c.kind == CXCursor_CallExpr ? results : env;
             auto id = position(c.kind == CXCursor_CallExpr ? c : clang_getCursorReferenced(c));
