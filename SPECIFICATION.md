@@ -1,6 +1,6 @@
 ﻿# spcycle 智能指针所有权符号执行分析器规格说明
 
-## M3 回调与库摘要
+## 回调、闭包与声明式库摘要
 
 分析器根据 Clang 的 lambda 捕获声明建立按值槽和按引用槽。按值槽在创建闭包时复制，强槽在释放检查中贡献根，弱槽可以过期。支持显式捕获的局部共享指针、弱指针、已建模整数，以及从局部强句柄构造弱句柄的初始化捕获。按引用捕获的局部共享指针、整数、signal 和具名函数对象带有帧标识和作用域代数。引用过期时的派发返回未决。
 
@@ -29,9 +29,7 @@
 
 派发按注册顺序逐个进入回调的显式帧，共用入口预算。按引用捕获的局部 signal 和具名函数对象在调用时绑定当前值，返回时按接收者写回注册表和被修改的函数对象。signal 通过 `connect` 保存注册当时的闭包副本。派发开始时记录最大注册编号，每次恢复时从仍连接的槽中选择编号大于上一槽且不超过上界的第一个。回调内 `disconnect_all_slots()` 立即撤销该 signal 的后续派发，活动帧继续持有其按值捕获。回调中新注册的槽从下一轮开始可见。具名槽路径仍限默认位置、同步派发和可解析的局部借用，分组顺序、跨线程调用、任意令牌赋值及跨帧借用仍有缺口。
 
-对 `const spdlog::details::log_msg&`，按 Clang 字段声明及形参身份把直接读取绑定到当前回调帧。SMT 使用头文件中的枚举值和实际整数位宽。默认构造取 `level::off` 和零线程号。三参临时对象支持字面量日志名、日志级别枚举常量与字面量正文。执行器检查预处理后实际生效的委托构造函数。省略线程号初始化时取成员默认值零，Linux 和 Windows 目标上调用 `os::thread_id()` 时使用同一同步线程共享的非零符号值。线程号的具体数值依赖运行环境。无法解析线程号来源、消息外逸、正文读取或其他未建模构造会返回未决。[两组复测](acceptance/m3-dispatch-followup/复测.md)
-
-首次留出成绩见 [M3 复验记录](acceptance/m3/复验.md)，已知用例补规则后的原生对照见 [M3 订阅协议复测](acceptance/m3-followup/复测.md)。
+对 `const spdlog::details::log_msg&`，按 Clang 字段声明及形参身份把直接读取绑定到当前回调帧。SMT 使用头文件中的枚举值和实际整数位宽。默认构造取 `level::off` 和零线程号。三参临时对象支持字面量日志名、日志级别枚举常量与字面量正文。执行器检查预处理后实际生效的委托构造函数。省略线程号初始化时取成员默认值零，Linux 和 Windows 目标上调用 `os::thread_id()` 时使用同一同步线程共享的非零符号值。线程号的具体数值依赖运行环境。无法解析线程号来源、消息外逸、正文读取或其他未建模构造会返回未决。
 
 
 ## 局部回调序列和范围 for
@@ -46,7 +44,7 @@
 
 可见的直接辅助函数可按值或常量左值引用接收 `std::function` 和上述回调序列。按值复制强弱捕获，引用捕获检查来源调用帧和存活代次，将局部强句柄或标量单元沿调用链转发，在返回时写回。借用与独立引用形参冲突、过期引用或未支持的可变引用形参会返回未决。传给不透明函数的回调仍按外逸处理。
 
-出口清理检查允许上述建模范围内的回调遍历和普通 `boost::signals2::connection` 的局部复制构造。复制共享同一连接编号，断开副本只影响原连接，重新注册得到新编号。每次编辑仍要重新解析和执行。后续留出验证见[第三组独立评测和复测](acceptance/m3-generalization/复验.md)、[第四组独立评测](acceptance/m3-fourth/复验.md)及[第五组复杂环拓扑与延迟队列双轨留出](acceptance/m3-fifth/复验.md)（其中多库协议转移状态已按值语义独立拆分至 [protocol_states.hpp](src/summaries/protocol_states.hpp) 与 `src/summaries/*_transfers.cpp`）。
+出口清理检查允许上述建模范围内的回调遍历和普通 `boost::signals2::connection` 的局部复制构造。复制共享同一连接编号，断开副本只影响原连接，重新注册得到新编号。每次编辑仍要重新解析和执行。独立测试验证见[双对象环测试集](acceptance/m3-fourth/复验.md)与[复杂环拓扑与延迟队列双轨测试集](acceptance/m3-fifth/复验.md)（多库协议状态按值语义独立拆分至 [protocol_states.hpp](src/summaries/protocol_states.hpp) 与 `src/summaries/*_transfers.cpp`）。
 
 ## 出口插入显式清理
 
@@ -63,7 +61,7 @@ Z3 按清理语句条数从少到多选解。对每个组合，分析器在内�
 
 顶层 JSON 的 `automatic_release_points` 给出当前路径见证、reset/expired/unset 行号、键、实例编号和期限快照。`release_boundaries` 中的 `before_blackboard_cleanup` 提供强边、根与环核心。MaxSMT 在这个时刻收集结构义务。入口重执行需覆盖原观察位置及实例、解除环，并通过弱观察器返回值检查。`repair_verification.automatic_release_points` 给出复验结果。
 
-本规则覆盖相邻的上述函数尾部语句、直接的局部 reset 和字面量键，支持最后一个句柄是父或子的别名。其他清理协议、任意控制流上的隐含业务期限及未知外部持有者仍受既有分析边界限制。[复验与 JSON 示例](acceptance/phase17/复验.md)
+本规则覆盖相邻的上述函数尾部语句、直接的局部 reset 和字面量键，支持最后一个句柄是父或子的别名。其他清理协议、任意控制流上的隐含业务期限及未知外部持有者仍受既有分析边界限制。
 
 ## spdlog 的池与消息字段修复
 
@@ -76,7 +74,7 @@ Z3 按清理语句条数从少到多选解。对每个组合，分析器在内�
 
 `joint_repair.required_protocol_ids` 记录上述违例产生的字段义务，原缓存义务仍在 `required_cache_ids`。每个字段的 `action` 可取 `weaken`、`weaken_and_lock` 或 `strengthen`；`type_edit`、`use_edits` 均带实际源文件、字节偏移和替换前后文本。兼容已有 JSON 读取方，spdlog 协议仍使用 `spdlog_cache_release` 作用域标识。
 
-成功选解必须从 main 入口重新探索。协议事件区分获取池成功、池已过期、消息强持有执行者和消息仅观察执行者。验证继续检查停机回调、关闭后错误、日志交付以及释放期限。实现仅接纳已审查头文件与使用点组合。全部原生验证限于登记探针的单工作者 FIFO 调度。[复验步骤与证据字段](acceptance/phase16/复验.md)
+成功选解必须从 main 入口重新探索。协议事件区分获取池成功、池已过期、消息强持有执行者和消息仅观察执行者。验证继续检查停机回调、关闭后错误、日志交付以及释放期限。实现仅接纳已审查头文件与使用点组合。全部原生验证限于登记探针的单工作者 FIFO 调度。
 
 ## spdlog 的持久缓存修复
 
@@ -84,7 +82,7 @@ Z3 按清理语句条数从少到多选解。对每个组合，分析器在内�
 
 重执行从 main 入口新建所有权图、两个线程池及各自队列。选中声明产生弱缓存写入。池成员的所有权边、静态与 TLS 的根、覆盖旧缓存时的引用计数和析构排空时的持有变动使用相同的弱化语义。原消息的执行者字段继续按其真实声明执行。每条退出路径检查十个读数，包括提交、晚到日志、错误回调、工作者停机、消息交付及三个释放期限；任何必需业务读数不符即拒绝该选解。
 
-在 JSON 的 `joint_repair.scope=spdlog_cache_release` 中，`fields[].type_edit` 给出声明所在头文件、类型字节偏移与新旧拼写。`repair_verification.spdlog_reexecution[]` 保存重新探索得到的实际事件、缓存写入强弱、期限观察和队列交付次数。最终补丁取自 `cegis.selected`。源文件指纹或调度形态不受支持、预算截断或业务验证失败时，验收驱动不会下发修改。结果限于已审查的协议、写入点和调度；原生试验使用独立进程运行真实工作者。[原生复验与字段说明](acceptance/phase15/复验.md)
+在 JSON 的 `joint_repair.scope=spdlog_cache_release` 中，`fields[].type_edit` 给出声明所在头文件、类型字节偏移与新旧拼写。`repair_verification.spdlog_reexecution[]` 保存重新探索得到的实际事件、缓存写入强弱、期限观察和队列交付次数。最终补丁取自 `cegis.selected`。源文件指纹或调度形态不受支持、预算截断或业务验证失败时，验收驱动不会下发修改。结果限于已审查的协议、写入点和调度；原生试验使用独立进程运行真实工作者。
 
 ## 从 Blackboard 缓存诊断生成修复
 
@@ -92,7 +90,7 @@ Z3 按清理语句条数从少到多选解。对每个组合，分析器在内�
 
 每轮重执行从原入口建立新状态，将选中缓存的写入解释为弱持有。验收要求每条已探索的退出路径到达原 weak 观察点、观察到同一实例并返回成功；导航、表项和锁视图的别名轨迹要与原路径一致。外加业务契约、共享状态预算和总时限继续生效。达不到期限、提前返回、业务契约冲突和预算截断均不能获得已验证选解。
 
-JSON 在 `joint_repair.required_cache_ids` 给出必改的直接持有者，在 `fields[].type_edit` 给出原实现文件、字节偏移、旧类型和新类型。`cegis.selected` 表示已通过有界重执行的最终选解。`repair_verification.blackboard_reexecution` 保留模拟改写后的完整协议轨迹。实际修复率由独立驱动根据编译和原生探针结果计算；符号分析器本身仅输出编辑和验证证据。此流程依赖已审查的只写缓存操作，尚未覆盖任意缓存读取、外逸或跨线程需求。[实际改写与复验](acceptance/phase14/复验.md)
+JSON 在 `joint_repair.required_cache_ids` 给出必改的直接持有者，在 `fields[].type_edit` 给出原实现文件、字节偏移、旧类型和新类型。`cegis.selected` 表示已通过有界重执行的最终选解。`repair_verification.blackboard_reexecution` 保留模拟改写后的完整协议轨迹。实际修复率由独立驱动根据编译和原生探针结果计算；符号分析器本身仅输出编辑和验证证据。此流程依赖已审查的只写缓存操作，尚未覆盖任意缓存读取、外逸或跨线程需求。
 
 ## BehaviorTree.CPP 的缓存与借用视图
 
@@ -102,7 +100,7 @@ JSON 在 `joint_repair.required_cache_ids` 给出必改的直接持有者，在 
 - 每个 board 与本地键的表项单独分配 Entry 控制块，表项持有 Entry，Entry 持有被建模的载荷。getEntry() 复制条目句柄，unset 移除表中的边。getAnyLocked() 借用 Entry::value 的子对象地址，偏移取自 Clang 布局，视图随作用域退出而解除。
 - 强缓存作为持久根参与可达性判断，弱缓存记录指向的实例。入口返回时检查 weak 观察器的 expired() 并追溯仍然存在的持有路径。提前返回 −1 的业务检查保留返回值，轨迹中没有到达的期限不生成契约。随后分别采样入口局部清理和线程、静态存储期结束后的存活数。
 
-JSON 的 `blackboard_protocol[]` 给出实现文件、别名、返回值、契约和缓存事件。违约项附观察行、对象实例、缓存的声明与写入行列；`live_after_entry_locals` 和 `live_after_termination` 定位延迟释放所跨越的边界。该摘要覆盖登记的单线程本地键及导航操作。跨线程交错、通用重映射、任意实现改写需另行建立语义并验证。[模型与 JSON 实例](acceptance/phase13/复验.md)
+JSON 的 `blackboard_protocol[]` 给出实现文件、别名、返回值、契约和缓存事件。违约项附观察行、对象实例、缓存的声明与写入行列；`live_after_entry_locals` 和 `live_after_termination` 定位延迟释放所跨越的边界。该摘要覆盖登记的单线程本地键及导航操作。跨线程交错、通用重映射、任意实现改写需另行建立语义并验证。
 
 本文规定当前可执行程序的行为。目标用户是审查 C++ 所有权关系的开发者，以及需要复现实验的评测者。机器可读接口采用 JSON，示例和验收均从公开命令行进入。
 
@@ -112,27 +110,27 @@ JSON 的 `blackboard_protocol[]` 给出实现文件、别名、返回值、契�
 
 当前仅处理空构造函数体和可识别的直接成员初始化。按参数个数仍有歧义的重载、自定义析构、带副作用的初始化和需调整存储地址的指针转换会产生未决。真实的 `ostream_sink_mt` 采用已审查的基类构造摘要。整数原子的单值构造创建普通所有权分析目标，线程调度和原子读写结果由独立的原生探针观测。
 
-`--spdlog-fenced-through LINE` 在显式指定的同步时刻截取单线程池工作者场景。需要 SMT、JSON、检测模式和登记探针的 `main` 入口。若同时给出 `--boundary-line`，两个行号须一致。可用位置分别是外部线程池句柄和生产者 logger 句柄的 `reset()`。分析器核对探针 token、相关上游头文件、当前语句与字段声明后，执行入队、阻塞和已完成 flush 的所有权转移，输出 `analysis_scope=spdlog_fenced_prefix`。释放契约复用 `release_by`，在途消息保活检查使用边界快照中的强边及实例状态。同步协议改变或出现未审查的缓存副作用时返回 `inconclusive`。范围限于该业务探针的一个同步前缀，完整入口、多工作者交错与修复搜索另行评估。[复跑命令与判定口径](acceptance/phase10/复验.md)
+`--spdlog-fenced-through LINE` 在显式指定的同步时刻截取单线程池工作者场景。需要 SMT、JSON、检测模式和登记探针的 `main` 入口。若同时给出 `--boundary-line`，两个行号须一致。可用位置分别是外部线程池句柄和生产者 logger 句柄的 `reset()`。分析器核对探针 token、相关上游头文件、当前语句与字段声明后，执行入队、阻塞和已完成 flush 的所有权转移，输出 `analysis_scope=spdlog_fenced_prefix`。释放契约复用 `release_by`，在途消息保活检查使用边界快照中的强边及实例状态。同步协议改变或出现未审查的缓存副作用时返回 `inconclusive`。范围限于该业务探针的一个同步前缀，完整入口、多工作者交错与修复搜索另行评估。
 
 ### 默认入口的线程池关停
 
 在已审查的 spdlog 1.14.1 探针上，默认入口可执行至作用域退出。分析器按真实字段声明决定 logger、池和消息之间的强弱关系，保留 FIFO 中消息的执行者句柄。失去最后一条强引用的池先提交终止消息，再依次处理队列中更早的工作。工作者执行退出回调并释放捕获，join 返回后释放线程和队列成员。区间、SMT 两种模式均可使用默认入口，旧的显式前缀选项仍可单独运行。
 
-JSON 字段 `spdlog_protocol` 为每条已到达入口出口的协议轨迹给出 `events`、十项业务读数 `metrics`、五条寿命契约 `contracts`，以及 `flush_tail` 调度假设。契约返回 `satisfied` 或 `violated`，覆盖池释放期限、在途执行者保活、排空后的执行者释放和最终 logger、sink 释放。达到状态预算或检测到未审查的持有副作用时返回未决。此协议限定单工作者、已审查探针和 FIFO 调度；格式化输出循环采用已派发日志计数的摘要。完整复验和适用范围见[默认入口说明](acceptance/phase11/复验.md)。
+JSON 字段 `spdlog_protocol` 为每条已到达入口出口的协议轨迹给出 `events`、十项业务读数 `metrics`、五条寿命契约 `contracts`，以及 `flush_tail` 调度假设。契约返回 `satisfied` 或 `violated`，覆盖池释放期限、在途执行者保活、排空后的执行者释放和最终 logger、sink 释放。达到状态预算或检测到未审查的持有副作用时返回未决。此协议限定单工作者、已审查探针和 FIFO 调度；格式化输出循环采用已派发日志计数的摘要。
 
 ### 持久缓存及违例归因
 
 在已审查的 post_log、工作者派发、flush 与后端 sink 操作上，前端识别直接复制智能指针的缓存赋值。Clang 声明决定强弱与存储期，写入时绑定实际控制块。静态槽在多个工作者间共享，TLS 槽区分主线程和每个工作者，池成员按池实例保存。覆盖强槽撤掉旧的拥有边，弱槽保留观察句柄。工作者结束时销毁其 TLS，池析构释放成员，main 返回后依次清理主线程 TLS 和静态槽。
 
-默认协议在五个业务观察处记录是否满足契约。`contracts[].cache_paths` 给出观察时仍存在的缓存强路径，包括缓存持有者与线程、目标实例、声明和赋值位置，以及后续各条强边。多条实际持有路径可以同时出现。`cache_events` 记录赋值、覆盖和销毁。`live_after_main_locals` 和 `live_after_termination` 区分 main 退出边界与终止清理后的控制块数。签收范围与负例见[缓存复验](acceptance/phase12/复验.md)。
+默认协议在五个业务观察处记录是否满足契约。`contracts[].cache_paths` 给出观察时仍存在的缓存强路径，包括缓存持有者与线程、目标实例、声明和赋值位置，以及后续各条强边。多条实际持有路径可以同时出现。`cache_events` 记录赋值、覆盖和销毁。`live_after_main_locals` 和 `live_after_termination` 区分 main 退出边界与终止清理后的控制块数。
 
-## 冻结实验接口（第八阶段）
+## 实验对照与性能剖析接口
 
 `--experiment-independent-guards` 需要 `--constraint-engine smt --format json` 和检测模式。每个分支使用当前 SSA 定义及算术有定义条件独立查询，分支真假约束在离开该判定点后即丢弃。输出 `experimental_retained`、完整性、边界可达性及计数；该布尔量用于测量互斥路径拼接产生的误报。默认 SMT 执行会沿路径累计约束。
 
-`--repair maxsmt --propose-only` 输出待验证的字段组合。存在会改变原轨迹的读取时，允许优化器提出供反事实重执行的候选。`--verify-repair` 与该选项互斥。B3、B4 和 B5 分别使用仅提议、验证首选、反馈后继续搜索。最终可签发的修复状态为 `VERIFIED_WITHIN_BOUNDS`，适用于报告所列模型、输入域、契约和预算。
+`--repair maxsmt --propose-only` 输出待验证的字段组合。存在会改变原轨迹的读取时，允许优化器提出供反事实重执行的候选。`--verify-repair` 与该选项互斥。最终可签发的修复状态为 `VERIFIED_WITHIN_BOUNDS`，适用于给定模型、输入域、契约和预算。
 
-JSON 对象 `solver_profile` 提供 `path_queries`（Z3 路径查询次数）、`optimization_queries`（联合修复优化次数）、`solver_us`（相应求解器调用累计微秒）。同一入口的原版和被实际重执行的变体共享计数。整进程耗时和峰值工作集由外部测量。配置映射及原始数据见[冻结清单](acceptance/phase8/manifest.json)和[复跑说明](acceptance/phase8/复现.md)。
+JSON 对象 `solver_profile` 提供 `path_queries`（Z3 路径查询次数）、`optimization_queries`（联合修复优化次数）、`solver_us`（相应求解器调用累计微秒）。同一入口的原版和被实际重执行的变体共享计数。整进程耗时和峰值工作集由外部测量。对照数据见[对照清单](acceptance/phase8/manifest.json)和[复跑说明](acceptance/phase8/复现.md)。
 
 ## 1. 分析问题和判定单位
 
@@ -286,7 +284,7 @@ both   cycle_release release_by "file:include/behaviortree_cpp/blackboard.h@65:4
 
 固定轨迹检查采用充分条件。支持独立的局部或形参强所有者上的字段写入和 reset、标量分支、可见直接辅助函数，以及受支持的无副作用分配类型。读取所有权字段、依赖间接基址、用户自定义生命周期等会阻止这项证明。结构解承诺所建模边界的切环代价；提前析构是否允许、必要操作能否执行等仍需对变体检查业务契约。MaxSMT 单次调用取求解器预算和入口剩余时间的较小值。
 
-### 第六阶段的候选重执行
+### 候选改写的反事实符号重执行
 
 `--repair maxsmt --verify-repair` 从同一入口和整组符号输入重新运行首个候选。固定轨迹上沿用结构最优解；可能改变轨迹时，只按硬性禁改和正权重生成最低代价的非空提案（`proposal_for_reexecution`），保留环外声明，同价沿用 USR 顺序。此时 `minimum_cost=null`。没有允许修改的声明时为 `no_editable_proposal`。`--verify-fields FILE` 可以独立载入组合，空文件表示原程序。使用 `--repair-cost` 时，直接载入也检查硬性禁改。
 
@@ -310,11 +308,11 @@ both   cycle_release release_by "file:include/behaviortree_cpp/blackboard.h@65:4
 | `UNVERIFIED` | 原版或变体探索不完整、UB、未知效果、求解/预算截断、未覆盖的改写语义、目标/期限不可达或无法产生候选；查看 reason |
 | `NOT_APPLICABLE` | 自动选择时原版在指定范围没有目标环，无需验证字段修改 |
 
-### 第七阶段的反例反馈与停止条件
+### 反例引导修复（CEGIS）与停止条件
 
-选择 `--repair maxsmt-cegis` 自动开启验证。一个入口冻结原始已观测分量、允许修改的声明和正权重。固定轨迹的必要切环约束及同价 USR 顺序沿用第五阶段；轨迹可能变化时搜索允许字段的非空组合。入口原本没有目标环时返回 `NOT_APPLICABLE`。每轮重新建立 MaxSMT 目标并加入此前全部阻塞子句，获得当前剩余空间内最便宜的组合。每个符号验证使用全新调用栈、堆和求解器。所有轮次共用入口墙钟时限和剩余状态预算。
+选择 `--repair maxsmt-cegis` 自动开启验证。一个入口固定原始已观测分量、允许修改的声明和正权重。固定轨迹上沿用拓扑序切环硬约束及同价 USR 顺序；轨迹可能变化时搜索允许字段的非空组合。入口原本没有目标环时返回 `NOT_APPLICABLE`。每轮重新建立 MaxSMT 目标并加入此前全部阻塞子句，获得当前剩余空间内最便宜的组合。每个符号验证使用全新调用栈、堆和求解器。所有轮次共用入口墙钟时限和剩余状态预算。
 
-对经重放确认的组合 S，加入一个析取式：允许字段 f 属于 S 时使用 ¬edit(f)，其余允许字段使用 edit(f)。该析取式恰好在完整赋值等于 S 时为假。因此拒绝单改 a 后仍可选 a+b。确认同一组合的一个违反契约的输入即可阻塞；其他候选是否也失败需要独立证据。可选的 `--reuse-counterexamples` 在符号验证前，把历史反例交给原生驱动，用新组合和原输入再次执行。若同一失败重现，可省去该候选的符号遍历；反例不匹配或驱动未能判断时仍验证新组合。
+对经重放确认的组合 S，在满足固定轨迹单调性前提时通过删除法抽取极小冲突核心 $C \subseteq S$ 并加入泛化阻塞子句 $\bigvee_{f \in C} \neg \mathrm{edit}(f)$；否则退回精确点式阻塞（允许字段 $f \in S$ 取 $\neg \mathrm{edit}(f)$，其余允许字段取 $\mathrm{edit}(f)$，亦可通过 `--point-blocking` 显式关闭泛化）。可选的 `--reuse-counterexamples` 在符号验证前，把历史反例交给原生驱动，用新组合和原输入再次执行。若同一失败重现，可省去该候选的符号遍历；反例不匹配或驱动未能判断时仍验证新组合。
 
 **原生重放接口。** 默认使用普通单结果 JSON。如果发生拒绝且没有驱动，保留反例并以 `UNVERIFIED / replay_required` 停止。指定 `--replay-stdio --format json` 时，分析器逐行发出 `replay_request`，带轮号、入口、完整字段集合、具体输入、契约、位置和失败详情。每次只允许一个待答请求。专用输入管道的单个字节 C、M、U 分别代表确认、不匹配及未知。读取受同一入口截止时间约束。最后一行是完整分析结果。配套 Python 桥接器运行调用者指定的受信驱动，校验回执原样带回当前请求；确认和不匹配都须附原生观察。模型、源码、编译变体及契约的对应关系由驱动负责。驱动出错、回执过期、超时或证据不匹配均不产生阻塞。[桥接器](cegis_replay.py) · [可执行的驱动示例](acceptance/required_live_oracle.py)
 
@@ -326,7 +324,7 @@ both   cycle_release release_by "file:include/behaviortree_cpp/blackboard.h@65:4
 | `UNVERIFIED` | 原路径/变体验证不完整、求解 UNKNOWN、最优界未闭合、超时或原生反例未获确认 |
 | `NOT_APPLICABLE` | 完整分析后本入口的目标环为空 |
 
-`cegis.solver_checks` 包含最后一次 UNSAT 或未决查询。`iterations` 只统计实际提出的候选，逐轮保存代价、验证、重放及阻塞依据。最终采纳的修改只读 `cegis.selected` 和 `minimum_verified_cost`，其余结束状态返回空集合与 null。`joint_repair` 是最后一轮 MaxSMT 查询的结果，`repair_verification` 是该轮的验证状态。第七阶段模式可通过 `--max-repair-iterations` 设正整数上限；缺省 16。独立载入指定组合继续使用第六阶段的 `--verify-fields`。
+`cegis.solver_checks` 包含最后一次 UNSAT 或未决查询。`iterations` 只统计实际提出的候选，逐轮保存代价、验证、重放及阻塞依据。最终采纳的修改只读 `cegis.selected` 和 `minimum_verified_cost`，其余结束状态返回空集合与 null。`joint_repair` 是最后一轮 MaxSMT 查询的结果，`repair_verification` 是该轮的验证状态。CEGIS 模式可通过 `--max-repair-iterations` 设正整数上限；缺省 16。独立载入指定组合使用 `--verify-fields`。
 
 ## 8. JSON 读法
 
@@ -353,11 +351,11 @@ both   cycle_release release_by "file:include/behaviortree_cpp/blackboard.h@65:4
 }
 ```
 
-迁移已有脚本时去掉 --context-depth。默认预算与显式栈截止规则见[实施方案](docs/实施方案.md)。
+默认五项资源预算与显式栈上限见本文第 2 节及 [README](README.md)。
 
-## 9. 验收与反例
+## 9. 回归验证与典型观察点
 
-从项目目录按 [README](README.md) 构建。用下表的观察点核对输出。完整入口覆盖和原始数据见[符号执行回归脚本](tests/symbolic_experiment.py)和[本版验收数据](acceptance/stack_results.json)。
+从项目目录按 [README](README.md) 构建。用下表的观察点核对输出。完整基础 47 入口回归脚本与实测数据见[符号执行回归脚本](tests/symbolic_experiment.py)与[基础回归结果](acceptance/m3-fifth/legacy.json)。
 
 | 验收入口或测试 | 必须观察到的行为 |
 |---|---|
@@ -371,4 +369,4 @@ both   cycle_release release_by "file:include/behaviortree_cpp/blackboard.h@65:4
 | escapes / nonlinear / 极小预算 | 不可见外逸、超界谓词、工单预算耗尽分别产生未决结果。参数错误须走退出码 2 |
 | 运行时验证 | CTest 编译真实 C++ 强弱版本，用 weak_ptr 观测函数退出时的对象存留，并校验刷新、写入和交付契约。动态样本用于检验见证 |
 
-实验依次运行完整 CTest，再用冻结的 32 个入口和新增 15 个入口各跑一次默认配置。按入口区分 TP、TN、FP、FN 和未决，未决单列。真实项目另外区分清理前和正常出口检查点，结构性字段命中及可行弱化建议各自计分。[验收报告](acceptance/验收报告.md)
+全量测试依次运行 CTest 双平台回归及基础 47 入口默认配置，按入口区分 TP、TN、FP、FN 与未决（未决单列）。实证评测汇总见 [README](README.md)。

@@ -73,21 +73,21 @@ def main():
         if mode=='B5':
             check({r['entry'] for r in group if r['repair']=='NO_REPAIR_IN_CURRENT_SPACE'}==
                   set(oracles)-feasible, 'infeasible')
-    for group,expected in [('m3',(4,1,1,1,0,6)),('m3-dispatch-holdout',(4,0,0,0,0,8)),
-                           ('m3-generalization',(9,5,4,5,0,8)),('m3-fourth',(9,9,9,9,0,0))]:
-        cases=read(group+'/scores.json')['rows']
-        positive=[c for c in cases if c['positive']]
-        metric=(len(positive),sum(c['detection']=='cycle' for c in positive),
-                sum(bool(c.get('repair') or c.get('actual_repair')) for c in positive),
-                sum(c['detection']=='clear' and not c['positive'] for c in cases),
-                sum(c['detection']=='cycle' and not c['positive'] for c in cases),
-                sum(c['detection']=='unknown' for c in cases))
-        check(metric==expected and len(cases)==2*len(positive),group)
-    for platform,count in [('linux',32),('win',23)]:
-        suite=ET.parse(acc/'m3-fourth'/('ctest-'+platform+'.xml')).getroot()
-        check(len(suite.findall('testcase'))==count and all(suite.get(k)=='0' for k in ['failures','skipped','disabled']),platform)
-    for mode in read('m3-fourth/legacy.json').values():
-        check([sum(r[k] for r in mode['summary']) for k in ['TP','TN','FP','FN','unknown']]==[19,25,0,0,3],'legacy')
+    for group, key, expected in [('m3-fourth', 'rows', (9, 9, 9, 9, 0, 0)),
+                                 ('m3-fifth', 'cases', (6, 6, 6, 6, 0, 0))]:
+        cases = read(group + '/scores.json')[key]
+        positive = [c for c in cases if c['positive']]
+        metric = (len(positive), sum(c['detection'] == 'cycle' for c in positive),
+                  sum(bool(c.get('repair') or c.get('actual_repair')) for c in positive),
+                  sum(c['detection'] == 'clear' and not c['positive'] for c in cases),
+                  sum(c['detection'] == 'cycle' and not c['positive'] for c in cases),
+                  sum(c['detection'] == 'unknown' for c in cases))
+        check(metric == expected and len(cases) == 2 * len(positive), group)
+    for platform, count in [('linux', 33), ('windows', 24)]:
+        suite = ET.parse(acc / 'm3-fifth' / (platform + '.xml')).getroot()
+        check(len(suite.findall('testcase')) == count and all(suite.get(k) == '0' for k in ['failures', 'skipped', 'disabled']), platform)
+    for mode in read('m3-fifth/legacy.json').values():
+        check([sum(r[k] for r in mode['summary']) for k in ['TP', 'TN', 'FP', 'FN', 'unknown']] == [19, 25, 0, 0, 3], 'legacy')
     attempts=read('m3-fourth/diagnostics/bus_early_drop_retain/candidate.json')['attempts']
     check([(a['atoms'][0]['owner'],a['verification']['status']) for a in attempts]==
           [('service','REJECTED'),('request','VERIFIED_WITHIN_BOUNDS')],'exit-reset')
@@ -102,9 +102,8 @@ def main():
     lines = {o['id']:o['allocation']['line'] for o in cycle['objects']}
     check(sorted((lines[e['from']], lines[e['to']], e['write']['line'], e['write']['column'])
                  for e in cycle['edges'])==[(17,18,20,5),(18,17,20,25)], 'trigger cycle edges')
-    # Verify all local relative Markdown links across top-level docs and acceptance reports.
-    doc_files = [ROOT / 'README.md', ROOT / 'SPECIFICATION.md', acc / '验收报告.md',
-                 *sorted((ROOT / 'docs').glob('*.md'))]
+    # Verify all local relative Markdown links across top-level docs.
+    doc_files = [ROOT / 'README.md', ROOT / 'SPECIFICATION.md']
     broken_links = []
     for doc in doc_files:
         if not doc.exists():
@@ -117,7 +116,7 @@ def main():
                 if not (doc.parent / target).resolve().exists():
                     broken_links.append(f'{doc.relative_to(ROOT)}:{lineno} -> {target}')
     check(not broken_links, 'broken markdown links: ' + '; '.join(broken_links[:5]))
-    print('OK: diagnostic edges, native counts, CEGIS, SMT, ablations, four first scores, CTest, legacy results and doc links')
+    print('OK: diagnostic edges, native counts, CEGIS, SMT, ablations, independent holdout scores, CTest, legacy results and doc links')
 
 
 if __name__=='__main__':

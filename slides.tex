@@ -629,27 +629,27 @@ LeakSanitizer（全枚举/主动扫描） & 6/6\textsuperscript{*} & \muted{0/4\
 \end{tikzpicture}
 \end{column}
 \begin{column}{.50\textwidth}
-\subh{B. 独立未见测试集（第 4/5 批，15 对）}
+\subh{B. 独立未见测试集（共 15 对 / 30 个程序）}
 \scriptsize\renewcommand{\arraystretch}{1.22}\setlength{\tabcolsep}{2.5pt}
 \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xcccc@{}}
 \toprule
-冻结留出批次与场景 & 检出 & 实修 & 误报 & 未决 \\
+独立留出场景与修复路线 & 检出 & 实修 & 误报 & 未决 \\
 \midrule
-第 4 批：事件总线 / 三库双环（9 对） & \good{9/9} & \good{9/9} & 0/9 & 0/18 \\
-第 5 批：三节点 / 八字形 / 延迟队列 & \good{4/4} & \good{4/4} & 0/4 & 0/8 \\
-第 5 批：尾部保活 / 异步池弱化 & \good{2/2} & \good{2/2} & 0/2 & 0/4 \\
+同步双环：事件总线 / 三库（9 对） & \good{9/9} & \good{9/9} & 0/9 & 0/18 \\
+复杂环与延迟队列（出口清理，4 对） & \good{4/4} & \good{4/4} & 0/4 & 0/8 \\
+尾部保活与异步池（CEGIS 弱化，2 对） & \good{2/2} & \good{2/2} & 0/2 & 0/4 \\
 \midrule
 \textbf{合计（首次零样本，双轨修复）} & \good{15/15} & \good{15/15} & \good{0/15} & \good{0/30} \\
 \bottomrule
 \end{tabularx}
 \vspace{1.4mm}
 \boxcard[TintBlue]{\scriptsize
-\textbf{验证与外推边界}：第 5 批新增复杂环拓扑、声明式 JSON 延迟队列摘要及\textbf{出口清理 + CEGIS 弱化}双轨（全经实改、重编与双进程实测）；异步限于确定性队列调度，未涵盖多线程竞争。
+\textbf{验证与外推边界}：覆盖同步双环、三节点/八字形复杂环、声明式 JSON 延迟队列及\textbf{出口清理 + CEGIS 弱化}双轨（全经实改、重编与双进程实测）；异步限于确定性队列调度，未涵盖多线程竞争。
 }
 \end{column}
 \end{columns}
 \src{证据：\code{acceptance/phase25/scorecard.json}、\code{acceptance/m3-fourth/复验.md}、\code{acceptance/m3-fifth/复验.md}}
-\note{[7:40--8:30] RQ3 考察真实开源库与独立未见测试集的效果。左边三大开源库 26 个阳性探针全部经实际补丁编译与运行验证通过，8 个合法对照零误报；跳棋历史真实缺陷原头文件因基类构造诚实报未决，人工简化模型选出的父链接与开发者提交完全一致。右边汇总第 4、5 两批冻结独立未见测试共 30 个程序的首次零样本成绩：第 4 批 9/9 覆盖双对象环，第 5 批 6/6 进一步验证三节点环、八字形交叠双环、声明式 JSON 延迟队列及出口清理与字段弱化双轨修复，合计 15/15 检出与实修、零误报零未决。}
+\note{[7:40--8:30] RQ3 考察真实开源库与独立未见测试集的效果。左边三大开源库 26 个阳性探针全部经实际补丁编译与运行验证通过，8 个合法对照零误报；跳棋历史真实缺陷原头文件因基类构造诚实报未决，人工简化模型选出的父链接与开发者提交完全一致。右边汇总两套冻结独立未见测试共 30 个程序的首次零样本成绩：同步双对象环 9/9，复杂环拓扑（三节点、八字形）、声明式 JSON 延迟队列及出口清理与字段弱化双轨 6/6，合计 15/15 检出与实修、零误报零未决。}
 \end{frame}
 
 % ==============================================================================
@@ -722,7 +722,7 @@ LeakSanitizer（全枚举/主动扫描） & 6/6\textsuperscript{*} & \muted{0/4\
 \end{columns}
 \end{column}
 \end{columns}
-\src{数据：\code{acceptance/classroom/scale.csv}（$2\times 81$ 次计时）；详细路线见 \code{docs/完善方案.md}}
+\src{数据：\code{acceptance/classroom/scale.csv}（$2\times 81$ 次计时）}
 \note{[8:30--9:15] RQ4 直接画出 1 到 11 个独立布尔分支的实测曲线。n=9 时求解缓存砍掉 33\% 查询、Z3 耗时从 237 降到 168 ms，但端到端总耗时仅从 4.09 降到 4.05 s，超过 94\% 时间花在状态复制和语句解释上，且到 n=11 触及状态上限报未决——诚实表明求解优化不能替代路径归并与抽象解释。右边四格概括了后续四项核心改进方向。}
 \end{frame}
 
@@ -776,7 +776,7 @@ LeakSanitizer（全枚举/主动扫描） & 6/6\textsuperscript{*} & \muted{0/4\
 \begin{center}
 {\Large\color{Teal}\bfseries 谢谢各位老师与同学！欢迎提问与指正}
 \end{center}
-\src{文档与演示：\code{README.md} $\cdot$ \code{SPECIFICATION.md} $\cdot$ \code{demo/index.html} $\cdot$ \code{acceptance/验收报告.md}}
+\src{文档与演示：\code{README.md} $\cdot$ \code{SPECIFICATION.md} $\cdot$ \code{demo/index.html} $\cdot$ \code{acceptance/m3-fifth/复验.md}}
 \note{[9:15--9:40] 最后用三张核心卡片收尾：释放边界上的三值有界检测、反例驱动的契约保持修复合成、以及独立未见测试集与真实开源库的编译运行实证。全部工程测试和离线审计脚本已归档。汇报结束，约 9 分半钟，欢迎提问！}
 \end{frame}
 
@@ -800,8 +800,8 @@ LeakSanitizer（全枚举/主动扫描） & 6/6\textsuperscript{*} & \muted{0/4\
 \code{demo/check.py} & 演示、对照、基础 47 入口与文档断链 \\
 \code{classroom/report.py} & 14 例工具、$2\times 81$ 压力测试、跳棋 \\
 \code{classroom/extended/audit.py} & 28 例稀有路径与释放期限 \\
-\code{m3-fourth/audit.py} & 第 4 批独立留出哈希、补丁与计分 \\
-\code{m3-fifth/audit.py} & 第 5 批复杂环、延迟队列与双轨 \\
+\code{m3-fourth/audit.py} & 同步双环独立测试集（9 对）哈希、补丁与计分 \\
+\code{m3-fifth/audit.py} & 复杂环与延迟队列双轨测试集（6 对）实改与重放 \\
 \bottomrule
 \end{tabularx}
 \end{column}
