@@ -1,0 +1,12 @@
+[
+  "/tmp/tmp6wyrkuyh/spcycle",
+  "-p",
+  "/tmp/tmpajndebdy",
+  "--format",
+  "json",
+  "--entry",
+  "exercise",
+  "--repair",
+  "exit-reset",
+  "/tmp/tmpajndebdy/topo.cpp"
+]

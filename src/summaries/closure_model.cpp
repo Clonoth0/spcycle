@@ -256,7 +256,7 @@ bool PathState::callback_declaration(Cursor var) {
 
 const PathState::Closure* PathState::invocation(Cursor expr,bool* more,unsigned* selected_id) const {
     auto c=expression_call(expr);
-    if (signals || c.kind!=CXCursor_CallExpr) return nullptr;
+    if (sig_state.signals || c.kind!=CXCursor_CallExpr) return nullptr;
     auto method=clang_getCursorReferenced(c);
     auto action=callback_protocol::action(c);
     if (action==ProtocolAction::Emit || action==ProtocolAction::Notify || action==ProtocolAction::Log) {

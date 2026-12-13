@@ -1,0 +1,24 @@
+{
+  "database": [
+    {
+      "directory": "/tmp/tmp36ohbepp",
+      "file": "/tmp/tmp36ohbepp/topo.cpp",
+      "arguments": [
+        "g++",
+        "-std=c++17",
+        "-I/mnt/e/tjm/软分/project/acceptance/m3-fifth/inputs",
+        "-DDOUBLE",
+        "-c",
+        "/tmp/tmp36ohbepp/topo.cpp"
+      ]
+    }
+  ],
+  "detection": [
+    "/tmp/tmp6wyrkuyh/spcycle",
+    "-p",
+    "/tmp/tmp36ohbepp",
+    "--format",
+    "json",
+    "/tmp/tmp36ohbepp/topo.cpp"
+  ]
+}

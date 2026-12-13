@@ -2,6 +2,7 @@
 from collections import Counter
 import json
 from pathlib import Path
+import re
 import xml.etree.ElementTree as ET
 
 from replay import PAGE, ROOT, TESTS, check, digest
@@ -101,7 +102,22 @@ def main():
     lines = {o['id']:o['allocation']['line'] for o in cycle['objects']}
     check(sorted((lines[e['from']], lines[e['to']], e['write']['line'], e['write']['column'])
                  for e in cycle['edges'])==[(17,18,20,5),(18,17,20,25)], 'trigger cycle edges')
-    print('OK: diagnostic edges, native counts, CEGIS, SMT, ablations, four first scores, CTest and legacy results')
+    # Verify all local relative Markdown links across top-level docs and acceptance reports.
+    doc_files = [ROOT / 'README.md', ROOT / 'SPECIFICATION.md', acc / '验收报告.md',
+                 *sorted((ROOT / 'docs').glob('*.md'))]
+    broken_links = []
+    for doc in doc_files:
+        if not doc.exists():
+            continue
+        for lineno, text in enumerate(doc.read_text(encoding='utf-8').splitlines(), 1):
+            for match in re.finditer(r'\[[^\]]+\]\(([^)#]+)(?:#[^)]*)?\)', text):
+                target = match.group(1).strip()
+                if not target or target.startswith(('http://', 'https://', 'mailto:')):
+                    continue
+                if not (doc.parent / target).resolve().exists():
+                    broken_links.append(f'{doc.relative_to(ROOT)}:{lineno} -> {target}')
+    check(not broken_links, 'broken markdown links: ' + '; '.join(broken_links[:5]))
+    print('OK: diagnostic edges, native counts, CEGIS, SMT, ablations, four first scores, CTest, legacy results and doc links')
 
 
 if __name__=='__main__':

@@ -1,0 +1,3 @@
+allow Task::worker 1
+allow Worker::pool 5
+forbid AsyncPool::front

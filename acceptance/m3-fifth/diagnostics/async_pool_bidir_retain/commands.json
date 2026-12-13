@@ -1,0 +1,23 @@
+{
+  "database": [
+    {
+      "directory": "/tmp/tmpo4v2xj1m",
+      "file": "/tmp/tmpo4v2xj1m/async_pool.cpp",
+      "arguments": [
+        "g++",
+        "-std=c++17",
+        "-I/mnt/e/tjm/软分/project/acceptance/m3-fifth/inputs",
+        "-c",
+        "/tmp/tmpo4v2xj1m/async_pool.cpp"
+      ]
+    }
+  ],
+  "detection": [
+    "/tmp/tmp6wyrkuyh/spcycle",
+    "-p",
+    "/tmp/tmpo4v2xj1m",
+    "--format",
+    "json",
+    "/tmp/tmpo4v2xj1m/async_pool.cpp"
+  ]
+}

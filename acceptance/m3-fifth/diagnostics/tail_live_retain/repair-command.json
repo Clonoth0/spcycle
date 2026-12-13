@@ -1,0 +1,17 @@
+[
+  "/tmp/tmp6wyrkuyh/spcycle",
+  "-p",
+  "/tmp/tmpdzi51w37",
+  "--format",
+  "json",
+  "--entry",
+  "exercise",
+  "--repair",
+  "maxsmt-cegis",
+  "--repair-cost",
+  "/mnt/e/tjm/软分/project/acceptance/m3-fifth/inputs/tail_cegis.costs",
+  "--behavior-contracts",
+  "/mnt/e/tjm/软分/project/acceptance/m3-fifth/inputs/tail_cegis.behavior",
+  "--replay-stdio",
+  "/tmp/tmpdzi51w37/tail_cegis.cpp"
+]

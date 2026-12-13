@@ -1,0 +1,133 @@
+{
+  "entry": "main",
+  "source": "/tmp/tmpa6mnj76c/async_queue.cpp",
+  "engine": "symbolic",
+  "explored_states": 23,
+  "predicate_queries": 2,
+  "analysis_status": "complete",
+  "limitation": null,
+  "solver_profile": {
+    "path_queries": 0,
+    "optimization_queries": 0,
+    "solver_us": 0
+  },
+  "merged_branches": 0,
+  "execution_model": "explicit_stack",
+  "constraint_backend": "smt",
+  "undefined_behavior": [],
+  "smt_statistics": {
+    "sat": 0,
+    "unsat": 0,
+    "reused_sat": 0,
+    "pruned_by_core": 0,
+    "unknown": 0,
+    "timeout": 0,
+    "last_reason_unknown": "",
+    "version": "4.8.12.0"
+  },
+  "limits": {
+    "max_call_depth": 16,
+    "max_loop_iterations": 5,
+    "max_states": 10000,
+    "solver_timeout_ms": 1000,
+    "analysis_timeout_s": 60
+  },
+  "cutoffs": [],
+  "peak_call_depth": 3,
+  "analysis_scope": "entry",
+  "requested_boundary_line": null,
+  "constructor_bindings": [],
+  "degradations": [],
+  "boundary_reached": true,
+  "diagnostics": [],
+  "spdlog_protocol": [],
+  "blackboard_protocol": [],
+  "joint_repair": null,
+  "cegis": null,
+  "repair_verification": null,
+  "recovery_contracts": [
+    {
+      "id": "local_exit",
+      "basis": "non_escaping_local_exit",
+      "allocation_line": null,
+      "selector_kind": "inferred",
+      "allocation_file": null,
+      "allocation_column": null,
+      "deadline": "exit",
+      "deadline_line": null,
+      "deadline_reached": true,
+      "target_matched": true,
+      "complete": true,
+      "verdict": "satisfied"
+    }
+  ],
+  "signals2_protocol": [],
+  "automatic_release_points": [],
+  "release_boundaries": [
+    {
+      "event": "exit",
+      "line": 56,
+      "witness": {},
+      "opaque": false,
+      "cycle_cores": [],
+      "objects": [
+        {
+          "instance": 1,
+          "allocation": {
+            "file": "/tmp/tmpa6mnj76c/async_queue.cpp",
+            "line": 22,
+            "column": 19
+          },
+          "factory_call": null,
+          "ownership": "released",
+          "cycle_member": false,
+          "roots": [],
+          "retaining_cycles": []
+        },
+        {
+          "instance": 2,
+          "allocation": {
+            "file": "/tmp/tmpa6mnj76c/async_queue.cpp",
+            "line": 23,
+            "column": 16
+          },
+          "factory_call": null,
+          "ownership": "released",
+          "cycle_member": false,
+          "roots": [],
+          "retaining_cycles": []
+        }
+      ],
+      "strong_edges": [],
+      "checks": [
+        {
+          "id": "local_exit",
+          "released": [
+            1,
+            2
+          ],
+          "live_at_deadline": [],
+          "permitted_root": [],
+          "uncertain": []
+        }
+      ]
+    }
+  ],
+  "lifetime_snapshots": [
+    {
+      "line": 56,
+      "live_instances": [],
+      "released_instances": [
+        1,
+        2
+      ]
+    }
+  ],
+  "live_groups": [
+    0
+  ],
+  "objects": 2,
+  "witnesses": 0,
+  "frame_pushes": 3,
+  "frame_returns": 3
+}

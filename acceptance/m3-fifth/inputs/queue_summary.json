@@ -1,0 +1,47 @@
+[
+  {
+    "match": {
+      "qualified_name": "deferred::WorkQueue::enqueue"
+    },
+    "effects": [
+      {
+        "op": "container_push",
+        "slot": "this.pending",
+        "value": "arg0"
+      }
+    ]
+  },
+  {
+    "match": {
+      "qualified_name": "deferred::WorkQueue::drain"
+    },
+    "effects": [
+      {
+        "op": "invoke_all",
+        "slot": "this.pending"
+      }
+    ]
+  },
+  {
+    "match": {
+      "qualified_name": "deferred::WorkQueue::retire"
+    },
+    "effects": [
+      {
+        "op": "pop_front",
+        "slot": "this.pending"
+      }
+    ]
+  },
+  {
+    "match": {
+      "qualified_name": "deferred::WorkQueue::shutdown"
+    },
+    "effects": [
+      {
+        "op": "clear",
+        "slot": "this.pending"
+      }
+    ]
+  }
+]

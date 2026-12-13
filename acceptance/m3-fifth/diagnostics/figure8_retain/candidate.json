@@ -1,0 +1,976 @@
+{
+  "entry": "exercise",
+  "repair_grammar": "scope_exit_reset",
+  "status": "VERIFIED_WITHIN_BOUNDS",
+  "reason": "minimum number of insertions in the exit-only grammar",
+  "attempts": [
+    {
+      "round": 1,
+      "atoms": [
+        {
+          "owner": "h",
+          "field": "next",
+          "field_id": "c:@S@Node@FI@next"
+        }
+      ],
+      "verification": {
+        "status": "REJECTED",
+        "reason": null,
+        "origin": "exit_reset",
+        "selected": [],
+        "behavior_contracts": [],
+        "states": 40,
+        "predicate_queries": 2,
+        "cutoffs": [],
+        "exit_paths": 1,
+        "counterexamples": [
+          {
+            "kind": "release_by",
+            "contract": "local_exit",
+            "line": 41,
+            "witness": {},
+            "detail": "instance 1 live at deadline"
+          },
+          {
+            "kind": "release_by",
+            "contract": "local_exit",
+            "line": 41,
+            "witness": {},
+            "detail": "instance 2 live at deadline"
+          },
+          {
+            "kind": "residual_cycle",
+            "contract": "cycle_scope",
+            "line": 41,
+            "witness": {},
+            "detail": "strong cycle at exit"
+          }
+        ],
+        "lock_reads": [],
+        "automatic_release_points": [],
+        "signals2_reexecution": [],
+        "spdlog_reexecution": [],
+        "blackboard_reexecution": [],
+        "paths": [
+          {
+            "witness": {},
+            "events": [],
+            "lifetime": {
+              "line": 41,
+              "live_instances": [
+                1,
+                2
+              ],
+              "released_instances": [
+                3
+              ]
+            }
+          }
+        ],
+        "release_boundaries": [
+          {
+            "event": "exit",
+            "line": 41,
+            "witness": {},
+            "opaque": false,
+            "cycle_cores": [
+              [
+                1,
+                2
+              ]
+            ],
+            "objects": [
+              {
+                "instance": 1,
+                "allocation": {
+                  "file": "/tmp/tmp36ohbepp/topo.cpp",
+                  "line": 17,
+                  "column": 14
+                },
+                "factory_call": null,
+                "ownership": "rootless_cycle",
+                "cycle_member": true,
+                "roots": [],
+                "retaining_cycles": [
+                  {
+                    "core": [
+                      1,
+                      2
+                    ],
+                    "path": [
+                      1
+                    ]
+                  }
+                ]
+              },
+              {
+                "instance": 2,
+                "allocation": {
+                  "file": "/tmp/tmp36ohbepp/topo.cpp",
+                  "line": 18,
+                  "column": 14
+                },
+                "factory_call": null,
+                "ownership": "rootless_cycle",
+                "cycle_member": true,
+                "roots": [],
+                "retaining_cycles": [
+                  {
+                    "core": [
+                      1,
+                      2
+                    ],
+                    "path": [
+                      2
+                    ]
+                  }
+                ]
+              },
+              {
+                "instance": 3,
+                "allocation": {
+                  "file": "/tmp/tmp36ohbepp/topo.cpp",
+                  "line": 19,
+                  "column": 14
+                },
+                "factory_call": null,
+                "ownership": "released",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": []
+              }
+            ],
+            "strong_edges": [
+              {
+                "from": 1,
+                "to": 2,
+                "field": "next",
+                "field_id": "c:@S@Node@FI@next",
+                "write": {
+                  "file": "/tmp/tmp36ohbepp/topo.cpp",
+                  "line": 22,
+                  "column": 28
+                }
+              },
+              {
+                "from": 2,
+                "to": 1,
+                "field": "other",
+                "field_id": "c:@S@Node@FI@other",
+                "write": {
+                  "file": "/tmp/tmp36ohbepp/topo.cpp",
+                  "line": 25,
+                  "column": 29
+                }
+              }
+            ],
+            "checks": [
+              {
+                "id": "local_exit",
+                "released": [
+                  3
+                ],
+                "live_at_deadline": [
+                  1,
+                  2
+                ],
+                "permitted_root": [],
+                "uncertain": []
+              }
+            ]
+          }
+        ],
+        "recovery_contracts": [
+          {
+            "id": "local_exit",
+            "basis": "non_escaping_local_exit",
+            "allocation_line": null,
+            "selector_kind": "inferred",
+            "allocation_file": null,
+            "allocation_column": null,
+            "deadline": "exit",
+            "deadline_line": null,
+            "deadline_reached": true,
+            "target_matched": true,
+            "complete": true,
+            "verdict": "confirmed"
+          }
+        ]
+      }
+    },
+    {
+      "round": 2,
+      "atoms": [
+        {
+          "owner": "b",
+          "field": "next",
+          "field_id": "c:@S@Node@FI@next"
+        }
+      ],
+      "verification": {
+        "status": "REJECTED",
+        "reason": null,
+        "origin": "exit_reset",
+        "selected": [],
+        "behavior_contracts": [],
+        "states": 40,
+        "predicate_queries": 2,
+        "cutoffs": [],
+        "exit_paths": 1,
+        "counterexamples": [
+          {
+            "kind": "release_by",
+            "contract": "local_exit",
+            "line": 41,
+            "witness": {},
+            "detail": "instance 1 live at deadline"
+          },
+          {
+            "kind": "release_by",
+            "contract": "local_exit",
+            "line": 41,
+            "witness": {},
+            "detail": "instance 2 live at deadline"
+          },
+          {
+            "kind": "release_by",
+            "contract": "local_exit",
+            "line": 41,
+            "witness": {},
+            "detail": "instance 3 live at deadline"
+          },
+          {
+            "kind": "residual_cycle",
+            "contract": "cycle_scope",
+            "line": 41,
+            "witness": {},
+            "detail": "strong cycle at exit"
+          }
+        ],
+        "lock_reads": [],
+        "automatic_release_points": [],
+        "signals2_reexecution": [],
+        "spdlog_reexecution": [],
+        "blackboard_reexecution": [],
+        "paths": [
+          {
+            "witness": {},
+            "events": [],
+            "lifetime": {
+              "line": 41,
+              "live_instances": [
+                1,
+                2,
+                3
+              ],
+              "released_instances": []
+            }
+          }
+        ],
+        "release_boundaries": [
+          {
+            "event": "exit",
+            "line": 41,
+            "witness": {},
+            "opaque": false,
+            "cycle_cores": [
+              [
+                1,
+                2
+              ]
+            ],
+            "objects": [
+              {
+                "instance": 1,
+                "allocation": {
+                  "file": "/tmp/tmp36ohbepp/topo.cpp",
+                  "line": 17,
+                  "column": 14
+                },
+                "factory_call": null,
+                "ownership": "rootless_cycle",
+                "cycle_member": true,
+                "roots": [],
+                "retaining_cycles": [
+                  {
+                    "core": [
+                      1,
+                      2
+                    ],
+                    "path": [
+                      1
+                    ]
+                  }
+                ]
+              },
+              {
+                "instance": 2,
+                "allocation": {
+                  "file": "/tmp/tmp36ohbepp/topo.cpp",
+                  "line": 18,
+                  "column": 14
+                },
+                "factory_call": null,
+                "ownership": "rootless_cycle",
+                "cycle_member": true,
+                "roots": [],
+                "retaining_cycles": [
+                  {
+                    "core": [
+                      1,
+                      2
+                    ],
+                    "path": [
+                      2
+                    ]
+                  }
+                ]
+              },
+              {
+                "instance": 3,
+                "allocation": {
+                  "file": "/tmp/tmp36ohbepp/topo.cpp",
+                  "line": 19,
+                  "column": 14
+                },
+                "factory_call": null,
+                "ownership": "indirectly_retained",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": [
+                  {
+                    "core": [
+                      1,
+                      2
+                    ],
+                    "path": [
+                      2,
+                      3
+                    ]
+                  }
+                ]
+              }
+            ],
+            "strong_edges": [
+              {
+                "from": 1,
+                "to": 2,
+                "field": "next",
+                "field_id": "c:@S@Node@FI@next",
+                "write": {
+                  "file": "/tmp/tmp36ohbepp/topo.cpp",
+                  "line": 22,
+                  "column": 28
+                }
+              },
+              {
+                "from": 2,
+                "to": 3,
+                "field": "next",
+                "field_id": "c:@S@Node@FI@next",
+                "write": {
+                  "file": "/tmp/tmp36ohbepp/topo.cpp",
+                  "line": 23,
+                  "column": 28
+                }
+              },
+              {
+                "from": 2,
+                "to": 1,
+                "field": "other",
+                "field_id": "c:@S@Node@FI@other",
+                "write": {
+                  "file": "/tmp/tmp36ohbepp/topo.cpp",
+                  "line": 25,
+                  "column": 29
+                }
+              }
+            ],
+            "checks": [
+              {
+                "id": "local_exit",
+                "released": [],
+                "live_at_deadline": [
+                  1,
+                  2,
+                  3
+                ],
+                "permitted_root": [],
+                "uncertain": []
+              }
+            ]
+          }
+        ],
+        "recovery_contracts": [
+          {
+            "id": "local_exit",
+            "basis": "non_escaping_local_exit",
+            "allocation_line": null,
+            "selector_kind": "inferred",
+            "allocation_file": null,
+            "allocation_column": null,
+            "deadline": "exit",
+            "deadline_line": null,
+            "deadline_reached": true,
+            "target_matched": true,
+            "complete": true,
+            "verdict": "confirmed"
+          }
+        ]
+      }
+    },
+    {
+      "round": 3,
+      "atoms": [
+        {
+          "owner": "h",
+          "field": "other",
+          "field_id": "c:@S@Node@FI@other"
+        }
+      ],
+      "verification": {
+        "status": "REJECTED",
+        "reason": null,
+        "origin": "exit_reset",
+        "selected": [],
+        "behavior_contracts": [],
+        "states": 40,
+        "predicate_queries": 2,
+        "cutoffs": [],
+        "exit_paths": 1,
+        "counterexamples": [
+          {
+            "kind": "release_by",
+            "contract": "local_exit",
+            "line": 41,
+            "witness": {},
+            "detail": "instance 2 live at deadline"
+          },
+          {
+            "kind": "release_by",
+            "contract": "local_exit",
+            "line": 41,
+            "witness": {},
+            "detail": "instance 3 live at deadline"
+          },
+          {
+            "kind": "residual_cycle",
+            "contract": "cycle_scope",
+            "line": 41,
+            "witness": {},
+            "detail": "strong cycle at exit"
+          }
+        ],
+        "lock_reads": [],
+        "automatic_release_points": [],
+        "signals2_reexecution": [],
+        "spdlog_reexecution": [],
+        "blackboard_reexecution": [],
+        "paths": [
+          {
+            "witness": {},
+            "events": [],
+            "lifetime": {
+              "line": 41,
+              "live_instances": [
+                2,
+                3
+              ],
+              "released_instances": [
+                1
+              ]
+            }
+          }
+        ],
+        "release_boundaries": [
+          {
+            "event": "exit",
+            "line": 41,
+            "witness": {},
+            "opaque": false,
+            "cycle_cores": [
+              [
+                2,
+                3
+              ]
+            ],
+            "objects": [
+              {
+                "instance": 1,
+                "allocation": {
+                  "file": "/tmp/tmp36ohbepp/topo.cpp",
+                  "line": 17,
+                  "column": 14
+                },
+                "factory_call": null,
+                "ownership": "released",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": []
+              },
+              {
+                "instance": 2,
+                "allocation": {
+                  "file": "/tmp/tmp36ohbepp/topo.cpp",
+                  "line": 18,
+                  "column": 14
+                },
+                "factory_call": null,
+                "ownership": "rootless_cycle",
+                "cycle_member": true,
+                "roots": [],
+                "retaining_cycles": [
+                  {
+                    "core": [
+                      2,
+                      3
+                    ],
+                    "path": [
+                      2
+                    ]
+                  }
+                ]
+              },
+              {
+                "instance": 3,
+                "allocation": {
+                  "file": "/tmp/tmp36ohbepp/topo.cpp",
+                  "line": 19,
+                  "column": 14
+                },
+                "factory_call": null,
+                "ownership": "rootless_cycle",
+                "cycle_member": true,
+                "roots": [],
+                "retaining_cycles": [
+                  {
+                    "core": [
+                      2,
+                      3
+                    ],
+                    "path": [
+                      3
+                    ]
+                  }
+                ]
+              }
+            ],
+            "strong_edges": [
+              {
+                "from": 2,
+                "to": 3,
+                "field": "next",
+                "field_id": "c:@S@Node@FI@next",
+                "write": {
+                  "file": "/tmp/tmp36ohbepp/topo.cpp",
+                  "line": 23,
+                  "column": 28
+                }
+              },
+              {
+                "from": 3,
+                "to": 2,
+                "field": "next",
+                "field_id": "c:@S@Node@FI@next",
+                "write": {
+                  "file": "/tmp/tmp36ohbepp/topo.cpp",
+                  "line": 26,
+                  "column": 29
+                }
+              }
+            ],
+            "checks": [
+              {
+                "id": "local_exit",
+                "released": [
+                  1
+                ],
+                "live_at_deadline": [
+                  2,
+                  3
+                ],
+                "permitted_root": [],
+                "uncertain": []
+              }
+            ]
+          }
+        ],
+        "recovery_contracts": [
+          {
+            "id": "local_exit",
+            "basis": "non_escaping_local_exit",
+            "allocation_line": null,
+            "selector_kind": "inferred",
+            "allocation_file": null,
+            "allocation_column": null,
+            "deadline": "exit",
+            "deadline_line": null,
+            "deadline_reached": true,
+            "target_matched": true,
+            "complete": true,
+            "verdict": "confirmed"
+          }
+        ]
+      }
+    },
+    {
+      "round": 4,
+      "atoms": [
+        {
+          "owner": "a",
+          "field": "next",
+          "field_id": "c:@S@Node@FI@next"
+        }
+      ],
+      "verification": {
+        "status": "REJECTED",
+        "reason": null,
+        "origin": "exit_reset",
+        "selected": [],
+        "behavior_contracts": [],
+        "states": 40,
+        "predicate_queries": 2,
+        "cutoffs": [],
+        "exit_paths": 1,
+        "counterexamples": [
+          {
+            "kind": "release_by",
+            "contract": "local_exit",
+            "line": 41,
+            "witness": {},
+            "detail": "instance 1 live at deadline"
+          },
+          {
+            "kind": "release_by",
+            "contract": "local_exit",
+            "line": 41,
+            "witness": {},
+            "detail": "instance 2 live at deadline"
+          },
+          {
+            "kind": "release_by",
+            "contract": "local_exit",
+            "line": 41,
+            "witness": {},
+            "detail": "instance 3 live at deadline"
+          },
+          {
+            "kind": "residual_cycle",
+            "contract": "cycle_scope",
+            "line": 41,
+            "witness": {},
+            "detail": "strong cycle at exit"
+          }
+        ],
+        "lock_reads": [],
+        "automatic_release_points": [],
+        "signals2_reexecution": [],
+        "spdlog_reexecution": [],
+        "blackboard_reexecution": [],
+        "paths": [
+          {
+            "witness": {},
+            "events": [],
+            "lifetime": {
+              "line": 41,
+              "live_instances": [
+                1,
+                2,
+                3
+              ],
+              "released_instances": []
+            }
+          }
+        ],
+        "release_boundaries": [
+          {
+            "event": "exit",
+            "line": 41,
+            "witness": {},
+            "opaque": false,
+            "cycle_cores": [
+              [
+                2,
+                3
+              ]
+            ],
+            "objects": [
+              {
+                "instance": 1,
+                "allocation": {
+                  "file": "/tmp/tmp36ohbepp/topo.cpp",
+                  "line": 17,
+                  "column": 14
+                },
+                "factory_call": null,
+                "ownership": "indirectly_retained",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": [
+                  {
+                    "core": [
+                      2,
+                      3
+                    ],
+                    "path": [
+                      2,
+                      1
+                    ]
+                  }
+                ]
+              },
+              {
+                "instance": 2,
+                "allocation": {
+                  "file": "/tmp/tmp36ohbepp/topo.cpp",
+                  "line": 18,
+                  "column": 14
+                },
+                "factory_call": null,
+                "ownership": "rootless_cycle",
+                "cycle_member": true,
+                "roots": [],
+                "retaining_cycles": [
+                  {
+                    "core": [
+                      2,
+                      3
+                    ],
+                    "path": [
+                      2
+                    ]
+                  }
+                ]
+              },
+              {
+                "instance": 3,
+                "allocation": {
+                  "file": "/tmp/tmp36ohbepp/topo.cpp",
+                  "line": 19,
+                  "column": 14
+                },
+                "factory_call": null,
+                "ownership": "rootless_cycle",
+                "cycle_member": true,
+                "roots": [],
+                "retaining_cycles": [
+                  {
+                    "core": [
+                      2,
+                      3
+                    ],
+                    "path": [
+                      3
+                    ]
+                  }
+                ]
+              }
+            ],
+            "strong_edges": [
+              {
+                "from": 2,
+                "to": 3,
+                "field": "next",
+                "field_id": "c:@S@Node@FI@next",
+                "write": {
+                  "file": "/tmp/tmp36ohbepp/topo.cpp",
+                  "line": 23,
+                  "column": 28
+                }
+              },
+              {
+                "from": 2,
+                "to": 1,
+                "field": "other",
+                "field_id": "c:@S@Node@FI@other",
+                "write": {
+                  "file": "/tmp/tmp36ohbepp/topo.cpp",
+                  "line": 25,
+                  "column": 29
+                }
+              },
+              {
+                "from": 3,
+                "to": 2,
+                "field": "next",
+                "field_id": "c:@S@Node@FI@next",
+                "write": {
+                  "file": "/tmp/tmp36ohbepp/topo.cpp",
+                  "line": 26,
+                  "column": 29
+                }
+              }
+            ],
+            "checks": [
+              {
+                "id": "local_exit",
+                "released": [],
+                "live_at_deadline": [
+                  1,
+                  2,
+                  3
+                ],
+                "permitted_root": [],
+                "uncertain": []
+              }
+            ]
+          }
+        ],
+        "recovery_contracts": [
+          {
+            "id": "local_exit",
+            "basis": "non_escaping_local_exit",
+            "allocation_line": null,
+            "selector_kind": "inferred",
+            "allocation_file": null,
+            "allocation_column": null,
+            "deadline": "exit",
+            "deadline_line": null,
+            "deadline_reached": true,
+            "target_matched": true,
+            "complete": true,
+            "verdict": "confirmed"
+          }
+        ]
+      }
+    },
+    {
+      "round": 5,
+      "atoms": [
+        {
+          "owner": "b",
+          "field": "next",
+          "field_id": "c:@S@Node@FI@next"
+        },
+        {
+          "owner": "h",
+          "field": "other",
+          "field_id": "c:@S@Node@FI@other"
+        }
+      ],
+      "verification": {
+        "status": "VERIFIED_WITHIN_BOUNDS",
+        "reason": null,
+        "origin": "exit_reset",
+        "selected": [],
+        "behavior_contracts": [],
+        "states": 42,
+        "predicate_queries": 4,
+        "cutoffs": [],
+        "exit_paths": 1,
+        "counterexamples": [],
+        "lock_reads": [],
+        "automatic_release_points": [],
+        "signals2_reexecution": [],
+        "spdlog_reexecution": [],
+        "blackboard_reexecution": [],
+        "paths": [
+          {
+            "witness": {},
+            "events": [],
+            "lifetime": {
+              "line": 41,
+              "live_instances": [],
+              "released_instances": [
+                1,
+                2,
+                3
+              ]
+            }
+          }
+        ],
+        "release_boundaries": [
+          {
+            "event": "exit",
+            "line": 41,
+            "witness": {},
+            "opaque": false,
+            "cycle_cores": [],
+            "objects": [
+              {
+                "instance": 1,
+                "allocation": {
+                  "file": "/tmp/tmp36ohbepp/topo.cpp",
+                  "line": 17,
+                  "column": 14
+                },
+                "factory_call": null,
+                "ownership": "released",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": []
+              },
+              {
+                "instance": 2,
+                "allocation": {
+                  "file": "/tmp/tmp36ohbepp/topo.cpp",
+                  "line": 18,
+                  "column": 14
+                },
+                "factory_call": null,
+                "ownership": "released",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": []
+              },
+              {
+                "instance": 3,
+                "allocation": {
+                  "file": "/tmp/tmp36ohbepp/topo.cpp",
+                  "line": 19,
+                  "column": 14
+                },
+                "factory_call": null,
+                "ownership": "released",
+                "cycle_member": false,
+                "roots": [],
+                "retaining_cycles": []
+              }
+            ],
+            "strong_edges": [],
+            "checks": [
+              {
+                "id": "local_exit",
+                "released": [
+                  1,
+                  2,
+                  3
+                ],
+                "live_at_deadline": [],
+                "permitted_root": [],
+                "uncertain": []
+              }
+            ]
+          }
+        ],
+        "recovery_contracts": [
+          {
+            "id": "local_exit",
+            "basis": "non_escaping_local_exit",
+            "allocation_line": null,
+            "selector_kind": "inferred",
+            "allocation_file": null,
+            "allocation_column": null,
+            "deadline": "exit",
+            "deadline_line": null,
+            "deadline_reached": true,
+            "target_matched": true,
+            "complete": true,
+            "verdict": "satisfied"
+          }
+        ]
+      }
+    }
+  ],
+  "edits": [
+    {
+      "file": "/tmp/tmp36ohbepp/topo.cpp",
+      "line": 41,
+      "byte_offset": 963,
+      "old": "",
+      "new": "if (b) b->next.reset(); if (h) h->other.reset(); ",
+      "before": "}"
+    }
+  ],
+  "explored_states": 240
+}

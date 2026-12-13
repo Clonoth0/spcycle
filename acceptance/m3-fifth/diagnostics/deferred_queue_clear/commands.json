@@ -1,0 +1,26 @@
+{
+  "database": [
+    {
+      "directory": "/tmp/tmpoq9cdk_p",
+      "file": "/tmp/tmpoq9cdk_p/async_queue.cpp",
+      "arguments": [
+        "g++",
+        "-std=c++17",
+        "-I/mnt/e/tjm/软分/project/acceptance/m3-fifth/inputs",
+        "-DCLEAR",
+        "-c",
+        "/tmp/tmpoq9cdk_p/async_queue.cpp"
+      ]
+    }
+  ],
+  "detection": [
+    "/tmp/tmp6wyrkuyh/spcycle",
+    "-p",
+    "/tmp/tmpoq9cdk_p",
+    "--format",
+    "json",
+    "--library-summaries",
+    "/mnt/e/tjm/软分/project/acceptance/m3-fifth/inputs/queue_summary.json",
+    "/tmp/tmpoq9cdk_p/async_queue.cpp"
+  ]
+}

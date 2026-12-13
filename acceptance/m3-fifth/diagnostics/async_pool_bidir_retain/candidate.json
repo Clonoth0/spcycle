@@ -1,0 +1,1158 @@
+{
+  "entry": "exercise",
+  "source": "/tmp/tmpo4v2xj1m/async_pool.cpp",
+  "engine": "symbolic",
+  "explored_states": 17,
+  "predicate_queries": 2,
+  "analysis_status": "complete",
+  "limitation": null,
+  "solver_profile": {
+    "path_queries": 0,
+    "optimization_queries": 2,
+    "solver_us": 2021
+  },
+  "merged_branches": 0,
+  "execution_model": "explicit_stack",
+  "constraint_backend": "smt",
+  "undefined_behavior": [],
+  "smt_statistics": {
+    "sat": 0,
+    "unsat": 0,
+    "reused_sat": 0,
+    "pruned_by_core": 0,
+    "unknown": 0,
+    "timeout": 0,
+    "last_reason_unknown": "",
+    "version": "4.8.12.0"
+  },
+  "limits": {
+    "max_call_depth": 16,
+    "max_loop_iterations": 5,
+    "max_states": 10000,
+    "solver_timeout_ms": 1000,
+    "analysis_timeout_s": 60
+  },
+  "cutoffs": [],
+  "peak_call_depth": 2,
+  "analysis_scope": "entry",
+  "requested_boundary_line": null,
+  "constructor_bindings": [],
+  "degradations": [],
+  "boundary_reached": true,
+  "diagnostics": [
+    {
+      "witness": {},
+      "smt_conditions": [],
+      "boundary_line": 41,
+      "confidence": "strong",
+      "ownership": "retained",
+      "roots": [],
+      "uncertainty": [],
+      "conditions": [],
+      "objects": [
+        {
+          "id": 0,
+          "allocation": {
+            "file": "/tmp/tmpo4v2xj1m/async_pool.cpp",
+            "line": 31,
+            "column": 17
+          },
+          "instance": 1,
+          "context": []
+        },
+        {
+          "id": 1,
+          "allocation": {
+            "file": "/tmp/tmpo4v2xj1m/async_pool.cpp",
+            "line": 32,
+            "column": 17
+          },
+          "instance": 2,
+          "context": []
+        },
+        {
+          "id": 2,
+          "allocation": {
+            "file": "/tmp/tmpo4v2xj1m/async_pool.cpp",
+            "line": 33,
+            "column": 19
+          },
+          "instance": 3,
+          "context": []
+        }
+      ],
+      "edges": [
+        {
+          "from": 0,
+          "to": 1,
+          "field_id": "c:@S@AsyncPool@FI@front",
+          "source_subobject": [],
+          "stored_pointer": {
+            "allocation_instance": 2,
+            "offset_bytes": 0,
+            "subobject": []
+          },
+          "write": {
+            "file": "/tmp/tmpo4v2xj1m/async_pool.cpp",
+            "line": 35,
+            "column": 5
+          },
+          "call_lines": []
+        },
+        {
+          "from": 1,
+          "to": 2,
+          "field_id": "c:@S@Task@FI@worker",
+          "source_subobject": [],
+          "stored_pointer": {
+            "allocation_instance": 3,
+            "offset_bytes": 0,
+            "subobject": []
+          },
+          "write": {
+            "file": "/tmp/tmpo4v2xj1m/async_pool.cpp",
+            "line": 34,
+            "column": 5
+          },
+          "call_lines": []
+        },
+        {
+          "from": 2,
+          "to": 0,
+          "field_id": "c:@S@Worker@FI@pool",
+          "source_subobject": [],
+          "stored_pointer": {
+            "allocation_instance": 1,
+            "offset_bytes": 0,
+            "subobject": []
+          },
+          "write": {
+            "file": "/tmp/tmpo4v2xj1m/async_pool.cpp",
+            "line": 36,
+            "column": 5
+          },
+          "call_lines": []
+        }
+      ],
+      "candidates": [
+        {
+          "rank": 1,
+          "field_id": "c:@S@AsyncPool@FI@front",
+          "field": "AsyncPool::front",
+          "declaration": {
+            "file": "/tmp/tmpo4v2xj1m/async_pool.cpp",
+            "line": 13,
+            "column": 27
+          },
+          "uses": [
+            {
+              "file": "/tmp/tmpo4v2xj1m/async_pool.cpp",
+              "line": 20,
+              "column": 26
+            },
+            {
+              "file": "/tmp/tmpo4v2xj1m/async_pool.cpp",
+              "line": 35,
+              "column": 11
+            }
+          ],
+          "coverage": "all",
+          "remaining_cyclic_objects": 0,
+          "reason": "weakening this declaration leaves the component acyclic",
+          "ownership_class": "Unknown",
+          "use_evidence": [
+            {
+              "kind": "copy",
+              "reason": "copied into local waiting",
+              "location": {
+                "file": "/tmp/tmpo4v2xj1m/async_pool.cpp",
+                "line": 20,
+                "column": 10
+              }
+            },
+            {
+              "kind": "copy",
+              "reason": "shared owner constructed from this value",
+              "location": {
+                "file": "/tmp/tmpo4v2xj1m/async_pool.cpp",
+                "line": 20,
+                "column": 20
+              }
+            },
+            {
+              "kind": "read",
+              "reason": "value loaded from candidate field",
+              "location": {
+                "file": "/tmp/tmpo4v2xj1m/async_pool.cpp",
+                "line": 20,
+                "column": 26
+              }
+            },
+            {
+              "kind": "unknown",
+              "reason": "field uses may exist outside this translation unit",
+              "location": {
+                "file": "/tmp/tmpo4v2xj1m/async_pool.cpp",
+                "line": 13,
+                "column": 27
+              }
+            },
+            {
+              "kind": "unknown",
+              "reason": "target access may derive an escaping pointer or reference",
+              "location": {
+                "file": "/tmp/tmpo4v2xj1m/async_pool.cpp",
+                "line": 21,
+                "column": 21
+              }
+            },
+            {
+              "kind": "write",
+              "reason": "owner slot assigned",
+              "location": {
+                "file": "/tmp/tmpo4v2xj1m/async_pool.cpp",
+                "line": 35,
+                "column": 11
+              }
+            }
+          ],
+          "recommend_weak_ptr": false,
+          "decision_reason": "ownership evidence: Unknown",
+          "released_at_boundary": [],
+          "edit_guidance": null,
+          "requires_review": true
+        },
+        {
+          "rank": 1,
+          "field_id": "c:@S@Task@FI@worker",
+          "field": "Task::worker",
+          "declaration": {
+            "file": "/tmp/tmpo4v2xj1m/async_pool.cpp",
+            "line": 9,
+            "column": 29
+          },
+          "uses": [
+            {
+              "file": "/tmp/tmpo4v2xj1m/async_pool.cpp",
+              "line": 21,
+              "column": 30
+            },
+            {
+              "file": "/tmp/tmpo4v2xj1m/async_pool.cpp",
+              "line": 34,
+              "column": 11
+            }
+          ],
+          "coverage": "all",
+          "remaining_cyclic_objects": 0,
+          "reason": "weakening this declaration leaves the component acyclic",
+          "ownership_class": "Unknown",
+          "use_evidence": [
+            {
+              "kind": "copy",
+              "reason": "copied into local receiver",
+              "location": {
+                "file": "/tmp/tmpo4v2xj1m/async_pool.cpp",
+                "line": 21,
+                "column": 10
+              }
+            },
+            {
+              "kind": "copy",
+              "reason": "shared owner constructed from this value",
+              "location": {
+                "file": "/tmp/tmpo4v2xj1m/async_pool.cpp",
+                "line": 21,
+                "column": 21
+              }
+            },
+            {
+              "kind": "read",
+              "reason": "value loaded from candidate field",
+              "location": {
+                "file": "/tmp/tmpo4v2xj1m/async_pool.cpp",
+                "line": 21,
+                "column": 30
+              }
+            },
+            {
+              "kind": "unknown",
+              "reason": "field uses may exist outside this translation unit",
+              "location": {
+                "file": "/tmp/tmpo4v2xj1m/async_pool.cpp",
+                "line": 9,
+                "column": 29
+              }
+            },
+            {
+              "kind": "unknown",
+              "reason": "unmodeled expression consuming the value",
+              "location": {
+                "file": "/tmp/tmpo4v2xj1m/async_pool.cpp",
+                "line": 22,
+                "column": 9
+              }
+            },
+            {
+              "kind": "write",
+              "reason": "owner slot assigned",
+              "location": {
+                "file": "/tmp/tmpo4v2xj1m/async_pool.cpp",
+                "line": 34,
+                "column": 11
+              }
+            }
+          ],
+          "recommend_weak_ptr": false,
+          "decision_reason": "ownership evidence: Unknown",
+          "released_at_boundary": [],
+          "edit_guidance": null,
+          "requires_review": true
+        },
+        {
+          "rank": 1,
+          "field_id": "c:@S@Worker@FI@pool",
+          "field": "Worker::pool",
+          "declaration": {
+            "file": "/tmp/tmpo4v2xj1m/async_pool.cpp",
+            "line": 5,
+            "column": 32
+          },
+          "uses": [
+            {
+              "file": "/tmp/tmpo4v2xj1m/async_pool.cpp",
+              "line": 36,
+              "column": 13
+            }
+          ],
+          "coverage": "all",
+          "remaining_cyclic_objects": 0,
+          "reason": "weakening this declaration leaves the component acyclic",
+          "ownership_class": "Unknown",
+          "use_evidence": [
+            {
+              "kind": "unknown",
+              "reason": "field uses may exist outside this translation unit",
+              "location": {
+                "file": "/tmp/tmpo4v2xj1m/async_pool.cpp",
+                "line": 5,
+                "column": 32
+              }
+            },
+            {
+              "kind": "write",
+              "reason": "owner slot assigned",
+              "location": {
+                "file": "/tmp/tmpo4v2xj1m/async_pool.cpp",
+                "line": 36,
+                "column": 13
+              }
+            }
+          ],
+          "recommend_weak_ptr": false,
+          "decision_reason": "ownership evidence: Unknown",
+          "released_at_boundary": [],
+          "edit_guidance": null,
+          "requires_review": true
+        }
+      ],
+      "suppressed_candidates": []
+    }
+  ],
+  "spdlog_protocol": [],
+  "blackboard_protocol": [],
+  "joint_repair": {
+    "engine": "maxsmt",
+    "scope": "observed_rootless_cycles",
+    "status": "proposal_for_reexecution",
+    "fixed_trace": false,
+    "trace_limitation": "ownership read or unsupported expression on line 20",
+    "reason": "ownership read or unsupported expression on line 20",
+    "minimum_cost": null,
+    "selected": [
+      "c:@S@Worker@FI@pool"
+    ],
+    "fields": [
+      {
+        "type_edit": null,
+        "action": "weaken",
+        "use_edits": [],
+        "field_id": "c:@S@AsyncPool@FI@front",
+        "field": "AsyncPool::front",
+        "declaration": {
+          "file": "/tmp/tmpo4v2xj1m/async_pool.cpp",
+          "line": 13,
+          "column": 27
+        },
+        "static_usage": "Unknown",
+        "allowed": false,
+        "cost": null
+      },
+      {
+        "type_edit": null,
+        "action": "weaken",
+        "use_edits": [],
+        "field_id": "c:@S@Task@FI@worker",
+        "field": "Task::worker",
+        "declaration": {
+          "file": "/tmp/tmpo4v2xj1m/async_pool.cpp",
+          "line": 9,
+          "column": 29
+        },
+        "static_usage": "Unknown",
+        "allowed": true,
+        "cost": 1
+      },
+      {
+        "type_edit": null,
+        "action": "weaken",
+        "use_edits": [],
+        "field_id": "c:@S@Worker@FI@pool",
+        "field": "Worker::pool",
+        "declaration": {
+          "file": "/tmp/tmpo4v2xj1m/async_pool.cpp",
+          "line": 5,
+          "column": 32
+        },
+        "static_usage": "Unknown",
+        "allowed": true,
+        "cost": 5
+      }
+    ],
+    "required_protocol_ids": [],
+    "required_cache_ids": [],
+    "graph_obligations": 1,
+    "evidence": [
+      {
+        "event": "exit",
+        "line": 41,
+        "witness": {},
+        "rooted": false,
+        "instances": [
+          1,
+          2,
+          3
+        ],
+        "edges": [
+          {
+            "from": 1,
+            "to": 2,
+            "field_id": "c:@S@AsyncPool@FI@front",
+            "write": {
+              "file": "/tmp/tmpo4v2xj1m/async_pool.cpp",
+              "line": 35,
+              "column": 5
+            }
+          },
+          {
+            "from": 2,
+            "to": 3,
+            "field_id": "c:@S@Task@FI@worker",
+            "write": {
+              "file": "/tmp/tmpo4v2xj1m/async_pool.cpp",
+              "line": 34,
+              "column": 5
+            }
+          },
+          {
+            "from": 3,
+            "to": 1,
+            "field_id": "c:@S@Worker@FI@pool",
+            "write": {
+              "file": "/tmp/tmpo4v2xj1m/async_pool.cpp",
+              "line": 36,
+              "column": 5
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "cegis": {
+    "status": "VERIFIED_WITHIN_BOUNDS",
+    "reason": null,
+    "selected": [
+      "c:@S@Worker@FI@pool"
+    ],
+    "minimum_verified_cost": 5,
+    "blocking_clauses": 1,
+    "solver_checks": [
+      {
+        "round": 1,
+        "status": "proposal_for_reexecution",
+        "reason": "ownership read or unsupported expression on line 20"
+      },
+      {
+        "round": 2,
+        "status": "proposal_for_reexecution",
+        "reason": "ownership read or unsupported expression on line 20"
+      }
+    ],
+    "iterations": [
+      {
+        "round": 1,
+        "selected": [
+          "c:@S@Task@FI@worker"
+        ],
+        "fields": [
+          "Task::worker"
+        ],
+        "cost": 1,
+        "verification": {
+          "status": "REJECTED",
+          "reason": null,
+          "origin": "maxsmt-cegis",
+          "selected": [
+            "c:@S@Task@FI@worker"
+          ],
+          "behavior_contracts": [
+            "worker"
+          ],
+          "states": 16,
+          "predicate_queries": 2,
+          "cutoffs": [],
+          "exit_paths": 1,
+          "counterexamples": [
+            {
+              "kind": "live_before",
+              "contract": "worker",
+              "line": 39,
+              "witness": {},
+              "detail": "instance 3 released before required access"
+            }
+          ],
+          "lock_reads": [
+            {
+              "field_id": "c:@S@Task@FI@worker",
+              "line": 21,
+              "acquired": false,
+              "witness": {}
+            }
+          ],
+          "automatic_release_points": [],
+          "signals2_reexecution": [],
+          "spdlog_reexecution": [],
+          "blackboard_reexecution": [],
+          "paths": [
+            {
+              "witness": {},
+              "events": [],
+              "lifetime": {
+                "line": 41,
+                "live_instances": [],
+                "released_instances": [
+                  1,
+                  2,
+                  3
+                ]
+              }
+            }
+          ],
+          "release_boundaries": [
+            {
+              "event": "exit",
+              "line": 41,
+              "witness": {},
+              "opaque": false,
+              "cycle_cores": [],
+              "objects": [
+                {
+                  "instance": 1,
+                  "allocation": {
+                    "file": "/tmp/tmpo4v2xj1m/async_pool.cpp",
+                    "line": 31,
+                    "column": 17
+                  },
+                  "factory_call": null,
+                  "ownership": "released",
+                  "cycle_member": false,
+                  "roots": [],
+                  "retaining_cycles": []
+                },
+                {
+                  "instance": 2,
+                  "allocation": {
+                    "file": "/tmp/tmpo4v2xj1m/async_pool.cpp",
+                    "line": 32,
+                    "column": 17
+                  },
+                  "factory_call": null,
+                  "ownership": "released",
+                  "cycle_member": false,
+                  "roots": [],
+                  "retaining_cycles": []
+                },
+                {
+                  "instance": 3,
+                  "allocation": {
+                    "file": "/tmp/tmpo4v2xj1m/async_pool.cpp",
+                    "line": 33,
+                    "column": 19
+                  },
+                  "factory_call": null,
+                  "ownership": "released",
+                  "cycle_member": false,
+                  "roots": [],
+                  "retaining_cycles": []
+                }
+              ],
+              "strong_edges": [],
+              "checks": [
+                {
+                  "id": "local_exit",
+                  "released": [
+                    1,
+                    2,
+                    3
+                  ],
+                  "live_at_deadline": [],
+                  "permitted_root": [],
+                  "uncertain": []
+                }
+              ]
+            }
+          ],
+          "recovery_contracts": [
+            {
+              "id": "local_exit",
+              "basis": "non_escaping_local_exit",
+              "allocation_line": null,
+              "selector_kind": "inferred",
+              "allocation_file": null,
+              "allocation_column": null,
+              "deadline": "exit",
+              "deadline_line": null,
+              "deadline_reached": true,
+              "target_matched": true,
+              "complete": true,
+              "verdict": "satisfied"
+            }
+          ]
+        },
+        "feedback": [
+          {
+            "request": {
+              "type": "replay_request",
+              "round": 1,
+              "entry": "exercise",
+              "selected": [
+                "c:@S@Task@FI@worker"
+              ],
+              "fields": [
+                "Task::worker"
+              ],
+              "counterexample": {
+                "kind": "live_before",
+                "contract": "worker",
+                "line": 39,
+                "witness": {},
+                "detail": "instance 3 released before required access"
+              },
+              "previous_input": false
+            },
+            "reply": "confirmed"
+          }
+        ],
+        "conflict_core": [],
+        "core_replays": [],
+        "blocked": true
+      },
+      {
+        "round": 2,
+        "selected": [
+          "c:@S@Worker@FI@pool"
+        ],
+        "fields": [
+          "Worker::pool"
+        ],
+        "cost": 5,
+        "verification": {
+          "status": "VERIFIED_WITHIN_BOUNDS",
+          "reason": null,
+          "origin": "maxsmt-cegis",
+          "selected": [
+            "c:@S@Worker@FI@pool"
+          ],
+          "behavior_contracts": [
+            "worker"
+          ],
+          "states": 17,
+          "predicate_queries": 2,
+          "cutoffs": [],
+          "exit_paths": 1,
+          "counterexamples": [],
+          "lock_reads": [],
+          "automatic_release_points": [],
+          "signals2_reexecution": [],
+          "spdlog_reexecution": [],
+          "blackboard_reexecution": [],
+          "paths": [
+            {
+              "witness": {},
+              "events": [],
+              "lifetime": {
+                "line": 41,
+                "live_instances": [],
+                "released_instances": [
+                  1,
+                  2,
+                  3
+                ]
+              }
+            }
+          ],
+          "release_boundaries": [
+            {
+              "event": "exit",
+              "line": 41,
+              "witness": {},
+              "opaque": false,
+              "cycle_cores": [],
+              "objects": [
+                {
+                  "instance": 1,
+                  "allocation": {
+                    "file": "/tmp/tmpo4v2xj1m/async_pool.cpp",
+                    "line": 31,
+                    "column": 17
+                  },
+                  "factory_call": null,
+                  "ownership": "released",
+                  "cycle_member": false,
+                  "roots": [],
+                  "retaining_cycles": []
+                },
+                {
+                  "instance": 2,
+                  "allocation": {
+                    "file": "/tmp/tmpo4v2xj1m/async_pool.cpp",
+                    "line": 32,
+                    "column": 17
+                  },
+                  "factory_call": null,
+                  "ownership": "released",
+                  "cycle_member": false,
+                  "roots": [],
+                  "retaining_cycles": []
+                },
+                {
+                  "instance": 3,
+                  "allocation": {
+                    "file": "/tmp/tmpo4v2xj1m/async_pool.cpp",
+                    "line": 33,
+                    "column": 19
+                  },
+                  "factory_call": null,
+                  "ownership": "released",
+                  "cycle_member": false,
+                  "roots": [],
+                  "retaining_cycles": []
+                }
+              ],
+              "strong_edges": [],
+              "checks": [
+                {
+                  "id": "local_exit",
+                  "released": [
+                    1,
+                    2,
+                    3
+                  ],
+                  "live_at_deadline": [],
+                  "permitted_root": [],
+                  "uncertain": []
+                }
+              ]
+            }
+          ],
+          "recovery_contracts": [
+            {
+              "id": "local_exit",
+              "basis": "non_escaping_local_exit",
+              "allocation_line": null,
+              "selector_kind": "inferred",
+              "allocation_file": null,
+              "allocation_column": null,
+              "deadline": "exit",
+              "deadline_line": null,
+              "deadline_reached": true,
+              "target_matched": true,
+              "complete": true,
+              "verdict": "satisfied"
+            }
+          ]
+        },
+        "feedback": [],
+        "conflict_core": [],
+        "core_replays": [],
+        "blocked": false
+      }
+    ]
+  },
+  "repair_verification": {
+    "status": "VERIFIED_WITHIN_BOUNDS",
+    "reason": null,
+    "origin": "maxsmt-cegis",
+    "selected": [
+      "c:@S@Worker@FI@pool"
+    ],
+    "behavior_contracts": [
+      "worker"
+    ],
+    "states": 17,
+    "predicate_queries": 2,
+    "cutoffs": [],
+    "exit_paths": 1,
+    "counterexamples": [],
+    "lock_reads": [],
+    "automatic_release_points": [],
+    "signals2_reexecution": [],
+    "spdlog_reexecution": [],
+    "blackboard_reexecution": [],
+    "paths": [
+      {
+        "witness": {},
+        "events": [],
+        "lifetime": {
+          "line": 41,
+          "live_instances": [],
+          "released_instances": [
+            1,
+            2,
+            3
+          ]
+        }
+      }
+    ],
+    "release_boundaries": [
+      {
+        "event": "exit",
+        "line": 41,
+        "witness": {},
+        "opaque": false,
+        "cycle_cores": [],
+        "objects": [
+          {
+            "instance": 1,
+            "allocation": {
+              "file": "/tmp/tmpo4v2xj1m/async_pool.cpp",
+              "line": 31,
+              "column": 17
+            },
+            "factory_call": null,
+            "ownership": "released",
+            "cycle_member": false,
+            "roots": [],
+            "retaining_cycles": []
+          },
+          {
+            "instance": 2,
+            "allocation": {
+              "file": "/tmp/tmpo4v2xj1m/async_pool.cpp",
+              "line": 32,
+              "column": 17
+            },
+            "factory_call": null,
+            "ownership": "released",
+            "cycle_member": false,
+            "roots": [],
+            "retaining_cycles": []
+          },
+          {
+            "instance": 3,
+            "allocation": {
+              "file": "/tmp/tmpo4v2xj1m/async_pool.cpp",
+              "line": 33,
+              "column": 19
+            },
+            "factory_call": null,
+            "ownership": "released",
+            "cycle_member": false,
+            "roots": [],
+            "retaining_cycles": []
+          }
+        ],
+        "strong_edges": [],
+        "checks": [
+          {
+            "id": "local_exit",
+            "released": [
+              1,
+              2,
+              3
+            ],
+            "live_at_deadline": [],
+            "permitted_root": [],
+            "uncertain": []
+          }
+        ]
+      }
+    ],
+    "recovery_contracts": [
+      {
+        "id": "local_exit",
+        "basis": "non_escaping_local_exit",
+        "allocation_line": null,
+        "selector_kind": "inferred",
+        "allocation_file": null,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "satisfied"
+      }
+    ]
+  },
+  "recovery_contracts": [
+    {
+      "id": "local_exit",
+      "basis": "non_escaping_local_exit",
+      "allocation_line": null,
+      "selector_kind": "inferred",
+      "allocation_file": null,
+      "allocation_column": null,
+      "deadline": "exit",
+      "deadline_line": null,
+      "deadline_reached": true,
+      "target_matched": true,
+      "complete": true,
+      "verdict": "confirmed"
+    }
+  ],
+  "signals2_protocol": [],
+  "automatic_release_points": [],
+  "release_boundaries": [
+    {
+      "event": "exit",
+      "line": 41,
+      "witness": {},
+      "opaque": false,
+      "cycle_cores": [
+        [
+          1,
+          2,
+          3
+        ]
+      ],
+      "objects": [
+        {
+          "instance": 1,
+          "allocation": {
+            "file": "/tmp/tmpo4v2xj1m/async_pool.cpp",
+            "line": 31,
+            "column": 17
+          },
+          "factory_call": null,
+          "ownership": "rootless_cycle",
+          "cycle_member": true,
+          "roots": [],
+          "retaining_cycles": [
+            {
+              "core": [
+                1,
+                2,
+                3
+              ],
+              "path": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "instance": 2,
+          "allocation": {
+            "file": "/tmp/tmpo4v2xj1m/async_pool.cpp",
+            "line": 32,
+            "column": 17
+          },
+          "factory_call": null,
+          "ownership": "rootless_cycle",
+          "cycle_member": true,
+          "roots": [],
+          "retaining_cycles": [
+            {
+              "core": [
+                1,
+                2,
+                3
+              ],
+              "path": [
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "instance": 3,
+          "allocation": {
+            "file": "/tmp/tmpo4v2xj1m/async_pool.cpp",
+            "line": 33,
+            "column": 19
+          },
+          "factory_call": null,
+          "ownership": "rootless_cycle",
+          "cycle_member": true,
+          "roots": [],
+          "retaining_cycles": [
+            {
+              "core": [
+                1,
+                2,
+                3
+              ],
+              "path": [
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "strong_edges": [
+        {
+          "from": 1,
+          "to": 2,
+          "field": "front",
+          "field_id": "c:@S@AsyncPool@FI@front",
+          "write": {
+            "file": "/tmp/tmpo4v2xj1m/async_pool.cpp",
+            "line": 35,
+            "column": 5
+          }
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "field": "worker",
+          "field_id": "c:@S@Task@FI@worker",
+          "write": {
+            "file": "/tmp/tmpo4v2xj1m/async_pool.cpp",
+            "line": 34,
+            "column": 5
+          }
+        },
+        {
+          "from": 3,
+          "to": 1,
+          "field": "pool",
+          "field_id": "c:@S@Worker@FI@pool",
+          "write": {
+            "file": "/tmp/tmpo4v2xj1m/async_pool.cpp",
+            "line": 36,
+            "column": 5
+          }
+        }
+      ],
+      "checks": [
+        {
+          "id": "local_exit",
+          "released": [],
+          "live_at_deadline": [
+            1,
+            2,
+            3
+          ],
+          "permitted_root": [],
+          "uncertain": []
+        }
+      ]
+    }
+  ],
+  "lifetime_snapshots": [
+    {
+      "line": 41,
+      "live_instances": [
+        1,
+        2,
+        3
+      ],
+      "released_instances": []
+    }
+  ],
+  "live_groups": [
+    3
+  ],
+  "objects": 3,
+  "witnesses": 1,
+  "frame_pushes": 2,
+  "frame_returns": 2,
+  "native_replays": [
+    {
+      "request": {
+        "type": "replay_request",
+        "round": 1,
+        "entry": "exercise",
+        "selected": [
+          "c:@S@Task@FI@worker"
+        ],
+        "fields": [
+          "Task::worker"
+        ],
+        "counterexample": {
+          "kind": "live_before",
+          "contract": "worker",
+          "line": 39,
+          "witness": {},
+          "detail": "instance 3 released before required access"
+        },
+        "previous_input": false
+      },
+      "verdict": "confirmed",
+      "observation": {
+        "original": [
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            1,
+            0
+          ]
+        ],
+        "candidate": [
+          [
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            3
+          ],
+          [
+            1,
+            1,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            3
+          ]
+        ],
+        "input": "1",
+        "target": 2,
+        "source": "replay-0.cpp"
+      }
+    }
+  ]
+}

@@ -22,8 +22,8 @@
 | 技术模块 | 核心设计与实现 | 对应源码 |
 |---|---|---|
 | **有界三值检测引擎** | 基于符号执行进行精确缺陷发现：无截断且无对象逃逸时输出可复现的具体触发输入；触及预算上限或未建模调用时保守返回 `inconclusive` | [executor.cpp](src/engine/executor.cpp)、[diagnostics.hpp](src/diagnostics.hpp) |
-| **流/域敏感指针与所有权图** | 将智能指针拆分为**控制块（`OwnerGroup`）**与**存储地址（`StoredAddress`）**，支持别名构造、`weak_ptr::lock()`、函数内局部静态强根（`static_local`），以及释放边界的 Tarjan 强连通分量（SCC）与外部根可达判定 | [path_state.hpp](src/engine/path_state.hpp)、[diagnostics.hpp](src/diagnostics.hpp)、[recovery_contracts.hpp](src/recovery_contracts.hpp) |
-| **过程间分析、容器与回调摘要** | 使用显式活动调用栈（默认深度 16）精确匹配调用与返回并写回引用参数；支持局部变量与局部结构体成员标准容器、显式捕获 lambda、有序回调列表跨函数传递、JSON 声明式库摘要及真实开源库订阅协议 | [container_model.cpp](src/summaries/container_model.cpp)、[closure_model.cpp](src/summaries/closure_model.cpp)、[callback_sequence.cpp](src/summaries/callback_sequence.cpp)、[callback_protocol.cpp](src/summaries/callback_protocol.cpp)、[library_summary.cpp](src/summaries/library_summary.cpp) |
+| **流/域敏感指针与所有权图** | 将智能指针拆分为**控制块（`OwnerGroup`）**与**存储地址（`StoredAddress`）**，支持别名构造、`weak_ptr::lock()`、函数内局部静态强根（`static_local`），以及释放边界的 Tarjan 强连通分量（SCC）与外部根可达判定；核心 `PathState` 与多库协议状态彻底解耦 | [path_state.hpp](src/engine/path_state.hpp)、[protocol_states.hpp](src/summaries/protocol_states.hpp)、[diagnostics.hpp](src/diagnostics.hpp)、[recovery_contracts.hpp](src/recovery_contracts.hpp) |
+| **过程间分析、容器与回调摘要** | 使用显式活动调用栈（默认深度 16）精确匹配调用与返回并写回引用参数；支持局部变量与局部结构体成员标准容器、显式捕获 lambda、有序回调列表跨函数传递、JSON 声明式库摘要及独立解耦的三大开源库协议转移单元 | [container_model.cpp](src/summaries/container_model.cpp)、[closure_model.cpp](src/summaries/closure_model.cpp)、[callback_sequence.cpp](src/summaries/callback_sequence.cpp)、[library_summary.cpp](src/summaries/library_summary.cpp)、[protocol_cache.cpp](src/summaries/protocol_cache.cpp) |
 | **路径约束与 Z3 求解优化** | 默认累计约束 Z3 后端（`smt`）：路径单赋值（SSA）整数建模、8–64 位定宽位向量、C++17 未定义行为检查、**不可满足核心（UNSAT Core）剪枝**与 **SAT 已有解复用**；保留非关系区间域（`interval`）作对照 | [smt_solver.hpp](src/smt_solver.hpp)、[smt_integers.hpp](src/smt_integers.hpp)、[symbolic_constraints.hpp](src/symbolic_constraints.hpp) |
 | **契约保持修复合成** | 以字段唯一标识（USR）为布尔变量、对象拓扑序为整型变量构造 MaxSMT 断环约束，并结合静态字段使用分析（`UseIndex`）；配合符号模拟验证、实际运行复核、最小冲突核心批量排除与 `--repair exit-reset` 出口清理合成 | [joint_repair.cpp](src/repair/joint_repair.cpp)、[cegis.hpp](src/cegis.hpp)、[repair_verification.hpp](src/repair_verification.hpp)、[exit_reset.cpp](src/repair/exit_reset.cpp) |
 
@@ -79,7 +79,7 @@ C++17 源码 + compile_commands.json（+ 可选 --contracts / --behavior-contrac
 
 ## 三、从源码构建
 
-构建依赖：CMake 3.20+、C++17 编译器、Python 3.10+、libclang C API 头文件与动态库、Z3（`z3++.h` 及链接库）。以下命令均在仓库根目录执行；CMake 会自动导出 `compile_commands.json`，并构建静态核心库 `spcycle_core`（15 个独立模块）与命令行程序 `spcycle`。
+构建依赖：CMake 3.20+、C++17 编译器、Python 3.10+、libclang C API 头文件与动态库、Z3（`z3++.h` 及链接库）。以下命令均在仓库根目录执行；CMake 会自动导出 `compile_commands.json`，并构建静态核心库 `spcycle_core`（19 个独立编译单元）与命令行程序 `spcycle`。
 
 ### Linux / WSL（Bash）
 
@@ -132,6 +132,7 @@ python -B demo/check.py                              # 核对演示记录、模�
 python -B acceptance/classroom/report.py             # 核对工具对照(14例)、分支扩展性(2×81次)与跳棋历史缺陷
 python -B acceptance/classroom/extended/audit.py     # 核对稀有路径与释放期限对照(28例)
 python -B acceptance/m3-fourth/audit.py              # 核对第 4 批独立未见测试的冻结哈希、补丁字节与计分
+python -B acceptance/m3-fifth/audit.py               # 核对第 5 批复杂环、延迟派发、原生反例和两条修复路线
 ~~~
 
 ### 2. 命令行端到端演示
@@ -180,8 +181,8 @@ python3 cegis_replay.py --oracle python3 \
 
 ### 1. 双平台回归测试与基础 47 入口
 
-- **双平台全量测试（CTest）**：Linux **33/33**（含 9 项真实上游开源库集成测试与静态局部强根回归）、Windows **24/24**，均零跳过。[Linux 测试记录](acceptance/classroom/extended/static-followup/ctest-linux.xml) · [Windows 测试记录](acceptance/classroom/extended/static-followup/ctest-win.xml)
-- **基础 47 入口回归**：非关系区间域（`interval`）与默认 SMT（`smt`）两种后端均达到**正确检出 19、正确判无环 25、误报 0、漏报 0、未决 3**（其中 2 例涉及未建模外部调用，1 例涉及非线性运算/未定义行为）。[逐项结论](acceptance/m3-fourth/legacy.json)
+- **双平台全量测试（CTest）**：Linux **33/33**（含 9 项真实上游开源库集成测试与静态局部强根回归）、Windows **24/24**，均零跳过。[Linux 测试记录](acceptance/m3-fifth/linux.xml) · [Windows 测试记录](acceptance/m3-fifth/windows.xml)
+- **基础 47 入口回归**：非关系区间域（`interval`）与默认 SMT（`smt`）两种后端均达到**正确检出 19、正确判无环 25、误报 0、漏报 0、未决 3**（其中 2 例涉及未建模外部调用，1 例涉及非线性运算/未定义行为）。[逐项结论](acceptance/m3-fifth/legacy.json)
 
 ### 2. 核心模块对照实验（原生穷举真值）
 
@@ -244,16 +245,19 @@ python3 cegis_replay.py --oracle python3 \
 - **早期未见模式测试**（4 组新用法）：在尚未建模对应库协议前，分别检出 2/6、0/2、0/3、0/3，全部保持 0 误报（未知语义均保守报未决）。
 - **补齐协议模型后的回归测试**：全部 **26/26** 阳性用例均通过检出、自动改写源码补丁、重新编译及实际运行验证，**8/8** 合法阴性对照 0 误报（[汇总计分](acceptance/phase25/scorecard.json)）。
 
-**（2）通用回调、容器与声明式摘要的四批独立未见测试演进**
+**（2）通用回调、容器与声明式摘要的五批独立未见测试**
 
 | 独立测试批次 | 场景与样本规模 | 首次零样本检出 | 首次零样本实修 | 阴性误报 | 检测未决 | 补齐后复测 | 原始归档 |
 |---|---|---:|---:|---:|---:|---:|---|
 | 第 1 批 | 事件总线 + 三大库基础回调（4 对） | 1/4（25.0%） | 1/4（25.0%） | 0/4 | 6/8 | 4/4 | [m3](acceptance/m3/复验.md) · [复测](acceptance/m3-followup/复测.md) |
 | 第 2 批 | 派发期修改订阅 + 日志消息字段（4 对） | 0/4（0.0%） | 0/4（0.0%） | 0/4 | 8/8 | 4/4 | [holdout](acceptance/m3-dispatch-holdout/复验.md) · [复测](acceptance/m3-dispatch-followup/复测.md) |
 | 第 3 批 | 有序回调序列 + 多轮派发（9 对） | 5/9（55.6%） | 4/9（44.4%） | 0/9 | 8/18 | 9/9 | [generalization](acceptance/m3-generalization/复验.md) |
-| **第 4 批（最终版）** | **结构体成员容器 + 跨函数回调 + 三大库双对象环（9 对）** | **9/9（100%）** | **9/9（100%）** | **0/9** | **0/18** | **9/9** | **[m3-fourth](acceptance/m3-fourth/复验.md)** |
+| **第 4 批** | **结构体成员容器 + 跨函数回调 + 三大库双对象环（9 对）** | **9/9（100%）** | **9/9（100%）** | **0/9** | **0/18** | **9/9** | **[m3-fourth](acceptance/m3-fourth/复验.md)** |
+| **第 5 批** | **三节点、八字形、间接保活、声明式延迟队列和执行者保活（6 对）** | **6/6（100%）** | **6/6（100%）** | **0/6** | **0/12** | 无需补规则 | **[m3-fifth](acceptance/m3-fifth/复验.md)** |
 
-> 第 4 批（4 对 C++17 事件总线、3 对 Boost.Signals2、各 1 对 BehaviorTree.CPP 与 spdlog）全部 9 份出口清理补丁均经自动改写源码、重编译并独立运行两次验证通过；其中在提前释放订阅句柄的用例（`bus_early_drop_retain`）中，`exit-reset` 在发现首个候选清理点失效后，经符号模拟验证自动改选了有效清理位置。当前泛化结论适用于同步双对象环与出口清理场景。
+> 第 4 批（4 对 C++17 事件总线、3 对 Boost.Signals2、各 1 对 BehaviorTree.CPP 与 spdlog）全部 9 份出口清理补丁均经自动改写源码、重编译并独立运行两次验证通过；其中在提前释放订阅句柄的用例（`bus_early_drop_retain`）中，`exit-reset` 在发现首个候选清理点失效后，经符号模拟验证自动改选了有效清理位置。该批结论适用于同步双对象环与出口清理场景。
+
+**第五批的新增证据。** 重构后先冻结程序，再登记 12 个样本并独立运行原生真值。出口清理 4/4，字段弱化 2/2，均经实际改写、默认入口复查、编译与双进程重放。八字形双环需要同时清空两个字段。异步池中，弱化 Task::worker 会丢掉一次必要交付，改弱 Worker::pool 才同时满足交付与释放。给定 JSON 摘要的测试覆盖确定性延迟调度，未验证真实多线程竞争和锁序交错。[逐例计分](acceptance/m3-fifth/scores.json) · [实验边界与完整复跑](acceptance/m3-fifth/复验.md)
 
 ---
 
@@ -282,7 +286,7 @@ spcycle/
 ├── examples/               # 演示样例（cycles.cpp / field_usage.cpp）
 ├── tests/                  # C++ 单元测试、Python 回归测试与声明式库摘要示例
 ├── acceptance/             # 历史回归、独立未见测试、工具对照与扩展实验原始归档
-└── docs/                   # 操作与测试日志、完善方案、开发交接与调研文档
+└── docs/                   # 操作与测试日志、完善方案与实验实施方案
 ```
 
 ### 编译展示文稿 PDF

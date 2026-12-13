@@ -1,0 +1,3 @@
+allow Hub::a 1
+allow Target::b 5
+forbid Target::c

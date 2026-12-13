@@ -46,7 +46,7 @@
 
 可见的直接辅助函数可按值或常量左值引用接收 `std::function` 和上述回调序列。按值复制强弱捕获，引用捕获检查来源调用帧和存活代次，将局部强句柄或标量单元沿调用链转发，在返回时写回。借用与独立引用形参冲突、过期引用或未支持的可变引用形参会返回未决。传给不透明函数的回调仍按外逸处理。
 
-出口清理检查允许上述建模范围内的回调遍历和普通 `boost::signals2::connection` 的局部复制构造。复制共享同一连接编号，断开副本只影响原连接，重新注册得到新编号。每次编辑仍要重新解析和执行。[第三组独立评测和复测](acceptance/m3-generalization/复验.md)
+出口清理检查允许上述建模范围内的回调遍历和普通 `boost::signals2::connection` 的局部复制构造。复制共享同一连接编号，断开副本只影响原连接，重新注册得到新编号。每次编辑仍要重新解析和执行。后续留出验证见[第三组独立评测和复测](acceptance/m3-generalization/复验.md)、[第四组独立评测](acceptance/m3-fourth/复验.md)及[第五组复杂环拓扑与延迟队列双轨留出](acceptance/m3-fifth/复验.md)（其中多库协议转移状态已按值语义独立拆分至 [protocol_states.hpp](src/summaries/protocol_states.hpp) 与 `src/summaries/*_transfers.cpp`）。
 
 ## 出口插入显式清理
 

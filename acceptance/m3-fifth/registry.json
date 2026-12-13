@@ -1,0 +1,646 @@
+{
+  "protocol": "default main, repair exercise, default main recheck, two native processes per input; delivery loss or missing deadline fails",
+  "thresholds": {
+    "detection": 0.7,
+    "repair": 0.7,
+    "fp": 0
+  },
+  "cases": [
+    {
+      "id": "ring3_retain",
+      "family": "ring3",
+      "source": "topo.cpp",
+      "positive": true,
+      "inputs": [
+        "1"
+      ],
+      "defines": [],
+      "repair_mode": "exit-reset",
+      "summaries": null,
+      "behavior": null,
+      "costs": null,
+      "targets": null,
+      "expected_edges": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "expected_original": {
+        "1": [
+          1,
+          1,
+          1,
+          2,
+          3,
+          1,
+          1,
+          1,
+          0
+        ]
+      },
+      "expected_repaired": {
+        "1": [
+          1,
+          1,
+          1,
+          2,
+          3,
+          0,
+          0,
+          0,
+          3
+        ]
+      }
+    },
+    {
+      "id": "ring3_clear",
+      "family": "ring3",
+      "source": "topo.cpp",
+      "positive": false,
+      "inputs": [
+        "1"
+      ],
+      "defines": [
+        "CLEAR"
+      ],
+      "repair_mode": "exit-reset",
+      "summaries": null,
+      "behavior": null,
+      "costs": null,
+      "targets": null,
+      "expected_edges": [],
+      "expected_original": {
+        "1": [
+          1,
+          1,
+          1,
+          2,
+          3,
+          0,
+          0,
+          0,
+          3
+        ]
+      },
+      "expected_repaired": {
+        "1": [
+          1,
+          1,
+          1,
+          2,
+          3,
+          0,
+          0,
+          0,
+          3
+        ]
+      }
+    },
+    {
+      "id": "figure8_retain",
+      "family": "figure8",
+      "source": "topo.cpp",
+      "positive": true,
+      "inputs": [
+        "1"
+      ],
+      "defines": [
+        "DOUBLE"
+      ],
+      "repair_mode": "exit-reset",
+      "summaries": null,
+      "behavior": null,
+      "costs": null,
+      "targets": null,
+      "expected_edges": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "expected_original": {
+        "1": [
+          1,
+          1,
+          1,
+          2,
+          4,
+          1,
+          1,
+          1,
+          0
+        ]
+      },
+      "expected_repaired": {
+        "1": [
+          1,
+          1,
+          1,
+          2,
+          4,
+          0,
+          0,
+          0,
+          3
+        ]
+      }
+    },
+    {
+      "id": "figure8_clear",
+      "family": "figure8",
+      "source": "topo.cpp",
+      "positive": false,
+      "inputs": [
+        "1"
+      ],
+      "defines": [
+        "DOUBLE",
+        "CLEAR"
+      ],
+      "repair_mode": "exit-reset",
+      "summaries": null,
+      "behavior": null,
+      "costs": null,
+      "targets": null,
+      "expected_edges": [],
+      "expected_original": {
+        "1": [
+          1,
+          1,
+          1,
+          2,
+          4,
+          0,
+          0,
+          0,
+          3
+        ]
+      },
+      "expected_repaired": {
+        "1": [
+          1,
+          1,
+          1,
+          2,
+          4,
+          0,
+          0,
+          0,
+          3
+        ]
+      }
+    },
+    {
+      "id": "tail_live_retain",
+      "family": "tail_live",
+      "source": "tail_cegis.cpp",
+      "positive": true,
+      "inputs": [
+        "0",
+        "1"
+      ],
+      "defines": [],
+      "repair_mode": "maxsmt-cegis",
+      "summaries": null,
+      "behavior": "tail_cegis.behavior",
+      "costs": "tail_cegis.costs",
+      "targets": {
+        "target": 1,
+        "leaf": 2
+      },
+      "expected_edges": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "expected_original": {
+        "0": [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0
+        ],
+        "1": [
+          1,
+          1,
+          1,
+          0,
+          0,
+          1,
+          1,
+          1,
+          0
+        ]
+      },
+      "expected_repaired": {
+        "0": [
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3
+        ],
+        "1": [
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3
+        ]
+      }
+    },
+    {
+      "id": "tail_live_clear",
+      "family": "tail_live",
+      "source": "tail_cegis.cpp",
+      "positive": false,
+      "inputs": [
+        "0",
+        "1"
+      ],
+      "defines": [
+        "CLEAR"
+      ],
+      "repair_mode": "maxsmt-cegis",
+      "summaries": null,
+      "behavior": "tail_cegis.behavior",
+      "costs": "tail_cegis.costs",
+      "targets": {
+        "target": 1,
+        "leaf": 2
+      },
+      "expected_edges": [],
+      "expected_original": {
+        "0": [
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3
+        ],
+        "1": [
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3
+        ]
+      },
+      "expected_repaired": {
+        "0": [
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3
+        ],
+        "1": [
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          3
+        ]
+      }
+    },
+    {
+      "id": "deferred_queue_retain",
+      "family": "deferred_queue",
+      "source": "async_queue.cpp",
+      "positive": true,
+      "inputs": [
+        "1"
+      ],
+      "defines": [],
+      "repair_mode": "exit-reset",
+      "summaries": "queue_summary.json",
+      "behavior": null,
+      "costs": null,
+      "targets": null,
+      "expected_edges": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "expected_original": {
+        "1": [
+          1,
+          1,
+          1,
+          2,
+          1,
+          1,
+          0
+        ]
+      },
+      "expected_repaired": {
+        "1": [
+          1,
+          1,
+          1,
+          2,
+          0,
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "id": "deferred_queue_clear",
+      "family": "deferred_queue",
+      "source": "async_queue.cpp",
+      "positive": false,
+      "inputs": [
+        "1"
+      ],
+      "defines": [
+        "CLEAR"
+      ],
+      "repair_mode": "exit-reset",
+      "summaries": "queue_summary.json",
+      "behavior": null,
+      "costs": null,
+      "targets": null,
+      "expected_edges": [],
+      "expected_original": {
+        "1": [
+          1,
+          1,
+          1,
+          2,
+          0,
+          0,
+          2
+        ]
+      },
+      "expected_repaired": {
+        "1": [
+          1,
+          1,
+          1,
+          2,
+          0,
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "id": "async_reentrant_retain",
+      "family": "async_reentrant",
+      "source": "async_queue.cpp",
+      "positive": true,
+      "inputs": [
+        "1"
+      ],
+      "defines": [
+        "REENTER"
+      ],
+      "repair_mode": "exit-reset",
+      "summaries": "queue_summary.json",
+      "behavior": null,
+      "costs": null,
+      "targets": null,
+      "expected_edges": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "expected_original": {
+        "1": [
+          1,
+          1,
+          2,
+          2,
+          1,
+          1,
+          0
+        ]
+      },
+      "expected_repaired": {
+        "1": [
+          1,
+          1,
+          2,
+          2,
+          0,
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "id": "async_reentrant_clear",
+      "family": "async_reentrant",
+      "source": "async_queue.cpp",
+      "positive": false,
+      "inputs": [
+        "1"
+      ],
+      "defines": [
+        "REENTER",
+        "CLEAR"
+      ],
+      "repair_mode": "exit-reset",
+      "summaries": "queue_summary.json",
+      "behavior": null,
+      "costs": null,
+      "targets": null,
+      "expected_edges": [],
+      "expected_original": {
+        "1": [
+          1,
+          1,
+          2,
+          1,
+          0,
+          0,
+          2
+        ]
+      },
+      "expected_repaired": {
+        "1": [
+          1,
+          1,
+          2,
+          1,
+          0,
+          0,
+          2
+        ]
+      }
+    },
+    {
+      "id": "async_pool_bidir_retain",
+      "family": "async_pool_bidir",
+      "source": "async_pool.cpp",
+      "positive": true,
+      "inputs": [
+        "1"
+      ],
+      "defines": [],
+      "repair_mode": "maxsmt-cegis",
+      "summaries": null,
+      "behavior": "async_pool.behavior",
+      "costs": "async_pool.costs",
+      "targets": {
+        "worker": 2
+      },
+      "expected_edges": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "expected_original": {
+        "1": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0
+        ]
+      },
+      "expected_repaired": {
+        "1": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          3
+        ]
+      }
+    },
+    {
+      "id": "async_pool_bidir_clear",
+      "family": "async_pool_bidir",
+      "source": "async_pool.cpp",
+      "positive": false,
+      "inputs": [
+        "1"
+      ],
+      "defines": [
+        "CLEAR"
+      ],
+      "repair_mode": "maxsmt-cegis",
+      "summaries": null,
+      "behavior": "async_pool.behavior",
+      "costs": "async_pool.costs",
+      "targets": {
+        "worker": 2
+      },
+      "expected_edges": [],
+      "expected_original": {
+        "1": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          3
+        ]
+      },
+      "expected_repaired": {
+        "1": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          3
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+[
+  "/tmp/tmp6wyrkuyh/spcycle",
+  "-p",
+  "/tmp/tmpa6mnj76c",
+  "--format",
+  "json",
+  "--library-summaries",
+  "/mnt/e/tjm/软分/project/acceptance/m3-fifth/inputs/queue_summary.json",
+  "--entry",
+  "exercise",
+  "--repair",
+  "exit-reset",
+  "/tmp/tmpa6mnj76c/async_queue.cpp"
+]

@@ -1,0 +1,17 @@
+[
+  "/tmp/tmp6wyrkuyh/spcycle",
+  "-p",
+  "/tmp/tmpo4v2xj1m",
+  "--format",
+  "json",
+  "--entry",
+  "exercise",
+  "--repair",
+  "maxsmt-cegis",
+  "--repair-cost",
+  "/mnt/e/tjm/软分/project/acceptance/m3-fifth/inputs/async_pool.costs",
+  "--behavior-contracts",
+  "/mnt/e/tjm/软分/project/acceptance/m3-fifth/inputs/async_pool.behavior",
+  "--replay-stdio",
+  "/tmp/tmpo4v2xj1m/async_pool.cpp"
+]

@@ -24,6 +24,10 @@ add_library(spcycle_core STATIC
   src/constraints/constraint_backend.cpp
   src/summaries/container_model.cpp
   src/summaries/container_transfers.cpp
+  src/summaries/protocol_cache.cpp
+  src/summaries/spdlog_transfers.cpp
+  src/summaries/signals2_transfers.cpp
+  src/summaries/blackboard_transfers.cpp
   src/core/cursor.cpp
   src/frontend/compilation_db.cpp
   src/frontend/cfg.cpp

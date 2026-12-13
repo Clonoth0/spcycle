@@ -275,7 +275,7 @@ int required_live(bool drop) {
   \draw[->,thick,Rust] (or.south) -- ++(0,-0.78) -| node[pos=0.25,below,font=\scriptsize,text=Rust]{抽取极小冲突字段集排除失败方案，迭代重选} (ms.south);
 \end{tikzpicture}
 \end{center}
-\src{模块化架构：核心库 \code{spcycle_core}（15 个独立模块）+ 命令行入口 \code{src/cli/main.cpp}；默认启用 SMT 后端}
+\src{模块化架构：核心库 \code{spcycle_core}（19 个独立模块，协议状态完全解耦）+ 命令行入口 \code{src/cli/main.cpp}；默认启用 SMT 后端}
 \note{[1:55--2:40] 先严格区分两类结论：检测在一般程序上受莱斯定理限制，带见证的违约属于下近似确认；仅当无循环或状态截断、无逃逸与未定义行为时才穷尽可行路径并判界内无环，否则保守报未决。修复基于约束求解与 CEGIS 框架，同样只在无截断完整验证通过时才签发通过结论。}
 \end{frame}
 
@@ -629,28 +629,27 @@ LeakSanitizer（全枚举/主动扫描） & 6/6\textsuperscript{*} & \muted{0/4\
 \end{tikzpicture}
 \end{column}
 \begin{column}{.50\textwidth}
-\subh{B. 最终版独立未见测试集（9 对 = 18 个程序）}
-\scriptsize\renewcommand{\arraystretch}{1.24}
-\begin{tabularx}{\linewidth}{@{}Xcccc@{}}
+\subh{B. 独立未见测试集（第 4/5 批，15 对）}
+\scriptsize\renewcommand{\arraystretch}{1.22}\setlength{\tabcolsep}{2.5pt}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xcccc@{}}
 \toprule
-独立测试类别 & 阳性检出 & 补丁修复 & 阴性误报 & 未决 \\
+冻结留出批次与场景 & 检出 & 实修 & 误报 & 未决 \\
 \midrule
-C++17 事件总线 & \good{4/4} & \good{4/4} & 0/4 & 0/8 \\
-Boost.Signals2 & \good{3/3} & \good{3/3} & 0/3 & 0/6 \\
-BehaviorTree.CPP & \good{1/1} & \good{1/1} & 0/1 & 0/2 \\
-spdlog & \good{1/1} & \good{1/1} & 0/1 & 0/2 \\
+第 4 批：事件总线 / 三库双环（9 对） & \good{9/9} & \good{9/9} & 0/9 & 0/18 \\
+第 5 批：三节点 / 八字形 / 延迟队列 & \good{4/4} & \good{4/4} & 0/4 & 0/8 \\
+第 5 批：尾部保活 / 异步池弱化 & \good{2/2} & \good{2/2} & 0/2 & 0/4 \\
 \midrule
-\textbf{总计（首次零样本）} & \good{9/9} & \good{9/9} & \good{0/9} & \good{0/18} \\
+\textbf{合计（首次零样本，双轨修复）} & \good{15/15} & \good{15/15} & \good{0/15} & \good{0/30} \\
 \bottomrule
 \end{tabularx}
-\vspace{1.6mm}
+\vspace{1.4mm}
 \boxcard[TintBlue]{\scriptsize
-\textbf{验证与外推边界}：9 份出口清理补丁均实际改写源码、重编译并独立运行两次，交付计数不变、对象按期析构；样本限于同步双对象环，未涵盖并发派发或任意陌生库。
+\textbf{验证与外推边界}：第 5 批新增复杂环拓扑、声明式 JSON 延迟队列摘要及\textbf{出口清理 + CEGIS 弱化}双轨（全经实改、重编与双进程实测）；异步限于确定性队列调度，未涵盖多线程竞争。
 }
 \end{column}
 \end{columns}
-\src{证据：\code{acceptance/phase25/scorecard.json}、\code{acceptance/m3-fourth/复验.md}、\code{acceptance/classroom/复验.md}}
-\note{[7:40--8:30] RQ3 考察真实开源库与独立未见测试集的效果。左边三大开源库 26 个阳性探针全部经实际补丁编译与运行验证通过，8 个合法对照零误报；跳棋历史真实缺陷原头文件因基类构造诚实报未决，人工简化模型选出的父链接与开发者提交完全一致。右边展示最终版本在 18 个独立未见程序上的首次零样本成绩：检出 9/9、物理补丁修复 9/9、零误报零未决，并如实界定同步双对象环的适用边界。}
+\src{证据：\code{acceptance/phase25/scorecard.json}、\code{acceptance/m3-fourth/复验.md}、\code{acceptance/m3-fifth/复验.md}}
+\note{[7:40--8:30] RQ3 考察真实开源库与独立未见测试集的效果。左边三大开源库 26 个阳性探针全部经实际补丁编译与运行验证通过，8 个合法对照零误报；跳棋历史真实缺陷原头文件因基类构造诚实报未决，人工简化模型选出的父链接与开发者提交完全一致。右边汇总第 4、5 两批冻结独立未见测试共 30 个程序的首次零样本成绩：第 4 批 9/9 覆盖双对象环，第 5 批 6/6 进一步验证三节点环、八字形交叠双环、声明式 JSON 延迟队列及出口清理与字段弱化双轨修复，合计 15/15 检出与实修、零误报零未决。}
 \end{frame}
 
 % ==============================================================================
@@ -752,16 +751,16 @@ spdlog & \good{1/1} & \good{1/1} & 0/1 & 0/2 \\
 \begin{column}{.315\textwidth}
 \boxcard[TintBlue]{
 \subh{03.\ 真实库实证验证}
-\scriptsize 独立未见测试集首次 \good{9/9}（0 误报）\\
-三大开源库 \good{26/26} 补丁验证通过\\
-全部补丁经重编译与实际运行核查
+\scriptsize 独立留出首次 \good{9/9 + 6/6}（0 误报）\\
+覆盖复杂环拓扑与延迟队列双轨\\
+三大库 \good{26/26} 补丁经重编实测
 }
 \end{column}
 \end{columns}
 \vspace{4.5mm}
 \begin{columns}[T,onlytextwidth]
 \begin{column}{.23\textwidth}
-\kpicard[TintBlue]{Navy}{15 个模块}{模块化 \code{spcycle_core}}
+\kpicard[TintBlue]{Navy}{19 个模块}{解耦 \code{spcycle_core}}
 \end{column}
 \begin{column}{.23\textwidth}
 \kpicard{Teal}{33 / 33}{Linux CTest 全通过}
@@ -770,7 +769,7 @@ spdlog & \good{1/1} & \good{1/1} & 0/1 & 0/2 \\
 \kpicard{Teal}{24 / 24}{Windows CTest 全通过}
 \end{column}
 \begin{column}{.23\textwidth}
-\kpicard[TintBlue]{Navy}{4 套脚本}{秒级离线证据审计}
+\kpicard[TintBlue]{Navy}{5 套脚本}{秒级离线证据审计}
 \end{column}
 \end{columns}
 \vspace{5.5mm}
@@ -792,16 +791,17 @@ spdlog & \good{1/1} & \good{1/1} & 0/1 & 0/2 \\
 \begin{frame}{备查 A1：离线证据审计与默认预算}
 \begin{columns}[T,onlytextwidth]
 \begin{column}{.54\textwidth}
-\subh{四条离线审计命令（Python 3.10+）}
-\scriptsize\renewcommand{\arraystretch}{1.28}
+\subh{五条离线审计命令（Python 3.10+）}
+\scriptsize\renewcommand{\arraystretch}{1.24}
 \begin{tabularx}{\linewidth}{@{}lX@{}}
 \toprule
 命令 & 核验内容 \\
 \midrule
-\code{demo/check.py} & 演示、对照实验、基础 47 入口 \\
+\code{demo/check.py} & 演示、对照、基础 47 入口与文档断链 \\
 \code{classroom/report.py} & 14 例工具、$2\times 81$ 压力测试、跳棋 \\
 \code{classroom/extended/audit.py} & 28 例稀有路径与释放期限 \\
-\code{m3-fourth/audit.py} & 独立未见测试集哈希、补丁与计分 \\
+\code{m3-fourth/audit.py} & 第 4 批独立留出哈希、补丁与计分 \\
+\code{m3-fifth/audit.py} & 第 5 批复杂环、延迟队列与双轨 \\
 \bottomrule
 \end{tabularx}
 \end{column}
@@ -821,7 +821,7 @@ spdlog & \good{1/1} & \good{1/1} & 0/1 & 0/2 \\
 \end{tabularx}
 \end{column}
 \end{columns}
-\note{Q\&A 备查：所有实验数据均可通过左表四条命令离线秒级核验；课堂交互演示见 demo/index.html。}
+\note{Q\&A 备查：所有实验数据均可通过左表五条命令离线秒级核验；课堂交互演示见 demo/index.html。}
 \end{frame}
 
 % Backup A2: Static Local & Mid-Point Deadlines

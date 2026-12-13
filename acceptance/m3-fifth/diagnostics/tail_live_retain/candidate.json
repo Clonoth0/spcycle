@@ -1,0 +1,1594 @@
+{
+  "entry": "exercise",
+  "source": "/tmp/tmpdzi51w37/tail_cegis.cpp",
+  "engine": "symbolic",
+  "explored_states": 15,
+  "predicate_queries": 2,
+  "analysis_status": "complete",
+  "limitation": null,
+  "solver_profile": {
+    "path_queries": 6,
+    "optimization_queries": 2,
+    "solver_us": 11761
+  },
+  "merged_branches": 0,
+  "execution_model": "explicit_stack",
+  "constraint_backend": "smt",
+  "undefined_behavior": [],
+  "smt_statistics": {
+    "sat": 2,
+    "unsat": 0,
+    "reused_sat": 0,
+    "pruned_by_core": 0,
+    "unknown": 0,
+    "timeout": 0,
+    "last_reason_unknown": "",
+    "version": "4.8.12.0"
+  },
+  "limits": {
+    "max_call_depth": 16,
+    "max_loop_iterations": 5,
+    "max_states": 10000,
+    "solver_timeout_ms": 1000,
+    "analysis_timeout_s": 60
+  },
+  "cutoffs": [],
+  "peak_call_depth": 2,
+  "analysis_scope": "entry",
+  "requested_boundary_line": null,
+  "constructor_bindings": [],
+  "degradations": [],
+  "boundary_reached": true,
+  "diagnostics": [
+    {
+      "witness": {
+        "drop": false
+      },
+      "smt_conditions": [
+        "(not input_276)"
+      ],
+      "boundary_line": 28,
+      "confidence": "strong",
+      "ownership": "retained",
+      "roots": [],
+      "uncertainty": [],
+      "conditions": [],
+      "objects": [
+        {
+          "id": 0,
+          "allocation": {
+            "file": "/tmp/tmpdzi51w37/tail_cegis.cpp",
+            "line": 16,
+            "column": 14
+          },
+          "instance": 1,
+          "context": []
+        },
+        {
+          "id": 1,
+          "allocation": {
+            "file": "/tmp/tmpdzi51w37/tail_cegis.cpp",
+            "line": 17,
+            "column": 14
+          },
+          "instance": 2,
+          "context": []
+        }
+      ],
+      "edges": [
+        {
+          "from": 0,
+          "to": 1,
+          "field_id": "c:@S@Hub@FI@a",
+          "source_subobject": [],
+          "stored_pointer": {
+            "allocation_instance": 2,
+            "offset_bytes": 0,
+            "subobject": []
+          },
+          "write": {
+            "file": "/tmp/tmpdzi51w37/tail_cegis.cpp",
+            "line": 19,
+            "column": 5
+          },
+          "call_lines": []
+        },
+        {
+          "from": 1,
+          "to": 0,
+          "field_id": "c:@S@Target@FI@b",
+          "source_subobject": [],
+          "stored_pointer": {
+            "allocation_instance": 1,
+            "offset_bytes": 0,
+            "subobject": []
+          },
+          "write": {
+            "file": "/tmp/tmpdzi51w37/tail_cegis.cpp",
+            "line": 20,
+            "column": 5
+          },
+          "call_lines": []
+        }
+      ],
+      "candidates": [
+        {
+          "rank": 1,
+          "field_id": "c:@S@Hub@FI@a",
+          "field": "Hub::a",
+          "declaration": {
+            "file": "/tmp/tmpdzi51w37/tail_cegis.cpp",
+            "line": 11,
+            "column": 29
+          },
+          "uses": [
+            {
+              "file": "/tmp/tmpdzi51w37/tail_cegis.cpp",
+              "line": 19,
+              "column": 8
+            }
+          ],
+          "coverage": "all",
+          "remaining_cyclic_objects": 0,
+          "reason": "weakening this declaration leaves the component acyclic",
+          "ownership_class": "Unknown",
+          "use_evidence": [
+            {
+              "kind": "unknown",
+              "reason": "field uses may exist outside this translation unit",
+              "location": {
+                "file": "/tmp/tmpdzi51w37/tail_cegis.cpp",
+                "line": 11,
+                "column": 29
+              }
+            },
+            {
+              "kind": "write",
+              "reason": "owner slot assigned",
+              "location": {
+                "file": "/tmp/tmpdzi51w37/tail_cegis.cpp",
+                "line": 19,
+                "column": 8
+              }
+            }
+          ],
+          "recommend_weak_ptr": false,
+          "decision_reason": "ownership evidence: Unknown",
+          "released_at_boundary": [],
+          "edit_guidance": null,
+          "requires_review": true
+        },
+        {
+          "rank": 1,
+          "field_id": "c:@S@Target@FI@b",
+          "field": "Target::b",
+          "declaration": {
+            "file": "/tmp/tmpdzi51w37/tail_cegis.cpp",
+            "line": 6,
+            "column": 26
+          },
+          "uses": [
+            {
+              "file": "/tmp/tmpdzi51w37/tail_cegis.cpp",
+              "line": 20,
+              "column": 8
+            }
+          ],
+          "coverage": "all",
+          "remaining_cyclic_objects": 0,
+          "reason": "weakening this declaration leaves the component acyclic",
+          "ownership_class": "Unknown",
+          "use_evidence": [
+            {
+              "kind": "unknown",
+              "reason": "field uses may exist outside this translation unit",
+              "location": {
+                "file": "/tmp/tmpdzi51w37/tail_cegis.cpp",
+                "line": 6,
+                "column": 26
+              }
+            },
+            {
+              "kind": "write",
+              "reason": "owner slot assigned",
+              "location": {
+                "file": "/tmp/tmpdzi51w37/tail_cegis.cpp",
+                "line": 20,
+                "column": 8
+              }
+            }
+          ],
+          "recommend_weak_ptr": false,
+          "decision_reason": "ownership evidence: Unknown",
+          "released_at_boundary": [],
+          "edit_guidance": null,
+          "requires_review": true
+        }
+      ],
+      "suppressed_candidates": []
+    },
+    {
+      "witness": {
+        "drop": true
+      },
+      "smt_conditions": [
+        "input_276"
+      ],
+      "boundary_line": 28,
+      "confidence": "strong",
+      "ownership": "retained",
+      "roots": [],
+      "uncertainty": [],
+      "conditions": [],
+      "objects": [
+        {
+          "id": 0,
+          "allocation": {
+            "file": "/tmp/tmpdzi51w37/tail_cegis.cpp",
+            "line": 16,
+            "column": 14
+          },
+          "instance": 1,
+          "context": []
+        },
+        {
+          "id": 1,
+          "allocation": {
+            "file": "/tmp/tmpdzi51w37/tail_cegis.cpp",
+            "line": 17,
+            "column": 14
+          },
+          "instance": 2,
+          "context": []
+        }
+      ],
+      "edges": [
+        {
+          "from": 0,
+          "to": 1,
+          "field_id": "c:@S@Hub@FI@a",
+          "source_subobject": [],
+          "stored_pointer": {
+            "allocation_instance": 2,
+            "offset_bytes": 0,
+            "subobject": []
+          },
+          "write": {
+            "file": "/tmp/tmpdzi51w37/tail_cegis.cpp",
+            "line": 19,
+            "column": 5
+          },
+          "call_lines": []
+        },
+        {
+          "from": 1,
+          "to": 0,
+          "field_id": "c:@S@Target@FI@b",
+          "source_subobject": [],
+          "stored_pointer": {
+            "allocation_instance": 1,
+            "offset_bytes": 0,
+            "subobject": []
+          },
+          "write": {
+            "file": "/tmp/tmpdzi51w37/tail_cegis.cpp",
+            "line": 20,
+            "column": 5
+          },
+          "call_lines": []
+        }
+      ],
+      "candidates": [
+        {
+          "rank": 1,
+          "field_id": "c:@S@Hub@FI@a",
+          "field": "Hub::a",
+          "declaration": {
+            "file": "/tmp/tmpdzi51w37/tail_cegis.cpp",
+            "line": 11,
+            "column": 29
+          },
+          "uses": [
+            {
+              "file": "/tmp/tmpdzi51w37/tail_cegis.cpp",
+              "line": 19,
+              "column": 8
+            }
+          ],
+          "coverage": "all",
+          "remaining_cyclic_objects": 0,
+          "reason": "weakening this declaration leaves the component acyclic",
+          "ownership_class": "Unknown",
+          "use_evidence": [
+            {
+              "kind": "unknown",
+              "reason": "field uses may exist outside this translation unit",
+              "location": {
+                "file": "/tmp/tmpdzi51w37/tail_cegis.cpp",
+                "line": 11,
+                "column": 29
+              }
+            },
+            {
+              "kind": "write",
+              "reason": "owner slot assigned",
+              "location": {
+                "file": "/tmp/tmpdzi51w37/tail_cegis.cpp",
+                "line": 19,
+                "column": 8
+              }
+            }
+          ],
+          "recommend_weak_ptr": false,
+          "decision_reason": "ownership evidence: Unknown",
+          "released_at_boundary": [],
+          "edit_guidance": null,
+          "requires_review": true
+        },
+        {
+          "rank": 1,
+          "field_id": "c:@S@Target@FI@b",
+          "field": "Target::b",
+          "declaration": {
+            "file": "/tmp/tmpdzi51w37/tail_cegis.cpp",
+            "line": 6,
+            "column": 26
+          },
+          "uses": [
+            {
+              "file": "/tmp/tmpdzi51w37/tail_cegis.cpp",
+              "line": 20,
+              "column": 8
+            }
+          ],
+          "coverage": "all",
+          "remaining_cyclic_objects": 0,
+          "reason": "weakening this declaration leaves the component acyclic",
+          "ownership_class": "Unknown",
+          "use_evidence": [
+            {
+              "kind": "unknown",
+              "reason": "field uses may exist outside this translation unit",
+              "location": {
+                "file": "/tmp/tmpdzi51w37/tail_cegis.cpp",
+                "line": 6,
+                "column": 26
+              }
+            },
+            {
+              "kind": "write",
+              "reason": "owner slot assigned",
+              "location": {
+                "file": "/tmp/tmpdzi51w37/tail_cegis.cpp",
+                "line": 20,
+                "column": 8
+              }
+            }
+          ],
+          "recommend_weak_ptr": false,
+          "decision_reason": "ownership evidence: Unknown",
+          "released_at_boundary": [],
+          "edit_guidance": null,
+          "requires_review": true
+        }
+      ],
+      "suppressed_candidates": []
+    }
+  ],
+  "spdlog_protocol": [],
+  "blackboard_protocol": [],
+  "joint_repair": {
+    "engine": "maxsmt",
+    "scope": "observed_rootless_cycles",
+    "status": "structural_optimum",
+    "fixed_trace": true,
+    "trace_limitation": null,
+    "reason": null,
+    "minimum_cost": 5,
+    "selected": [
+      "c:@S@Target@FI@b"
+    ],
+    "fields": [
+      {
+        "type_edit": null,
+        "action": "weaken",
+        "use_edits": [],
+        "field_id": "c:@S@Hub@FI@a",
+        "field": "Hub::a",
+        "declaration": {
+          "file": "/tmp/tmpdzi51w37/tail_cegis.cpp",
+          "line": 11,
+          "column": 29
+        },
+        "static_usage": "Unknown",
+        "allowed": true,
+        "cost": 1
+      },
+      {
+        "type_edit": null,
+        "action": "weaken",
+        "use_edits": [],
+        "field_id": "c:@S@Target@FI@b",
+        "field": "Target::b",
+        "declaration": {
+          "file": "/tmp/tmpdzi51w37/tail_cegis.cpp",
+          "line": 6,
+          "column": 26
+        },
+        "static_usage": "Unknown",
+        "allowed": true,
+        "cost": 5
+      },
+      {
+        "type_edit": null,
+        "action": "weaken",
+        "use_edits": [],
+        "field_id": "c:@S@Target@FI@c",
+        "field": "Target::c",
+        "declaration": {
+          "file": "/tmp/tmpdzi51w37/tail_cegis.cpp",
+          "line": 7,
+          "column": 27
+        },
+        "static_usage": "Unknown",
+        "allowed": false,
+        "cost": null
+      }
+    ],
+    "required_protocol_ids": [],
+    "required_cache_ids": [],
+    "graph_obligations": 1,
+    "evidence": [
+      {
+        "event": "exit",
+        "line": 28,
+        "witness": {
+          "drop": false
+        },
+        "rooted": false,
+        "instances": [
+          1,
+          2
+        ],
+        "edges": [
+          {
+            "from": 1,
+            "to": 2,
+            "field_id": "c:@S@Hub@FI@a",
+            "write": {
+              "file": "/tmp/tmpdzi51w37/tail_cegis.cpp",
+              "line": 19,
+              "column": 5
+            }
+          },
+          {
+            "from": 2,
+            "to": 1,
+            "field_id": "c:@S@Target@FI@b",
+            "write": {
+              "file": "/tmp/tmpdzi51w37/tail_cegis.cpp",
+              "line": 20,
+              "column": 5
+            }
+          }
+        ]
+      },
+      {
+        "event": "exit",
+        "line": 28,
+        "witness": {
+          "drop": true
+        },
+        "rooted": false,
+        "instances": [
+          1,
+          2
+        ],
+        "edges": [
+          {
+            "from": 1,
+            "to": 2,
+            "field_id": "c:@S@Hub@FI@a",
+            "write": {
+              "file": "/tmp/tmpdzi51w37/tail_cegis.cpp",
+              "line": 19,
+              "column": 5
+            }
+          },
+          {
+            "from": 2,
+            "to": 1,
+            "field_id": "c:@S@Target@FI@b",
+            "write": {
+              "file": "/tmp/tmpdzi51w37/tail_cegis.cpp",
+              "line": 20,
+              "column": 5
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "cegis": {
+    "status": "VERIFIED_WITHIN_BOUNDS",
+    "reason": null,
+    "selected": [
+      "c:@S@Target@FI@b"
+    ],
+    "minimum_verified_cost": 5,
+    "blocking_clauses": 1,
+    "solver_checks": [
+      {
+        "round": 1,
+        "status": "structural_optimum",
+        "reason": ""
+      },
+      {
+        "round": 2,
+        "status": "structural_optimum",
+        "reason": ""
+      }
+    ],
+    "iterations": [
+      {
+        "round": 1,
+        "selected": [
+          "c:@S@Hub@FI@a"
+        ],
+        "fields": [
+          "Hub::a"
+        ],
+        "cost": 1,
+        "verification": {
+          "status": "REJECTED",
+          "reason": null,
+          "origin": "maxsmt-cegis",
+          "selected": [
+            "c:@S@Hub@FI@a"
+          ],
+          "behavior_contracts": [
+            "target",
+            "leaf"
+          ],
+          "states": 15,
+          "predicate_queries": 2,
+          "cutoffs": [],
+          "exit_paths": 2,
+          "counterexamples": [
+            {
+              "kind": "live_before",
+              "contract": "leaf",
+              "line": 24,
+              "witness": {
+                "drop": true
+              },
+              "detail": "instance 3 released before required access"
+            },
+            {
+              "kind": "live_before",
+              "contract": "target",
+              "line": 24,
+              "witness": {
+                "drop": true
+              },
+              "detail": "instance 2 released before required access"
+            }
+          ],
+          "lock_reads": [],
+          "automatic_release_points": [],
+          "signals2_reexecution": [],
+          "spdlog_reexecution": [],
+          "blackboard_reexecution": [],
+          "paths": [
+            {
+              "witness": {
+                "drop": false
+              },
+              "events": [],
+              "lifetime": {
+                "line": 28,
+                "live_instances": [],
+                "released_instances": [
+                  1,
+                  2,
+                  3
+                ]
+              }
+            },
+            {
+              "witness": {
+                "drop": true
+              },
+              "events": [],
+              "lifetime": {
+                "line": 28,
+                "live_instances": [],
+                "released_instances": [
+                  1,
+                  2,
+                  3
+                ]
+              }
+            }
+          ],
+          "release_boundaries": [
+            {
+              "event": "exit",
+              "line": 28,
+              "witness": {
+                "drop": false
+              },
+              "opaque": false,
+              "cycle_cores": [],
+              "objects": [
+                {
+                  "instance": 1,
+                  "allocation": {
+                    "file": "/tmp/tmpdzi51w37/tail_cegis.cpp",
+                    "line": 16,
+                    "column": 14
+                  },
+                  "factory_call": null,
+                  "ownership": "released",
+                  "cycle_member": false,
+                  "roots": [],
+                  "retaining_cycles": []
+                },
+                {
+                  "instance": 2,
+                  "allocation": {
+                    "file": "/tmp/tmpdzi51w37/tail_cegis.cpp",
+                    "line": 17,
+                    "column": 14
+                  },
+                  "factory_call": null,
+                  "ownership": "released",
+                  "cycle_member": false,
+                  "roots": [],
+                  "retaining_cycles": []
+                },
+                {
+                  "instance": 3,
+                  "allocation": {
+                    "file": "/tmp/tmpdzi51w37/tail_cegis.cpp",
+                    "line": 18,
+                    "column": 17
+                  },
+                  "factory_call": null,
+                  "ownership": "released",
+                  "cycle_member": false,
+                  "roots": [],
+                  "retaining_cycles": []
+                }
+              ],
+              "strong_edges": [],
+              "checks": [
+                {
+                  "id": "local_exit",
+                  "released": [
+                    1,
+                    2,
+                    3
+                  ],
+                  "live_at_deadline": [],
+                  "permitted_root": [],
+                  "uncertain": []
+                }
+              ]
+            },
+            {
+              "event": "exit",
+              "line": 28,
+              "witness": {
+                "drop": true
+              },
+              "opaque": false,
+              "cycle_cores": [],
+              "objects": [
+                {
+                  "instance": 1,
+                  "allocation": {
+                    "file": "/tmp/tmpdzi51w37/tail_cegis.cpp",
+                    "line": 16,
+                    "column": 14
+                  },
+                  "factory_call": null,
+                  "ownership": "released",
+                  "cycle_member": false,
+                  "roots": [],
+                  "retaining_cycles": []
+                },
+                {
+                  "instance": 2,
+                  "allocation": {
+                    "file": "/tmp/tmpdzi51w37/tail_cegis.cpp",
+                    "line": 17,
+                    "column": 14
+                  },
+                  "factory_call": null,
+                  "ownership": "released",
+                  "cycle_member": false,
+                  "roots": [],
+                  "retaining_cycles": []
+                },
+                {
+                  "instance": 3,
+                  "allocation": {
+                    "file": "/tmp/tmpdzi51w37/tail_cegis.cpp",
+                    "line": 18,
+                    "column": 17
+                  },
+                  "factory_call": null,
+                  "ownership": "released",
+                  "cycle_member": false,
+                  "roots": [],
+                  "retaining_cycles": []
+                }
+              ],
+              "strong_edges": [],
+              "checks": [
+                {
+                  "id": "local_exit",
+                  "released": [
+                    1,
+                    2,
+                    3
+                  ],
+                  "live_at_deadline": [],
+                  "permitted_root": [],
+                  "uncertain": []
+                }
+              ]
+            }
+          ],
+          "recovery_contracts": [
+            {
+              "id": "local_exit",
+              "basis": "non_escaping_local_exit",
+              "allocation_line": null,
+              "selector_kind": "inferred",
+              "allocation_file": null,
+              "allocation_column": null,
+              "deadline": "exit",
+              "deadline_line": null,
+              "deadline_reached": true,
+              "target_matched": true,
+              "complete": true,
+              "verdict": "satisfied"
+            }
+          ]
+        },
+        "feedback": [
+          {
+            "request": {
+              "type": "replay_request",
+              "round": 1,
+              "entry": "exercise",
+              "selected": [
+                "c:@S@Hub@FI@a"
+              ],
+              "fields": [
+                "Hub::a"
+              ],
+              "counterexample": {
+                "kind": "live_before",
+                "contract": "leaf",
+                "line": 24,
+                "witness": {
+                  "drop": true
+                },
+                "detail": "instance 3 released before required access"
+              },
+              "previous_input": false
+            },
+            "reply": "confirmed"
+          }
+        ],
+        "conflict_core": [
+          "c:@S@Hub@FI@a"
+        ],
+        "core_replays": [],
+        "blocked": true
+      },
+      {
+        "round": 2,
+        "selected": [
+          "c:@S@Target@FI@b"
+        ],
+        "fields": [
+          "Target::b"
+        ],
+        "cost": 5,
+        "verification": {
+          "status": "VERIFIED_WITHIN_BOUNDS",
+          "reason": null,
+          "origin": "maxsmt-cegis",
+          "selected": [
+            "c:@S@Target@FI@b"
+          ],
+          "behavior_contracts": [
+            "target",
+            "leaf"
+          ],
+          "states": 15,
+          "predicate_queries": 2,
+          "cutoffs": [],
+          "exit_paths": 2,
+          "counterexamples": [],
+          "lock_reads": [],
+          "automatic_release_points": [],
+          "signals2_reexecution": [],
+          "spdlog_reexecution": [],
+          "blackboard_reexecution": [],
+          "paths": [
+            {
+              "witness": {
+                "drop": false
+              },
+              "events": [],
+              "lifetime": {
+                "line": 28,
+                "live_instances": [],
+                "released_instances": [
+                  1,
+                  2,
+                  3
+                ]
+              }
+            },
+            {
+              "witness": {
+                "drop": true
+              },
+              "events": [],
+              "lifetime": {
+                "line": 28,
+                "live_instances": [],
+                "released_instances": [
+                  1,
+                  2,
+                  3
+                ]
+              }
+            }
+          ],
+          "release_boundaries": [
+            {
+              "event": "exit",
+              "line": 28,
+              "witness": {
+                "drop": false
+              },
+              "opaque": false,
+              "cycle_cores": [],
+              "objects": [
+                {
+                  "instance": 1,
+                  "allocation": {
+                    "file": "/tmp/tmpdzi51w37/tail_cegis.cpp",
+                    "line": 16,
+                    "column": 14
+                  },
+                  "factory_call": null,
+                  "ownership": "released",
+                  "cycle_member": false,
+                  "roots": [],
+                  "retaining_cycles": []
+                },
+                {
+                  "instance": 2,
+                  "allocation": {
+                    "file": "/tmp/tmpdzi51w37/tail_cegis.cpp",
+                    "line": 17,
+                    "column": 14
+                  },
+                  "factory_call": null,
+                  "ownership": "released",
+                  "cycle_member": false,
+                  "roots": [],
+                  "retaining_cycles": []
+                },
+                {
+                  "instance": 3,
+                  "allocation": {
+                    "file": "/tmp/tmpdzi51w37/tail_cegis.cpp",
+                    "line": 18,
+                    "column": 17
+                  },
+                  "factory_call": null,
+                  "ownership": "released",
+                  "cycle_member": false,
+                  "roots": [],
+                  "retaining_cycles": []
+                }
+              ],
+              "strong_edges": [],
+              "checks": [
+                {
+                  "id": "local_exit",
+                  "released": [
+                    1,
+                    2,
+                    3
+                  ],
+                  "live_at_deadline": [],
+                  "permitted_root": [],
+                  "uncertain": []
+                }
+              ]
+            },
+            {
+              "event": "exit",
+              "line": 28,
+              "witness": {
+                "drop": true
+              },
+              "opaque": false,
+              "cycle_cores": [],
+              "objects": [
+                {
+                  "instance": 1,
+                  "allocation": {
+                    "file": "/tmp/tmpdzi51w37/tail_cegis.cpp",
+                    "line": 16,
+                    "column": 14
+                  },
+                  "factory_call": null,
+                  "ownership": "released",
+                  "cycle_member": false,
+                  "roots": [],
+                  "retaining_cycles": []
+                },
+                {
+                  "instance": 2,
+                  "allocation": {
+                    "file": "/tmp/tmpdzi51w37/tail_cegis.cpp",
+                    "line": 17,
+                    "column": 14
+                  },
+                  "factory_call": null,
+                  "ownership": "released",
+                  "cycle_member": false,
+                  "roots": [],
+                  "retaining_cycles": []
+                },
+                {
+                  "instance": 3,
+                  "allocation": {
+                    "file": "/tmp/tmpdzi51w37/tail_cegis.cpp",
+                    "line": 18,
+                    "column": 17
+                  },
+                  "factory_call": null,
+                  "ownership": "released",
+                  "cycle_member": false,
+                  "roots": [],
+                  "retaining_cycles": []
+                }
+              ],
+              "strong_edges": [],
+              "checks": [
+                {
+                  "id": "local_exit",
+                  "released": [
+                    1,
+                    2,
+                    3
+                  ],
+                  "live_at_deadline": [],
+                  "permitted_root": [],
+                  "uncertain": []
+                }
+              ]
+            }
+          ],
+          "recovery_contracts": [
+            {
+              "id": "local_exit",
+              "basis": "non_escaping_local_exit",
+              "allocation_line": null,
+              "selector_kind": "inferred",
+              "allocation_file": null,
+              "allocation_column": null,
+              "deadline": "exit",
+              "deadline_line": null,
+              "deadline_reached": true,
+              "target_matched": true,
+              "complete": true,
+              "verdict": "satisfied"
+            }
+          ]
+        },
+        "feedback": [],
+        "conflict_core": [],
+        "core_replays": [],
+        "blocked": false
+      }
+    ]
+  },
+  "repair_verification": {
+    "status": "VERIFIED_WITHIN_BOUNDS",
+    "reason": null,
+    "origin": "maxsmt-cegis",
+    "selected": [
+      "c:@S@Target@FI@b"
+    ],
+    "behavior_contracts": [
+      "target",
+      "leaf"
+    ],
+    "states": 15,
+    "predicate_queries": 2,
+    "cutoffs": [],
+    "exit_paths": 2,
+    "counterexamples": [],
+    "lock_reads": [],
+    "automatic_release_points": [],
+    "signals2_reexecution": [],
+    "spdlog_reexecution": [],
+    "blackboard_reexecution": [],
+    "paths": [
+      {
+        "witness": {
+          "drop": false
+        },
+        "events": [],
+        "lifetime": {
+          "line": 28,
+          "live_instances": [],
+          "released_instances": [
+            1,
+            2,
+            3
+          ]
+        }
+      },
+      {
+        "witness": {
+          "drop": true
+        },
+        "events": [],
+        "lifetime": {
+          "line": 28,
+          "live_instances": [],
+          "released_instances": [
+            1,
+            2,
+            3
+          ]
+        }
+      }
+    ],
+    "release_boundaries": [
+      {
+        "event": "exit",
+        "line": 28,
+        "witness": {
+          "drop": false
+        },
+        "opaque": false,
+        "cycle_cores": [],
+        "objects": [
+          {
+            "instance": 1,
+            "allocation": {
+              "file": "/tmp/tmpdzi51w37/tail_cegis.cpp",
+              "line": 16,
+              "column": 14
+            },
+            "factory_call": null,
+            "ownership": "released",
+            "cycle_member": false,
+            "roots": [],
+            "retaining_cycles": []
+          },
+          {
+            "instance": 2,
+            "allocation": {
+              "file": "/tmp/tmpdzi51w37/tail_cegis.cpp",
+              "line": 17,
+              "column": 14
+            },
+            "factory_call": null,
+            "ownership": "released",
+            "cycle_member": false,
+            "roots": [],
+            "retaining_cycles": []
+          },
+          {
+            "instance": 3,
+            "allocation": {
+              "file": "/tmp/tmpdzi51w37/tail_cegis.cpp",
+              "line": 18,
+              "column": 17
+            },
+            "factory_call": null,
+            "ownership": "released",
+            "cycle_member": false,
+            "roots": [],
+            "retaining_cycles": []
+          }
+        ],
+        "strong_edges": [],
+        "checks": [
+          {
+            "id": "local_exit",
+            "released": [
+              1,
+              2,
+              3
+            ],
+            "live_at_deadline": [],
+            "permitted_root": [],
+            "uncertain": []
+          }
+        ]
+      },
+      {
+        "event": "exit",
+        "line": 28,
+        "witness": {
+          "drop": true
+        },
+        "opaque": false,
+        "cycle_cores": [],
+        "objects": [
+          {
+            "instance": 1,
+            "allocation": {
+              "file": "/tmp/tmpdzi51w37/tail_cegis.cpp",
+              "line": 16,
+              "column": 14
+            },
+            "factory_call": null,
+            "ownership": "released",
+            "cycle_member": false,
+            "roots": [],
+            "retaining_cycles": []
+          },
+          {
+            "instance": 2,
+            "allocation": {
+              "file": "/tmp/tmpdzi51w37/tail_cegis.cpp",
+              "line": 17,
+              "column": 14
+            },
+            "factory_call": null,
+            "ownership": "released",
+            "cycle_member": false,
+            "roots": [],
+            "retaining_cycles": []
+          },
+          {
+            "instance": 3,
+            "allocation": {
+              "file": "/tmp/tmpdzi51w37/tail_cegis.cpp",
+              "line": 18,
+              "column": 17
+            },
+            "factory_call": null,
+            "ownership": "released",
+            "cycle_member": false,
+            "roots": [],
+            "retaining_cycles": []
+          }
+        ],
+        "strong_edges": [],
+        "checks": [
+          {
+            "id": "local_exit",
+            "released": [
+              1,
+              2,
+              3
+            ],
+            "live_at_deadline": [],
+            "permitted_root": [],
+            "uncertain": []
+          }
+        ]
+      }
+    ],
+    "recovery_contracts": [
+      {
+        "id": "local_exit",
+        "basis": "non_escaping_local_exit",
+        "allocation_line": null,
+        "selector_kind": "inferred",
+        "allocation_file": null,
+        "allocation_column": null,
+        "deadline": "exit",
+        "deadline_line": null,
+        "deadline_reached": true,
+        "target_matched": true,
+        "complete": true,
+        "verdict": "satisfied"
+      }
+    ]
+  },
+  "recovery_contracts": [
+    {
+      "id": "local_exit",
+      "basis": "non_escaping_local_exit",
+      "allocation_line": null,
+      "selector_kind": "inferred",
+      "allocation_file": null,
+      "allocation_column": null,
+      "deadline": "exit",
+      "deadline_line": null,
+      "deadline_reached": true,
+      "target_matched": true,
+      "complete": true,
+      "verdict": "confirmed"
+    }
+  ],
+  "signals2_protocol": [],
+  "automatic_release_points": [],
+  "release_boundaries": [
+    {
+      "event": "exit",
+      "line": 28,
+      "witness": {
+        "drop": false
+      },
+      "opaque": false,
+      "cycle_cores": [
+        [
+          1,
+          2
+        ]
+      ],
+      "objects": [
+        {
+          "instance": 1,
+          "allocation": {
+            "file": "/tmp/tmpdzi51w37/tail_cegis.cpp",
+            "line": 16,
+            "column": 14
+          },
+          "factory_call": null,
+          "ownership": "rootless_cycle",
+          "cycle_member": true,
+          "roots": [],
+          "retaining_cycles": [
+            {
+              "core": [
+                1,
+                2
+              ],
+              "path": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "instance": 2,
+          "allocation": {
+            "file": "/tmp/tmpdzi51w37/tail_cegis.cpp",
+            "line": 17,
+            "column": 14
+          },
+          "factory_call": null,
+          "ownership": "rootless_cycle",
+          "cycle_member": true,
+          "roots": [],
+          "retaining_cycles": [
+            {
+              "core": [
+                1,
+                2
+              ],
+              "path": [
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "instance": 3,
+          "allocation": {
+            "file": "/tmp/tmpdzi51w37/tail_cegis.cpp",
+            "line": 18,
+            "column": 17
+          },
+          "factory_call": null,
+          "ownership": "indirectly_retained",
+          "cycle_member": false,
+          "roots": [],
+          "retaining_cycles": [
+            {
+              "core": [
+                1,
+                2
+              ],
+              "path": [
+                2,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "strong_edges": [
+        {
+          "from": 1,
+          "to": 2,
+          "field": "a",
+          "field_id": "c:@S@Hub@FI@a",
+          "write": {
+            "file": "/tmp/tmpdzi51w37/tail_cegis.cpp",
+            "line": 19,
+            "column": 5
+          }
+        },
+        {
+          "from": 2,
+          "to": 1,
+          "field": "b",
+          "field_id": "c:@S@Target@FI@b",
+          "write": {
+            "file": "/tmp/tmpdzi51w37/tail_cegis.cpp",
+            "line": 20,
+            "column": 5
+          }
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "field": "c",
+          "field_id": "c:@S@Target@FI@c",
+          "write": {
+            "file": "/tmp/tmpdzi51w37/tail_cegis.cpp",
+            "line": 21,
+            "column": 5
+          }
+        }
+      ],
+      "checks": [
+        {
+          "id": "local_exit",
+          "released": [],
+          "live_at_deadline": [
+            1,
+            2,
+            3
+          ],
+          "permitted_root": [],
+          "uncertain": []
+        }
+      ]
+    },
+    {
+      "event": "exit",
+      "line": 28,
+      "witness": {
+        "drop": true
+      },
+      "opaque": false,
+      "cycle_cores": [
+        [
+          1,
+          2
+        ]
+      ],
+      "objects": [
+        {
+          "instance": 1,
+          "allocation": {
+            "file": "/tmp/tmpdzi51w37/tail_cegis.cpp",
+            "line": 16,
+            "column": 14
+          },
+          "factory_call": null,
+          "ownership": "rootless_cycle",
+          "cycle_member": true,
+          "roots": [],
+          "retaining_cycles": [
+            {
+              "core": [
+                1,
+                2
+              ],
+              "path": [
+                1
+              ]
+            }
+          ]
+        },
+        {
+          "instance": 2,
+          "allocation": {
+            "file": "/tmp/tmpdzi51w37/tail_cegis.cpp",
+            "line": 17,
+            "column": 14
+          },
+          "factory_call": null,
+          "ownership": "rootless_cycle",
+          "cycle_member": true,
+          "roots": [],
+          "retaining_cycles": [
+            {
+              "core": [
+                1,
+                2
+              ],
+              "path": [
+                2
+              ]
+            }
+          ]
+        },
+        {
+          "instance": 3,
+          "allocation": {
+            "file": "/tmp/tmpdzi51w37/tail_cegis.cpp",
+            "line": 18,
+            "column": 17
+          },
+          "factory_call": null,
+          "ownership": "indirectly_retained",
+          "cycle_member": false,
+          "roots": [],
+          "retaining_cycles": [
+            {
+              "core": [
+                1,
+                2
+              ],
+              "path": [
+                2,
+                3
+              ]
+            }
+          ]
+        }
+      ],
+      "strong_edges": [
+        {
+          "from": 1,
+          "to": 2,
+          "field": "a",
+          "field_id": "c:@S@Hub@FI@a",
+          "write": {
+            "file": "/tmp/tmpdzi51w37/tail_cegis.cpp",
+            "line": 19,
+            "column": 5
+          }
+        },
+        {
+          "from": 2,
+          "to": 1,
+          "field": "b",
+          "field_id": "c:@S@Target@FI@b",
+          "write": {
+            "file": "/tmp/tmpdzi51w37/tail_cegis.cpp",
+            "line": 20,
+            "column": 5
+          }
+        },
+        {
+          "from": 2,
+          "to": 3,
+          "field": "c",
+          "field_id": "c:@S@Target@FI@c",
+          "write": {
+            "file": "/tmp/tmpdzi51w37/tail_cegis.cpp",
+            "line": 21,
+            "column": 5
+          }
+        }
+      ],
+      "checks": [
+        {
+          "id": "local_exit",
+          "released": [],
+          "live_at_deadline": [
+            1,
+            2,
+            3
+          ],
+          "permitted_root": [],
+          "uncertain": []
+        }
+      ]
+    }
+  ],
+  "lifetime_snapshots": [
+    {
+      "line": 28,
+      "live_instances": [
+        1,
+        2,
+        3
+      ],
+      "released_instances": []
+    }
+  ],
+  "live_groups": [
+    3
+  ],
+  "objects": 3,
+  "witnesses": 1,
+  "frame_pushes": 2,
+  "frame_returns": 2,
+  "native_replays": [
+    {
+      "request": {
+        "type": "replay_request",
+        "round": 1,
+        "entry": "exercise",
+        "selected": [
+          "c:@S@Hub@FI@a"
+        ],
+        "fields": [
+          "Hub::a"
+        ],
+        "counterexample": {
+          "kind": "live_before",
+          "contract": "leaf",
+          "line": 24,
+          "witness": {
+            "drop": true
+          },
+          "detail": "instance 3 released before required access"
+        },
+        "previous_input": false
+      },
+      "verdict": "confirmed",
+      "observation": {
+        "original": [
+          [
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0
+          ],
+          [
+            1,
+            1,
+            1,
+            0,
+            0,
+            1,
+            1,
+            1,
+            0
+          ]
+        ],
+        "candidate": [
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3
+          ]
+        ],
+        "input": "1",
+        "target": 2,
+        "source": "replay-0.cpp"
+      }
+    }
+  ]
+}

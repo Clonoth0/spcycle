@@ -1,0 +1,170 @@
+{
+  "utc": "2026-12-13T14:31:19.754611+00:00",
+  "truth": "23412ae5407f8fdb8d37c3990fe0ffe571744e0ceb2c481ca8f2ba72727cb826",
+  "binary": "912f378693dfc9156f2529a6797d7b4c2d602b50ec653545c6058b4d0545194e",
+  "files": {
+    "async_pool_bidir_clear/commands.json": "d13bb31fff0d98685dc8b6e58fe3152db8ab4acb1e5ddefb06c8f758f3617c54",
+    "async_pool_bidir_clear/default.json": "97c6e7ed01dfeea628c168d40ee450437ab733ace2c63e267b6eb1f293fed9ec",
+    "async_pool_bidir_retain/async_pool.cpp": "9be3676c1e03444963ae551e5dfaa0a88a203d79fe875e2d34ac858c58212ca3",
+    "async_pool_bidir_retain/candidate.json": "d524a73a4249a2619041f1cbe4e8090934dfa71c4876db6b2f72da241dd8239a",
+    "async_pool_bidir_retain/commands.json": "63c395335edc44eabaa2216d6abfb6cc1ab745ef2817f9ecfee556d654a997da",
+    "async_pool_bidir_retain/default.json": "1e0d5fdd64ca5fb5afb5508543f92ee6363d8c402717c9b2bc957b4e8af06da5",
+    "async_pool_bidir_retain/native.json": "6a83f74a11e04cc67a568d8d2871eaa4c002f1c3829d31627aea1426153d754e",
+    "async_pool_bidir_retain/post.json": "d643c1008fbd7af0cb3b78162eacae53c47cf972069296df981837eaa21700d7",
+    "async_pool_bidir_retain/repair-command.json": "1a4ea5e5bf01e2f24e045d741928682ca5fcc3f4d4c0f6ef5c3bad3efecdb99c",
+    "async_pool_bidir_retain/replay-0.cpp": "841a8f1f17fb4ef6d74830b7fcd3289d50b508e74695edbc39d9392d125daaa0",
+    "async_reentrant_clear/commands.json": "74957252dee516e265b083c0b1a49baf54ad83d6fe4d120a4a2fa8b8df59ab83",
+    "async_reentrant_clear/default.json": "87fb68521081b1be2a79aae973e98050b1b632c148d419b11a313fd90764debc",
+    "async_reentrant_retain/async_queue.cpp": "32c6d1dad21868d06ed5b4729bbbb88cf478703073533eaae0026639228d12df",
+    "async_reentrant_retain/candidate.json": "2bb2ddfc78894fcdd9e6085c580a09e0a7864f11ba9398da77609faaf6e14877",
+    "async_reentrant_retain/commands.json": "b034bf571f0bdf5590eb21d92aeea90a712d342e1bb9f3a7fbe880c59c316e57",
+    "async_reentrant_retain/default.json": "0c16ac283b99079548715d50abc6fd83ed8eb96a44146bbe908b20580d56e7bf",
+    "async_reentrant_retain/native.json": "54af21be16fdc39e71504b0f0cfce12701a3eacaf1d9e391e6069414789a4a15",
+    "async_reentrant_retain/post.json": "7c426f3e08e5601fadc3e0dc0bb9af843066c1b92e3e4ca2755abff1d8b91d36",
+    "async_reentrant_retain/repair-command.json": "746e6a15b2819e4bc42f4ffae6a098256363da7b8bce901a941045f6770c7400",
+    "deferred_queue_clear/commands.json": "2011031145fdb273fcb34ca959e0650602a83649c7e3ff221ed8de77bcc81c02",
+    "deferred_queue_clear/default.json": "0da1a28cc9bf5700274da3e6a32900e95f70813c6de368f312d3980ea00fb70b",
+    "deferred_queue_retain/async_queue.cpp": "32c6d1dad21868d06ed5b4729bbbb88cf478703073533eaae0026639228d12df",
+    "deferred_queue_retain/candidate.json": "6522a22719cd1a3946493b215fd8851fc870e9696ba3f10aecc875507f8f5921",
+    "deferred_queue_retain/commands.json": "0a3791475faec9d648c18aca31af312566421ab1f2d8b8854dede430b3301a0b",
+    "deferred_queue_retain/default.json": "1a7e0363b1703b95c8a2625e08cd0f35325c9d294a43627fb5594131e4ee7607",
+    "deferred_queue_retain/native.json": "481a96459b139b67b44a170c0bca84d50710d901f934c08b544cfc6d981acae6",
+    "deferred_queue_retain/post.json": "213f3784ce288f78cbd2ceacecebaca4c8625cce77ad53e20e1dc5725381bd34",
+    "deferred_queue_retain/repair-command.json": "114bc8fc4b7e8d0c9ae967a072d7530eb7e7282aca4ed5fcaacfa2b3ca4a3627",
+    "figure8_clear/commands.json": "1b682e55cf347904a7c14adb1d1ce16ddfd286807d72f9d755a5b9b8ea26bdac",
+    "figure8_clear/default.json": "15e261cbc1057d1c66213bb8fc2bb3feb737c380b380030b29a5744be8cd31b4",
+    "figure8_retain/candidate.json": "c965a92763330202334f8580ce8262b475d8c5fbe53c6f6d1e7ec85725202f47",
+    "figure8_retain/commands.json": "6e0e5b54bdd92d3f01e16f231867785426ff83682a2a2f6ba6c12efa8ad254de",
+    "figure8_retain/default.json": "a45ec397c6f58e6b1dd01b5ea5b186c0c23b0d4d5af51d82f89e33d8940fc7ac",
+    "figure8_retain/native.json": "656abad8a04e7b0c8f75a49114081f88ade96ea8f61871c3c9f5c3a4f2949964",
+    "figure8_retain/post.json": "916ea19c42fc7bdf21fadc15c5175a7063e99a55b06c0f01ae4a69acf1980301",
+    "figure8_retain/repair-command.json": "3014f4f387edb6741360dae1d941cfffd6fa77adcd0d07a9c8d144910bbc3cbf",
+    "figure8_retain/topo.cpp": "ecd0cca581b17ab7341316bdd509c4d6ac2168ac59646f5144987ff4f28c6fd2",
+    "ring3_clear/commands.json": "7a9264522e4e3caac90bc3e0d0e9b4f6758fd3a221478722744cbba1eb5d2848",
+    "ring3_clear/default.json": "c0a32e03f72afb1db3479bd0de503d447c5cd8f11cfa49f8a5da967cfd22dc13",
+    "ring3_retain/candidate.json": "cf61e8e692e4107cd9a38222f2aefe35a0a7c9630ff23b59acbdb393cf713f5d",
+    "ring3_retain/commands.json": "3695a3cf375cbf353ef34d95751d45a03aa12ce91e315fe9194eeed9e7c44f28",
+    "ring3_retain/default.json": "a9d2846a1f5609d8d71684682843fc797d528608053570fec7aee491848e4cf7",
+    "ring3_retain/native.json": "bcf2bc28eb4f7822b176c3ee26d45fa412d1bea7a86fa9fc33b056bcece9e130",
+    "ring3_retain/post.json": "1725d3bf7ad60bb9484dfe98ab09885369e82aff96265f305f1b1211abf73a41",
+    "ring3_retain/repair-command.json": "b74f0449d85971821c6dc31c196f3c09e4810b1fba793fcbd1c05ef9fa376f47",
+    "ring3_retain/topo.cpp": "37579cc0541aac12494696fabd70fe09c9b88918563b664c2e19487ec3f39914",
+    "tail_live_clear/commands.json": "db4a123997d7f5308f71d514da31685d0592d2543ff2bf9398ed5921f97cfd91",
+    "tail_live_clear/default.json": "f0d84bcd6b9ec7fbf68687e62bf59d760c35fff4605dfe2e36697fb835ad05ff",
+    "tail_live_retain/candidate.json": "4347126e88284e6db45d07f1ab3f48b2db002ae50024ea42736bb517b51bba66",
+    "tail_live_retain/commands.json": "ac52f8e560c9c2947c63f79057021795c4a7a4526eadc24368e450a2bbcce159",
+    "tail_live_retain/default.json": "8bb4c8b75d7329610f020fc4ba64898c9c744ce35047931534b22a778ff73bf0",
+    "tail_live_retain/native.json": "ddb073d5962213306c7b7194d94d9e40069bf4da7675c245898dbc821bda8bd2",
+    "tail_live_retain/post.json": "54de27e05fff2972d7ff8eb2191487fd05d2394f9d4a5c815ff6c8d4eb4a1333",
+    "tail_live_retain/repair-command.json": "babfa43f4281737b8fed66d2e0b6a63644d27dd367c262a6422ca852fb29ea74",
+    "tail_live_retain/replay-0.cpp": "2f08a5165f6b6ef66ab63631f00814cbb0ca850ce7eb4d316363f298e3eb2bbe",
+    "tail_live_retain/tail_cegis.cpp": "3fca512aa3904154998dd8171e88b91e66acafec1691fa351aafb09a8a7c48de"
+  },
+  "cases": [
+    {
+      "id": "ring3_retain",
+      "positive": true,
+      "detection": "cycle",
+      "repair_mode": "exit-reset",
+      "actual_repair": true,
+      "status": "VERIFIED_WITHIN_BOUNDS"
+    },
+    {
+      "id": "ring3_clear",
+      "positive": false,
+      "detection": "clear",
+      "repair_mode": "exit-reset",
+      "actual_repair": false
+    },
+    {
+      "id": "figure8_retain",
+      "positive": true,
+      "detection": "cycle",
+      "repair_mode": "exit-reset",
+      "actual_repair": true,
+      "status": "VERIFIED_WITHIN_BOUNDS"
+    },
+    {
+      "id": "figure8_clear",
+      "positive": false,
+      "detection": "clear",
+      "repair_mode": "exit-reset",
+      "actual_repair": false
+    },
+    {
+      "id": "tail_live_retain",
+      "positive": true,
+      "detection": "cycle",
+      "repair_mode": "maxsmt-cegis",
+      "actual_repair": true,
+      "status": "VERIFIED_WITHIN_BOUNDS"
+    },
+    {
+      "id": "tail_live_clear",
+      "positive": false,
+      "detection": "clear",
+      "repair_mode": "maxsmt-cegis",
+      "actual_repair": false
+    },
+    {
+      "id": "deferred_queue_retain",
+      "positive": true,
+      "detection": "cycle",
+      "repair_mode": "exit-reset",
+      "actual_repair": true,
+      "status": "VERIFIED_WITHIN_BOUNDS"
+    },
+    {
+      "id": "deferred_queue_clear",
+      "positive": false,
+      "detection": "clear",
+      "repair_mode": "exit-reset",
+      "actual_repair": false
+    },
+    {
+      "id": "async_reentrant_retain",
+      "positive": true,
+      "detection": "cycle",
+      "repair_mode": "exit-reset",
+      "actual_repair": true,
+      "status": "VERIFIED_WITHIN_BOUNDS"
+    },
+    {
+      "id": "async_reentrant_clear",
+      "positive": false,
+      "detection": "clear",
+      "repair_mode": "exit-reset",
+      "actual_repair": false
+    },
+    {
+      "id": "async_pool_bidir_retain",
+      "positive": true,
+      "detection": "cycle",
+      "repair_mode": "maxsmt-cegis",
+      "actual_repair": true,
+      "status": "VERIFIED_WITHIN_BOUNDS"
+    },
+    {
+      "id": "async_pool_bidir_clear",
+      "positive": false,
+      "detection": "clear",
+      "repair_mode": "maxsmt-cegis",
+      "actual_repair": false
+    }
+  ],
+  "totals": {
+    "positive": 6,
+    "negative": 6,
+    "tp": 6,
+    "tn": 6,
+    "fp": 0,
+    "fn": 0,
+    "unknown": 0,
+    "repaired": 6
+  },
+  "gates": {
+    "detection": true,
+    "repair": true,
+    "false_alarms": true
+  }
+}

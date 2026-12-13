@@ -23,13 +23,13 @@ void PathState::declare_static_owner(Cursor var) {
 }
 
 void PathState::statement(Cursor stmt) {
-    if(signals) {
+    if(sig_state.signals) {
         auto c=expression_call(stmt);
         if(c.kind==CXCursor_CStyleCastExpr && clang_getCursorType(c).kind==CXType_Void &&
            children(c).size()==1 && expression_call(children(c).front()).kind==CXCursor_IntegerLiteral) return;
     }
-    if (bt_impl) protocol_line=position(stmt,true);
-    if (spdlog_protocol) { protocol_line=position(stmt,true); if (spdlog_statement(stmt)) return; }
+    if (bt_state.bt_impl) spd_state.protocol_line=position(stmt,true);
+    if (spd_state.spdlog_protocol) { spd_state.protocol_line=position(stmt,true); if (spdlog_statement(stmt)) return; }
     if (stmt.kind == CXCursor_UnexposedExpr) {
         auto parts = children(stmt);
         if (parts.size() == 1) {
@@ -37,10 +37,10 @@ void PathState::statement(Cursor stmt) {
             return;
         }
     }
-    if (!signals && callback_statement(stmt)) return;
+    if (!sig_state.signals && callback_statement(stmt)) return;
     if (!containers.empty() && container_statement(stmt)) return;
     if(store_scalar_borrow(stmt)) return;
-    if(signals && signal_statement(stmt)) return;
+    if(sig_state.signals && signal_statement(stmt)) return;
     if (smt && update_scalar(stmt)) return;
     if (smt && clang_isExpression(stmt.kind) && integer_type(stmt)) {
         auto term=smt->translate(stmt,scalars,call_results);
@@ -66,8 +66,8 @@ void PathState::statement(Cursor stmt) {
                 declare_static_owner(var);
                 continue;
             }
-            if (!signals && callback_declaration(var)) continue;
-            if (bt_impl && bt_method(expression_call(init),"Blackboard","getAnyLocked")) {
+            if (!sig_state.signals && callback_declaration(var)) continue;
+            if (bt_state.bt_impl && bt_method(expression_call(init),"Blackboard","getAnyLocked")) {
                 lock_entry(var,expression_call(init)); continue;
             }
             auto type=clang_getCanonicalType(clang_getCursorType(var));
@@ -105,10 +105,10 @@ void PathState::statement(Cursor stmt) {
                 while (clang_getCursorUnaryOperatorKind(test)==CXUnaryOperator_LNot)
                     test=expression_call(children(test).at(0));
                 if (std_call(test,"expired") || std_call(test,"operator bool")) {
-                    if(signals && std_call(test,"expired")) signal_expiry(test);
+                    if(sig_state.signals && std_call(test,"expired")) signal_expiry(test);
                     bool value=predicate(init).flipped;
                     bool_snapshots[position(var)]=value;
-                    if (spdlog_protocol && std_call(test,"expired")) {
+                    if (spd_state.spdlog_protocol && std_call(test,"expired")) {
                         auto label=name(var);
                         if (label=="expired") visit_expiry(test,"pool_expired_at_release");
                         if (label=="retained") visit_expiry(test,"queued_logger_alive",true);
@@ -118,12 +118,12 @@ void PathState::statement(Cursor stmt) {
                     continue;
                 }
             }
-            if (spdlog_protocol) {
+            if (spd_state.spdlog_protocol) {
                 auto category=pointer_kind(type);
                 if (category=="basic_ostringstream" || category=="basic_istringstream" || category=="basic_string" || category=="promise" || category=="future") continue;
                 if (integer_type(type) && name(expression_call(init))=="load") {
                     if (name(var)=="stopped_at_release")
-                        protocol_metrics["worker_stopped_at_release"]=protocol_metrics["stop_callbacks"];
+                        spd_state.protocol_metrics["worker_stopped_at_release"]=spd_state.protocol_metrics["stop_callbacks"];
                     // This scalar is only printed by the reviewed reporting footer.
                     invalidate_scalar(position(var));
                     continue;
@@ -206,8 +206,8 @@ void PathState::release() {
     for (const auto& item:containers) item.second.retain(held);
     for (const auto& obj:held) ++incoming[obj];
     for (const auto& obj : outer_roots) ++incoming[obj];
-    for (const auto& [key,slot]:cache_slots) {
-        const auto& effect=cache_effects.at(key.site);
+    for (const auto& [key,slot]:cache_state.cache_slots) {
+        const auto& effect=cache_state.cache_effects.at(key.site);
         if (effect.strong && effect.storage!=CacheStorage::Member && slot.value.group) ++incoming[*slot.value.group];
     }
     for (const auto& obj : lock_temporaries) ++incoming[obj];
@@ -224,9 +224,9 @@ void PathState::release() {
         auto [obj,stage]=pending.back();
         pending.pop_back();
         if (!graph.count(obj) || (stage==Stage::Begin && incoming.at(obj)!=0)) continue;
-        if (pools.count(obj)) {
+        if (spd_state.pools.count(obj)) {
             if (stage==Stage::Begin) {
-                if (gated_pools.count(obj)) throw std::runtime_error("pool destruction would join a blocked worker");
+                if (spd_state.gated_pools.count(obj)) throw std::runtime_error("pool destruction would join a blocked worker");
                 protocol_event(obj,"enqueue_terminate");
                 stage=Stage::Drain;
             }
@@ -244,7 +244,7 @@ void PathState::release() {
                 auto& fields=graph.at(obj);
                 auto captured=fields.find("on_thread_stop.capture");
                 if (captured!=fields.end()) {
-                    ++protocol_metrics["stop_callbacks"];
+                    ++spd_state.protocol_metrics["stop_callbacks"];
                     protocol_event(obj,"stop_callback");
                     for (auto& edge:captured->second) decrement(edge.target);
                     fields.erase(captured);
@@ -263,12 +263,12 @@ void PathState::release() {
         }
         for (const auto& [field, edges] : graph.at(obj))
             for (const auto& edge : edges) decrement(edge.target);
-        signal_moment("dispose",obj.instance,signal_site);
-        if(signals && signals->snapshots)
-            signal_disposals.push_back(json_output::obj({{"instance",std::to_string(obj.instance)},{"line",std::to_string(signal_site)}}));
+        signal_moment("dispose",obj.instance,sig_state.signal_site);
+        if(sig_state.signals && sig_state.signals->snapshots)
+            sig_state.signal_disposals.push_back(json_output::obj({{"instance",std::to_string(obj.instance)},{"line",std::to_string(sig_state.signal_site)}}));
         graph.erase(obj);
         field_values.erase(obj);
-        board_entries.erase(obj);
+        bt_state.board_entries.erase(obj);
         parents.erase(obj);
         key_types.erase(obj);
 
@@ -449,33 +449,33 @@ void PathState::opaque_call(Cursor call) {
 void PathState::transfer_return(Cursor stmt) {
     return_site=position(stmt);
     auto value = children(stmt);
-    if(signals) signals2_model::walk(stmt,[&](Cursor c){
-        if(c.kind==CXCursor_CallExpr && signals->deadlines.count(position(c))) signal_expiry(c);
+    if(sig_state.signals) signals2_model::walk(stmt,[&](Cursor c){
+        if(c.kind==CXCursor_CallExpr && sig_state.signals->deadlines.count(position(c))) signal_expiry(c);
     });
     if (variant && cleanup_sample && !bool_snapshots.at(*cleanup_sample))
         variant->fail("released_before_cleanup","returned_expiry",position(stmt,true),input_model(),
                       "expiry observation returned false before Blackboard cleanup");
-    if (bt_impl && !value.empty()) {
+    if (bt_state.bt_impl && !value.empty()) {
         auto call=expression_call(value.front());
         if (std_call(call,"expired")) {
             auto watched=eval(method_base(call),locals,context);
             if (!watched.group) throw std::runtime_error("Blackboard release observer did not match a control block");
             bool expired=!graph.count(*watched.group);
             check_observer("released_at_return",expired,call,watched,clang_getNullCursor());
-            if (!expired) for (const auto& [key,slot]:cache_slots) {
-                const auto& e=cache_effects.at(key.site);
+            if (!expired) for (const auto& [key,slot]:cache_state.cache_slots) {
+                const auto& e=cache_state.cache_effects.at(key.site);
                 if (e.strong && slot.value.group && slot.value.group->instance==watched.group->instance) cache_holders.insert(field_id(e.declaration));
             }
             board_observer=std::make_pair(position(call,true),watched.group->instance);
-            board_return=int(expired);
-            if (smt) scalar_return=smt->boolean(expired).ctx().bv_val(*board_return,32);
+            bt_state.board_return=int(expired);
+            if (smt) scalar_return=smt->boolean(expired).ctx().bv_val(*bt_state.board_return,32);
             return;
         }
         auto constant=clang_Cursor_Evaluate(value.front());
         if (constant) {
-            if (clang_EvalResult_getKind(constant)==CXEval_Int) board_return=clang_EvalResult_getAsInt(constant);
+            if (clang_EvalResult_getKind(constant)==CXEval_Int) bt_state.board_return=clang_EvalResult_getAsInt(constant);
             clang_EvalResult_dispose(constant);
-            if (board_return && !smt) return;
+            if (bt_state.board_return && !smt) return;
         }
     }
     if (smt && !value.empty() && integer_type(value.front())) {
@@ -544,18 +544,652 @@ void PathState::drop(unsigned id) {
     scalars.erase(id);
     scalar_cells.erase(id);
     trees.erase(id);
-    if (auto it=locked_views.find(id);it!=locked_views.end()) {
+    if (auto it=bt_state.locked_views.find(id);it!=bt_state.locked_views.end()) {
         if (it->second && !graph.count(it->second->allocation)) throw std::runtime_error("dangling Blackboard lock at unlock");
-        locked_views.erase(it);
+        bt_state.locked_views.erase(it);
     }
     for(auto& [field,borrow]:scalar_borrows)
         if(borrow.cell==id && borrow.frame==context) borrow.alive=false;
-    local_signals.erase(id);
-    connections.erase(id); 
+    sig_state.local_signals.erase(id);
+    sig_state.connections.erase(id);
     raw_addresses.erase(id);
     bool_snapshots.erase(id);
     weak_handles.erase(id);
     locals.erase(id);
     references.erase(id);
     bool_arguments.erase(id);
+}
+
+bool PathState::store_scalar_borrow(Cursor stmt) {
+    if (clang_getCursorBinaryOperatorKind(stmt)!=CXBinaryOperator_Assign) return false;
+    auto operands=children(stmt);
+    if (operands.size()!=2) return false;
+    auto lhs=expression_call(operands[0]),rhs=expression_call(operands[1]);
+    if (lhs.kind!=CXCursor_MemberRefExpr || clang_getCanonicalType(clang_getPointeeType(clang_getCursorType(lhs))).kind!=CXType_Int)
+        return false;
+    auto slot=location(lhs,locals);
+    auto key=std::make_pair(*slot.owner,slot_key(slot));
+    if (rhs.kind==CXCursor_CXXNullPtrLiteralExpr) {scalar_borrows.erase(key);return true;}
+    if (clang_getCursorUnaryOperatorKind(rhs)!=CXUnaryOperator_AddrOf) return false;
+    auto operand=expression_call(children(rhs).at(0));
+    unsigned cell=scalar_cell(position(clang_getCursorReferenced(operand)));
+    if (operand.kind!=CXCursor_DeclRefExpr || !scalar_cells.count(cell) || !scalars.count(cell) ||
+        scalar_aliases.count(position(clang_getCursorReferenced(operand))))
+        throw std::runtime_error("unresolved address of local scalar on line "+std::to_string(position(stmt,true)));
+    scalar_borrows.insert_or_assign(key,ScalarBorrow{cell,context,true});
+    return true;
+}
+
+unsigned PathState::borrowed_cell(Location field,Cursor site) const {
+    auto it=scalar_borrows.find({*field.owner,slot_key(field)});
+    if(it==scalar_borrows.end() || !it->second.alive || it->second.frame!=context || !scalars.count(it->second.cell))
+        throw std::runtime_error("unresolved or expired scalar borrow on line "+std::to_string(position(site,true)));
+    return it->second.cell;
+}
+
+bool PathState::update_scalar(Cursor c) {
+    auto parts = children(c);
+    if (parts.empty() || !integer_type(c)) return false;
+    auto op = clang_getCursorBinaryOperatorKind(c);
+    auto unary = clang_getCursorUnaryOperatorKind(c);
+    bool inc = unary == CXUnaryOperator_PreInc || unary == CXUnaryOperator_PostInc;
+    bool dec = unary == CXUnaryOperator_PreDec || unary == CXUnaryOperator_PostDec;
+    if (!inc && !dec && op != CXBinaryOperator_Assign && c.kind != CXCursor_CompoundAssignOperator) return false;
+    auto lhs = expression_call(parts.front());
+    auto decl = clang_getCursorReferenced(lhs);
+    auto id = position(decl);
+    bool indirect=clang_getCursorUnaryOperatorKind(lhs)==CXUnaryOperator_Deref;
+    if(indirect) {
+        auto member=expression_call(children(lhs).at(0));
+        if(member.kind!=CXCursor_MemberRefExpr) throw std::runtime_error("unsupported indirect scalar store");
+        id=borrowed_cell(location(member,locals),c);
+    } else if (lhs.kind != CXCursor_DeclRefExpr || !scalar_cells.count(id))
+        throw std::runtime_error("unsupported integer assignment target on line " + std::to_string(position(c,true)));
+    if (op == CXBinaryOperator_Assign) {
+        scalar_store(id,assigned_value(parts.at(1)));
+        return true;
+    }
+    auto type = *integer_type(lhs);
+    // The supported Clang targets use a 32-bit int. Small integers promote to int.
+    IntegerType left = type.bits < 32 ? IntegerType{32,true} : type;
+    auto right = inc || dec ? IntegerType{32,true} : integer_type(parts.at(1)).value_or(IntegerType{0,false});
+    if (!right.bits || type.boolean()) throw std::runtime_error("unsupported scalar update");
+    IntegerType promoted = right.bits < 32 ? IntegerType{32,true} : right;
+    bool shift = op == CXBinaryOperator_ShlAssign || op == CXBinaryOperator_ShrAssign;
+    auto common = left;
+    if (!shift) {
+        if (promoted.bits > left.bits) common = promoted;
+        if (promoted.bits == left.bits) common.is_signed = left.is_signed && promoted.is_signed;
+    }
+    auto a = convert_integer(indirect?scalars.at(id):scalar_value(lhs),type,common);
+    auto b = inc || dec ? a.ctx().bv_val(1,32) : scalar_value(parts.at(1));
+    auto rhs_type = shift ? promoted : common;
+    b = convert_integer(b,right,rhs_type);
+    if (inc) op = CXBinaryOperator_Add;
+    else if (dec) op = CXBinaryOperator_Sub;
+    else {
+        switch (op) {
+        case CXBinaryOperator_AddAssign: op=CXBinaryOperator_Add; break;
+        case CXBinaryOperator_SubAssign: op=CXBinaryOperator_Sub; break;
+        case CXBinaryOperator_MulAssign: op=CXBinaryOperator_Mul; break;
+        case CXBinaryOperator_DivAssign: op=CXBinaryOperator_Div; break;
+        case CXBinaryOperator_RemAssign: op=CXBinaryOperator_Rem; break;
+        case CXBinaryOperator_ShlAssign: op=CXBinaryOperator_Shl; break;
+        case CXBinaryOperator_ShrAssign: op=CXBinaryOperator_Shr; break;
+        case CXBinaryOperator_AndAssign: op=CXBinaryOperator_And; break;
+        case CXBinaryOperator_OrAssign: op=CXBinaryOperator_Or; break;
+        case CXBinaryOperator_XorAssign: op=CXBinaryOperator_Xor; break;
+        default: throw std::runtime_error("unsupported compound assignment");
+        }
+    }
+    auto value = binary_integer(op,{a,{}},{b,{}},common,rhs_type,position(c,true));
+    scalar_store(id,convert_integer(checked(*value),common,type));
+    return true;
+}
+
+bool PathState::observation(Cursor c) {
+    if (passive(c)) return true;
+    if (bt_method(c,"Blackboard","get") && pointer_kind(c)!="shared_ptr") {
+        auto key=board_key(c);
+        auto owner=key_owner(c,key);
+        bool output=clang_Cursor_getNumArguments(c)==2;
+        if (output && pointer_kind(clang_Cursor_getArgument(c,1))=="shared_ptr") board_get(c,true);
+        else if (!output && !key_types[owner].count(key) && escaped.empty())
+            throw NoNormalReturn{};
+        // An opaque tick can generate scalar entries. Such observations
+        // carry no owner and remain covered by the opaque-call diagnostic.
+        return true;
+    }
+    if (bt_method(c,"Blackboard","rootBlackboard")) { board_receiver(c); return true; }
+    if (c.kind==CXCursor_CallExpr && in_std(clang_getCursorReferenced(c)) &&
+        (name(c)=="expired" || name(c)=="get") && clang_Cursor_getNumArguments(c)==0)
+        return true;
+    if (c.kind==CXCursor_UnexposedExpr || c.kind==CXCursor_ParenExpr ||
+        (c.kind==CXCursor_UnaryOperator && clang_getCursorUnaryOperatorKind(c)==CXUnaryOperator_LNot) ||
+        (c.kind==CXCursor_BinaryOperator && clang_getCursorBinaryOperatorKind(c)==CXBinaryOperator_EQ)) {
+        auto parts=children(c);
+        return !parts.empty() && std::all_of(parts.begin(),parts.end(),[&](Cursor p){return observation(p);});
+    }
+    return false;
+}
+
+Value PathState::construct_owner(Cursor call,const Slots& bindings,const Context& ctx) {
+    if (spd_state.spdlog_protocol) {
+        auto modeled=spdlog_allocation(call,bindings,ctx);
+        if (modeled) return *modeled;
+    }
+    auto product=allocated_type(call);
+    if (qualified_decl(record_for(product))=="std::atomic" && clang_Cursor_getNumArguments(call)==1 &&
+        integer_type(clang_Type_getTemplateArgumentAsType(product,0)) && integer_type(clang_Cursor_getArgument(call,0)) &&
+        passive(clang_Cursor_getArgument(call,0))) return allocate({position(call),ctx});
+    auto plan=constructor_plan(call);
+    int count=clang_Cursor_getNumArguments(plan.ctor), argc=clang_Cursor_getNumArguments(call);
+    std::vector<Value> values(count);
+    std::vector<std::string> kinds(count);
+    for (int i=0;i<count;++i) {
+        auto param=clang_Cursor_getArgument(plan.ctor,i);
+        auto type=clang_getCanonicalType(clang_getCursorType(param));
+        auto arg=i<argc ? clang_Cursor_getArgument(call,i) : default_argument(param);
+        kinds[i]=pointer_kind(value_type(type));
+        if (kinds[i]=="shared_ptr" || kinds[i]=="weak_ptr") {
+            auto actual=expression_call(arg);
+            bool moved=std_call(actual,"move");
+            if (moved) actual=expression_call(clang_Cursor_getArgument(actual,0));
+            // Ownership-affecting argument evaluations must have an unambiguous order.
+            if ((moved && argc!=1) || (actual.kind!=CXCursor_DeclRefExpr && actual.kind!=CXCursor_CXXNullPtrLiteralExpr) ||
+                type.kind==CXType_RValueReference) throw std::runtime_error("unsupported constructor ownership argument");
+            if (actual.kind!=CXCursor_CXXNullPtrLiteralExpr) {
+                auto from=pointer_kind(actual);
+                if ((from!="shared_ptr" && from!="weak_ptr") || (from=="weak_ptr" && kinds[i]=="shared_ptr") ||
+                    !clang_equalTypes(clang_Type_getTemplateArgumentAsType(value_type(type),0),
+                                      clang_Type_getTemplateArgumentAsType(clang_getCanonicalType(clang_getCursorType(actual)),0)))
+                    throw std::runtime_error("unsupported constructor pointer conversion");
+            }
+            values[i]=eval(actual,bindings,ctx);
+            if (moved && type.kind!=CXType_LValueReference && kinds[i]==pointer_kind(actual) &&
+                !clang_isConstQualifiedType(clang_getCanonicalType(clang_getCursorType(actual))))
+                write(location(actual,bindings),{},arg);
+        } else {
+            bool stream=qualified_decl(record_for(allocated_type(call)))=="spdlog::sinks::ostream_sink" &&
+                pointer_kind(value_type(type))=="basic_ostream" &&
+                (pointer_kind(arg)=="basic_ostringstream" || pointer_kind(arg)=="basic_ostream");
+            if (!passive(arg) || (!stream && (!integer_type(value_type(type)) || !integer_type(arg))))
+                throw std::runtime_error("unsupported constructor scalar or reference argument");
+        }
+    }
+    auto obj=allocate({position(call),ctx});
+    for (const auto& init:plan.initializers) {
+        auto kind=pointer_kind(init.field);
+        if (kind!="shared_ptr" && kind!="weak_ptr") continue;
+        int i=init.parameter;
+        if ((kinds[i]!="shared_ptr" && kinds[i]!="weak_ptr") || (kinds[i]=="weak_ptr" && kind=="shared_ptr"))
+            throw std::runtime_error("unsupported constructor member conversion");
+        auto formal=clang_Cursor_getArgument(plan.ctor,i);
+        auto formal_type=value_type(clang_getCursorType(formal));
+        auto member_type=clang_getCanonicalType(clang_getCursorType(init.field));
+        if (member_type.kind==CXType_LValueReference ||
+            !preserves_address(clang_Type_getTemplateArgumentAsType(formal_type,0),
+                               clang_Type_getTemplateArgumentAsType(member_type,0)))
+            throw std::runtime_error("unsupported constructor member pointer conversion");
+        write({0,obj,init.field},values[i],init.field);
+        if (init.move && kind==kinds[i]) {
+            auto param=clang_Cursor_getArgument(plan.ctor,i);
+            auto type=clang_getCanonicalType(clang_getCursorType(param));
+            if (clang_isConstQualifiedType(formal_type)) continue;
+            if (type.kind!=CXType_LValueReference) values[i]={};
+            else
+                throw std::runtime_error("unsupported move from reference parameter");
+        }
+    }
+    for (const auto& init:plan.initializers) {
+        auto formal=clang_Cursor_getArgument(plan.ctor,init.parameter);
+        bool supplied=init.parameter<argc;
+        auto arg=supplied ? clang_Cursor_getArgument(call,init.parameter) : default_argument(formal);
+        auto f=init.field;
+        auto kind=pointer_kind(f);
+        std::string effect=kind=="shared_ptr"?"strong":kind=="weak_ptr"?"weak":
+            clang_getCanonicalType(clang_getCursorType(f)).kind==CXType_LValueReference?"borrowed_reference":"scalar";
+        factories->constructor_evidence.insert(constructor_binding_record(call,f,formal,arg,supplied,effect));
+    }
+    return obj;
+}
+
+Value PathState::eval(Cursor expr, const Slots& locals, std::vector<unsigned> context) {
+    auto parts = children(expr);
+    if (expr.kind == CXCursor_CXXNullPtrLiteralExpr) return {};
+    if (expr.kind == CXCursor_MemberRefExpr && (pointer_kind(expr)=="shared_ptr" || pointer_kind(expr)=="weak_ptr")) {
+        return load_owner(location(expr, locals),expr);
+    }
+    if (expr.kind == CXCursor_DeclRefExpr) {
+        unsigned id = position(clang_getCursorReferenced(expr));
+        if (locals.count(id) || static_owners.count(id) || references.count(id) || weak_handles.count(id)) return read(local_slot(id));
+    }
+    if (expr.kind == CXCursor_CallExpr) {
+        if (auto slot=element_slot(expr)) return *slot;
+        auto callee = clang_getCursorReferenced(expr);
+        auto temporary=elided_handle_value(expr);
+        if (!clang_Cursor_isNull(temporary)) return eval(temporary,locals,context);
+        if (bt_state.bt_impl && bt_method(expr,"Blackboard","parent")) return navigate_parent(expr);
+        if (bt_state.bt_impl && bt_method(expr,"Blackboard","getEntry")) return lookup_entry(expr);
+        if (bt_method(expr,"Tree","rootBlackboard")) return read(location(receiver(expr),locals));
+        if (bt_method(expr,"Blackboard","get") && pointer_kind(expr)=="shared_ptr") return board_get(expr);
+        if (name(callee)=="lock" && in_std(callee)) return lock_weak(expr);
+        if (std_call(expr,"move")) return eval(clang_Cursor_getArgument(expr,0),locals,context);
+        if (callee.kind == CXCursor_Constructor && (pointer_kind(expr)=="shared_ptr" || pointer_kind(expr)=="weak_ptr")) {
+            int argc = clang_Cursor_getNumArguments(expr);
+            if (argc == 0) return {};
+            if (argc == 1) {
+                auto arg=clang_Cursor_getArgument(expr,0);
+                if (pointer_kind(expr)=="shared_ptr" && pointer_kind(arg)=="weak_ptr")
+                    throw std::runtime_error("throwing weak_ptr promotion is unsupported");
+                if (pointer_kind(expr)=="weak_ptr" && pointer_kind(arg)=="shared_ptr")
+                    return eval(arg,locals,context);
+                if (pointer_kind(arg)=="shared_ptr" || pointer_kind(arg)=="weak_ptr") {
+                    auto element=[](Cursor c) {return clang_Type_getTemplateArgumentAsType(clang_getCanonicalType(clang_getCursorType(c)),0);};
+                    if (!preserves_address(element(arg),element(expr))) unsupported_alias(expr);
+                }
+                return consume(arg,callee,locals);
+            }
+            if (argc==2 && pointer_kind(expr)=="shared_ptr") {
+                auto owner=clang_Cursor_getArgument(expr,0);
+                if (pointer_kind(owner)!="shared_ptr") unsupported_alias(expr);
+                auto address=raw_pointer(clang_Cursor_getArgument(expr,1),locals);
+                return {eval(owner,locals,context).group,address}; // C++17 alias constructor copies its owner
+            }
+        }
+        if (name(callee) == "make_shared" && in_std(callee)) {
+            if (clang_Cursor_getNumArguments(expr)>0) {
+                try { return construct_owner(expr,locals,context); }
+                catch (const PathLimit&) { throw; }
+                catch (const EmptyOwner&) { throw; }
+                catch (const std::runtime_error& e) {
+                    throw std::runtime_error("make_shared "+qualified_decl(record_for(allocated_type(expr)))+
+                        " on line "+std::to_string(position(expr,true))+": "+e.what());
+                }
+            }
+            OwnerGroup obj{position(expr), context};
+            return allocate(obj);
+        }
+        if (callee.kind==CXCursor_CXXMethod && clang_CXXMethod_isStatic(callee) &&
+            pointer_kind(expr)=="shared_ptr") {
+            auto fn=clang_getCursorDefinition(callee);
+            const auto& summary=factories->static_summary(fn);
+            std::vector<Value> args;
+            for (int i=0;i<clang_Cursor_getNumArguments(expr);++i) {
+                auto arg=clang_Cursor_getArgument(expr,i);
+                if (arg.kind==CXCursor_UnexposedExpr && children(arg).empty()) {
+                    auto param=children(clang_Cursor_getArgument(fn,i));
+                    if (param.empty() || !clang_isExpression(param.back().kind))
+                        throw std::runtime_error("missing static factory default argument");
+                    arg=param.back();
+                }
+                args.push_back(eval(arg,locals,context));
+            }
+            auto site=clang_getCursorLocation(summary.allocation);
+            CXFile file;
+            clang_getExpansionLocation(site,&file,nullptr,nullptr,nullptr);
+            OwnerGroup obj{position(summary.allocation),calls->push(context,expr),
+                       clang_Location_isFromMainFile(site) ? "" : str(clang_getFileName(file))};
+            if (clang_Location_isFromMainFile(clang_getCursorLocation(expr))) obj.factory_call=position(expr);
+            obj=allocate(obj);
+            for (const auto& binding : summary.fields) {
+                write({0,obj,binding.field},args.at(binding.formal),binding.initializer);
+                if (bt_method(expr,"Blackboard","create") && name(binding.field)=="parent_bb_")
+                    parents[obj]=args.at(binding.formal);
+            }
+            return obj;
+        }
+        if (callee.kind == CXCursor_FunctionDecl && clang_Cursor_getNumArguments(expr) == 0) {
+            auto obj = factories->resolve(expr, context, *calls);
+            if (obj) return allocate(*obj);
+            return {};
+        }
+    }
+    if (expr.kind==CXCursor_CXXFunctionalCastExpr && !parts.empty())
+        return eval(parts.back(),locals,context);
+    if ((expr.kind == CXCursor_UnexposedExpr || expr.kind == CXCursor_ParenExpr) &&
+        parts.size() == 1) return eval(parts[0], locals, context);
+    throw std::runtime_error("unsupported pointer expression on line " + std::to_string(position(expr,true)));
+}
+
+StoredAddress PathState::subobject(Cursor expr,const Slots& bindings) {
+    expr=address_operand(expr);
+    auto parts=children(expr);
+    if (expr.kind==CXCursor_DeclRefExpr && raw_addresses.count(position(clang_getCursorReferenced(expr))))
+        return live_address({{},raw_pointer(expr,bindings)},expr);
+    if (std_call(expr,"operator->") || std_call(expr,"operator*")) {
+        if (clang_Cursor_getNumArguments(expr)!=1) unsupported_alias(expr);
+        return live_address(eval(clang_Cursor_getArgument(expr,0),bindings,context),expr);
+    }
+    if (expr.kind==CXCursor_MemberRefExpr && parts.size()==1) {
+        auto field=clang_getCursorReferenced(expr);
+        auto parent=clang_getCursorSemanticParent(field);
+        if (field.kind!=CXCursor_FieldDecl || parent.kind==CXCursor_UnionDecl ||
+            clang_Cursor_isBitField(field)) unsupported_alias(expr);
+        auto offset=clang_Cursor_getOffsetOfField(field);
+        if (offset<0 || offset%8!=0) unsupported_alias(expr);
+        auto address=subobject(parts.front(),bindings);
+        address.offset+=offset/8;
+        address.path.push_back(field_id(field));
+        return address;
+    }
+    unsupported_alias(expr);
+}
+
+std::optional<StoredAddress> PathState::raw_pointer(Cursor expr,const Slots& bindings) {
+    expr=address_operand(expr);
+    if (bt_state.bt_impl && bt_method(expr,"Blackboard","rootBlackboard")) return navigate_root(expr);
+    if (expr.kind==CXCursor_DeclRefExpr) {
+        auto it=raw_addresses.find(position(clang_getCursorReferenced(expr)));
+        if (it!=raw_addresses.end()) return it->second;
+    }
+    if (expr.kind==CXCursor_CXXNullPtrLiteralExpr) return {};
+    if (std_call(expr,"get") && pointer_kind(expression_call(method_base(expr)))=="shared_ptr")
+        return eval(method_base(expr),bindings,context).stored;
+    if (clang_getCursorUnaryOperatorKind(expr)==CXUnaryOperator_AddrOf)
+        return subobject(children(expr).at(0),bindings);
+    unsupported_alias(expr);
+}
+
+Location PathState::location(Cursor expr, const Slots& bindings) {
+    expr=expression_call(expr);
+    auto decl=clang_getCursorReferenced(expr);
+    if (expr.kind==CXCursor_DeclRefExpr) {
+        auto id=position(decl);
+        if (bindings.count(id) || static_owners.count(id) || references.count(id) || weak_handles.count(id)) return local_slot(id);
+    }
+    auto parts=children(expr);
+    if (expr.kind==CXCursor_MemberRefExpr && parts.size()==1) {
+        if (decl.kind!=CXCursor_FieldDecl) return location(parts.front(),bindings);
+        auto base=subobject(parts.front(),bindings);
+        return {0,base.allocation,decl,base.path};
+    }
+    throw std::runtime_error("unsupported smart pointer slot on line "+std::to_string(position(expr,true)));
+}
+
+void PathState::escape_tree_operands(Cursor expr, unsigned site) {
+    if (expr.kind==CXCursor_DeclRefExpr) {
+        unsigned id=position(clang_getCursorReferenced(expr));
+        if (trees.count(id) && locals.at(id).group) escaped[site].insert(*locals.at(id).group);
+    }
+    for (auto part : children(expr)) escape_tree_operands(part,site);
+}
+
+bool PathState::opaque_nonowner_expression(Cursor expr) {
+    auto call=expr;
+    while (call.kind==CXCursor_UnexposedExpr || call.kind==CXCursor_ParenExpr) {
+        auto parts=children(call);
+        if (parts.size()!=1) return false;
+        call=parts.front();
+    }
+    if (call.kind!=CXCursor_CallExpr || mentions_owner(expr)) return false;
+    escaped.try_emplace(position(call));
+    escape_tree_operands(call,position(call));
+    return true;
+}
+
+void PathState::bind_owner(unsigned id, CXType type, Cursor arg) {
+    bool ref = type.kind == CXType_LValueReference;
+    auto value_type = ref ? clang_getPointeeType(type) : type;
+    if (pointer_kind(value_type) != "shared_ptr")
+        throw std::runtime_error("expected a shared_ptr binding");
+    auto actual = arg;
+    while (actual.kind == CXCursor_UnexposedExpr || actual.kind == CXCursor_ParenExpr) {
+        auto parts = children(actual);
+        if (parts.size() != 1) break;
+        actual = parts.front();
+    }
+    if (ref && (actual.kind == CXCursor_DeclRefExpr || actual.kind == CXCursor_MemberRefExpr)) {
+        auto slot=location(actual,locals);
+        if (!weakened(slot)) references.emplace(id,slot);
+        else if (clang_isConstQualifiedType(value_type)) locals.emplace(id,load_owner(slot,actual));
+        else throw std::runtime_error("mutable reference to rewritten field");
+    }
+    else if (!ref || clang_isConstQualifiedType(value_type))
+        locals.emplace(id, eval(arg, locals, context));
+    else throw std::runtime_error("unsupported mutable reference argument");
+}
+
+void PathState::necessary_access(unsigned line,const Diagnostics& diagnostics) const {
+    if (!variant) return;
+    for (const auto& rule:variant->rules) if (rule.kind=="live_before" && rule.line==line) {
+        bool found=false;
+        for (auto& group:allocated) {
+            unsigned alloc_line;
+            clang_getExpansionLocation(diagnostics.allocation_location(group),nullptr,&alloc_line,nullptr,nullptr);
+            if (!group.allocation_file.empty() || alloc_line!=rule.allocation) continue;
+            found=true;
+            if (!graph.count(group)) variant->fail(rule.kind,rule.id,line,input_model(),
+                "instance "+std::to_string(group.instance)+" released before required access");
+        }
+        if (!found) variant->fail(rule.kind,rule.id,line,input_model(),"required instance not allocated");
+        variant->reached.insert(rule.id);
+    }
+}
+
+void PathState::verify_exit(unsigned line) {
+    using namespace json_output;
+    ++variant->exits;
+    variant->paths.insert(obj({{"witness",input_model()},{"events",numbers(events)},{"lifetime",lifetime_snapshot(line)}}));
+    for (auto& rule:variant->rules) {
+        if (rule.kind=="event_any") {
+            bool seen=std::any_of(rule.values.begin(),rule.values.end(),[&](int v){return events.count(v);});
+            if (!seen) variant->fail(rule.kind,rule.id,line,input_model(),"required event missing on normal exit");
+        } else if (rule.kind=="return_in" || (rule.kind=="return_after" && events.count(rule.line))) {
+            variant->reached.insert(rule.id);
+            auto t=clang_getCanonicalType(clang_getCursorResultType(entry_function));
+            if (!smt || !scalar_return || t.kind!=CXType_Int || clang_Type_getSizeOf(t)!=4)
+                throw std::runtime_error("return_in requires an SMT-mode int32 return");
+            auto& value=*scalar_return;
+            auto bad=value.ctx().bool_val(true);
+            for (auto v:rule.values) bad=bad && value!=value.ctx().bv_val(v,32);
+            auto path=smt_path;
+            if (smt->check(path,bad,line,entry_deadline))
+                variant->fail(rule.kind,rule.id,line,obj({path.witness.begin(),path.witness.end()}),"return outside allowed set");
+        }
+    }
+}
+
+Predicate PathState::predicate(Cursor expr) {
+    auto parts = children(expr);
+    if ((expr.kind == CXCursor_ParenExpr || expr.kind == CXCursor_UnexposedExpr) && parts.size() == 1)
+        return predicate(parts.front());
+    if (bt_state.bt_impl && name(expr)=="operator bool" && expr.kind==CXCursor_CallExpr) {
+        auto base=expression_call(method_base(expr));
+        auto it=bt_state.locked_views.find(position(clang_getCursorReferenced(base)));
+        if (it!=bt_state.locked_views.end()) return {{},{},it->second.has_value()};
+    }
+    if (std_call(expr,"operator bool") && pointer_kind(expression_call(method_base(expr)))=="shared_ptr")
+        return {{},{},eval(method_base(expr),locals,context).stored.has_value()};
+    if (std_call(expr,"expired") && pointer_kind(expression_call(method_base(expr)))=="weak_ptr")
+        return {{},{},!lock_weak(expr).group};
+    if (expr.kind==CXCursor_DeclRefExpr) {
+        auto it=bool_snapshots.find(position(clang_getCursorReferenced(expr)));
+        if (it!=bool_snapshots.end()) return {{},{},it->second};
+    }
+    if (expr.kind == CXCursor_UnaryOperator &&
+        clang_getCursorUnaryOperatorKind(expr) == CXUnaryOperator_LNot) {
+        auto result = predicate(parts.at(0));
+        result.flipped = !result.flipped;
+        return result;
+    }
+    if (expr.kind == CXCursor_CXXBoolLiteralExpr) {
+        auto result = clang_Cursor_Evaluate(expr);
+        if (!result) throw std::runtime_error("cannot evaluate bool literal");
+        bool value = clang_EvalResult_getAsInt(result) != 0;
+        clang_EvalResult_dispose(result);
+        return {{}, {}, value};
+    }
+    auto param = clang_getCursorReferenced(expr);
+    if (expr.kind != CXCursor_DeclRefExpr || param.kind != CXCursor_ParmDecl ||
+        clang_getCanonicalType(clang_getCursorType(param)).kind != CXType_Bool)
+        throw std::runtime_error("expected a bool parameter or literal on line " +
+                                 std::to_string(position(expr,true)));
+    auto bound = bool_arguments.find(position(param));
+    if (bound != bool_arguments.end()) return bound->second;
+    return {position(param), name(param), false};
+}
+
+PathState PathState::enter(Cursor call, Cursor fn, Writebacks& writebacks) {
+    std::map<unsigned,Closure> callback_args;
+    std::map<unsigned,std::deque<Closure>> sequence_args;
+    ScalarEnv scalar_args;
+    std::map<unsigned,unsigned> scalar_borrowed, aliases;
+    Slots weak_arguments;
+    Slots arguments;
+    std::map<unsigned, Location> refs;
+    std::map<unsigned, Predicate> predicates;
+    std::map<unsigned, unsigned> borrowed;
+    int count = clang_Cursor_getNumArguments(fn);
+    if (count != clang_Cursor_getNumArguments(call) || clang_Cursor_isVariadic(fn))
+        throw std::runtime_error("expected fixed arity direct call");
+    for (int i = 0; i < count; ++i) {
+        Cursor arg = clang_Cursor_getArgument(call, i);
+        Cursor param = clang_Cursor_getArgument(fn, i);
+        unsigned id = position(param);
+        auto type = clang_getCanonicalType(clang_getCursorType(param));
+        if (smt && integer_type(type)) {
+            scalar_args.emplace(id,smt->define(smt_path,id,scalar_value(arg)));
+            continue;
+        }
+        if (type.kind == CXType_Bool) {
+            predicates.emplace(id, predicate(arg));
+            continue;
+        }
+        bool ref = type.kind == CXType_LValueReference;
+        auto target = ref ? clang_getPointeeType(type) : type;
+        if (pointer_kind(target)=="function" || callback_protocol::function_sequence(target)) {
+            if (ref && !clang_isConstQualifiedType(target))
+                throw std::runtime_error("mutable callback argument");
+            if (pointer_kind(target)=="function") callback_args[id]=make_closure(arg);
+            else {
+                auto source=expression_call(arg);
+                if (source.kind==CXCursor_CallExpr && clang_CXXConstructor_isCopyConstructor(clang_getCursorReferenced(source)))
+                    source=clang_Cursor_getArgument(source,0);
+                auto seq=callback_sequences.find(sequence_source(source));
+                if (seq==callback_sequences.end()) throw std::runtime_error("unsupported callback sequence argument");
+                sequence_args[id]=seq->second;
+            }
+            continue;
+        }
+        if (mentions_callback(arg)) throw std::runtime_error("callback passed to unsupported helper");
+        if (smt && ref && integer_type(target)) {
+            auto actual=expression_call(arg);
+            auto cell=scalar_cell(position(clang_getCursorReferenced(actual)));
+            // A conversion may materialize a temporary even for a named operand.
+            if (actual.kind==CXCursor_DeclRefExpr && scalar_cells.count(cell) &&
+                clang_getCanonicalType(clang_getCursorType(actual)).kind==clang_getCanonicalType(target).kind) {
+                auto [it,first]=scalar_borrowed.emplace(cell,id);
+                if (first) {
+                    scalar_args.emplace(id,smt->define(smt_path,id,scalar_value(actual)));
+                    writebacks.scalars.emplace(id,cell);
+                } else {
+                    aliases.emplace(id,it->second);
+                    scalar_args.emplace(id,scalar_args.at(it->second));
+                }
+            } else if (clang_isConstQualifiedType(target)) {
+                scalar_args.emplace(id,smt->define(smt_path,id,scalar_value(arg)));
+            } else throw std::runtime_error("unsupported mutable scalar reference");
+            continue;
+        }
+        if (pointer_kind(target)=="weak_ptr") {
+            if (ref && !clang_isConstQualifiedType(target)) throw std::runtime_error("mutable weak parameter unsupported");
+            auto actual=expression_call(arg);
+            if (ref && (actual.kind==CXCursor_MemberRefExpr || actual.kind==CXCursor_DeclRefExpr) &&
+                pointer_kind(actual)=="weak_ptr") {
+                auto slot=location(actual,locals);
+                if (slot.owner) refs.emplace(id,slot);
+                else weak_arguments.emplace(id,read(slot));
+            } else weak_arguments.emplace(id,eval(arg,locals,context));
+            continue;
+        }
+        if (pointer_kind(target) != "shared_ptr") {
+            if (!passive(arg) || mentions_owner(arg))
+                throw std::runtime_error("unsupported non-owner argument on line "+std::to_string(position(arg,true)));
+            continue;
+        }
+        Cursor actual = arg;
+        while (actual.kind == CXCursor_UnexposedExpr || actual.kind == CXCursor_ParenExpr) {
+            auto parts = children(actual);
+            if (parts.size() != 1) break;
+            actual = parts.front();
+        }
+        if (ref && (actual.kind == CXCursor_DeclRefExpr || actual.kind == CXCursor_MemberRefExpr)) {
+            Location slot = location(actual, locals);
+            if (weakened(slot)) {
+                if (!clang_isConstQualifiedType(target)) throw std::runtime_error("mutable parameter bound to rewritten field");
+                arguments.emplace(id,load_owner(slot,actual));
+            } else if (slot.owner || static_owners.count(slot.local)) refs.emplace(id, slot);
+            else {
+                auto [cell, first] = borrowed.emplace(slot.local, id);
+                if (first) {
+                    arguments.emplace(id, read(slot));
+                    writebacks.owners.emplace(id, slot.local);
+                } else refs.emplace(id, Location{cell->second, {}, clang_getNullCursor()});
+            }
+        } else {
+            if (ref && !clang_isConstQualifiedType(target))
+                throw std::runtime_error("unsupported mutable reference argument");
+            // A lock() prvalue initializes a by-value parameter directly in C++17.
+            // Resetting that parameter must be able to release the last owner inside
+            // the callee. Keep temporaries already belonging to sibling arguments.
+            auto previous_temporaries=lock_temporaries;
+            arguments.emplace(id, eval(arg, locals, context));
+            if (variant && !ref) lock_temporaries=std::move(previous_temporaries);
+        }
+    }
+    PathState result = *this;
+    for (const auto& item:containers) item.second.retain(result.outer_roots);
+    result.containers.clear();
+    callback_roots(result.outer_roots);
+    result.callbacks=std::move(callback_args);
+    result.callback_slots.clear();
+    result.isolate_callback_storage();
+    result.range_sources.clear();
+    result.outer_roots.insert(lock_temporaries.begin(),lock_temporaries.end());
+    result.scalar_aliases=std::move(aliases);
+    result.scalars = std::move(scalar_args);
+    result.scalar_cells.clear();
+    for (const auto& item : result.scalars) result.scalar_cells.insert(item.first);
+    result.scalar_return.reset();
+    result.returned={};
+    result.return_site=0;
+    result.finish_expression();
+    result.iterations.clear();
+    result.raw_addresses.clear();
+    result.bool_snapshots.clear();
+    result.weak_handles=std::move(weak_arguments);
+    result.trees.clear();
+    result.locals = std::move(arguments);
+    result.references = std::move(refs);
+    result.bool_arguments = std::move(predicates);
+    result.callback_sequences=std::move(sequence_args);
+    auto forward=[&](const Closure& target) {
+        for (auto [cell,stamp]:target.borrowed) {
+            auto prior=forwarded_cells.find(cell);
+            if ((target.origin!=context && (prior==forwarded_cells.end() || prior->second!=target.origin)) ||
+                !generations.count(cell) || generations.at(cell)!=stamp)
+                throw std::runtime_error("dangling callback argument");
+            if (borrowed.count(cell) || scalar_borrowed.count(cell) || ((result.scalar_cells.count(cell) || result.locals.count(cell)) && !result.forwarded_cells.count(cell)))
+                throw std::runtime_error("callback argument aliases another parameter");
+            if (locals.count(cell)) {
+                result.locals.emplace(cell,locals.at(cell));
+                writebacks.owners[cell]=cell;
+            } else if (scalars.count(cell)) {
+                result.scalars.emplace(cell,scalars.at(cell));
+                result.scalar_cells.insert(cell);
+                writebacks.scalars[cell]=cell;
+            } else throw std::runtime_error("unsupported callback argument borrow");
+            result.forwarded_cells.emplace(cell,target.origin);
+        }
+    };
+    for (const auto& [id,f]:result.callbacks) forward(f);
+    for (const auto& [id,seq]:result.callback_sequences) for (const auto& f:seq) forward(f);
+    for (const auto& [id, obj] : locals)
+        if (obj.group && !borrowed.count(id) && !result.forwarded_cells.count(id))
+            result.outer_roots.insert(*obj.group);
+    result.context = calls->push(context, call);
+    // Diagnostic breadcrumbs are excluded from lattice identity.
+    result.call_lines.push_back(position(call,true));
+    return result;
 }
