@@ -91,7 +91,7 @@ def main():
     attempts=read('m3-fourth/diagnostics/bus_early_drop_retain/candidate.json')['attempts']
     check([(a['atoms'][0]['owner'],a['verification']['status']) for a in attempts]==
           [('service','REJECTED'),('request','VERIFIED_WITHIN_BOUNDS')],'exit-reset')
-    # Slide 27 explains an actual diagnostic with two writes on one line.
+    # Verify an actual diagnostic with two writes on one line.
     case = read('classroom/results/trigger.json')
     result = case['analysis']
     check(result['analysis_status']=='complete' and result['boundary_reached']

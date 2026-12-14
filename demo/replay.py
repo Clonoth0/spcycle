@@ -34,9 +34,9 @@ def digest(path):
 def analyzer(user_path):
     if user_path:
         return Path(user_path).resolve(strict=True)
-    for folder in ['win', 'm3-vector/win', 'linux', 'm3-four', '']:
-        path = ROOT / 'build' / folder / ('dev' if folder == 'm3-four' else 'spcycle' + EXE)
-        if path.is_file() and (folder != 'm3-four' or not EXE):
+    for folder in ['win', 'linux', 'refactor-linux', '']:
+        path = (ROOT / 'build' / folder / ('spcycle' + EXE)) if folder else (ROOT / 'build' / ('spcycle' + EXE))
+        if path.is_file():
             return path
     raise FileNotFoundError('Build spcycle first or use --tool PATH.')
 
