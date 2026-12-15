@@ -1,22 +1,19 @@
 % !TeX program = xelatex
-% spcycle 10分钟课堂展示（11pt 清晰排版 · 低信息密度 · 规范学术表述 · 零智能指针前置要求）
+% spcycle 10分钟课堂展示（11pt 白底学术风格 · 低信息密度 · 含使用工作流与出口清理图解）
 \documentclass[UTF8,aspectratio=169,11pt,fontset=fandol]{ctexbeamer}
 \usepackage{booktabs,tabularx,array,tikz,fancyvrb,amsmath,amssymb}
 \usetikzlibrary{arrows.meta,positioning,calc,plotmarks,fit,backgrounds}
 
-% ---- 配色方案 ----
+% ---- 克制的学术配色（主色 Navy + 语义双色 Teal / Rust + 中性灰底）----
 \definecolor{Navy}{HTML}{102A43}
 \definecolor{Teal}{HTML}{0B6E69}
 \definecolor{Rust}{HTML}{B83227}
-\definecolor{Amber}{HTML}{B45309}
 \definecolor{Slate}{HTML}{486581}
 \definecolor{RuleGray}{HTML}{CBD5E1}
-\definecolor{SoftGray}{HTML}{F1F5F9}
-\definecolor{TintTeal}{HTML}{E6F4F1}
-\definecolor{TintBlue}{HTML}{EEF4FA}
-\definecolor{TintRust}{HTML}{FDF0EE}
-\definecolor{TintAmber}{HTML}{FEF6E7}
-\definecolor{Mint}{HTML}{7CE0D3}
+\definecolor{PanelGray}{HTML}{F8FAFC}
+\definecolor{SoftBlue}{HTML}{F1F5F9}
+\definecolor{TintTeal}{HTML}{EDF7F6}
+\definecolor{TintRust}{HTML}{FDF2F0}
 
 \usefonttheme{professionalfonts}
 \setbeamercolor{normal text}{fg=Navy,bg=white}
@@ -26,20 +23,22 @@
 \setbeamerfont{frametitle}{size=\large,series=\bfseries}
 \setbeamertemplate{navigation symbols}{}
 \setbeamersize{text margin left=8mm,text margin right=8mm}
+\setbeamertemplate{itemize item}{\color{Teal}$\bullet$}
+\setbeamertemplate{itemize subitem}{\color{Slate}--}
 
 \newif\ifbackup
 \newcommand{\secbadge}{}
 \newcommand{\setsec}[1]{\renewcommand{\secbadge}{#1}}
-\newcommand{\totalmain}{13}
+\newcommand{\totalmain}{15}
 
 \setbeamertemplate{frametitle}{%
   \vspace{0.22cm}%
   \hbox to \textwidth{%
     {\usebeamerfont{frametitle}\insertframetitle}%
     \hfill%
-    {\footnotesize\color{Teal}\bfseries\secbadge}%
+    {\footnotesize\color{Slate}\secbadge}%
   }\par
-  \vspace{-0.10cm}{\color{RuleGray}\rule{\textwidth}{0.6pt}}\par
+  \vspace{-0.10cm}{\color{RuleGray}\rule{\textwidth}{0.5pt}}\par
 }
 
 \setbeamertemplate{footline}{%
@@ -57,23 +56,24 @@
 % ---- 辅助宏 ----
 \newcommand{\good}[1]{\textcolor{Teal}{\textbf{#1}}}
 \newcommand{\bad}[1]{\textcolor{Rust}{\textbf{#1}}}
-\newcommand{\midc}[1]{\textcolor{Amber}{\textbf{#1}}}
 \newcommand{\muted}[1]{\textcolor{Slate}{#1}}
 \newcommand{\code}[1]{\texttt{\detokenize{#1}}}
 
-\newcommand{\banner}[2][TintBlue]{%
+% 低调学术提示条（统一浅灰底 + 细灰框）
+\newcommand{\strip}[1]{%
   \begin{center}
   \begin{tikzpicture}
-    \node[fill=#1,draw=RuleGray,rounded corners=3pt,inner xsep=8pt,inner ysep=5pt,
-          text width=\dimexpr\linewidth-18pt\relax,align=center,font=\small] {#2};
+    \node[fill=PanelGray,draw=RuleGray,rounded corners=2.5pt,inner xsep=8pt,inner ysep=4.5pt,
+          text width=\dimexpr\linewidth-18pt\relax,align=center,font=\small] {#1};
   \end{tikzpicture}
   \end{center}%
 }
 
-\newcommand{\card}[3][TintBlue]{%
+% 低调学术内容面板（统一浅灰底 + 细灰框，避免花哨色块）
+\newcommand{\panel}[2]{%
   \begin{tikzpicture}
-    \node[fill=#1,draw=RuleGray,rounded corners=3.5pt,inner xsep=7pt,inner ysep=6pt,
-          text width=\dimexpr#2-16pt\relax,align=left,font=\small] {#3};
+    \node[fill=PanelGray,draw=RuleGray,rounded corners=2.5pt,inner xsep=7pt,inner ysep=6pt,
+          text width=\dimexpr#1-16pt\relax,align=left,font=\small] {#2};
   \end{tikzpicture}%
 }
 
@@ -82,9 +82,9 @@
   \begin{center}
   \vspace{-2.2mm}
   \begin{tikzpicture}[>=Stealth,
-    pill/.style={rounded corners=3pt,minimum width=3.00cm,minimum height=0.54cm,font=\scriptsize\bfseries,align=center,draw=RuleGray,fill=SoftGray,text=Slate},
-    active/.style={rounded corners=3pt,minimum width=3.00cm,minimum height=0.54cm,font=\scriptsize\bfseries,align=center,draw=Teal,very thick,fill=TintTeal,text=Teal},
-    activewarn/.style={rounded corners=3pt,minimum width=3.00cm,minimum height=0.54cm,font=\scriptsize\bfseries,align=center,draw=Rust,very thick,fill=TintRust,text=Rust}
+    pill/.style={rounded corners=2.5pt,minimum width=3.00cm,minimum height=0.52cm,font=\scriptsize,align=center,draw=RuleGray,fill=PanelGray,text=Slate},
+    active/.style={rounded corners=2.5pt,minimum width=3.00cm,minimum height=0.52cm,font=\scriptsize\bfseries,align=center,draw=Teal,thick,fill=TintTeal,text=Teal},
+    activewarn/.style={rounded corners=2.5pt,minimum width=3.00cm,minimum height=0.52cm,font=\scriptsize\bfseries,align=center,draw=Rust,thick,fill=TintRust,text=Rust}
   ]
     \ifnum#1=1 \node[active] (s1) at (0,0) {1.\ 符号执行建图}; \else \node[pill] (s1) at (0,0) {1.\ 符号执行建图}; \fi
     \ifnum#1=2 \node[active] (s2) at (3.50,0) {2.\ 出口清理判环}; \else \node[pill] (s2) at (3.50,0) {2.\ 出口清理判环}; \fi
@@ -92,102 +92,100 @@
     \ifnum#1=4 \node[activewarn] (s4) at (10.50,0) {4.\ 路径存活验证}; \else
       \ifnum#1=5 \node[active] (s4) at (10.50,0) {4.\ 验证通过输出}; \else \node[pill] (s4) at (10.50,0) {4.\ 路径存活验证}; \fi
     \fi
-    \draw[->,thick,Slate] (s1) -- (s2);
-    \draw[->,thick,Slate] (s2) -- (s3);
-    \draw[<->,thick,Slate] (s3) -- (s4);
+    \draw[->,Slate] (s1) -- (s2);
+    \draw[->,Slate] (s2) -- (s3);
+    \draw[<->,Slate] (s3) -- (s4);
   \end{tikzpicture}
   \vspace{-1.2mm}
   \end{center}%
 }
 
 \tikzset{
-  ptr/.style={draw=Navy,fill=TintBlue,rounded corners=2.5pt,minimum width=1.35cm,minimum height=.52cm,font=\footnotesize\bfseries,align=center},
-  deadptr/.style={draw=Slate,dashed,fill=white,text=Slate,rounded corners=2.5pt,minimum width=1.35cm,minimum height=.52cm,font=\footnotesize,align=center},
-  heap/.style={draw=Navy,fill=TintTeal,rounded corners=3.5pt,minimum width=2.25cm,minimum height=.95cm,font=\footnotesize,align=center,thick},
-  obj/.style={circle,draw=Navy,fill=TintTeal,minimum size=9.5mm,thick,font=\normalsize\bfseries},
-  strong/.style={-{Stealth[length=2.4mm]},very thick,Navy},
-  weak/.style={-{Stealth[length=2.4mm]},very thick,densely dashed,Teal}
+  stagebox/.style={fill=PanelGray,draw=RuleGray,rounded corners=3pt},
+  ptr/.style={draw=Navy,fill=white,rounded corners=2pt,minimum width=1.30cm,minimum height=.50cm,font=\footnotesize\bfseries,align=center},
+  deadptr/.style={draw=RuleGray,dashed,fill=white,text=Slate,rounded corners=2pt,minimum width=1.30cm,minimum height=.50cm,font=\footnotesize,align=center},
+  heap/.style={draw=Navy,fill=white,rounded corners=3pt,minimum width=2.20cm,minimum height=.92cm,font=\footnotesize,align=center,semithick},
+  obj/.style={circle,draw=Navy,fill=white,minimum size=9.0mm,semithick,font=\normalsize\bfseries},
+  strong/.style={-{Stealth[length=2.2mm]},very thick,Navy},
+  weak/.style={-{Stealth[length=2.2mm]},very thick,densely dashed,Teal}
 }
 
 \begin{document}
 
 % ==============================================================================
-% Slide 1: Cover [0:00 - 0:20]
+% Slide 1: Cover (Clean White Academic Style) [0:00 - 0:20]
 % ==============================================================================
-{
-\setbeamercolor{background canvas}{bg=Navy}
 \begin{frame}[plain]
-\color{white}\vspace{7mm}
-{\normalsize\color{Mint}北京大学《软件分析技术》课程项目汇报\par}
-\vspace{7mm}
-{\fontsize{23}{31}\selectfont\bfseries spcycle：C++ 智能指针循环引用的\par 符号检测与安全修复\par}
-\vspace{4.5mm}
-{\normalsize\color{Mint}路径敏感的强引用环检测与满足存活约束的最小代价修复\par}
-\vspace{8mm}
-{\color{Mint}\rule{0.42\textwidth}{0.9pt}}\par
+\vspace{11mm}
+{\small\color{Slate}北京大学《软件分析技术》课程项目汇报\par}
 \vspace{5mm}
-{\small
-  \textbf{1.\ 引用计数与循环引用}\quad$\cdot$\quad
-  \textbf{2.\ 检测与修复难点}\quad$\cdot$\quad
-  \textbf{3.\ 实例四步解析}\quad$\cdot$\quad
-  \textbf{4.\ 评测与适用边界}
+{\LARGE\bfseries\color{Navy} spcycle：C++ 智能指针循环引用的\par\vspace{1.5mm}符号检测与安全修复\par}
+\vspace{4mm}
+{\normalsize\color{Slate}路径敏感的强引用环检测与满足存活约束的最小代价修复\par}
+\vspace{6mm}
+{\color{Teal}\rule{0.36\textwidth}{0.8pt}}\par
+\vspace{6mm}
+{\small\color{Navy}
+  1.\ 引用计数与循环引用\enskip$\cdot$\enskip
+  2.\ 难点与使用工作流\enskip$\cdot$\enskip
+  3.\ 方法与实例解析\enskip$\cdot$\enskip
+  4.\ 实验评测与边界
 \par}
 \vfill
-{\footnotesize\color{RuleGray}\texttt{github.com/Clonoth0/spcycle}\hfill 2026 年 12 月\par}\vspace{3mm}
-\note{[0:00--0:20] 各位老师同学好，今天汇报课程项目 spcycle。本报告先简要介绍 C++ 引用计数智能指针与循环引用泄漏机制，随后围绕一个具体实例，展示如何结合课程中的符号执行、SMT 求解与反例引导合成（CEGIS）实现安全修复，最后汇报评测结果与适用边界。}
+{\footnotesize\color{Slate}\texttt{github.com/Clonoth0/spcycle}\hfill 2026 年 12 月\par}\vspace{4mm}
+\note{[0:00--0:20] 各位老师同学好，今天汇报课程项目 spcycle。本报告先介绍 C++ 引用计数智能指针与循环引用机制，接着说明项目的实际使用工作流，再通过一个具体实例演示如何结合符号执行、MaxSMT 与反例引导合成（CEGIS）完成安全修复，最后汇报实验结果与适用边界。}
 \end{frame}
-}
 
 % ==============================================================================
-% Slide 2: Background I - Reference Counting [0:20 - 1:00]
+% Slide 2: Background I - Reference Counting [0:20 - 0:55]
 % ==============================================================================
 \setsec{1.\ 背景介绍}
 \begin{frame}{背景 I：现代 C++ 引用计数与 \code{shared_ptr}}
 
-\banner[TintBlue]{%
-  \textbf{\code{shared_ptr} 强引用}：每个堆对象维护\textbf{强引用计数}；\good{计数归 0 自动析构释放}，无需手动 \code{delete}
+\strip{%
+  \textbf{\code{shared_ptr} 强引用}：每个堆对象维护\textbf{强引用计数}；\good{计数归 0 时自动析构释放}，无需手动 \code{delete}
 }
 \vspace{2mm}
 \begin{center}
 \begin{tikzpicture}[>=Stealth]
   % Box 1
-  \node[fill=SoftGray,draw=RuleGray,rounded corners=4pt,minimum width=4.0cm,minimum height=3.55cm] at (0,0) {};
-  \node[font=\footnotesize\bfseries,text=Teal] at (0,1.40) {1.\ 创建对象（计数 = 1）};
-  \node[ptr] (p1) at (0,0.68) {栈指针 \code{p}};
+  \node[stagebox,minimum width=4.0cm,minimum height=3.50cm] at (0,0) {};
+  \node[font=\footnotesize\bfseries,text=Navy] at (0,1.38) {1.\ 创建对象（计数 = 1）};
+  \node[ptr] (p1) at (0,0.65) {栈指针 \code{p}};
   \node[heap] (o1) at (0,-0.52) {\textbf{堆对象 O}\\计数 = \textbf{1}};
   \draw[strong] (p1) -- (o1);
-  \node[font=\scriptsize,text=Slate] at (0,-1.40) {\code{p = make_shared()}};
+  \node[font=\scriptsize,text=Slate] at (0,-1.38) {\code{p = make_shared()}};
 
-  \draw[->,line width=1.6pt,Teal] (2.12,0) -- (2.60,0);
+  \draw[->,thick,Slate] (2.12,0) -- (2.60,0);
 
   % Box 2
-  \node[fill=SoftGray,draw=RuleGray,rounded corners=4pt,minimum width=4.05cm,minimum height=3.55cm] at (4.75,0) {};
-  \node[font=\footnotesize\bfseries,text=Teal] at (4.75,1.40) {2.\ 共享所有权（计数 +1）};
-  \node[ptr] (p2) at (3.85,0.68) {栈指针 \code{p}};
-  \node[ptr] (q2) at (5.65,0.68) {栈指针 \code{q}};
+  \node[stagebox,minimum width=4.05cm,minimum height=3.50cm] at (4.75,0) {};
+  \node[font=\footnotesize\bfseries,text=Navy] at (4.75,1.38) {2.\ 共享所有权（计数 +1）};
+  \node[ptr] (p2) at (3.85,0.65) {栈指针 \code{p}};
+  \node[ptr] (q2) at (5.65,0.65) {栈指针 \code{q}};
   \node[heap] (o2) at (4.75,-0.52) {\textbf{堆对象 O}\\计数 = \textbf{2}};
   \draw[strong] (p2) -- (o2);
   \draw[strong] (q2) -- (o2);
-  \node[font=\scriptsize,text=Slate] at (4.75,-1.40) {\code{q = p;}};
+  \node[font=\scriptsize,text=Slate] at (4.75,-1.38) {\code{q = p;}};
 
-  \draw[->,line width=1.6pt,Teal] (6.90,0) -- (7.38,0);
+  \draw[->,thick,Slate] (6.90,0) -- (7.38,0);
 
   % Box 3
-  \node[fill=TintTeal,draw=Teal,thick,rounded corners=4pt,minimum width=4.20cm,minimum height=3.55cm] at (9.60,0) {};
-  \node[font=\footnotesize\bfseries,text=Teal] at (9.60,1.40) {3.\ 离开作用域（归 0 释放）};
-  \node[deadptr] (p3) at (8.68,0.68) {\code{p} 销毁};
-  \node[deadptr] (q3) at (10.52,0.68) {\code{q} 销毁};
-  \node[heap,dashed,draw=Teal,fill=white,text=Teal] (o3) at (9.60,-0.52) {\textbf{堆对象 O}\\计数 = \textbf{0} $\Rightarrow$ \textbf{释放}};
-  \draw[densely dashed,Slate] (p3) -- (o3);
-  \draw[densely dashed,Slate] (q3) -- (o3);
-  \node[font=\scriptsize,text=Teal] at (9.60,-1.40) {\textbf{内部成员指针随之销毁}};
+  \node[stagebox,minimum width=4.20cm,minimum height=3.50cm] at (9.60,0) {};
+  \node[font=\footnotesize\bfseries,text=Teal] at (9.60,1.38) {3.\ 离开作用域（归 0 释放）};
+  \node[deadptr] (p3) at (8.68,0.65) {\code{p} 销毁};
+  \node[deadptr] (q3) at (10.52,0.65) {\code{q} 销毁};
+  \node[heap,dashed,draw=Teal,text=Teal] (o3) at (9.60,-0.52) {\textbf{堆对象 O}\\计数 = \textbf{0} $\Rightarrow$ 释放};
+  \draw[densely dashed,RuleGray] (p3) -- (o3);
+  \draw[densely dashed,RuleGray] (q3) -- (o3);
+  \node[font=\scriptsize,text=Slate] at (9.60,-1.38) {内部成员指针随之销毁};
 \end{tikzpicture}
 \end{center}
-\note{[0:20--1:00] C++ 不内置运行时垃圾回收，现代 C++ 常用引用计数智能指针 shared\_ptr 管理堆内存：创建对象时计数为 1，拷贝指针共享所有权时计数加 1；当栈指针离开作用域或调用 reset() 时计数减 1。一旦计数归零，对象自动析构释放，其内部持有的成员智能指针也会随之销毁。}
+\note{[0:20--0:55] C++ 不含运行时垃圾回收，现代 C++ 常用 shared\_ptr 管理堆对象：创建时强引用计数为 1，拷贝指针共享所有权时计数加 1；当栈指针离开作用域或调用 reset() 时计数减 1。计数归零后对象自动析构释放，其内部持有的成员智能指针也会一并销毁。}
 \end{frame}
 
 % ==============================================================================
-% Slide 3: Background II - Cycle Leak & weak_ptr [1:00 - 1:45]
+% Slide 3: Background II - Cycle Leak & weak_ptr [0:55 - 1:35]
 % ==============================================================================
 \setsec{1.\ 背景介绍}
 \begin{frame}{背景 II：循环引用阻碍计数归零，需用 \code{weak_ptr} 破环}
@@ -195,85 +193,87 @@
 \begin{columns}[T,onlytextwidth]
 \begin{column}{.48\textwidth}
 \centering
-{\normalsize\bad{问题：双向强引用导致内存泄漏}\par}
-\vspace{2mm}
+{\small\bad{问题：双向强引用导致内存泄漏}\par}
+\vspace{1.8mm}
 \begin{tikzpicture}[>=Stealth]
-  \node[fill=TintRust,draw=Rust,thick,rounded corners=4pt,minimum width=6.45cm,minimum height=4.5cm] at (2.2,-1.15) {};
-  \node[deadptr] (h) at (0.65,0.45) {栈 \code{h} 销毁};
-  \node[deadptr] (t) at (3.75,0.45) {栈 \code{t} 销毁};
-  \node[heap,draw=Rust,fill=white] (H) at (0.65,-1.25) {\textbf{对象 H}\\\bad{计数 = 1}};
-  \node[heap,draw=Rust,fill=white] (T) at (3.75,-1.25) {\textbf{对象 T}\\\bad{计数 = 1}};
-  \draw[densely dashed,Slate] (h) -- (H);
-  \draw[densely dashed,Slate] (t) -- (T);
-  \draw[strong,Rust] (H) to[bend left=22] node[above,font=\footnotesize\bfseries]{成员 \code{a}（强）} (T);
-  \draw[strong,Rust] (T) to[bend left=22] node[below,font=\footnotesize\bfseries]{成员 \code{b}（强）} (H);
-  \node[font=\footnotesize,text=Rust,align=center] at (2.2,-2.78) {函数退出后外部已不可达，但彼此强持有\\\textbf{计数恒为 1 $\Rightarrow$ 无法析构释放}};
+  \node[stagebox,minimum width=6.40cm,minimum height=4.40cm] at (2.2,-1.15) {};
+  \node[deadptr] (h) at (0.65,0.42) {栈 \code{h} 销毁};
+  \node[deadptr] (t) at (3.75,0.42) {栈 \code{t} 销毁};
+  \node[heap,draw=Rust] (H) at (0.65,-1.22) {\textbf{对象 H}\\\bad{计数 = 1}};
+  \node[heap,draw=Rust] (T) at (3.75,-1.22) {\textbf{对象 T}\\\bad{计数 = 1}};
+  \draw[densely dashed,RuleGray] (h) -- (H);
+  \draw[densely dashed,RuleGray] (t) -- (T);
+  \draw[strong,Rust] (H) to[bend left=22] node[above,font=\footnotesize]{成员 \code{a}（强）} (T);
+  \draw[strong,Rust] (T) to[bend left=22] node[below,font=\footnotesize]{成员 \code{b}（强）} (H);
+  \node[font=\footnotesize,text=Navy,align=center] at (2.2,-2.72) {函数退出后外部已不可达，但彼此强持有\\\bad{计数恒为 1，无法析构释放}};
 \end{tikzpicture}
 \end{column}
 
 \begin{column}{.48\textwidth}
 \centering
-{\normalsize\good{解法：将环上一条边弱化为 \code{weak_ptr}}\par}
-\vspace{2mm}
+{\small\good{常规解法：将环上一条边改为 \code{weak_ptr}}\par}
+\vspace{1.8mm}
 \begin{tikzpicture}[>=Stealth]
-  \node[fill=TintTeal,draw=Teal,thick,rounded corners=4pt,minimum width=6.45cm,minimum height=4.5cm] at (2.2,-1.15) {};
-  \node[deadptr] (h2) at (0.65,0.45) {栈 \code{h} 销毁};
-  \node[deadptr] (t2) at (3.75,0.45) {栈 \code{t} 销毁};
-  \node[heap,draw=Teal,fill=white] (H2) at (0.65,-1.25) {\textbf{对象 H}\\计数 $1\to\mathbf{0}$};
-  \node[heap,draw=Teal,fill=white] (T2) at (3.75,-1.25) {\textbf{对象 T}\\计数 $2\to 1\to\mathbf{0}$};
-  \draw[densely dashed,Slate] (h2) -- (H2);
-  \draw[densely dashed,Slate] (t2) -- (T2);
-  \draw[strong,Teal] (H2) to[bend left=22] node[above,font=\footnotesize\bfseries]{成员 \code{a}（强）} (T2);
-  \draw[weak,Teal] (T2) to[bend left=22] node[below,font=\footnotesize\bfseries]{\code{b} 弱引用（不计数）} (H2);
-  \node[font=\footnotesize,text=Navy,align=center] at (2.2,-2.78) {\good{H 归 0 析构} $\to$ 销毁 \code{a} $\to$ \good{T 归 0 析构}\\{\scriptsize\muted{（访问 \code{weak_ptr} 须 \code{lock()} 判空，引入修改代价）}}};
+  \node[stagebox,minimum width=6.40cm,minimum height=4.40cm] at (2.2,-1.15) {};
+  \node[deadptr] (h2) at (0.65,0.42) {栈 \code{h} 销毁};
+  \node[deadptr] (t2) at (3.75,0.42) {栈 \code{t} 销毁};
+  \node[heap,draw=Teal] (H2) at (0.65,-1.22) {\textbf{对象 H}\\计数 $1\to 0$};
+  \node[heap,draw=Teal] (T2) at (3.75,-1.22) {\textbf{对象 T}\\计数 $2\to 1\to 0$};
+  \draw[densely dashed,RuleGray] (h2) -- (H2);
+  \draw[densely dashed,RuleGray] (t2) -- (T2);
+  \draw[strong] (H2) to[bend left=22] node[above,font=\footnotesize]{成员 \code{a}（强）} (T2);
+  \draw[weak] (T2) to[bend left=22] node[below,font=\footnotesize,text=Teal]{\code{b} 弱引用（不计数）} (H2);
+  \node[font=\footnotesize,text=Navy,align=center] at (2.2,-2.72) {\good{H 归 0 析构} $\to$ 销毁 \code{a} $\to$ \good{T 归 0 析构}\\{\scriptsize\muted{弱引用不保活，每处读取均须判空（引入修改代价）}}};
 \end{tikzpicture}
 \end{column}
 \end{columns}
-\note{[1:00--1:45] 引用计数存在固有局限：若对象 H 与 T 通过成员指针互相强持有，函数退出、栈指针 h 和 t 销毁后，两者计数仍维持在 1，外部已无法访问却永远无法释放。标准修复方式是将环上一条边改为 weak\_ptr 弱引用——弱引用不增加强计数，退出时 H 先归零析构并销毁成员 a，随后 T 依次释放。}
+\note{[0:55--1:35] 引用计数的典型缺陷是循环引用：若 H 与 T 通过成员指针互相强持有，函数退出后栈指针销毁，但两者计数均为 1，导致内存泄漏。常规解法是将环上一条边改为 weak\_ptr 弱引用——弱引用不增加强计数，但也不保证目标存活，每次读取点都必须改为调用 lock() 并判空，因此不同字段具有不同的代码修改成本。}
 \end{frame}
 
 % ==============================================================================
-% Slide 4: Motivation I - Why Detection Fails [1:45 - 2:25]
+% Slide 4: Challenge I - Detection [1:35 - 2:10]
 % ==============================================================================
-\setsec{2.\ 问题与挑战}
+\setsec{2.\ 难点与工作流}
 \begin{frame}{挑战一（检测）：静态分析缺计数模型，动态检测受限于覆盖率}
 \vspace{2mm}
 \begin{columns}[T,onlytextwidth]
-\begin{column}{.47\textwidth}
-\card[TintRust]{\linewidth}{%
-  {\normalsize\bad{常规静态分析（Clang SA）}}\\[2.5mm]
-  仅检查裸指针 \code{new / delete}\\[1.5mm]
-  \textbf{未建模 \code{shared_ptr} 引用计数与指向图}\\[3.5mm]
-  $\Rightarrow$ 7 个标准环基准检出率：\bad{\Large 0 / 7}
+\begin{column}{.48\textwidth}
+\panel{\linewidth}{%
+  {\normalsize\bfseries 常规静态分析（Clang SA）}\\[2.2mm]
+  \begin{itemize}\setlength{\itemsep}{1.8mm}
+    \item 仅检查裸指针 \code{new / delete}
+    \item 未建模 \code{shared_ptr} 引用计数与指向图
+    \item 7 个标准环基准检出率：\bad{0 / 7}
+  \end{itemize}
 }
 \end{column}
-\begin{column}{.49\textwidth}
-\card[TintAmber]{\linewidth}{%
-  {\normalsize\midc{动态泄漏检测（LeakSanitizer）}}\\[2.5mm]
-  $\bullet$ \textbf{稀疏触发路径难覆盖}：\\
-  \quad 如 \code{1/65536} 窄分支条件，随机/模糊测试难命中\\[1.8mm]
-  $\bullet$ \textbf{超期驻留无法识别}：\\
-  \quad 对象被静态缓存长期持有，进程退出时不报警
+\begin{column}{.48\textwidth}
+\panel{\linewidth}{%
+  {\normalsize\bfseries 动态泄漏检测（LeakSanitizer）}\\[2.2mm]
+  \begin{itemize}\setlength{\itemsep}{1.8mm}
+    \item \textbf{稀疏分支难命中}：\code{1/65536} 窄条件，随机/模糊测试 \bad{0 / 6}
+    \item \textbf{静态缓存不报警}：对象被静态变量持有，进程退出不视为泄漏
+  \end{itemize}
 }
 \end{column}
 \end{columns}
 
-\vspace{4mm}
-\banner[TintTeal]{%
-  \textbf{解决思路}：结合\good{路径敏感符号执行}与 \good{Z3 约束求解}，静态识别可达强环并导出触发输入
+\vspace{3.5mm}
+\strip{%
+  \textbf{检测思路}：结合\good{路径敏感符号执行}与 \good{Z3 求解器}，静态探索可行路径上的引用图并导出具体触发输入
 }
-\note{[1:45--2:25] 现有工具难以可靠检出此类问题。默认 Clang 静态分析器未建立 shared\_ptr 引用计数模型，在 7 个标准基准上检出率为 0；动态工具 LeakSanitizer 依赖具体输入覆盖，面对稀疏分支条件难以命中，且无法识别被静态缓存长期持有或违反中间释放期限的对象。因此需要结合符号执行与 SMT 求解进行路径敏感检测。}
+\note{[1:35--2:10] 现有工具在检测端存在两类不足：默认 Clang 静态分析器未建立 shared\_ptr 引用计数模型，在 7 个标准环基准上检出率为 0；动态工具 LeakSanitizer 依赖测试输入覆盖，面对稀疏分支条件难以触发，且无法识别被局部静态缓存长期保活的对象。因此本项目采用路径敏感符号执行配合 Z3 进行静态检测。}
 \end{frame}
 
 % ==============================================================================
-% Slide 5: Motivation II - Why Repair is Hard [2:25 - 3:15]
+% Slide 5: Challenge II - Repair [2:10 - 2:50]
 % ==============================================================================
-\setsec{2.\ 问题与挑战}
+\setsec{2.\ 难点与工作流}
 \begin{frame}[fragile]{挑战二（修复）：仅按最小代价弱化字段，可能引发提前析构}
 \vspace{0.5mm}
 \begin{columns}[T,onlytextwidth]
 \begin{column}{.53\textwidth}
-{\small\textcolor{Teal}{\textbf{贯穿实例：\code{required_live(bool drop)}}}\par}
+{\small\textbf{贯穿实例：\code{required_live(bool drop)}}\par}
 \vspace{1.2mm}
 \begin{Verbatim}[fontsize=\footnotesize,frame=single,rulecolor=\color{RuleGray},framesep=4pt]
 struct Node {
@@ -284,77 +284,133 @@ int required_live(bool drop) {
   auto h = make_shared<Node>(); // 对象 H
   auto t = make_shared<Node>(); // 对象 T
   h->a = t; t->b = h;  // [1] 双向强引用成环
-  if (drop) t.reset(); // [2] 条件重置指针 t
-  checkpoint();        // [3] 此处 T 须存活
-  return 0;            // [4] 出口均须释放
+  if (drop) t.reset(); // [2] 置空 t (计数-1)
+  checkpoint();        // [3] 此处要求 T 存活
+  return 0;            // [4] 函数出口均须释放
 }
 \end{Verbatim}
 \end{column}
 
 \begin{column}{.44\textwidth}
-\vspace{1.5mm}
-\card[TintAmber]{\linewidth}{%
-  {\normalsize\midc{字段弱化的修改代价不同}}\\[2mm]
-  $\bullet$ \code{a} 读取点少 $\to$ 代码修改代价 \textbf{1}\\
-  $\bullet$ \code{b} 读取点多 $\to$ 代码修改代价 \textbf{5}\\[3mm]
-  \bad{潜在风险}：若直接弱化代价更小的 \code{a}\\[1.2mm]
-  当 \code{drop = true} 重置 \code{t} 后，\code{T} 能否存活至检查点 \code{[3]}？
-}
-\vspace{2.2mm}
-\card[TintTeal]{\linewidth}{%
-  \textbf{修复目标}：自动求得\good{满足存活约束、消除泄漏且代价最小}的方案。
+\vspace{3mm}
+\panel{\linewidth}{%
+  {\normalsize\bfseries 修复面临的权衡}\\[2mm]
+  \begin{itemize}\setlength{\itemsep}{1.8mm}
+    \item \textbf{代价不同}：\code{a} 改动少（代价 1），\code{b} 改动多（代价 5）
+    \item \textbf{存活风险}：若选代价更小的 \code{a} 改为弱引用，\code{drop=true} 置空 \code{t} 后，\code{T} 能否活到 \code{[3]}？
+  \end{itemize}
+  \vspace{2mm}
+  {\footnotesize\color{Slate}目标：求得\good{不提前析构、无泄漏且代价最小}的方案。}
 }
 \end{column}
 \end{columns}
-\note{[2:25--3:15] 修复阶段同样存在挑战。以左侧函数 required\_live 为例：H 和 T 经由 a、b 成环，根据读取点改造工作量，弱化代价分别为 1 和 5。注意第 2 步在 drop 为真时会重置栈指针 t，而第 3 步检查点要求 T 仍保持存活。若仅按最小代价盲目弱化字段，可能导致对象提前析构。下面分四步展示 spcycle 的分析与修复过程。}
+\note{[2:10--2:50] 修复阶段同样不能只看图结构。看左侧贯穿实例 required\_live：H 与 T 通过字段 a、b 双向成环。由于读取点数量不同，弱化 a 代价为 1，弱化 b 代价为 5。但第 2 步在 drop 为真时会提前清空栈指针 t，而第 3 步检查点要求 T 仍然存活。在进入算法之前，先说明用户实际如何使用本项目，以及这些代价和约束从何而来。}
 \end{frame}
 
 % ==============================================================================
-% Slide 6: Big Picture - 4-Step Closed Loop [3:15 - 3:45]
+% Slide 6: NEW - User Workflow & Where Costs/Contracts Come From [2:50 - 3:35]
 % ==============================================================================
-\setsec{3.\ 方法与实例}
-\begin{frame}{总体架构：结合符号执行与反例引导合成的“检测—修复”闭环}
-\vspace{3mm}
+\setsec{2.\ 难点与工作流}
+\begin{frame}{工具使用工作流：输入配置、修改代价来源与输出}
+\vspace{1mm}
 \begin{center}
 \begin{tikzpicture}[>=Stealth,
-  pbox/.style={rounded corners=4pt,minimum width=2.88cm,minimum height=2.55cm,text width=2.66cm,align=center,inner sep=4pt,thick}
+  wbox/.style={rounded corners=2.5pt,draw=RuleGray,fill=PanelGray,minimum height=1.55cm,align=center,font=\footnotesize,inner xsep=5pt,inner ysep=4pt}
 ]
-  \node[pbox,fill=TintBlue,draw=Navy] (s1) at (0,0) {%
-    {\footnotesize\textcolor{Slate}{\textbf{检测 Step 1}}}\\[1.5mm]
+  \node[wbox,text width=3.75cm] (in) at (0,0) {%
+    \textbf{1.\ 用户输入}\\[1mm]
+    {\scriptsize C++17 源码 + 编译数据库}\\
+    {\scriptsize\muted{（可选：代价清单 / 存活契约）}}%
+  };
+  \node[wbox,draw=Teal,thick,fill=TintTeal,text width=3.85cm] (tool) at (4.65,0) {%
+    \textbf{\textcolor{Teal}{2.\ 命令行运行 \code{spcycle}}}\\[1mm]
+    {\scriptsize \code{spcycle -p build --entry fn}}\\
+    {\scriptsize \code{--repair maxsmt-cegis}}%
+  };
+  \node[wbox,text width=3.90cm] (out) at (9.35,0) {%
+    \textbf{3.\ JSON 诊断与修复输出}\\[1mm]
+    {\scriptsize 成环字段位置 + \good{具体触发输入}}\\
+    {\scriptsize + \good{已验证修复方案 / 源码补丁}}%
+  };
+  \draw[->,thick,Slate] (in) -- (tool);
+  \draw[->,thick,Slate] (tool) -- (out);
+\end{tikzpicture}
+\end{center}
+
+\vspace{2mm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.49\textwidth}
+\panel{\linewidth}{%
+  {\small\textbf{修改代价来源（\code{--repair-cost}）}}\\[1.6mm]
+  \footnotesize
+  \begin{itemize}\setlength{\itemsep}{1.5mm}
+    \item \textbf{默认零配置}：每字段代价 $= 1$（静态分析自动排除必须强持有的字段）
+    \item \textbf{按改动量计价}：$\mathbf{1 + \text{读点数} + 5\times\text{接口改动数}}$\\
+    {\scriptsize\muted{（改弱引用后每处读点须加判空；亦可直接指定权重）}}
+  \end{itemize}
+}
+\end{column}
+\begin{column}{.48\textwidth}
+\panel{\linewidth}{%
+  {\small\textbf{存活约束来源（可选契约文件）}}\\[1.6mm]
+  \footnotesize
+  \begin{itemize}\setlength{\itemsep}{1.5mm}
+    \item \textbf{默认零配置}：自动检查函数出口强环泄漏与路径空指针解引用
+    \item \textbf{可选一行声明}：指定关键检查点存活要求\\
+    {\scriptsize\muted{（如 \code{live_before 94 98}：第 94 行对象须活到第 98 行）}}
+  \end{itemize}
+}
+\end{column}
+\end{columns}
+\note{[2:50--3:35] 用户使用 spcycle 时非常简单：必填输入只有 C++ 源码和 CMake 自动导出的 compile\_commands.json，开箱即可运行检测与修复。大家关心的“修改代价”有两种来源：不传配置时默认每字段代价为 1，并由静态用途分析自动排除必须强持有的字段；工程中也可按字段改为 weak\_ptr 后需改造的读取点数和跨函数接口数，按 1 加读点数加 5 倍接口数计价，或直接指定权重。存活约束同样支持零配置默认出口检查，或用一行规则声明关键检查点。}
+\end{frame}
+
+% ==============================================================================
+% Slide 7: Big Picture - 4-Step Closed Loop [3:35 - 4:05]
+% ==============================================================================
+\setsec{3.\ 方法与实例}
+\begin{frame}{总体方法：符号执行检测与反例引导修复（CEGIS）闭环}
+\vspace{2.5mm}
+\begin{center}
+\begin{tikzpicture}[>=Stealth,
+  pbox/.style={rounded corners=3pt,minimum width=2.88cm,minimum height=2.45cm,text width=2.66cm,align=center,inner sep=4pt,draw=RuleGray,fill=PanelGray,semithick}
+]
+  \node[pbox] (s1) at (0,0) {%
+    {\scriptsize\textcolor{Slate}{检测 Step 1}}\\[1.5mm]
     {\normalsize\bfseries 符号执行 + Z3}\\[2mm]
     {\scriptsize 按可行分支追踪\\强/弱引用指向图}%
   };
-  \node[pbox,fill=TintBlue,draw=Navy] (s2) at (3.42,0) {%
-    {\footnotesize\textcolor{Slate}{\textbf{检测 Step 2}}}\\[1.5mm]
+  \node[pbox] (s2) at (3.42,0) {%
+    {\scriptsize\textcolor{Slate}{检测 Step 2}}\\[1.5mm]
     {\normalsize\bfseries 出口清理判环}\\[2mm]
     {\scriptsize 销毁栈指针后\\SCC 识别不可达强环}%
   };
-  \node[pbox,fill=TintTeal,draw=Teal] (s3) at (6.84,0) {%
-    {\footnotesize\textcolor{Teal}{\textbf{修复 Step 3}}}\\[1.5mm]
+  \node[pbox,draw=Teal,fill=TintTeal] (s3) at (6.84,0) {%
+    {\scriptsize\textcolor{Teal}{修复 Step 3}}\\[1.5mm]
     {\normalsize\bfseries\textcolor{Teal}{MaxSMT 选边}}\\[2mm]
     {\scriptsize 在无环硬约束下\\求最小代价断环解}%
   };
-  \node[pbox,fill=TintAmber,draw=Amber] (s4) at (10.95,0) {%
-    {\footnotesize\textcolor{Amber}{\textbf{修复 Step 4}}}\\[1.5mm]
-    {\normalsize\bfseries\textcolor{Amber}{CEGIS 验证}}\\[2mm]
+  \node[pbox,draw=Navy] (s4) at (10.95,0) {%
+    {\scriptsize\textcolor{Navy}{修复 Step 4}}\\[1.5mm]
+    {\normalsize\bfseries CEGIS 验证}\\[2mm]
     {\scriptsize 全路径检验存活约束\\冲突学习批量剪枝}%
   };
 
-  \draw[->,line width=1.6pt,Navy] (s1) -- (s2);
-  \draw[->,line width=1.6pt,Teal] (s2) -- (s3);
-  \draw[->,line width=1.6pt,Teal] (s3.13) -- node[above,font=\scriptsize\bfseries,text=Teal]{候选解} (s4.167);
-  \draw[->,line width=1.6pt,Rust] (s4.193) -- node[below,font=\scriptsize\bfseries,text=Rust]{冲突排除} (s3.-13);
+  \draw[->,thick,Navy] (s1) -- (s2);
+  \draw[->,thick,Navy] (s2) -- (s3);
+  \draw[->,thick,Teal] (s3.13) -- node[above,font=\scriptsize\bfseries,text=Teal]{候选解} (s4.167);
+  \draw[->,thick,Rust] (s4.193) -- node[below,font=\scriptsize\bfseries,text=Rust]{冲突排除} (s3.-13);
 \end{tikzpicture}
 \end{center}
 \vspace{3mm}
-\banner[SoftGray]{%
-  关联课程技术：\textbf{流/域敏感指向图强更新}\ $\cdot$\ \textbf{SMT 路径可行性}\ $\cdot$\ \textbf{CEGIS 反例引导合成}\ $\cdot$\ \textbf{冲突集剪枝}
+\strip{%
+  对应课程技术：\textbf{流/域敏感指向图强更新}\ $\cdot$\ \textbf{SMT 路径可行性}\ $\cdot$\ \textbf{CEGIS 反例引导合成}\ $\cdot$\ \textbf{冲突集剪枝}
 }
-\note{[3:15--3:45] spcycle 由四步构成闭环，直接对应课程核心技术：前两步负责检测——通过路径敏感符号执行与 Z3 维护强弱引用指向图，在函数出口利用强连通分量识别不可达强环；后两步负责修复——由 MaxSMT 选出最小代价断环候选，再经全路径验证检验存活约束，一旦发现违约则提取冲突约束反馈重选。}
+\note{[3:35--4:05] 工具内部由四步构成闭环，直接运用了本课程的核心技术：前两步通过路径敏感符号执行维护强弱指向图，在释放边界用强连通分量识别无根强环；后两步由 MaxSMT 提出最小代价断环候选，再经全路径重执行与原生运行检验存活约束，一旦违约则提取最小冲突核反馈重选。下面回到实例逐步演示。}
 \end{frame}
 
 % ==============================================================================
-% Slide 7: Step 1 - Symbolic Execution [3:45 - 4:25]
+% Slide 8: Step 1 - Symbolic Execution [4:05 - 4:40]
 % ==============================================================================
 \setsec{3.\ 方法与实例}
 \begin{frame}{Step 1：路径敏感符号执行与 Z3 可行性剪枝}
@@ -363,7 +419,7 @@ int required_live(bool drop) {
 \begin{center}
 \begin{tikzpicture}[>=Stealth]
   % Left: before branch
-  \node[fill=TintBlue,draw=RuleGray,rounded corners=4pt,minimum width=4.0cm,minimum height=3.65cm] at (0,0) {};
+  \node[stagebox,minimum width=4.0cm,minimum height=3.65cm] at (0,0) {};
   \node[font=\footnotesize\bfseries,text=Navy] at (0,1.45) {\code{[1]} 建环完成};
   \node[ptr,minimum width=1.0cm] (h0) at (-1.05,0.70) {\code{h}};
   \node[ptr,minimum width=1.0cm] (t0) at (1.05,0.70) {\code{t}};
@@ -371,43 +427,43 @@ int required_live(bool drop) {
   \node[obj] (T0) at (1.05,-0.65) {T};
   \draw[strong] (h0) -- (H0);
   \draw[strong] (t0) -- (T0);
-  \draw[strong,Teal] (H0) to[bend left=22] node[above,font=\scriptsize\bfseries]{\code{a}} (T0);
-  \draw[strong,Teal] (T0) to[bend left=22] node[below,font=\scriptsize\bfseries]{\code{b}} (H0);
+  \draw[strong] (H0) to[bend left=22] node[above,font=\scriptsize\bfseries]{\code{a}} (T0);
+  \draw[strong] (T0) to[bend left=22] node[below,font=\scriptsize\bfseries]{\code{b}} (H0);
 
-  % Branch diamond/box
-  \node[draw=Amber,thick,fill=TintAmber,rounded corners=3pt,font=\footnotesize\bfseries,text=Amber,inner sep=4pt] (cond) at (3.20,0) {\code{if (drop)}};
-  \draw[strong] (2.02,0) -- (cond);
-  \draw[strong,Teal] (cond.north) |- node[pos=0.72,above,font=\scriptsize\bfseries,text=Teal]{\code{drop = false}} (4.85,1.22);
-  \draw[strong,Rust] (cond.south) |- node[pos=0.72,below,font=\scriptsize\bfseries,text=Rust]{\code{drop = true}} (4.85,-1.22);
+  % Branch box
+  \node[draw=Navy,semithick,fill=white,rounded corners=2.5pt,font=\footnotesize\bfseries,inner sep=4pt] (cond) at (3.20,0) {\code{if (drop)}};
+  \draw[->,thick,Slate] (2.02,0) -- (cond);
+  \draw[->,thick,Teal] (cond.north) |- node[pos=0.72,above,font=\scriptsize\bfseries,text=Teal]{\code{drop = false}} (4.85,1.22);
+  \draw[->,thick,Rust] (cond.south) |- node[pos=0.72,below,font=\scriptsize\bfseries,text=Rust]{\code{drop = true}} (4.85,-1.22);
 
   % Top right: drop=false
-  \node[fill=TintTeal,draw=RuleGray,rounded corners=4pt,minimum width=6.35cm,minimum height=2.36cm] at (8.05,1.28) {};
+  \node[stagebox,minimum width=6.35cm,minimum height=2.34cm] at (8.05,1.28) {};
   \node[ptr,minimum width=0.82cm,minimum height=0.40cm,font=\scriptsize\bfseries] (h1) at (5.65,1.88) {\code{h}};
   \node[ptr,minimum width=0.82cm,minimum height=0.40cm,font=\scriptsize\bfseries] (t1) at (7.95,1.88) {\code{t}};
   \node[obj,minimum size=6.6mm,font=\footnotesize\bfseries] (H1) at (5.65,0.88) {H};
   \node[obj,minimum size=6.6mm,font=\footnotesize\bfseries] (T1) at (7.95,0.88) {T};
   \draw[strong] (h1)--(H1); \draw[strong] (t1)--(T1);
-  \draw[strong,Teal] (H1) to[bend left=18] node[above,font=\scriptsize]{\code{a}} (T1);
-  \draw[strong,Teal] (T1) to[bend left=18] node[below,font=\scriptsize]{\code{b}} (H1);
-  \node[font=\footnotesize,text=Navy,align=left,anchor=west] at (8.65,1.28) {\code{t} 未重置\\\good{H、T 均存活}};
+  \draw[strong] (H1) to[bend left=18] node[above,font=\scriptsize]{\code{a}} (T1);
+  \draw[strong] (T1) to[bend left=18] node[below,font=\scriptsize]{\code{b}} (H1);
+  \node[font=\footnotesize,text=Navy,align=left,anchor=west] at (8.65,1.28) {\code{t} 未重置\\H、T 均存活};
 
   % Bottom right: drop=true
-  \node[fill=TintRust,draw=RuleGray,rounded corners=4pt,minimum width=6.35cm,minimum height=2.36cm] at (8.05,-1.28) {};
+  \node[stagebox,minimum width=6.35cm,minimum height=2.34cm] at (8.05,-1.28) {};
   \node[ptr,minimum width=0.82cm,minimum height=0.40cm,font=\scriptsize\bfseries] (h2) at (5.65,-0.68) {\code{h}};
   \node[deadptr,minimum width=0.82cm,minimum height=0.40cm,font=\scriptsize] (t2) at (7.95,-0.68) {\code{t} 已空};
   \node[obj,minimum size=6.6mm,font=\footnotesize\bfseries] (H2) at (5.65,-1.68) {H};
   \node[obj,minimum size=6.6mm,font=\footnotesize\bfseries] (T2) at (7.95,-1.68) {T};
   \draw[strong] (h2)--(H2);
-  \draw[strong,Teal] (H2) to[bend left=18] node[above,font=\scriptsize]{\code{a}} (T2);
-  \draw[strong,Teal] (T2) to[bend left=18] node[below,font=\scriptsize]{\code{b}} (H2);
-  \node[font=\footnotesize,text=Navy,align=left,anchor=west] at (8.65,-1.28) {执行 \code{t.reset()}\\由强边 \code{a} 维持 T};
+  \draw[strong,Teal] (H2) to[bend left=18] node[above,font=\scriptsize\bfseries,text=Teal]{\code{a}} (T2);
+  \draw[strong] (T2) to[bend left=18] node[below,font=\scriptsize]{\code{b}} (H2);
+  \node[font=\footnotesize,text=Navy,align=left,anchor=west] at (8.65,-1.28) {执行 \code{t.reset()}\\靠强边 \good{\code{a}} 维持 T};
 \end{tikzpicture}
 \end{center}
-\note{[3:45--4:25] 第一步，将输入参数 drop 作为符号变量执行路径敏感分析。建环完成后遇到条件分支，Z3 判定两条分支均可行，分别维护各自的状态图：上方路径保留栈指针 t；下方路径执行 t.reset() 后，对象 T 由强边 a 继续维持存活。对于路径条件矛盾的不可达分支，Z3 会直接剪枝以消除误报。}
+\note{[4:05--4:40] 第一步，将参数 drop 视为符号变量沿控制流图推进。建环后遇到分支，Z3 判定真假两条分支均可行，分别推进各自的所有权图：上方保留栈指针 t；下方执行 t.reset() 后，对象 T 依靠 H 的强成员边 a 在检查点处继续存活。遇到互斥条件分支时，Z3 会直接剪枝以保证零误报。}
 \end{frame}
 
 % ==============================================================================
-% Slide 8: Step 2 - Boundary Cycle Detection [4:25 - 5:00]
+% Slide 9: Step 2 - Boundary Cycle Detection [4:40 - 5:15]
 % ==============================================================================
 \setsec{3.\ 方法与实例}
 \begin{frame}{Step 2：出口析构模拟与强连通分量（SCC）判环}
@@ -416,53 +472,53 @@ int required_live(bool drop) {
 \begin{center}
 \begin{tikzpicture}[>=Stealth]
   % Stage 1
-  \node[fill=SoftGray,draw=RuleGray,rounded corners=4pt,minimum width=3.80cm,minimum height=3.45cm] at (0,0) {};
+  \node[stagebox,minimum width=3.80cm,minimum height=3.45cm] at (0,0) {};
   \node[font=\footnotesize\bfseries,text=Navy] at (0,1.35) {1.\ 函数出口销毁栈指针};
   \node[deadptr,minimum width=1.1cm] (ha) at (-0.95,0.58) {\code{h} 销毁};
   \node[deadptr,minimum width=1.1cm] (ta) at (0.95,0.58) {\code{t} 销毁};
   \node[obj] (Ha) at (-0.95,-0.68) {H};
   \node[obj] (Ta) at (0.95,-0.68) {T};
-  \draw[densely dashed,Slate] (ha)--(Ha);
-  \draw[densely dashed,Slate] (ta)--(Ta);
+  \draw[densely dashed,RuleGray] (ha)--(Ha);
+  \draw[densely dashed,RuleGray] (ta)--(Ta);
   \draw[strong] (Ha) to[bend left=22] node[above,font=\scriptsize]{\code{a}} (Ta);
   \draw[strong] (Ta) to[bend left=22] node[below,font=\scriptsize]{\code{b}} (Ha);
 
-  \draw[->,line width=1.6pt,Teal] (2.00,0) -- (2.48,0);
+  \draw[->,thick,Slate] (2.00,0) -- (2.48,0);
 
   % Stage 2
-  \node[fill=TintRust,draw=Rust,thick,rounded corners=4pt,minimum width=4.15cm,minimum height=3.45cm] at (4.68,0) {};
+  \node[stagebox,draw=Rust,minimum width=4.15cm,minimum height=3.45cm] at (4.68,0) {};
   \node[font=\footnotesize\bfseries,text=Rust] at (4.68,1.35) {2.\ 残余图 Tarjan 求强环};
-  \node[obj,draw=Rust,fill=white,text=Rust] (Hb) at (3.60,-0.15) {H};
-  \node[obj,draw=Rust,fill=white,text=Rust] (Tb) at (5.76,-0.15) {T};
-  \node[font=\scriptsize\bfseries,text=Rust] at (3.60,-0.88) {强入度 = 1};
-  \node[font=\scriptsize\bfseries,text=Rust] at (5.76,-0.88) {强入度 = 1};
+  \node[obj,draw=Rust,text=Rust] (Hb) at (3.60,-0.15) {H};
+  \node[obj,draw=Rust,text=Rust] (Tb) at (5.76,-0.15) {T};
+  \node[font=\scriptsize,text=Rust] at (3.60,-0.88) {强入度 = 1};
+  \node[font=\scriptsize,text=Rust] at (5.76,-0.88) {强入度 = 1};
   \draw[strong,Rust] (Hb) to[bend left=24] node[above,font=\scriptsize\bfseries]{\code{a}} (Tb);
   \draw[strong,Rust] (Tb) to[bend left=24] node[below,font=\scriptsize\bfseries]{\code{b}} (Hb);
   \node[font=\scriptsize\bfseries,text=Rust] at (4.68,-1.38) {外部不可达 $\Rightarrow$ 判定强环泄漏};
 
-  \draw[->,line width=1.6pt,Teal] (6.88,0) -- (7.36,0);
+  \draw[->,thick,Slate] (6.88,0) -- (7.36,0);
 
   % Stage 3
-  \node[fill=TintTeal,draw=Teal,thick,rounded corners=4pt,minimum width=4.25cm,minimum height=3.45cm] at (9.60,0) {};
-  \node[font=\footnotesize\bfseries,text=Teal] at (9.60,1.35) {3.\ 导出诊断与具体见证};
+  \node[stagebox,minimum width=4.25cm,minimum height=3.45cm] at (9.60,0) {};
+  \node[font=\footnotesize\bfseries,text=Navy] at (9.60,1.35) {3.\ 导出诊断与具体见证};
   \node[font=\footnotesize,text=Navy,align=left,text width=3.80cm] at (9.60,-0.15) {
     $\bullet$ \textbf{成环字段}：\code{Node::a, b}\\[2.2mm]
     $\bullet$ \textbf{触发输入}：\code{drop = false/true}\\[2.2mm]
-    $\bullet$ \muted{\scriptsize 超出预算或遇未建模外部调用时，保守返回“未决”}
+    $\bullet$ {\scriptsize\muted{超预算或遇未建模调用时，保守返回“未决”}}
   };
 \end{tikzpicture}
 \end{center}
-\note{[4:25--5:00] 第二步，路径到达函数出口。模拟作用域逆序销毁栈指针，并迭代清理强入度为 0 的对象；在残余强引用图上运行 Tarjan 算法识别强连通分量 H-T，确认其从返回值与静态变量均不可达后，判定存在强引用环泄漏，同时由 Z3 导出可复现的具体输入见证。}
+\note{[4:40--5:15] 第二步，路径到达函数出口。模拟局部作用域逆序销毁栈指针，并级联释放强入度归零的对象；随后在残余强引用图上运行 Tarjan 算法提取强连通分量 H-T，确认从返回值与静态变量均不可达后报告泄漏，同时由 Z3 求解具体输入见证。}
 \end{frame}
 
 % ==============================================================================
-% Slide 9: Step 3 - Round 1 MaxSMT Candidate [5:00 - 5:35]
+% Slide 10: Step 3 - Round 1 MaxSMT Candidate [5:15 - 5:45]
 % ==============================================================================
 \setsec{3.\ 方法与实例}
 \begin{frame}{Step 3（CEGIS 第 1 轮）：MaxSMT 选出最小代价候选 \code{a}}
 \stepbar{3}
 \vspace{1mm}
-\banner[TintBlue]{%
+\strip{%
   \textbf{MaxSMT}（带权可满足性优化）：\textbf{硬约束}为“消除全部强环”，\textbf{优化目标}为“总修改代价最小”
 }
 \vspace{1.5mm}
@@ -473,9 +529,9 @@ int required_live(bool drop) {
 {\small
 \begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}Xcr@{}}
 \toprule
-断环候选方案 & 断环 & 代价 \\
+断环候选方案 & 消除强环 & 修改代价 \\
 \midrule
-\midc{候选 1：弱化 \code{Node::a}} & \good{$\checkmark$} & \midc{\textbf{1（首选）}} \\
+\textbf{候选 1：弱化 \code{Node::a}} & \good{$\checkmark$} & \textbf{1（首选）} \\
 候选 2：弱化 \code{Node::b} & \good{$\checkmark$} & 5 \\
 候选 3：同时弱化 \code{a}、\code{b} & \good{$\checkmark$} & 6 \\
 \bottomrule
@@ -486,22 +542,22 @@ int required_live(bool drop) {
 \begin{column}{.46\textwidth}
 \begin{center}
 \begin{tikzpicture}[>=Stealth]
-  \node[fill=TintAmber,draw=Amber,thick,rounded corners=4pt,minimum width=5.85cm,minimum height=3.05cm] at (0,0) {};
-  \node[font=\footnotesize\bfseries,text=Amber] at (0,1.12) {第 1 轮候选：弱化 \code{Node::a}（代价 1）};
+  \node[stagebox,minimum width=5.85cm,minimum height=3.00cm] at (0,0) {};
+  \node[font=\footnotesize\bfseries,text=Navy] at (0,1.10) {第 1 轮候选：弱化 \code{Node::a}（代价 1）};
   \node[obj] (H) at (-1.68,-0.05) {H};
   \node[obj] (T) at (1.68,-0.05) {T};
   \draw[weak,Rust] (H.18) -- node[above,font=\footnotesize\bfseries,text=Rust]{\code{a} $\to$ \code{weak_ptr}} (T.162);
   \draw[strong] (T.198) -- node[below,font=\footnotesize]{\code{b} 保持强引用} (H.-18);
-  \node[font=\scriptsize,text=Navy] at (0,-1.12) {\textbf{暂不直接输出}：须经下一步全路径存活验证};
+  \node[font=\scriptsize,text=Slate] at (0,-1.10) {暂不直接输出：送入下一步做全路径存活验证};
 \end{tikzpicture}
 \end{center}
 \end{column}
 \end{columns}
-\note{[5:00--5:35] 第三步进入反例引导的修复合成。MaxSMT 在 SMT 的基础上增加了权重最小化目标：硬约束要求打破所有强连通分量中的强环，目标函数最小化被弱化字段的总修改代价。第 1 轮求解器选出代价最小的候选方案：弱化 Node::a（代价 1），随后送入路径验证器检查安全性。}
+\note{[5:15--5:45] 第三步进入反例引导的修复合成。MaxSMT 以“保留的强边满足严格拓扑序”作为无环硬约束，以被弱化字段的代价之和最小作为优化目标。第 1 轮求解器选出代价仅为 1 的首选方案：将 Node::a 弱化为 weak\_ptr，并交由验证器检验安全性。}
 \end{frame}
 
 % ==============================================================================
-% Slide 10: Step 4 - Round 1 Fails & Conflict Pruning [5:35 - 6:20]
+% Slide 11: Step 4 - Round 1 Fails & Conflict Pruning [5:45 - 6:25]
 % ==============================================================================
 \setsec{3.\ 方法与实例}
 \begin{frame}{Step 4（第 1 轮验证）：检出 \code{drop=true} 时 \code{T} 提前析构，排除 \code{a}}
@@ -510,74 +566,77 @@ int required_live(bool drop) {
 \begin{center}
 \begin{tikzpicture}[>=Stealth]
   % Box 1
-  \node[fill=SoftGray,draw=RuleGray,rounded corners=4pt,minimum width=3.55cm,minimum height=3.70cm] at (-0.18,0) {};
-  \node[font=\footnotesize\bfseries,text=Navy] at (-0.18,1.46) {1.\ 注入候选（弱化 \code{a}）};
-  \node[ptr,minimum width=0.92cm] (h1) at (-1.08,0.72) {\code{h}};
-  \node[ptr,minimum width=0.92cm] (t1) at (0.72,0.72) {\code{t}};
-  \node[obj,minimum size=8.6mm] (H1) at (-1.08,-0.42) {H};
-  \node[obj,minimum size=8.6mm] (T1) at (0.72,-0.42) {T};
+  \node[stagebox,minimum width=3.55cm,minimum height=3.65cm] at (-0.18,0) {};
+  \node[font=\footnotesize\bfseries,text=Navy] at (-0.18,1.44) {1.\ 模拟候选（弱化 \code{a}）};
+  \node[ptr,minimum width=0.92cm] (h1) at (-1.08,0.70) {\code{h}};
+  \node[ptr,minimum width=0.92cm] (t1) at (0.72,0.70) {\code{t}};
+  \node[obj,minimum size=8.4mm] (H1) at (-1.08,-0.42) {H};
+  \node[obj,minimum size=8.4mm] (T1) at (0.72,-0.42) {T};
   \draw[strong] (h1)--(H1); \draw[strong] (t1)--(T1);
   \draw[weak,Rust] (H1) to[bend left=22] node[above,font=\scriptsize\bfseries,text=Rust]{\code{a}（弱）} (T1);
   \draw[strong] (T1) to[bend left=22] node[below,font=\scriptsize]{\code{b}（强）} (H1);
-  \node[font=\scriptsize,text=Slate] at (-0.18,-1.52) {仅剩栈 \code{t} 强持有 T};
+  \node[font=\scriptsize,text=Slate] at (-0.18,-1.48) {仅剩栈 \code{t} 强持有 T};
 
-  \draw[->,line width=1.6pt,Rust] (1.68,0) -- node[above,font=\scriptsize\bfseries,text=Rust]{\code{t.reset()}} (2.92,0);
+  \draw[->,thick,Rust] (1.68,0) -- node[above,font=\scriptsize\bfseries,text=Rust]{\code{t.reset()}} (2.92,0);
 
   % Box 2
-  \node[fill=TintRust,draw=Rust,thick,rounded corners=4pt,minimum width=3.95cm,minimum height=3.70cm] at (4.98,0) {};
-  \node[font=\footnotesize\bfseries,text=Rust] at (4.98,1.46) {2.\ \code{drop=true} 提前析构};
-  \node[ptr,minimum width=0.95cm] (h2) at (3.92,0.72) {\code{h}};
-  \node[deadptr,minimum width=0.95cm] (t2) at (6.04,0.72) {\code{t} 已空};
-  \node[obj,minimum size=8.6mm] (H2) at (3.92,-0.42) {H};
-  \node[obj,minimum size=8.6mm,dashed,draw=Rust,fill=white,text=Rust,font=\scriptsize\bfseries] (T2) at (6.04,-0.42) {T 析构};
+  \node[stagebox,draw=Rust,minimum width=3.95cm,minimum height=3.65cm] at (4.98,0) {};
+  \node[font=\footnotesize\bfseries,text=Rust] at (4.98,1.44) {2.\ \code{drop=true} 提前析构};
+  \node[ptr,minimum width=0.95cm] (h2) at (3.92,0.70) {\code{h}};
+  \node[deadptr,minimum width=0.95cm] (t2) at (6.04,0.70) {\code{t} 已空};
+  \node[obj,minimum size=8.4mm] (H2) at (3.92,-0.42) {H};
+  \node[obj,minimum size=8.4mm,dashed,draw=Rust,text=Rust,font=\scriptsize\bfseries] (T2) at (6.04,-0.42) {T 析构};
   \draw[strong] (h2)--(H2);
   \draw[weak,Rust] (H2.15) -- node[above,font=\scriptsize,text=Rust]{已失效} (T2.165);
-  \node[font=\scriptsize\bfseries,text=Rust] at (4.98,-1.52) {\code{checkpoint()} 处存活违约 $\times$};
+  \node[font=\scriptsize\bfseries,text=Rust] at (4.98,-1.48) {\code{checkpoint()} 处存活违约};
 
-  \draw[->,line width=1.6pt,Rust] (7.04,0) -- (7.52,0);
+  \draw[->,thick,Slate] (7.04,0) -- (7.52,0);
 
   % Box 3
-  \node[fill=TintAmber,draw=Amber,thick,rounded corners=4pt,minimum width=4.05cm,minimum height=3.70cm] at (9.62,0) {};
-  \node[font=\footnotesize\bfseries,text=Amber] at (9.62,1.46) {3.\ 冲突学习与批量剪枝};
-  \node[font=\footnotesize,text=Navy,align=left,text width=3.65cm] at (9.62,-0.25) {
-    $\bullet$ 原生编译运行确认违约\\[2.2mm]
-    $\bullet$ 追加约束：\bad{禁止弱化 \code{a}}\\[2.2mm]
-    $\bullet$ \textbf{批量排除}含 \code{a} 的候选超集\\
-    \quad{\scriptsize\muted{（8 字段基准：8 轮 $\to$ 2 轮）}}
+  \node[stagebox,minimum width=4.05cm,minimum height=3.65cm] at (9.62,0) {};
+  \node[font=\footnotesize\bfseries,text=Navy] at (9.62,1.44) {3.\ 冲突学习与批量剪枝};
+  \node[font=\footnotesize,text=Navy,align=left,text width=3.65cm] at (9.62,-0.22) {
+    $\bullet$ 原生编译运行复核反例\\[2.2mm]
+    $\bullet$ 学习冲突核：\bad{禁止弱化 \code{a}}\\[2.2mm]
+    $\bullet$ \textbf{批量排除}所有含 \code{a} 的组合\\
+    \quad{\scriptsize\muted{（8 字段基准：8 轮降至 2 轮）}}
   };
 \end{tikzpicture}
 \end{center}
-\note{[5:35--6:20] 第四步，将“弱化 a”注入符号执行器检验所有可行路径。在 drop=true 路径上，执行 t.reset() 后对象 T 失去最后一条强引用并提前析构，违反了检查点处的存活约束。工具以该反例输入编译运行确认违约后，运用冲突学习思想向 MaxSMT 添加“禁止弱化 a”的约束，并批量剪除所有包含 a 的候选超集。}
+\note{[5:45--6:25] 第四步，将“弱化 a”代入符号执行器重跑全路径。在 drop=true 路径上，t.reset() 执行后 T 失去唯一的强引用而提前析构，违反了检查点存活契约。工具编译运行原生程序确认该反例后，抽取最小冲突核向 MaxSMT 加入“禁止弱化 a”的阻塞子句，一次性排除所有包含 a 的候选超集。}
 \end{frame}
 
 % ==============================================================================
-% Slide 11: Step 5 - Round 2 Succeeds + Exit-Reset [6:20 - 7:05]
+% Slide 12: Step 4 - Round 2 Converges (Clean Full-Slide Focus) [6:25 - 6:55]
 % ==============================================================================
 \setsec{3.\ 方法与实例}
 \begin{frame}{Step 4（第 2 轮收敛）：改选候选 \code{b}（代价 5）通过全路径验证}
 \stepbar{5}
-\vspace{0.8mm}
+\vspace{1.5mm}
 \begin{columns}[T,onlytextwidth]
-\begin{column}{.57\textwidth}
+\begin{column}{.43\textwidth}
 \begin{center}
 \begin{tikzpicture}[>=Stealth]
-  \node[fill=TintTeal,draw=Teal,thick,rounded corners=4pt,minimum width=7.65cm,minimum height=2.95cm] at (1.65,-0.22) {};
-  \node[font=\footnotesize\bfseries,text=Teal] at (1.65,0.94) {第 2 轮：弱化 \code{Node::b}（代价 5）$\Rightarrow$ \good{安全最优解}};
-  \node[ptr,minimum width=0.95cm,minimum height=0.40cm] (hp) at (-0.35,0.38) {栈 \code{h}};
-  \node[obj,minimum size=8.0mm] (h2) at (-0.35,-0.58) {H};
-  \node[obj,minimum size=8.0mm] (t2) at (3.65,-0.58) {T};
+  \node[stagebox,draw=Teal,minimum width=5.60cm,minimum height=3.45cm] at (1.50,-0.25) {};
+  \node[font=\footnotesize\bfseries,text=Teal] at (1.50,1.14) {第 2 轮候选：弱化 \code{Node::b}（代价 5）};
+  \node[ptr,minimum width=0.90cm,minimum height=0.42cm] (hp) at (-0.15,0.46) {栈 \code{h}};
+  \node[obj,minimum size=8.0mm] (h2) at (-0.15,-0.62) {H};
+  \node[obj,minimum size=8.0mm] (t2) at (3.15,-0.62) {T};
   \draw[strong] (hp) -- (h2);
-  \draw[strong,Teal] (h2.16) -- node[above,font=\scriptsize\bfseries,text=Teal]{\code{a} 保持强引用（维持 T）} (t2.164);
-  \draw[weak] (t2.196) -- node[below,font=\scriptsize\bfseries,text=Teal]{\code{b} 改为弱引用（出口断环）} (h2.-16);
-  \node[font=\scriptsize,text=Navy] at (1.65,-1.36) {\code{checkpoint()} 处 T 存活 \good{$\checkmark$}\quad$\cdot$\quad 函数出口全部释放 \good{$\checkmark$}};
+  \draw[strong,Teal] (h2.16) -- node[above,font=\scriptsize\bfseries,text=Teal]{\code{a} 保持强引用} (t2.164);
+  \draw[weak] (t2.196) -- node[below,font=\scriptsize\bfseries,text=Teal]{\code{b} 改为 \code{weak_ptr}} (h2.-16);
+  \node[font=\scriptsize,text=Navy] at (1.50,-1.54) {检查点处 T 存活 \good{$\checkmark$}\quad 函数出口释放 \good{$\checkmark$}};
 \end{tikzpicture}
 \end{center}
-\vspace{0.5mm}
-\centering
-{\footnotesize\setlength{\tabcolsep}{3.8pt}
+\end{column}
+
+\begin{column}{.54\textwidth}
+\vspace{4.5mm}
+\renewcommand{\arraystretch}{1.52}\setlength{\tabcolsep}{2.6pt}
+{\footnotesize
 \begin{tabular}{@{}lccc@{}}
 \toprule
-方案对照 & 检查点 T 存活 & 退出后内存 & 结论 \\
+方案对照 & 检查点存活 & 函数出口 & 判定结果 \\
 \midrule
 原程序 & \good{$\checkmark$} & \bad{泄漏 2 对象} & 强环泄漏 \\
 弱化 \code{a}（代价 1） & \bad{$\times$（提前析构）} & 0 泄漏 & \bad{存活违约} \\
@@ -586,117 +645,123 @@ int required_live(bool drop) {
 \end{tabular}
 }
 \end{column}
-
-\begin{column}{.39\textwidth}
-\vspace{1.5mm}
-\card[TintBlue]{\linewidth}{%
-  {\normalsize\textcolor{Teal}{\textbf{互补机制：函数出口显式清理}}}\\[2.5mm]
-  \textbf{适用场景}：执行期间环上每条边均须强持有，无法弱化任一字段。\\[2.5mm]
-  \textbf{修复方式}：保持字段类型不变，在函数出口前自动合成断开语句：\\[2mm]
-  \centering\textbf{\code{if (h) h->a.reset();}}
-}
-\end{column}
 \end{columns}
-\note{[6:20--7:05] 排除 a 之后，第 2 轮 MaxSMT 选出代价为 5 的候选方案 Node::b。重新验证全部可行路径：drop=true 时强边 a 维持了 T 在检查点处的存活；函数退出时弱边 b 不阻碍析构，H 与 T 依次释放，验证通过。此外，若业务执行期内所有边均不可弱化，工具还提供互补的函数出口显式清理机制，自动合成最少数量的 reset() 语句。}
+\note{[6:25--6:55] 排除 a 之后，第 2 轮 MaxSMT 选出代价为 5 的 Node::b。重新验证两条可行路径：在检查点处，H 经强边 a 保证了 T 不会提前析构；在函数退出时，弱引用 b 不增加强计数，H 与 T 依次归零释放，从而收敛到满足存活约束的最小代价安全解。}
 \end{frame}
 
 % ==============================================================================
-% Slide 12: Evaluation [7:05 - 7:55]
+% Slide 13: NEW Dedicated Visual Explanation of Exit-Reset [6:55 - 7:35]
+% ==============================================================================
+\setsec{3.\ 方法与实例}
+\begin{frame}{互补修复模式：函数出口显式置空（\code{--repair exit-reset}）}
+\strip{%
+  \textbf{问题}：若运行期 \code{H} 与 \code{T} 均需对方保活，\bad{改任一字段为 \code{weak_ptr} 都会提前析构}\ $\Rightarrow$\ \textbf{运行期不改类型，退出前置空断环}
+}
+\vspace{1.8mm}
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+  % Stage 1: During execution
+  \node[stagebox,minimum width=4.15cm,minimum height=3.30cm] at (0,0) {};
+  \node[font=\footnotesize\bfseries,text=Navy] at (0,1.28) {1.\ 函数运行期间};
+  \node[obj,minimum size=7.8mm] (H1) at (-1.05,0.12) {H};
+  \node[obj,minimum size=7.8mm] (T1) at (1.05,0.12) {T};
+  \draw[strong] (H1) to[bend left=22] node[above,font=\scriptsize]{\code{a}（强）} (T1);
+  \draw[strong] (T1) to[bend left=22] node[below,font=\scriptsize]{\code{b}（强）} (H1);
+  \node[font=\scriptsize,text=Slate,align=center] at (0,-1.12) {\textbf{保持 \code{shared_ptr} 类型不变}\\检查点正常强持有，不提前析构};
+
+  \draw[->,thick,Slate] (2.18,0) -- (2.58,0);
+
+  % Stage 2: Right before function exit '}'
+  \node[stagebox,draw=Teal,minimum width=4.35cm,minimum height=3.30cm] at (4.86,0) {};
+  \node[font=\footnotesize\bfseries,text=Teal] at (4.86,1.28) {2.\ 函数末尾 \texttt{\}} 退出前};
+  \node[fill=white,draw=Teal,rounded corners=2pt,inner sep=4pt,font=\footnotesize\bfseries,text=Teal] at (4.86,0.36) {\code{if (h) h->a.reset();}};
+  \node[obj,minimum size=7.0mm] (H2) at (3.83,-0.54) {H};
+  \node[obj,minimum size=7.0mm] (T2) at (5.89,-0.54) {T};
+  \draw[densely dotted,Rust,thick] (H2) to[bend left=18] node[above,font=\scriptsize,text=Rust]{\code{h->a} 置空} (T2);
+  \draw[strong] (T2) to[bend left=18] (H2);
+  \node[font=\scriptsize,text=Navy] at (4.86,-1.24) {插入置空语句，\good{手动断开一条边}};
+
+  \draw[->,thick,Slate] (7.14,0) -- (7.54,0);
+
+  % Stage 3: Scope exit
+  \node[stagebox,minimum width=4.00cm,minimum height=3.30cm] at (9.64,0) {};
+  \node[font=\footnotesize\bfseries,text=Teal] at (9.64,1.28) {3.\ 离开函数作用域};
+  \node[obj,minimum size=7.8mm,dashed,draw=Teal,text=Teal] (H3) at (8.64,0.12) {H};
+  \node[obj,minimum size=7.8mm,dashed,draw=Teal,text=Teal] (T3) at (10.64,0.12) {T};
+  \node[font=\scriptsize,text=Navy,align=center] at (9.64,-1.08) {强环已断开，栈指针销毁后\\\good{T、H 计数依次归 0 释放}};
+\end{tikzpicture}
+\end{center}
+\vspace{1mm}
+{\footnotesize\color{Slate}\centering Z3 从少到多搜索最少条数的 \code{reset()} 置空语句，自动插桩并重跑全路径验证后输出补丁。\par}
+\note{[6:55--7:35] 如果遇到更严格的情况——比如另一条分支会提前重置 h，导致无论把 a 还是 b 改成 weak\_ptr 都会引发提前析构，此时修改字段类型已经无解。为此 spcycle 提供了互补的“函数出口显式清理”模式（exit-reset）：结构体字段仍然保持 shared\_ptr 不变，保证整个函数执行期间都不会提前析构；等到函数末尾右花括号退出前，自动合成插入最少条数的 if (h) h->a.reset() 手动剪断强边，离开作用域时两个对象即可正常归零释放。}
+\end{frame}
+
+% ==============================================================================
+% Slide 14: Evaluation (Clean Academic Booktabs Table) [7:35 - 8:20]
 % ==============================================================================
 \setsec{4.\ 评测与总结}
 \begin{frame}{实验评测：受控基准、主流 C++ 开源库与独立测试集}
-\vspace{2mm}
+\vspace{2.5mm}
+\renewcommand{\arraystretch}{1.55}\setlength{\tabcolsep}{3.5pt}
+{\small
+\begin{tabularx}{\linewidth}{@{}l l c >{\raggedright\arraybackslash}X@{}}
+\toprule
+评测项目 & 对照基线 & \code{spcycle} & 关键结论 \\
+\midrule
+\textbf{多分支检测}（36 例） & 路径不敏感：8/36（9 误报） & \good{36 / 36} & \textbf{0 误报}，剪除不可达路径 \\
+\textbf{稀疏与超期}（14 对） & 随机/模糊：0/6；LSan：0/8 & \good{14 / 14} & \code{1/65536} 窄分支与静态缓存 \\
+\textbf{安全修复}（27 例可修） & 仅取最小代价：15/27 安全 & \good{27 / 27} & \textbf{0 误修}（弱化 26 + 置空 1） \\
+\textbf{开源库与独立集} & — & \good{全部通过} & 3 大开源库 + 15 对未见集 \\
+\bottomrule
+\end{tabularx}
+}
+
+\vspace{2.5mm}
+\strip{%
+  \textbf{开源项目历史缺陷验证}（\texttt{VKarpick/checkers}，\texttt{26431bc}）$\cdot$ 自动拒绝弱化 \texttt{child}（防提前析构）并选中 \texttt{parent}，与原提交一致
+}
+\note{[7:35--8:20] 汇总四组实验评测结果：第一，在 36 个多分支程序上路径敏感检测全部正确且零误报；第二，在 14 对扩展基准上，随机测试未能命中的 1/65536 稀疏分支和静态缓存超期全部检出；第三，在 27 个可修任务上全部求得满足契约的最小代价解且零误修，而仅取首轮最小代价解只有 15 例安全；第四，在 spdlog、Boost.Signals2、BehaviorTree.CPP 三大开源库及 15 对独立未见测试集上均通过重编译与运行验证，开源跳棋历史缺陷的选边结果也与原提交一致。}
+\end{frame}
+
+% ==============================================================================
+% Slide 15: Boundaries & Takeaway (Clean Two-Column Academic Layout) [8:20 - 9:00]
+% ==============================================================================
+\setsec{4.\ 评测与总结}
+\begin{frame}{适用边界与项目总结}
+\vspace{1mm}
 \begin{columns}[T,onlytextwidth]
-\begin{column}{.31\textwidth}
-\card[TintTeal]{\linewidth}{%
-  \centering
-  {\fontsize{20}{24}\selectfont\bfseries\textcolor{Teal}{36 / 36}}\\[1.5mm]
-  {\normalsize\bfseries 路径敏感检测全对}\\[2.5mm]
-  \raggedright\footnotesize
-  $\bullet$ \textbf{0 误报}（路径不敏感仅 8/36）\\[1.2mm]
-  $\bullet$ \code{1/65536} 稀疏分支 \good{6/6} 检出\\
-  \quad{\scriptsize\muted{（随机/模糊测试 0/6）}}
+\begin{column}{.48\textwidth}
+{\normalsize\bfseries 当前局限与保守边界}\par
+\vspace{0.8mm}
+{\footnotesize\color{Slate}超出边界时保守返回“未决（\code{inconclusive}）”：\par}
+\vspace{2mm}
+{\small
+\begin{itemize}\setlength{\itemsep}{2.2mm}
+  \item \textbf{路径爆炸}：独立分支 $\ge 11$ 触达 1 万状态上限
+  \item \textbf{语言范围}：单文件同步代码（暂不含并发与虚函数）
+  \item \textbf{修复空间}：字段弱化与出口置空目前分别寻优
+\end{itemize}
 }
 \end{column}
 
-\begin{column}{.31\textwidth}
-\card[TintBlue]{\linewidth}{%
-  \centering
-  {\fontsize{20}{24}\selectfont\bfseries\textcolor{Navy}{27 / 27}}\\[1.5mm]
-  {\normalsize\bfseries 可修基准达最优解}\\[2.5mm]
-  \raggedright\footnotesize
-  $\bullet$ \textbf{0 误修}（全部满足存活约束）\\[1.2mm]
-  $\bullet$ 若仅取首轮最小代价解，仅 \bad{15/27} 安全（其余提前析构）
-}
-\end{column}
-
-\begin{column}{.32\textwidth}
-\card[TintTeal]{\linewidth}{%
-  \centering
-  {\fontsize{20}{24}\selectfont\bfseries\textcolor{Teal}{26 / 26}}\\[1.5mm]
-  {\normalsize\bfseries 三大开源库验证通过}\\[2.5mm]
-  \raggedright\footnotesize
-  $\bullet$ \code{spdlog} 等 3 个开源库补丁重编译与运行全通过\\[1.2mm]
-  $\bullet$ \textbf{15 对（30 例）独立测试集}首次运行 \good{100\%} 检出并修复，0 误报
+\begin{column}{.47\textwidth}
+{\normalsize\bfseries 核心工作总结}\par
+\vspace{2.2mm}
+\panel{\linewidth}{%
+  \begin{itemize}\setlength{\itemsep}{1.8mm}
+    \item \textbf{检测}：路径敏感符号执行 $+$ Z3 识别外部不可达强环
+    \item \textbf{修复}：MaxSMT 选边 $+$ CEGIS 存活验证（辅以出口置空），实现\good{零误修闭环}
+    \item \textbf{验证}：33 项 CTest 回归全通过，附离线演示 \code{demo/index.html}
+  \end{itemize}
 }
 \end{column}
 \end{columns}
 
 \vspace{3.5mm}
-\banner[SoftGray]{%
-  \textbf{开源项目历史缺陷验证}（\texttt{VKarpick/checkers}）$\cdot$ 自动排除 \texttt{child}（防提前析构）并选中 \texttt{parent}，\good{与原提交一致}
-}
-\note{[7:05--7:55] 汇报三组核心实验数据：第一，检测端在 36 个多分支程序上全部判定正确且零误报，6 个 1/65536 稀疏触发用例全部检出；第二，修复端在 27 个可修基准上全部求得安全最优解，而若不经 CEGIS 验证仅取首轮最小代价解，则只有 15 例安全；第三，在 spdlog、Boost.Signals2、BehaviorTree.CPP 三大开源库及 15 对独立未见测试程序上均一次性通过编译与运行验证，开源跳棋项目的历史缺陷修复方向也与原作者一致。}
-\end{frame}
-
-% ==============================================================================
-% Slide 13: Boundaries & Takeaway [7:55 - 8:40]
-% ==============================================================================
-\setsec{4.\ 评测与总结}
-\begin{frame}{适用边界与项目总结}
-\vspace{0.5mm}
-\begin{columns}[T,onlytextwidth]
-\begin{column}{.48\textwidth}
-{\normalsize\bad{当前局限与保守边界（超界返回“未决”）}\par}
-\vspace{1.6mm}
-\card[TintRust]{\linewidth}{%
-  \textbf{1.\ 路径爆炸}：独立分支 $\ge 11$ 触达 1 万状态上限
-}
-\vspace{1.4mm}
-\card[SoftGray]{\linewidth}{%
-  \textbf{2.\ 语言范围}：单文件同步代码（暂不含并发与虚函数）
-}
-\vspace{1.4mm}
-\card[SoftGray]{\linewidth}{%
-  \textbf{3.\ 存活规约}：当前依赖配置指定，后续可由读写点推断
-}
-\end{column}
-
-\begin{column}{.48\textwidth}
-{\normalsize\good{核心工作总结}\par}
-\vspace{1.6mm}
-\card[TintTeal]{\linewidth}{%
-  \centering
-  \textbf{路径敏感符号执行检出强环}\\[0.4mm]
-  $+$\ \textbf{MaxSMT 求解最小代价断环候选}\\[0.4mm]
-  $+$\ \textbf{CEGIS 检验存活约束与冲突剪枝}\\[1.0mm]
-  $\Downarrow$\\[0.8mm]
-  {\normalsize\good{零误修的智能指针循环引用修复闭环}}
-}
-\vspace{1.5mm}
-\card[TintBlue]{\linewidth}{%
-  \footnotesize
-  $\bullet$ \textbf{33 项 CTest 回归}：Linux 33/33 $\cdot$ Win 24/24 全通过\\
-  $\bullet$ \textbf{离线交互演示}：\code{demo/index.html}
-}
-\end{column}
-\end{columns}
-
-\vspace{2.2mm}
 \begin{center}
-{\large\color{Teal}\bfseries 谢谢各位老师与同学！欢迎提问与指正}
+{\normalsize\color{Navy}\bfseries 谢谢各位老师与同学，欢迎提问与指正！}
 \end{center}
-\note{[7:55--8:40] 最后说明适用边界：当独立条件分支达到 11 个时会触及一万状态上限并保守返回未决，后续需引入堆同构状态归并；语言层面暂限于单文件同步调用，尚未覆盖多线程并发与虚函数多态。总体而言，本项目将路径敏感符号检测、MaxSMT 最小代价选解与 CEGIS 存活验证结合为完整闭环，在保证零误修的前提下实现了智能指针循环引用的自动修复。汇报完毕，欢迎各位老师同学批评指正！}
+\note{[8:20--9:00] 最后说明适用边界：当独立条件分支达到 11 个时会触及一万状态上限并保守返回未决；目前建模范围限于单文件同步代码，尚未覆盖多线程并发与虚函数多态，字段弱化与出口清理也还处于分别寻优阶段。总结而言，spcycle 将路径敏感符号检测、MaxSMT 最小代价选边与 CEGIS 存活验证结合为完整闭环，在保证零误修的前提下实现了 C++ 智能指针循环引用的自动修复。汇报完毕，谢谢大家，欢迎老师和同学们提问指正！}
 \end{frame}
 
 % ==============================================================================
@@ -742,7 +807,7 @@ int required_live(bool drop) {
 \end{center}
 \end{column}
 \begin{column}{.44\textwidth}
-\card[TintRust]{\linewidth}{%
+\panel{\linewidth}{%
   \footnotesize
   $\bullet$ \textbf{求解器开销占比较低}：开启不可满足核心缓存与解复用后，Z3 查询减少 \textbf{33.3\%}，但求解耗时仅占总时间 \textbf{< 6\%}（237 ms $\to$ 168 ms）；\\[2mm]
   $\bullet$ \textbf{主要性能瓶颈}：\textbf{> 94\%} 耗时来自 4\,091 个路径状态的深拷贝与语句解释（4.09 s $\to$ 4.05 s）；\\[2mm]
@@ -756,7 +821,7 @@ int required_live(bool drop) {
 \begin{frame}{备查 A2：MaxSMT 拓扑序断环编码与真实库所有权约束}
 \begin{columns}[T,onlytextwidth]
 \begin{column}{.50\textwidth}
-\card[TintBlue]{\linewidth}{%
+\panel{\linewidth}{%
   \footnotesize
   \textbf{多环交织下的通用断环约束编码（MaxSMT）}\\[1.8mm]
   为每个字段 $f$ 设布尔变量 $w_f$（是否弱化），为强连通分量内每个对象 $u$ 设整数拓扑序 $r_u$：\\[1.5mm]
@@ -769,18 +834,18 @@ int required_live(bool drop) {
 \begin{column}{.46\textwidth}
 \begin{center}
 \begin{tikzpicture}[>=Stealth,
-  b/.style={draw=Navy,fill=TintBlue,rounded corners=2.5pt,minimum width=1.95cm,minimum height=.52cm,font=\scriptsize\bfseries}]
-  \node[font=\footnotesize\bfseries,text=Navy] at (2.15,0.62) {\code{spdlog 1.14.1} 双向约束};
+  b/.style={draw=Navy,fill=white,rounded corners=2pt,minimum width=1.82cm,minimum height=.50cm,font=\scriptsize\bfseries}]
+  \node[font=\footnotesize\bfseries,text=Navy] at (2.25,0.68) {\code{spdlog 1.14.1} 双向约束};
   \node[b] (l) at (0,0) {\code{async_logger}};
-  \node[b] (p) at (4.3,0) {\code{thread_pool}};
-  \draw[weak] (l) -- node[above,font=\scriptsize,text=Teal]{\code{thread_pool_} 弱化} (p);
-  \node[b] (m) at (0,-1.05) {\code{async_msg}};
-  \node[b] (w) at (4.3,-1.05) {\code{worker}};
-  \draw[strong,Rust] (m) -- node[above,font=\scriptsize,text=Rust]{\code{worker_ptr} 禁弱化} (w);
+  \node[b] (p) at (4.55,0) {\code{thread_pool}};
+  \draw[weak] (l) -- node[above=1.5pt,font=\scriptsize,text=Teal]{\code{thread_pool_} 弱化} (p);
+  \node[b] (m) at (0,-1.08) {\code{async_msg}};
+  \node[b] (w) at (4.55,-1.08) {\code{worker}};
+  \draw[strong,Rust] (m) -- node[above=1.5pt,font=\scriptsize,text=Rust]{\code{worker_ptr} 禁弱化} (w);
 
-  \node[font=\footnotesize\bfseries,text=Navy] at (2.15,-2.05) {\code{VKarpick/checkers} (\code{26431bc})};
-  \node[obj,minimum size=6.8mm,font=\footnotesize\bfseries] (r) at (0.55,-2.82) {父};
-  \node[obj,minimum size=6.8mm,font=\footnotesize\bfseries] (q) at (3.75,-2.82) {子};
+  \node[font=\footnotesize\bfseries,text=Navy] at (2.25,-2.08) {\code{VKarpick/checkers} (\code{26431bc})};
+  \node[obj,minimum size=6.8mm,font=\footnotesize\bfseries] (r) at (0.65,-2.85) {父};
+  \node[obj,minimum size=6.8mm,font=\footnotesize\bfseries] (q) at (3.85,-2.85) {子};
   \draw[strong] (r.18) -- node[above,font=\scriptsize]{\code{child} 保持强边} (q.162);
   \draw[weak] (q.198) -- node[below,font=\scriptsize]{\code{parent} 改为弱边} (r.-18);
 \end{tikzpicture}
@@ -793,7 +858,7 @@ int required_live(bool drop) {
 \begin{frame}{备查 A3：独立未见测试集明细与默认分析预算}
 \begin{columns}[T,onlytextwidth]
 \begin{column}{.54\textwidth}
-{\footnotesize\textcolor{Teal}{\textbf{独立未见测试集（冻结二进制后首次零样本运行）}}\par}
+{\footnotesize\textbf{独立未见测试集（冻结二进制后首次零样本运行）}\par}
 \vspace{1.5mm}
 \footnotesize\renewcommand{\arraystretch}{1.28}\setlength{\tabcolsep}{3pt}
 \begin{tabularx}{\linewidth}{@{}Xcccc@{}}
@@ -809,7 +874,7 @@ int required_live(bool drop) {
 \end{tabularx}
 \end{column}
 \begin{column}{.42\textwidth}
-{\footnotesize\textcolor{Teal}{\textbf{默认五项有界分析预算}}\par}
+{\footnotesize\textbf{默认五项有界分析预算}\par}
 \vspace{1.5mm}
 \footnotesize\renewcommand{\arraystretch}{1.28}
 \begin{tabularx}{\linewidth}{@{}Xr@{}}
