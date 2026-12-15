@@ -58,7 +58,7 @@ spcycle -p BUILD [--entry NAME] [--format text|json]
 | `--contracts` | 可选文件路径 | 显式对象释放期限清单（`release_by`），缺省使用函数出口局部回收规则（`local_exit`） |
 | `--boundary-line` | 正整数，默认函数出口 | 指定主文件中的语句结束行或作用域结束行作为结构观察快照位置 |
 | `--library-summaries` | 可选文件或目录 | 加载 JSON 声明式单槽/多槽回调队列库摘要（见第 5 节） |
-| `--repair` | `maxsmt`、`maxsmt-cegis` 或 `exit-reset` | 开启联合弱化静态选解（`maxsmt`）、反例引导安全弱化闭环（`maxsmt-cegis`）或函数出口显式置空清理合成（`exit-reset`） |
+| `--repair` | `maxsmt`、`maxsmt-cegis` 或 `exit-reset` | 开启联合弱化静态选解（`maxsmt`）、反例引导安全弱化闭环（`maxsmt-cegis`，首轮违约后继续搜索须配合 `--replay-stdio --format json` 接入外部重放驱动）或函数出口显式置空清理合成（`exit-reset`） |
 | `--repair-cost` | 可选文件路径 | 指定字段弱化准入（`allow` / `forbid`）与修改代价（显式权重或 `sites` 读点/接口计价），缺省每字段代价为 `1` |
 | `--repair-scope` | `retained`（默认）或 `all` | `retained` 仅修复无外部根强环；`all` 同时纳入有外部根可达的强环 |
 | `--behavior-contracts` | 可选文件路径 | 声明修复后必须保持的业务行为与检查点存活契约（如 `live_before`、`event_any`、`return_in`） |
@@ -226,7 +226,19 @@ weak(field) ∨ (order(u) < order(v))
 
 ### 8.4 反例引导修复（`--repair maxsmt-cegis`）与最小冲突核心剪枝
 
-`--repair maxsmt-cegis` 将 MaxSMT 选解、全路径反事实符号重执行与原生编译运行复核串成闭环（原生重放协议通过 `--replay-stdio` 与 [桥接脚本](cegis_replay.py) 及 [驱动示例](acceptance/required_live_oracle.py) 交互确认）。当候选字段集 $S$ 的违约反例经原生运行确认后，在满足固定轨迹单调性前提下通过删除法提取**极小冲突核心** $C \subseteq S$，向 MaxSMT 加入泛化阻塞子句 $\bigvee_{f \in C} \neg \mathrm{edit}(f)$，一次性剪除所有包含冲突核心的候选超集，直至求得最低代价安全解（`VERIFIED_WITHIN_BOUNDS`）或证明当前空间无解（`NO_REPAIR_IN_CURRENT_SPACE`）。
+`--repair maxsmt-cegis` 将 MaxSMT 选解、全路径反事实符号重执行与原生编译运行复核串成闭环。**原生确认门槛**：为避免符号模型保守近似在未经实测的情况下误删合法候选，每当某轮候选方案被符号验证判定为 `REJECTED` 时，分析器要求经由外部原生重放驱动核实该反例后才生成阻塞子句：
+- **未启用 `--replay-stdio`（单命令直跑）**：若第 1 轮最低代价候选直接通过符号验证，返回 `VERIFIED_WITHIN_BOUNDS`；若第 1 轮候选违约被拒，分析器保留具体反例输入并以 `cegis.status = "UNVERIFIED"`、`cegis.reason = "replay_required"` 停在第 1 轮。
+- **启用 `--replay-stdio --format json`（多轮闭环搜索）**：分析器每次遇到违约反例时向标准输出刷出一行 `{"type": "replay_request", ...}` JSON 请求，并从标准输入读取单字节回执（`C` = `confirmed` 原生确认违约、`M` = `mismatch` 原生未复现、`U` = `oracle_unknown`）。配套桥接器 [cegis_replay.py](cegis_replay.py) 可连接预编译对照驱动（如 [required_live_oracle.py](acceptance/required_live_oracle.py)）或跨平台通用编译重放适配器 [demo/compile_oracle.py](demo/compile_oracle.py)。
+
+当候选字段集 $S$ 的违约反例获原生确认（`C`）后，在满足固定轨迹单调性前提下通过删除法提取**极小冲突核心** $C \subseteq S$，向 MaxSMT 加入泛化阻塞子句 $\bigvee_{f \in C} \neg \mathrm{edit}(f)$，一次性剪除所有包含冲突核心的候选超集（亦可通过 `--point-blocking` 退回逐组合排除）：
+
+| `cegis.status` | 结束条件与含义 |
+|---|---|
+| `VERIFIED_WITHIN_BOUNDS` | 当前剩余空间的最低代价候选通过全部回收与业务契约验证，在 `cegis.selected` 与 `minimum_verified_cost` 中发布最终选解 |
+| `NO_REPAIR_IN_CURRENT_SPACE` | MaxSMT 在无环硬约束、允许修改字段与已确认阻塞子句下返回 `UNSAT`（当前字段弱化空间无安全解） |
+| `ITERATION_LIMIT` | 最后一轮拒绝已获原生重放确认，但已触及 `--max-repair-iterations`（默认 16）轮数上限 |
+| `UNVERIFIED` | 未挂载 `--replay-stdio` 导致首轮违约后无法继续重放（`reason: "replay_required"`）、原生回执为 `mismatch` / `oracle_unknown`、或探索/求解触及预算上限 |
+| `NOT_APPLICABLE` | 原程序在完整分析后无目标强环，无需修复 |
 
 ### 8.5 互补修复模式：函数出口插入显式清理（`--repair exit-reset`）
 

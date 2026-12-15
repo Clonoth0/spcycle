@@ -62,7 +62,8 @@ C++17 源码 + compile_commands.json（+ 可选 --contracts / --behavior-contrac
   - 支持显式命名捕获 lambda、局部 `std::function`（含单标量参数派发）、有序回调列表与范围遍历、可见辅助函数的值/常引用传参，以及 `--library-summaries PATH` 声明式单槽/多槽队列摘要（示例见 [tests/m3_library.json](tests/m3_library.json)）；
   - 内置 `BehaviorTree.CPP` 订阅句柄、`Boost.Signals2` 具名槽/派发期增删与递归派发、`spdlog` 同步 `callback_sink_st`（含 `log_msg::level` / `thread_id`）及当前源文件中默认初始化的函数内 `static std::shared_ptr<T>`（诊断中标注为 `static_local` 根）。
 - **修复模式与可信边界**：
-  - `--repair maxsmt-cegis` 结合实际运行复核与最小冲突核心批量排除（`--point-blocking` 可退回逐个组合排除）；默认由静态使用分析 `UseIndex` 禁止弱化必须独占所有权的 `MustOwn` 字段（`--ignore-static-usage` 可关闭）；修复代价支持默认权重 1、手工指定或 `sites` 自动估算（`1 + 读取点数 + 5 × 接口改动数`，敏感性对照见 [demo/cost_sensitivity.json](demo/cost_sensitivity.json)）；
+  - `--repair maxsmt --verify-repair` 在单条命令内选出最低代价断环候选并执行全路径反事实符号验证（无需外部驱动）；
+  - `--repair maxsmt-cegis` 支持首轮违约后的多轮冲突核心剪枝与重选（`--point-blocking` 可退回逐组合排除）：若首轮首选方案直接通过符号验证，单命令即可返回 `VERIFIED_WITHIN_BOUNDS`；**若首轮候选违约，继续多轮排除与搜索必须配合 `--replay-stdio --format json` 并通过 [cegis_replay.py](cegis_replay.py) 挂载原生重放驱动**（未挂载驱动时，分析器保留反例并以 `UNVERIFIED`、`reason: "replay_required"` 停在第 1 轮，避免未经实际运行确认就误删候选）。默认由静态使用分析 `UseIndex` 禁止弱化必须独占所有权的 `MustOwn` 字段（`--ignore-static-usage` 可关闭）；修复代价支持默认权重 1、手工指定或 `sites` 自动估算（`1 + 读取点数 + 5 × 接口改动数`，敏感性对照见 [demo/cost_sensitivity.json](demo/cost_sensitivity.json)）；
   - `--repair exit-reset --format json` 面向业务期间必须保持强引用的环，在 `void` 入口退出前合成最少条数的 `if (owner) owner->field.reset();` 语句；
   - `VERIFIED_WITHIN_BOUNDS` 表示在当前候选修复空间、业务契约与探索预算内未发现违约，不等价于无界循环或任意未建模外部调用下的全程序形式化证明。
 - **如何阅读 JSON 诊断报告**：务必先检查 `analysis_status`、`boundary_reached`、`limitation` 与 `cutoffs`。**只有当 `analysis_status == "complete"` 且 `boundary_reached == true` 时，空的 `diagnostics` 才代表有界探索范围内确认无环。** 完整字段规范见 [SPECIFICATION.md](SPECIFICATION.md)。
@@ -132,12 +133,24 @@ try {
    ~~~
 3. **选择修复模式与工程配置**：
    - **为什么不同字段的弱化代价不同**：将 `shared_ptr<T>` 改为 `weak_ptr<T>` 后，C++ 禁用了直接 `->` / `*` 解引用，工程中每一处读取点都必须补充 `.lock()` 与判空分支，跨函数签名传播的改造量更大。不传 `--repair-cost` 时所有候选字段默认代价为 `1`（由 `UseIndex` 自动剔除必须独占所有权的 `MustOwn` 字段）；也可通过清单按 `sites 字段 读点数 接口改动数`（计为 `1 + 读点数 + 5 × 接口改动数`）或显式权重反映真实改造工作量。
-   - **两种修复模式的工程优缺点与选型建议**：
+   - **修复模式选型与调用要求（单命令验证 vs. 多轮原生重放闭环）**：
 
-   | 修复模式 | 命令行参数 | 优势 | 局限与适用边界 |
+   | 修复模式 | 命令行调用方式 | 外部重放驱动 | 适用场景、优势与停止条件 |
    |---|---|---|---|
-   | **字段弱化**（首选） | `--repair maxsmt --verify-repair` 或 `--repair maxsmt-cegis` | 从数据结构所有权层面根治强环（符合 RAII），覆盖提前返回与跨函数存活，后续维护不易复发 | 若运行期环上每条边在某分支均承担唯一保活职责，改任一边为 `weak_ptr` 均会引发提前析构，则纯类型弱化无解；读取点多时需配套改写 `.lock()` 判空 |
-   | **函数出口显式置空**（互补） | `--repair exit-reset --format json` | 运行期保持 `shared_ptr` 类型不变（零读取点改造、绝不在中间检查点提前析构），在 `void` 函数末尾 `}` 前自动合成最少条数的 `if (owner) owner->field.reset();` 补丁 | 属于显式生命周期收尾，仅适用于对象在当前函数退出时即可拆环释放的局部会话场景，暂未覆盖提前 `return` 分支插桩或需返回给外部继续持有的对象 |
+   | **字段弱化：单轮首选验证** | `spcycle -p <build> --entry <fn> --repair maxsmt --verify-repair [--repair-cost FILE] [--behavior-contracts FILE] --format json <file.cpp>` | **不需要**（单命令直跑） | 从所有权结构上根治强环（符合 RAII）。选出最低代价候选并做全路径符号验证：若首选方案即安全则直接返回 `VERIFIED_WITHIN_BOUNDS`；**若首选方案违约则返回 `REJECTED` 并给出反例输入**（注：直接单跑不带 `--replay-stdio` 的 `--repair maxsmt-cegis` 在首轮违约时同样不会自动跳入第 2 轮，而是按设计停在 `UNVERIFIED` / `replay_required`） |
+   | **字段弱化：多轮反例引导（CEGIS）** | `python -B cegis_replay.py --oracle <驱动> ... -- spcycle -p <build> --entry <fn> --format json --repair maxsmt-cegis --replay-stdio [--repair-cost FILE] [--behavior-contracts FILE] <file.cpp>` | **必须接入**（可直接使用通用驱动 [demo/compile_oracle.py](demo/compile_oracle.py)） | **首选低代价字段会破坏业务存活或交付契约时使用**。每轮违约反例经外部驱动编译运行原程序与候选变体确认（回传确认字节 `'C'`）后，分析器提取最小冲突核心批量排除错误组合并继续搜索次优安全解；读取点多时需在落盘补丁中配套补 `.lock()` 判空 |
+   | **函数出口显式置空**（互补） | `spcycle -p <build> --entry <void_fn> --repair exit-reset --format json [--behavior-contracts FILE] [--contracts FILE] <file.cpp>` | **不需要**（单命令内置重解析循环） | **运行期环上每条边均须强保活（纯类型弱化无解）时使用**。保持 `shared_ptr` 类型不变（零读取点改造、中间检查点不提前析构），在 `void` 函数末尾 `}` 前自动合成最少条数的 `if (owner) owner->field.reset();` 字节级补丁；仅适用于函数退出即可拆环的局部会话场景 |
+
+   - **如何为自定义 C++ 文件一键挂载多轮 `maxsmt-cegis` 原生重放**：仓库提供了跨平台通用编译重放适配器 [demo/compile_oracle.py](demo/compile_oracle.py)。只要在源文件中提供一个接收反例参数并检验业务断言的测试 `main`（例如 `#ifdef REPLAY_MAIN` 下原程序返回退出码 `0`、候选违约时返回非 `0`，或按列输出检查点存活标记 `1`/`0`；注意测试用的全局 `weak_ptr` 观察器应置于该宏内并在静态分析模式下将观察宏定义为空，如 [tests/variant_cases.cpp](tests/variant_cases.cpp)），即可无需手写专用脚本直接完成多轮 CEGIS 搜索：
+     ~~~bash
+     # 若单文件尚未纳入 CMake，可先用一行命令生成单文件 compile_commands.json：
+     python -B demo/compile_oracle.py --init-db build/custom_db path/to/file.cpp
+     # 挂载通用编译重放驱动执行多轮 maxsmt-cegis（退出码模式：原版返回 0、违约变体返回非 0 即确认反例）：
+     python -B cegis_replay.py --oracle python \
+       --oracle-arg demo/compile_oracle.py --oracle-arg path/to/file.cpp --oracle-arg define:REPLAY_MAIN -- \
+       build/linux/spcycle -p build/custom_db --entry <function_name> --format json \
+       --repair maxsmt-cegis --replay-stdio --behavior-contracts path/to/rules.behavior path/to/file.cpp
+     ~~~
 
 ### 2. 离线交互演示与一键核验脚本
 
@@ -165,9 +178,10 @@ done
 # feasible_pair:  1 条诊断（导出具体输入 y < x < 0，运行 "$out/smt_replay" feasible_pair <x> <y> 可复现 cycle）
 ~~~
 
-**演示 B：修复验证拒绝导致提前析构的最便宜字段**（[tests/variant_cases.cpp](tests/variant_cases.cpp#L92)）
+**演示 B：修复验证拒绝导致提前析构的最便宜字段**（[tests/variant_cases.cpp](tests/variant_cases.cpp#L92) 与尾部保活用例 [acceptance/m3-fifth/inputs/tail_cegis.cpp](acceptance/m3-fifth/inputs/tail_cegis.cpp)）
 
 ~~~bash
+# (1) required_live（使用预编译双二进制对照驱动 required_live_oracle.py）：
 out=build/linux
 g++ -std=c++17 -DNATIVE_REPLAY tests/variant_cases.cpp -o "$out/live-original"
 g++ -std=c++17 -DNATIVE_REPLAY -DWEAK_A tests/variant_cases.cpp -o "$out/live-weak-a"
@@ -180,6 +194,24 @@ python3 cegis_replay.py --oracle python3 \
   "$PWD/tests/variant_cases.cpp"
 # 第 1 轮尝试将 Node::a(代价 1) 改为 weak_ptr -> drop=true 时对象在第 98 行提前析构，经实际运行确认后排除
 # 第 2 轮改选 Node::b(代价 5) -> 通过所有路径的存活契约与拆环验证
+
+# (2) 尾部间接保活用例 tail_cegis.cpp（使用跨平台通用编译驱动 demo/compile_oracle.py，Linux 与 Windows 通用）：
+# Windows PowerShell 请将下方 "$out/spcycle" 换为 build/win/spcycle.exe，续行符 \ 换为 `
+python -B demo/compile_oracle.py --init-db build/tail_db acceptance/m3-fifth/inputs/tail_cegis.cpp \
+  include:acceptance/m3-fifth/inputs
+python -B cegis_replay.py --oracle python \
+  --oracle-arg demo/compile_oracle.py \
+  --oracle-arg acceptance/m3-fifth/inputs/tail_cegis.cpp \
+  --oracle-arg define:M5_NATIVE \
+  --oracle-arg include:acceptance/m3-fifth/inputs \
+  --oracle-arg target:target=1 --oracle-arg target:leaf=2 -- \
+  "$out/spcycle" -p build/tail_db --entry exercise --format json \
+  --repair maxsmt-cegis --replay-stdio \
+  --repair-cost acceptance/m3-fifth/inputs/tail_cegis.costs \
+  --behavior-contracts acceptance/m3-fifth/inputs/tail_cegis.behavior \
+  acceptance/m3-fifth/inputs/tail_cegis.cpp
+# 第 1 轮弱化 Hub::a(代价 1) -> drop=true 时 T 与间接保活的 Tail 提前析构(111 -> 100)，原生编译运行确认后阻塞
+# 第 2 轮改选 Target::b(代价 5) -> 返回 VERIFIED_WITHIN_BOUNDS，最低安全代价为 5
 ~~~
 
 **演示 C：声明式库摘要与函数出口清理合成**（[tests/m3_library.json](tests/m3_library.json)）
@@ -294,7 +326,7 @@ spcycle/
 ├── SPECIFICATION.md        # 命令行接口、建模边界与 JSON 报告规范
 ├── cegis_replay.py         # 修复验证阶段调用原生对照程序的桥接脚本
 ├── slides.tex / slides.pdf # 10 分钟展示 Beamer 源稿与成品 PDF（14 页正片 + 3 页备查）
-├── demo/                   # 离线交互演示页、现场重跑、代价敏感性与一致性核验脚本
+├── demo/                   # 离线交互演示页、现场重跑、通用编译重放适配器(compile_oracle.py)与一致性核验脚本
 ├── src/                    # 核心源码（cli / core / frontend / constraints / engine / summaries / repair）
 ├── examples/               # 演示样例（cycles.cpp / field_usage.cpp / symbolic_cases.cpp）
 ├── tests/                  # C++ 单元测试、Python 回归测试与声明式库摘要示例
