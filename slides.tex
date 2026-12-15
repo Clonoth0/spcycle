@@ -29,7 +29,7 @@
 \newif\ifbackup
 \newcommand{\secbadge}{}
 \newcommand{\setsec}[1]{\renewcommand{\secbadge}{#1}}
-\newcommand{\totalmain}{15}
+\newcommand{\totalmain}{14}
 
 \setbeamertemplate{frametitle}{%
   \vspace{0.22cm}%
@@ -127,13 +127,13 @@
 \vspace{6mm}
 {\small\color{Navy}
   1.\ 引用计数与循环引用\enskip$\cdot$\enskip
-  2.\ 难点与使用工作流\enskip$\cdot$\enskip
+  2.\ 检测与修复难点\enskip$\cdot$\enskip
   3.\ 方法与实例解析\enskip$\cdot$\enskip
   4.\ 实验评测与边界
 \par}
 \vfill
 {\footnotesize\color{Slate}\texttt{github.com/Clonoth0/spcycle}\hfill 2026 年 12 月\par}\vspace{4mm}
-\note{[0:00--0:20] 各位老师同学好，今天汇报课程项目 spcycle。本报告先介绍 C++ 引用计数智能指针与循环引用机制，接着说明项目的实际使用工作流，再通过一个具体实例演示如何结合符号执行、MaxSMT 与反例引导合成（CEGIS）完成安全修复，最后汇报实验结果与适用边界。}
+\note{[0:00--0:20] 各位老师同学好，今天汇报课程项目 spcycle。本报告先介绍 C++ 引用计数智能指针与循环引用机制，随后围绕一个具体实例演示如何结合符号执行、MaxSMT 与反例引导合成（CEGIS）完成安全修复，最后汇报实验结果与适用边界。}
 \end{frame}
 
 % ==============================================================================
@@ -233,7 +233,7 @@
 % ==============================================================================
 % Slide 4: Challenge I - Detection [1:35 - 2:10]
 % ==============================================================================
-\setsec{2.\ 难点与工作流}
+\setsec{2.\ 问题与挑战}
 \begin{frame}{挑战一（检测）：静态分析缺计数模型，动态检测受限于覆盖率}
 \vspace{2mm}
 \begin{columns}[T,onlytextwidth]
@@ -268,7 +268,7 @@
 % ==============================================================================
 % Slide 5: Challenge II - Repair [2:10 - 2:50]
 % ==============================================================================
-\setsec{2.\ 难点与工作流}
+\setsec{2.\ 问题与挑战}
 \begin{frame}[fragile]{挑战二（修复）：仅按最小代价弱化字段，可能引发提前析构}
 \vspace{0.5mm}
 \begin{columns}[T,onlytextwidth]
@@ -304,69 +304,11 @@ int required_live(bool drop) {
 }
 \end{column}
 \end{columns}
-\note{[2:10--2:50] 修复阶段同样不能只看图结构。看左侧贯穿实例 required\_live：H 与 T 通过字段 a、b 双向成环。由于读取点数量不同，弱化 a 代价为 1，弱化 b 代价为 5。但第 2 步在 drop 为真时会提前清空栈指针 t，而第 3 步检查点要求 T 仍然存活。在进入算法之前，先说明用户实际如何使用本项目，以及这些代价和约束从何而来。}
+\note{[2:10--2:55] 修复阶段同样不能只看图结构。看左侧贯穿实例 required\_live：H 与 T 通过字段 a、b 双向成环。由于读取点数量不同，弱化 a 代价为 1，弱化 b 代价为 5。但第 2 步在 drop 为真时会提前清空栈指针 t，而第 3 步检查点要求 T 仍然存活。下面分四步展示 spcycle 如何检测并安全修复该实例。}
 \end{frame}
 
 % ==============================================================================
-% Slide 6: NEW - User Workflow & Where Costs/Contracts Come From [2:50 - 3:35]
-% ==============================================================================
-\setsec{2.\ 难点与工作流}
-\begin{frame}{工具使用工作流：输入配置、修改代价来源与输出}
-\vspace{1mm}
-\begin{center}
-\begin{tikzpicture}[>=Stealth,
-  wbox/.style={rounded corners=2.5pt,draw=RuleGray,fill=PanelGray,minimum height=1.55cm,align=center,font=\footnotesize,inner xsep=5pt,inner ysep=4pt}
-]
-  \node[wbox,text width=3.75cm] (in) at (0,0) {%
-    \textbf{1.\ 用户输入}\\[1mm]
-    {\scriptsize C++17 源码 + 编译数据库}\\
-    {\scriptsize\muted{（可选：代价清单 / 存活契约）}}%
-  };
-  \node[wbox,draw=Teal,thick,fill=TintTeal,text width=3.85cm] (tool) at (4.65,0) {%
-    \textbf{\textcolor{Teal}{2.\ 命令行运行 \code{spcycle}}}\\[1mm]
-    {\scriptsize \code{spcycle -p build --entry fn}}\\
-    {\scriptsize \code{--repair maxsmt-cegis}}%
-  };
-  \node[wbox,text width=3.90cm] (out) at (9.35,0) {%
-    \textbf{3.\ JSON 诊断与修复输出}\\[1mm]
-    {\scriptsize 成环字段位置 + \good{具体触发输入}}\\
-    {\scriptsize + \good{已验证修复方案 / 源码补丁}}%
-  };
-  \draw[->,thick,Slate] (in) -- (tool);
-  \draw[->,thick,Slate] (tool) -- (out);
-\end{tikzpicture}
-\end{center}
-
-\vspace{2mm}
-\begin{columns}[T,onlytextwidth]
-\begin{column}{.49\textwidth}
-\panel{\linewidth}{%
-  {\small\textbf{修改代价来源（\code{--repair-cost}）}}\\[1.6mm]
-  \footnotesize
-  \begin{itemize}\setlength{\itemsep}{1.5mm}
-    \item \textbf{默认零配置}：每字段代价 $= 1$（静态分析自动排除必须强持有的字段）
-    \item \textbf{按改动量计价}：$\mathbf{1 + \text{读点数} + 5\times\text{接口改动数}}$\\
-    {\scriptsize\muted{（改弱引用后每处读点须加判空；亦可直接指定权重）}}
-  \end{itemize}
-}
-\end{column}
-\begin{column}{.48\textwidth}
-\panel{\linewidth}{%
-  {\small\textbf{存活约束来源（可选契约文件）}}\\[1.6mm]
-  \footnotesize
-  \begin{itemize}\setlength{\itemsep}{1.5mm}
-    \item \textbf{默认零配置}：自动检查函数出口强环泄漏与路径空指针解引用
-    \item \textbf{可选一行声明}：指定关键检查点存活要求\\
-    {\scriptsize\muted{（如 \code{live_before 94 98}：第 94 行对象须活到第 98 行）}}
-  \end{itemize}
-}
-\end{column}
-\end{columns}
-\note{[2:50--3:35] 用户使用 spcycle 时非常简单：必填输入只有 C++ 源码和 CMake 自动导出的 compile\_commands.json，开箱即可运行检测与修复。大家关心的“修改代价”有两种来源：不传配置时默认每字段代价为 1，并由静态用途分析自动排除必须强持有的字段；工程中也可按字段改为 weak\_ptr 后需改造的读取点数和跨函数接口数，按 1 加读点数加 5 倍接口数计价，或直接指定权重。存活约束同样支持零配置默认出口检查，或用一行规则声明关键检查点。}
-\end{frame}
-
-% ==============================================================================
-% Slide 7: Big Picture - 4-Step Closed Loop [3:35 - 4:05]
+% Slide 6: Big Picture - 4-Step Closed Loop [2:55 - 3:30]
 % ==============================================================================
 \setsec{3.\ 方法与实例}
 \begin{frame}{总体方法：符号执行检测与反例引导修复（CEGIS）闭环}

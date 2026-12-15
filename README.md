@@ -17,15 +17,15 @@
 1. **三值有界符号检测**：在释放边界（默认函数退出处，或用户指定的 `release_by` 检查点）沿可行路径精确模拟控制块与存储指针的强/弱引用关系及引用计数归零后的联动释放，输出附带具体触发输入的 JSON 诊断；遇到预算上限、超时、可达的未定义行为或未建模语法时，保守返回 `inconclusive`（未决）而非猜测结论。
 2. **契约保持的安全修复（CEGIS 与出口清理）**：先通过 MaxSMT（带权重的可满足性优化求解）以拓扑序约束选出改动代价最小的断环字段，再对候选修改进行符号模拟验证与实际编译运行核查；若发现违约反例，提取导致违约的**最小冲突核心**并一次性排除所有包含该冲突字段的候选组合。对于业务期间必须保持强引用的环，额外提供 `--repair exit-reset`，在函数出口前自动合成最小数量的 `reset()` 清理语句。
 
-### 核心技术模块一览
+### 核心技术模块与课程知识对照
 
-| 技术模块 | 核心设计与实现 | 对应源码 |
-|---|---|---|
-| **有界三值检测引擎** | 基于符号执行进行精确缺陷发现：无截断且无对象逃逸时输出可复现的具体触发输入；触及预算上限或未建模调用时保守返回 `inconclusive` | [executor.cpp](src/engine/executor.cpp)、[diagnostics.hpp](src/diagnostics.hpp) |
-| **流/域敏感指针与所有权图** | 将智能指针拆分为**控制块（`OwnerGroup`）**与**存储地址（`StoredAddress`）**，支持别名构造、`weak_ptr::lock()`、函数内局部静态强根（`static_local`），以及释放边界的 Tarjan 强连通分量（SCC）与外部根可达判定；核心 `PathState` 与多库协议状态彻底解耦 | [path_state.hpp](src/engine/path_state.hpp)、[protocol_states.hpp](src/summaries/protocol_states.hpp)、[diagnostics.hpp](src/diagnostics.hpp)、[recovery_contracts.hpp](src/recovery_contracts.hpp) |
-| **过程间分析、容器与回调摘要** | 使用显式活动调用栈（默认深度 16）精确匹配调用与返回并写回引用参数；支持局部变量与局部结构体成员标准容器、显式捕获 lambda、有序回调列表跨函数传递、JSON 声明式库摘要及独立解耦的三大开源库协议转移单元 | [container_model.cpp](src/summaries/container_model.cpp)、[closure_model.cpp](src/summaries/closure_model.cpp)、[callback_sequence.cpp](src/summaries/callback_sequence.cpp)、[library_summary.cpp](src/summaries/library_summary.cpp)、[protocol_cache.cpp](src/summaries/protocol_cache.cpp) |
-| **路径约束与 Z3 求解优化** | 默认累计约束 Z3 后端（`smt`）：路径单赋值（SSA）整数建模、8–64 位定宽位向量、C++17 未定义行为检查、**不可满足核心（UNSAT Core）剪枝**与 **SAT 已有解复用**；保留非关系区间域（`interval`）作对照 | [smt_solver.hpp](src/smt_solver.hpp)、[smt_integers.hpp](src/smt_integers.hpp)、[symbolic_constraints.hpp](src/symbolic_constraints.hpp) |
-| **契约保持修复合成** | 以字段唯一标识（USR）为布尔变量、对象拓扑序为整型变量构造 MaxSMT 断环约束，并结合静态字段使用分析（`UseIndex`）；配合符号模拟验证、实际运行复核、最小冲突核心批量排除与 `--repair exit-reset` 出口清理合成 | [joint_repair.cpp](src/repair/joint_repair.cpp)、[cegis.hpp](src/cegis.hpp)、[repair_verification.hpp](src/repair_verification.hpp)、[exit_reset.cpp](src/repair/exit_reset.cpp) |
+| 技术模块 | 运用的课程核心知识 | 核心设计与实现 | 对应源码 |
+|---|---|---|---|
+| **有界三值检测引擎** | 有界符号执行、路径可行性判定与保守边界抽象 | 基于符号执行进行精确缺陷发现：无截断且无对象逃逸时输出可复现的具体触发输入；触及预算上限或未建模调用时保守返回 `inconclusive` | [executor.cpp](src/engine/executor.cpp)、[diagnostics.hpp](src/diagnostics.hpp) |
+| **流/域敏感指针与所有权图** | 流敏感与域敏感指针分析、强更新（Strong Update） | 将智能指针拆分为**控制块（`OwnerGroup`）**与**存储地址（`StoredAddress`）**，支持别名构造、`weak_ptr::lock()`、函数内局部静态强根（`static_local`），以及释放边界的 Tarjan 强连通分量（SCC）与外部根可达判定；核心 `PathState` 与多库协议状态彻底解耦 | [path_state.hpp](src/engine/path_state.hpp)、[protocol_states.hpp](src/summaries/protocol_states.hpp)、[diagnostics.hpp](src/diagnostics.hpp)、[recovery_contracts.hpp](src/recovery_contracts.hpp) |
+| **过程间分析、容器与回调摘要** | 过程间调用栈上下文敏感分析、声明式函数摘要 | 使用显式活动调用栈（默认深度 16）精确匹配调用与返回并写回引用参数；支持局部变量与局部结构体成员标准容器、显式捕获 lambda、有序回调列表跨函数传递、JSON 声明式库摘要及独立解耦的三大开源库协议转移单元 | [container_model.cpp](src/summaries/container_model.cpp)、[closure_model.cpp](src/summaries/closure_model.cpp)、[callback_sequence.cpp](src/summaries/callback_sequence.cpp)、[library_summary.cpp](src/summaries/library_summary.cpp)、[protocol_cache.cpp](src/summaries/protocol_cache.cpp) |
+| **路径约束与 Z3 求解优化** | SMT 位向量理论（`BitVec`）、SSA 形式、CDCL/DPLL(T) 不可满足核心（UNSAT Core）与冲突学习 | 默认累计约束 Z3 后端（`smt`）：路径单赋值（SSA）整数建模、8–64 位定宽位向量、C++17 未定义行为检查、**不可满足核心（UNSAT Core）剪枝**与 **SAT 已有解复用**；保留非关系区间域（`interval`）作对照 | [smt_solver.hpp](src/smt_solver.hpp)、[smt_integers.hpp](src/smt_integers.hpp)、[symbolic_constraints.hpp](src/symbolic_constraints.hpp) |
+| **契约保持修复合成** | MaxSMT 约束优化、反例引导程序合成（CEGIS）与冲突制导剪枝 | 以字段唯一标识（USR）为布尔变量、对象拓扑序为整型变量构造 MaxSMT 断环约束，并结合静态字段使用分析（`UseIndex`）；配合符号模拟验证、实际运行复核、最小冲突核心批量排除与 `--repair exit-reset` 出口清理合成 | [joint_repair.cpp](src/repair/joint_repair.cpp)、[cegis.hpp](src/cegis.hpp)、[repair_verification.hpp](src/repair_verification.hpp)、[exit_reset.cpp](src/repair/exit_reset.cpp) |
 
 ---
 
@@ -120,9 +120,26 @@ try {
 
 ---
 
-## 四、快速演示与离线证据核验
+## 四、实用上手指南、快速演示与离线证据核验
 
-### 1. 离线交互演示与一键核验脚本
+### 1. 在自定义 C++17 项目中使用 `spcycle`（实用工作流与修复选型）
+
+1. **生成编译数据库**：在目标 C++17 项目的 CMake 配置中加入 `-DCMAKE_EXPORT_COMPILE_COMMANDS=ON`（产出 `<target_build>/compile_commands.json`）。
+2. **零配置一键检测**：无需编写任何契约或代价清单，直接指定目标构建目录与待查入口函数即可运行（默认输出终端可读文本，加 `--format json` 输出含具体触发输入 `witness` 的结构化报告）：
+   ~~~bash
+   spcycle -p <target_build> --entry <function_name> path/to/file.cpp
+   spcycle -p <target_build> --entry <function_name> --format json path/to/file.cpp
+   ~~~
+3. **选择修复模式与工程配置**：
+   - **为什么不同字段的弱化代价不同**：将 `shared_ptr<T>` 改为 `weak_ptr<T>` 后，C++ 禁用了直接 `->` / `*` 解引用，工程中每一处读取点都必须补充 `.lock()` 与判空分支，跨函数签名传播的改造量更大。不传 `--repair-cost` 时所有候选字段默认代价为 `1`（由 `UseIndex` 自动剔除必须独占所有权的 `MustOwn` 字段）；也可通过清单按 `sites 字段 读点数 接口改动数`（计为 `1 + 读点数 + 5 × 接口改动数`）或显式权重反映真实改造工作量。
+   - **两种修复模式的工程优缺点与选型建议**：
+
+   | 修复模式 | 命令行参数 | 优势 | 局限与适用边界 |
+   |---|---|---|---|
+   | **字段弱化**（首选） | `--repair maxsmt --verify-repair` 或 `--repair maxsmt-cegis` | 从数据结构所有权层面根治强环（符合 RAII），覆盖提前返回与跨函数存活，后续维护不易复发 | 若运行期环上每条边在某分支均承担唯一保活职责，改任一边为 `weak_ptr` 均会引发提前析构，则纯类型弱化无解；读取点多时需配套改写 `.lock()` 判空 |
+   | **函数出口显式置空**（互补） | `--repair exit-reset --format json` | 运行期保持 `shared_ptr` 类型不变（零读取点改造、绝不在中间检查点提前析构），在 `void` 函数末尾 `}` 前自动合成最少条数的 `if (owner) owner->field.reset();` 补丁 | 属于显式生命周期收尾，仅适用于对象在当前函数退出时即可拆环释放的局部会话场景，暂未覆盖提前 `return` 分支插桩或需返回给外部继续持有的对象 |
+
+### 2. 离线交互演示与一键核验脚本
 
 - **可视化交互演示**：用浏览器直接打开 [demo/index.html](demo/index.html)，可逐步查看 `required_live` 的所有权图变化、两轮修复选解过程与 6 次实际运行记录；本地编译好后也可运行 `python -B demo/replay.py --open`（Windows 可直接双击 `demo/run.cmd`）现场重跑并刷新数据。
 - **全量归档离线审计**（仅需 Python 3.10+，跨平台秒级完成）：
@@ -135,7 +152,7 @@ python -B acceptance/m3-fourth/audit.py              # 核对同步双对象环�
 python -B acceptance/m3-fifth/audit.py               # 核对复杂环与延迟队列双轨独立测试集(6对)的实改与双进程重放
 ~~~
 
-### 2. 命令行端到端演示
+### 3. 命令行端到端演示
 
 **演示 A：多变量路径可行性判定与具体输入复现**（[tests/smt_cases.cpp](tests/smt_cases.cpp)）
 
@@ -276,10 +293,10 @@ spcycle/
 ├── README.md               # 项目总览、构建、演示与实证评测汇总
 ├── SPECIFICATION.md        # 命令行接口、建模边界与 JSON 报告规范
 ├── cegis_replay.py         # 修复验证阶段调用原生对照程序的桥接脚本
-├── slides.tex / slides.pdf # 10 分钟展示 Beamer 源稿与成品 PDF
+├── slides.tex / slides.pdf # 10 分钟展示 Beamer 源稿与成品 PDF（14 页正片 + 3 页备查）
 ├── demo/                   # 离线交互演示页、现场重跑、代价敏感性与一致性核验脚本
 ├── src/                    # 核心源码（cli / core / frontend / constraints / engine / summaries / repair）
-├── examples/               # 演示样例（cycles.cpp / field_usage.cpp）
+├── examples/               # 演示样例（cycles.cpp / field_usage.cpp / symbolic_cases.cpp）
 ├── tests/                  # C++ 单元测试、Python 回归测试与声明式库摘要示例
 └── acceptance/             # 最终回归、独立未见测试、工具对照与扩展实验原始归档
 ```
