@@ -94,6 +94,8 @@ ctest --test-dir "$out" -j3 --output-on-failure
 
 > 标准 Linux 发行版若已装齐 LLVM 18 与 Z3 开发包，可直接用 `-DLLVM_ROOT=/usr/lib/llvm-18`。
 
+Linux 的 9 项第三方库集成测试按依赖可用性运行，缺少对应文件时 CTest 会显示 `Skipped`。要跑齐 33 项，请在 `build-acceptance/` 下放置 `behaviortree-4.6.2.tar.gz` 和 `spdlog-v1.14.1.tar.gz`，并解压到同目录的 `BehaviorTree.CPP-4.6.2/` 和 `spdlog-1.14.1/`。压缩包的 SHA-256 见 [injections.py](acceptance/phase8/injections.py)。将 `BOOST_SIGNALS_INCLUDE` 指向 Boost 1.82.0 中直接包含 `signals2.hpp` 的 `boost/` 目录。
+
 ### Windows / PowerShell
 
 本机验证工具链为 MinGW-w64、LLVM 与 Z3 4.13.3。若仓库路径包含中文字符，可先用 `subst` 映射到空闲英文盘符以兼容 MinGW Make：
@@ -122,6 +124,8 @@ try {
 ---
 
 ## 四、实用上手指南、快速演示与离线证据核验
+
+下文的 `python` 指 Python 3。Linux / WSL 若只有 `python3`，请同时将命令中的 `python` 和 `--oracle python` 分别换成 `python3` 和 `--oracle python3`。
 
 ### 1. 在自定义 C++17 项目中使用 `spcycle`（实用工作流与修复选型）
 
@@ -196,10 +200,10 @@ python3 cegis_replay.py --oracle python3 \
 # 第 2 轮改选 Node::b(代价 5) -> 通过所有路径的存活契约与拆环验证
 
 # (2) 尾部间接保活用例 tail_cegis.cpp（使用跨平台通用编译驱动 demo/compile_oracle.py，Linux 与 Windows 通用）：
-# Windows PowerShell 请将下方 "$out/spcycle" 换为 build/win/spcycle.exe，续行符 \ 换为 `
-python -B demo/compile_oracle.py --init-db build/tail_db acceptance/m3-fifth/inputs/tail_cegis.cpp \
+# Windows PowerShell 请将下方 python3 换为 python，"$out/spcycle" 换为 build/win/spcycle.exe，续行符 \ 换为 `
+python3 -B demo/compile_oracle.py --init-db build/tail_db acceptance/m3-fifth/inputs/tail_cegis.cpp \
   include:acceptance/m3-fifth/inputs
-python -B cegis_replay.py --oracle python \
+python3 -B cegis_replay.py --oracle python3 \
   --oracle-arg demo/compile_oracle.py \
   --oracle-arg acceptance/m3-fifth/inputs/tail_cegis.cpp \
   --oracle-arg define:M5_NATIVE \
@@ -217,7 +221,8 @@ python -B cegis_replay.py --oracle python \
 **演示 C：声明式库摘要与函数出口清理合成**（[tests/m3_library.json](tests/m3_library.json)）
 
 ~~~bash
-"$out/spcycle" -p "$out" --entry summarized_dispatch_cycle \
+out=build/linux
+"$out/spcycle" -p "$out" --entry multi_summary \
   --library-summaries tests/m3_library.json --repair exit-reset --format json \
   "$PWD/tests/m3_callbacks.cpp"
 ~~~

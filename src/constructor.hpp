@@ -1,4 +1,5 @@
 #pragma once
+#include "summaries/callback_protocol.hpp"
 
 // libclang represents an elidable C++11 handle prvalue copy as an anonymous
 // CallExpr. Only accept a single same-type prvalue from a resolved producer.
@@ -44,6 +45,78 @@ inline CXType value_type(CXType t) {
 inline Cursor default_argument(Cursor param) {
     auto parts=children(param);
     return !parts.empty() && clang_isExpression(parts.back().kind) ? parts.back() : clang_getNullCursor();
+}
+
+// Strip only list wrappers and standard smart-pointer constructors. A call
+// returning an empty handle can still have effects and must not be skipped.
+inline bool passive_member_initializer(Cursor expr) {
+    for (;;) {
+        auto init=expression_call(expr);
+        auto temporary=elided_handle_value(init);
+        if (!clang_Cursor_isNull(temporary)) init=temporary;
+        if (init.kind==CXCursor_InitListExpr) {
+            auto items=children(init);
+            if (items.empty()) return true;
+            if (items.size()!=1) return false;
+            expr=items.front();
+            continue;
+        }
+        if (init.kind==CXCursor_CallExpr && clang_getCursorReferenced(init).kind==CXCursor_Constructor &&
+            (pointer_kind(init)=="shared_ptr" || pointer_kind(init)=="weak_ptr")) {
+            int count=clang_Cursor_getNumArguments(init);
+            if (!count) return true;
+            if (count!=1) return false;
+            expr=clang_Cursor_getArgument(init,0);
+            continue;
+        }
+        return init.kind==CXCursor_IntegerLiteral || init.kind==CXCursor_CXXBoolLiteralExpr ||
+               init.kind==CXCursor_FloatingLiteral || init.kind==CXCursor_CharacterLiteral ||
+               init.kind==CXCursor_CXXNullPtrLiteralExpr;
+    }
+}
+
+// A bare allocation is sound only when constructing and destroying the entire
+// object needs no ownership transfers beyond releasing its modeled fields.
+inline void validate_default_allocation(CXType type, std::set<std::string>& checked) {
+    type=clang_getCanonicalType(type);
+    if ((type.kind>=CXType_Bool && type.kind<=CXType_LongDouble) ||
+        type.kind==CXType_Pointer || type.kind==CXType_Enum) return;
+    if (type.kind==CXType_ConstantArray)
+        return validate_default_allocation(clang_getArrayElementType(type),checked);
+    auto kind=pointer_kind(type);
+    if (kind=="shared_ptr" || kind=="weak_ptr") return;
+    auto record=clang_getCursorDefinition(clang_getTypeDeclaration(type));
+    if (clang_Cursor_isNull(record) ||
+        (record.kind!=CXCursor_StructDecl && record.kind!=CXCursor_ClassDecl) ||
+        !clang_Cursor_isNull(clang_getSpecializedCursorTemplate(record)))
+        throw std::runtime_error("unsupported default constructor type");
+    auto id=field_id(record);
+    if (!id.empty() && checked.count(id)) return;
+    for (auto member:children(record)) {
+        if (member.kind==CXCursor_CXXBaseSpecifier)
+            throw std::runtime_error("unsupported default constructor base class");
+        if (member.kind==CXCursor_Destructor && !clang_CXXMethod_isDefaulted(member))
+            throw std::runtime_error("unsupported destructor of "+name(record));
+        if (member.kind==CXCursor_FunctionTemplate && name(member)==name(record))
+            throw std::runtime_error("unsupported constructor template");
+        if (member.kind==CXCursor_Constructor && clang_CXXConstructor_isDefaultConstructor(member) &&
+            !clang_CXXMethod_isDefaulted(member)) {
+            // Even an empty body can have default arguments or a mem-initializer.
+            auto parts=children(clang_getCursorDefinition(member));
+            if (parts.size()!=1 || parts.front().kind!=CXCursor_CompoundStmt || !children(parts.front()).empty())
+                throw std::runtime_error("unsupported default constructor effect in "+name(record));
+        }
+        if (member.kind!=CXCursor_FieldDecl) continue;
+        // An embedded, default-constructed Signals2 signal starts with no
+        // connections. The protocol tracks its slots after connect().
+        auto field_type=clang_getCursorType(member);
+        if (callback_protocol::receiver(field_type)!=callback_protocol::Receiver::BoostSignal)
+            validate_default_allocation(field_type,checked);
+        for (auto part:children(member))
+            if (clang_isExpression(part.kind) && !passive_member_initializer(part))
+                throw std::runtime_error("unsupported default member initializer for "+name(member));
+    }
+    if (!id.empty()) checked.insert(id);
 }
 inline uint64_t header_fingerprint(CXTranslationUnit tu,CXFile file) {
     size_t size=0;

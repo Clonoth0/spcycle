@@ -807,8 +807,7 @@ Value PathState::eval(Cursor expr, const Slots& locals, std::vector<unsigned> co
                         " on line "+std::to_string(position(expr,true))+": "+e.what());
                 }
             }
-            OwnerGroup obj{position(expr), context};
-            return allocate(obj);
+            return allocate(factories->default_allocation(expr,context));
         }
         if (callee.kind==CXCursor_CXXMethod && clang_CXXMethod_isStatic(callee) &&
             pointer_kind(expr)=="shared_ptr") {

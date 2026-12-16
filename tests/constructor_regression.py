@@ -74,6 +74,8 @@ struct Adjust {
     Adjust(std::shared_ptr<Derived> owner): field(owner) {}
 };
 void adjustment() {auto a=std::make_shared<Derived>(); auto g=std::make_shared<Adjust>(a);}
+// Isolate the conversion check from rejection of Derived's base classes.
+void member_conversion() {std::shared_ptr<Derived> a; auto g=std::make_shared<Adjust>(a);}
 struct Effect {
     static void retain(std::shared_ptr<Node>);
     Effect(std::shared_ptr<Node> p){retain(p);}
@@ -81,6 +83,47 @@ struct Effect {
 void unknown() {auto p=std::make_shared<Node>(); auto q=std::make_shared<Effect>(p);}
 struct Ambiguous {Ambiguous(int x){} Ambiguous(long x){}};
 void overloaded() {auto a=std::make_shared<Ambiguous>(1);}
+
+struct Maker {
+    Maker() {auto p=std::make_shared<Node>(); p->next=p;}
+};
+struct Guard {
+    std::shared_ptr<Node> n;
+    ~Guard() {n->next.reset();}
+};
+void hidden_cycle() {auto m=std::make_shared<Maker>();}
+std::shared_ptr<Maker> make_maker() {return std::make_shared<Maker>();}
+void factory_cycle() {auto m=make_maker();}
+void hidden_cleanup() {
+    auto p=std::make_shared<Node>();
+    auto g=std::make_shared<Guard>();
+    g->n=p; p->next=p;
+}
+struct Embedded {Maker member;};
+struct Initializer {std::shared_ptr<Node> child=std::make_shared<Node>();};
+struct EffectfulInit {std::shared_ptr<Node> child{(hidden_cycle(),nullptr)};};
+struct DefaultArg {DefaultArg(int x=(hidden_cycle(),0)) {}};
+void embedded() {auto p=std::make_shared<Embedded>();}
+void initialized() {auto p=std::make_shared<Initializer>();}
+void effectful_init() {auto p=std::make_shared<EffectfulInit>();}
+void default_argument() {auto p=std::make_shared<DefaultArg>();}
+struct Safe {
+    Safe()=default;
+    ~Safe()=default;
+    int count=0;
+    std::shared_ptr<Safe> next;
+};
+struct Empty {Empty() {} Safe member;};
+struct Braced {
+    int count{0};
+    std::weak_ptr<Braced> observer{};
+    std::shared_ptr<Braced> unused=nullptr;
+    std::shared_ptr<Braced> next{};
+};
+void braced_cycle() {auto p=std::make_shared<Braced>(); p->next=p;}
+void safe_cycle() {auto p=std::make_shared<Safe>(); p->next=p;}
+void safe_cleanup() {auto p=std::make_shared<Safe>(); p->next=p; p->next.reset();}
+void safe_empty() {auto p=std::make_shared<Empty>();}
 '''
 with tempfile.TemporaryDirectory() as tmp:
     base=Path(tmp)
@@ -109,8 +152,23 @@ with tempfile.TemporaryDirectory() as tmp:
                 b=snapshot(entry,last,mode)
                 obj,=[o for o in b["objects"] if o["instance"]==1]
                 assert (obj["ownership"]!="released")==alive,(entry,b)
-            for e in ("unknown","overloaded","adjustment"):
+            for e in ("unknown","overloaded"):
                 r=analyze(e,mode)
                 assert r["analysis_status"]=="inconclusive" and "constructor" in r["limitation"]
+            for e,reason in (("hidden_cycle","constructor"),("factory_cycle","constructor"),
+                             ("adjustment","base class"),("member_conversion","member pointer conversion"),
+                             ("hidden_cleanup","destructor"),("embedded","constructor"),
+                             ("effectful_init","member initializer"),
+                             ("initialized","member initializer"),("default_argument","constructor")):
+                r=analyze(e,mode)
+                # C++11 may expose an extra copy of the factory return before
+                # resolution. That expression is already conservatively rejected.
+                factory_copy=(standard=="c++11" and e=="factory_cycle" and
+                              (r["limitation"] or "").startswith("unsupported pointer expression"))
+                assert r["analysis_status"]=="inconclusive" and (factory_copy or reason in r["limitation"]), (e,standard,mode,r)
+                assert not r["diagnostics"], (e,standard,mode,r)
+            for e,count in (("safe_cycle",1),("safe_cleanup",0),("safe_empty",0),("braced_cycle",1)):
+                r=analyze(e,mode)
+                assert r["analysis_status"]=="complete" and len(r["diagnostics"])==count, (e,standard,mode,r)
 print("Mixed constructor arguments, move/copy, shared/weak fields, aliases, unsupported effects and overloads passed.")
 

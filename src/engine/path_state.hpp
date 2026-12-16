@@ -50,7 +50,15 @@
 #include "cegis.hpp"
 // Nullary forwarding functions are evaluated as a bounded stack of return calls.
 class FactorySummaries {
+    std::set<std::string> checked_default_types;
 public:
+    OwnerGroup default_allocation(Cursor call,const Context& context) {
+        try { validate_default_allocation(allocated_type(call),checked_default_types); }
+        catch (const std::runtime_error& e) {
+            throw std::runtime_error("make_shared on line "+std::to_string(position(call,true))+": "+e.what());
+        }
+        return OwnerGroup{position(call),context};
+    }
     std::set<std::string> constructor_evidence;
     std::map<std::string,StaticFactory> static_factories;
     const StaticFactory& static_summary(Cursor fn) {
@@ -92,7 +100,7 @@ public:
             if (expr.kind != CXCursor_CallExpr || clang_Cursor_getNumArguments(expr) != 0)
                 throw std::runtime_error("expected a single nullary factory return in " + name(fn));
             if (name(target) == "make_shared" && in_std(target)) {
-                return OwnerGroup{position(expr), context};
+                return default_allocation(expr,context);
             }
             if (target.kind != CXCursor_FunctionDecl) throw std::runtime_error("unsupported factory target");
             call = expr;
