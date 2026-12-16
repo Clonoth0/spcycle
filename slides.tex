@@ -234,7 +234,7 @@ void cycle_leak() {
 % Slide 4: Background III - weak_ptr & Modification Cost [1:20 - 1:55]
 % ==============================================================================
 \setsec{1.\ 背景介绍}
-\begin{frame}[fragile]{背景 III：用 \code{weak_ptr} 弱引用破环与代码修改代价}
+\begin{frame}[fragile]{背景 III：用 \code{weak_ptr} 弱引用破环}
 \vspace{0.5mm}
 \begin{columns}[T,onlytextwidth]
 \begin{column}{.53\textwidth}
@@ -273,10 +273,11 @@ if (auto p = t->b.lock()) {
 \end{column}
 \end{columns}
 
-\vspace{1.8mm}
-\strip{%
-  \textbf{修改代价来源}：字段在源码中\textbf{读取点越多}，需改写为 \code{lock()} 判空的代码就越多
-}
+
+% \vspace{1.8mm}
+% \strip{%
+%  \textbf{修改代价来源}：字段在源码中\textbf{读取点越多}，需改写为 \code{lock()} 判空的代码就越多
+% }
 \note{[1:20--1:55] 常规解法是将环上一条边（如 b）改为 weak\_ptr 弱引用：弱引用不增加强计数，函数退出时 H 计数从 1 归 0 析构，进而销毁成员 a 使 T 也归 0 释放。但如左下代码所示，weak\_ptr 不保证对象存活，原先直接用箭头访问的每一处读点都必须改写为 lock() 判空，因此读取点越多的字段修改代价越高。}
 \end{frame}
 
@@ -293,7 +294,6 @@ if (auto p = t->b.lock()) {
   \begin{itemize}\setlength{\itemsep}{1.8mm}
     \item 仅检查裸指针 \code{new / delete}
     \item 未建模 \code{shared_ptr} 引用计数与指向图
-    \item 7 个标准环基准检出率：\bad{0 / 7}
   \end{itemize}
 }
 \end{column}
@@ -301,8 +301,8 @@ if (auto p = t->b.lock()) {
 \panel{\linewidth}{%
   {\normalsize\bfseries 动态泄漏检测（LeakSanitizer）}\\[2.2mm]
   \begin{itemize}\setlength{\itemsep}{1.8mm}
-    \item \textbf{稀疏分支难命中}：\code{1/65536} 窄条件，随机/模糊测试 \bad{0 / 6}
-    \item \textbf{静态缓存不报警}：对象被静态变量持有，进程退出不视为泄漏
+    \item \textbf{稀疏分支难命中}：只能在实际执行中检查内存泄漏
+    \item \textbf{静态缓存不报警}：对象被全局/静态变量持有，不会被报告为泄露。
   \end{itemize}
 }
 \end{column}
@@ -323,18 +323,18 @@ if (auto p = t->b.lock()) {
 \vspace{0.5mm}
 \begin{columns}[T,onlytextwidth]
 \begin{column}{.53\textwidth}
-{\small\textbf{贯穿实例：\code{required_live(bool drop)}}\par}
+{\small\textbf{\code{required_live(bool drop)}}\par}
 \vspace{1.2mm}
 \begin{Verbatim}[fontsize=\footnotesize,frame=single,rulecolor=\color{RuleGray},framesep=4pt]
 struct Node {
-  shared_ptr<Node> a; // 弱化代价 1 (读点少)
-  shared_ptr<Node> b; // 弱化代价 5 (读点多)
+  shared_ptr<Node> a; // 代价 1 
+  shared_ptr<Node> b; // 代价 5 
 };
 int required_live(bool drop) {
   auto h = make_shared<Node>(); // 对象 H
   auto t = make_shared<Node>(); // 对象 T
   h->a = t; t->b = h;  // [1] 双向强引用成环
-  if (drop) t.reset(); // [2] 置空 t (计数-1)
+  if (drop) t.reset(); // [2] reset t (计数-1)
   checkpoint();        // [3] 此处要求 T 存活
   return 0;            // [4] 函数出口均须释放
 }
@@ -496,7 +496,7 @@ int required_live(bool drop) {
   \node[font=\footnotesize,text=Navy,align=left,text width=3.80cm] at (9.60,-0.15) {
     $\bullet$ \textbf{成环字段}：\code{Node::a, b}\\[2.2mm]
     $\bullet$ \textbf{触发输入}：\code{drop = false/true}\\[2.2mm]
-    $\bullet$ {\scriptsize\muted{超预算或遇未建模调用时，保守返回“未决”}}
+    $\bullet$ {\scriptsize\muted{超出运行的预算限制或遇到未建模调用时，保守返回不知道}}
   };
 \end{tikzpicture}
 \end{center}
@@ -511,7 +511,7 @@ int required_live(bool drop) {
 \stepbar{3}
 \vspace{1mm}
 \strip{%
-  \textbf{MaxSMT}（带权可满足性优化）：\textbf{硬约束}为“消除全部强环”，\textbf{优化目标}为“总修改代价最小”
+  \textbf{MaxSMT}（带权可满足性优化）：\textbf{要求}为“消除全部强环”，\textbf{优化目标}为“总修改代价最小”
 }
 \vspace{1.5mm}
 \begin{columns}[T,onlytextwidth]
@@ -540,7 +540,7 @@ int required_live(bool drop) {
   \node[obj] (T) at (1.68,-0.05) {T};
   \draw[weak,Rust] (H.18) -- node[above,font=\footnotesize\bfseries,text=Rust]{\code{a} $\to$ \code{weak_ptr}} (T.162);
   \draw[strong] (T.198) -- node[below,font=\footnotesize]{\code{b} 保持强引用} (H.-18);
-  \node[font=\scriptsize,text=Slate] at (0,-1.10) {暂不直接输出：送入下一步做全路径存活验证};
+  \node[font=\scriptsize,text=Slate] at (0,-1.10) {送入下一步做全路径存活验证};
 \end{tikzpicture}
 \end{center}
 \end{column}
@@ -589,9 +589,9 @@ int required_live(bool drop) {
   \node[font=\footnotesize\bfseries,text=Navy] at (9.62,1.44) {3.\ 冲突学习与批量剪枝};
   \node[font=\footnotesize,text=Navy,align=left,text width=3.65cm] at (9.62,-0.22) {
     $\bullet$ 原生编译运行复核反例\\[2.2mm]
-    $\bullet$ 学习冲突核：\bad{禁止弱化 \code{a}}\\[2.2mm]
+    $\bullet$ 冲突学习：\bad{禁止弱化 \code{a}}\\[2.2mm]
     $\bullet$ \textbf{批量排除}所有含 \code{a} 的组合\\
-    \quad{\scriptsize\muted{（8 字段基准：8 轮降至 2 轮）}}
+    % \quad{\scriptsize\muted{（8 字段基准：8 轮降至 2 轮）}}
   };
 \end{tikzpicture}
 \end{center}
@@ -719,7 +719,7 @@ int required_live(bool drop) {
 % Slide 15: Boundaries & Takeaway (Clean Two-Column Academic Layout) [8:20 - 9:00]
 % ==============================================================================
 \setsec{4.\ 评测与总结}
-\begin{frame}{适用边界与项目总结}
+\begin{frame}{能力边界与项目总结}
 \vspace{1mm}
 \begin{columns}[T,onlytextwidth]
 \begin{column}{.48\textwidth}
