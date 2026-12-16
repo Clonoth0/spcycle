@@ -29,7 +29,7 @@
 \newif\ifbackup
 \newcommand{\secbadge}{}
 \newcommand{\setsec}[1]{\renewcommand{\secbadge}{#1}}
-\newcommand{\totalmain}{14}
+\newcommand{\totalmain}{15}
 
 \setbeamertemplate{frametitle}{%
   \vspace{0.22cm}%
@@ -44,7 +44,7 @@
 \setbeamertemplate{footline}{%
   \leavevmode\hbox to \paperwidth{%
     \hspace{8mm}%
-    \color{Slate}\scriptsize \texttt{spcycle}\ $\cdot$\ C++ 智能指针循环引用的符号检测与安全修复%
+    \color{Slate}\scriptsize \texttt{spcycle}\ $\cdot$\ C++ 智能指针循环引用的静态检测与安全修复%
     \hfill%
     \ifbackup 备查\ \insertframenumber\else \insertframenumber\,/\,\totalmain\fi%
     \hspace{8mm}%
@@ -119,9 +119,9 @@
 \vspace{11mm}
 {\small\color{Slate}北京大学《软件分析技术》课程项目汇报\par}
 \vspace{5mm}
-{\LARGE\bfseries\color{Navy} spcycle：C++ 智能指针循环引用的\par\vspace{1.5mm}符号检测与安全修复\par}
+{\LARGE\bfseries\color{Navy} spcycle：C++ 智能指针循环引用的\par\vspace{1.5mm}静态检测与安全修复\par}
 \vspace{4mm}
-{\normalsize\color{Slate}路径敏感的强引用环检测与满足存活约束的最小代价修复\par}
+{\normalsize\color{Slate}基于符号执行的强引用环检测与满足存活约束的最小代价修复\par}
 \vspace{6mm}
 {\color{Teal}\rule{0.36\textwidth}{0.8pt}}\par
 \vspace{6mm}
@@ -137,97 +137,147 @@
 \end{frame}
 
 % ==============================================================================
-% Slide 2: Background I - Reference Counting [0:20 - 0:55]
+% Slide 2: Background I - Reference Counting [0:20 - 0:50]
 % ==============================================================================
 \setsec{1.\ 背景介绍}
-\begin{frame}{背景 I：现代 C++ 引用计数与 \code{shared_ptr}}
+\begin{frame}[fragile]{背景 I：现代 C++ 引用计数与 \code{shared_ptr}}
 
-\strip{%
-  \textbf{\code{shared_ptr} 强引用}：每个堆对象维护\textbf{强引用计数}；\good{计数归 0 时自动析构释放}，无需手动 \code{delete}
-}
-\vspace{2mm}
+\begin{Verbatim}[fontsize=\footnotesize,frame=single,rulecolor=\color{RuleGray},framesep=3.5pt]
+void demo() {
+  shared_ptr<Obj> p = make_shared<Obj>(); // [1] 创建堆对象 O，强引用计数 = 1
+  shared_ptr<Obj> q = p;                  // [2] 拷贝指针共享所有权，计数 +1 变为 2
+} // [3] 离开作用域：p、q 自动销毁，计数归 0 自动析构释放 O（无需手动 delete）
+\end{Verbatim}
+
+\vspace{2.2mm}
 \begin{center}
 \begin{tikzpicture}[>=Stealth]
   % Box 1
-  \node[stagebox,minimum width=4.0cm,minimum height=3.50cm] at (0,0) {};
-  \node[font=\footnotesize\bfseries,text=Navy] at (0,1.38) {1.\ 创建对象（计数 = 1）};
-  \node[ptr] (p1) at (0,0.65) {栈指针 \code{p}};
-  \node[heap] (o1) at (0,-0.52) {\textbf{堆对象 O}\\计数 = \textbf{1}};
+  \node[stagebox,minimum width=4.0cm,minimum height=2.92cm] at (0,0) {};
+  \node[font=\footnotesize\bfseries,text=Navy] at (0,1.15) {\code{[1]} 创建对象（计数 = 1）};
+  \node[ptr,minimum height=.44cm] (p1) at (0,0.48) {栈指针 \code{p}};
+  \node[heap,minimum height=.82cm] (o1) at (0,-0.58) {\textbf{堆对象 O}\\计数 = \textbf{1}};
   \draw[strong] (p1) -- (o1);
-  \node[font=\scriptsize,text=Slate] at (0,-1.38) {\code{p = make_shared()}};
 
   \draw[->,thick,Slate] (2.12,0) -- (2.60,0);
 
   % Box 2
-  \node[stagebox,minimum width=4.05cm,minimum height=3.50cm] at (4.75,0) {};
-  \node[font=\footnotesize\bfseries,text=Navy] at (4.75,1.38) {2.\ 共享所有权（计数 +1）};
-  \node[ptr] (p2) at (3.85,0.65) {栈指针 \code{p}};
-  \node[ptr] (q2) at (5.65,0.65) {栈指针 \code{q}};
-  \node[heap] (o2) at (4.75,-0.52) {\textbf{堆对象 O}\\计数 = \textbf{2}};
+  \node[stagebox,minimum width=4.05cm,minimum height=2.92cm] at (4.75,0) {};
+  \node[font=\footnotesize\bfseries,text=Navy] at (4.75,1.15) {\code{[2]} 共享所有权（计数 = 2）};
+  \node[ptr,minimum height=.44cm] (p2) at (3.85,0.48) {栈指针 \code{p}};
+  \node[ptr,minimum height=.44cm] (q2) at (5.65,0.48) {栈指针 \code{q}};
+  \node[heap,minimum height=.82cm] (o2) at (4.75,-0.58) {\textbf{堆对象 O}\\计数 = \textbf{2}};
   \draw[strong] (p2) -- (o2);
   \draw[strong] (q2) -- (o2);
-  \node[font=\scriptsize,text=Slate] at (4.75,-1.38) {\code{q = p;}};
 
   \draw[->,thick,Slate] (6.90,0) -- (7.38,0);
 
   % Box 3
-  \node[stagebox,minimum width=4.20cm,minimum height=3.50cm] at (9.60,0) {};
-  \node[font=\footnotesize\bfseries,text=Teal] at (9.60,1.38) {3.\ 离开作用域（归 0 释放）};
-  \node[deadptr] (p3) at (8.68,0.65) {\code{p} 销毁};
-  \node[deadptr] (q3) at (10.52,0.65) {\code{q} 销毁};
-  \node[heap,dashed,draw=Teal,text=Teal] (o3) at (9.60,-0.52) {\textbf{堆对象 O}\\计数 = \textbf{0} $\Rightarrow$ 释放};
+  \node[stagebox,minimum width=4.20cm,minimum height=2.92cm] at (9.60,0) {};
+  \node[font=\footnotesize\bfseries,text=Teal] at (9.60,1.15) {\code{[3]} 离开作用域（归 0 释放）};
+  \node[deadptr,minimum height=.44cm] (p3) at (8.68,0.48) {\code{p} 销毁};
+  \node[deadptr,minimum height=.44cm] (q3) at (10.52,0.48) {\code{q} 销毁};
+  \node[heap,minimum height=.82cm,dashed,draw=Teal,text=Teal] (o3) at (9.60,-0.50) {\textbf{堆对象 O}\\计数 = \textbf{0} $\Rightarrow$ 释放};
   \draw[densely dashed,RuleGray] (p3) -- (o3);
   \draw[densely dashed,RuleGray] (q3) -- (o3);
-  \node[font=\scriptsize,text=Slate] at (9.60,-1.38) {内部成员指针随之销毁};
+  \node[font=\scriptsize,text=Slate] at (9.60,-1.18) {内部成员指针亦随之销毁};
 \end{tikzpicture}
 \end{center}
-\note{[0:20--0:55] C++ 不含运行时垃圾回收，现代 C++ 常用 shared\_ptr 管理堆对象：创建时强引用计数为 1，拷贝指针共享所有权时计数加 1；当栈指针离开作用域或调用 reset() 时计数减 1。计数归零后对象自动析构释放，其内部持有的成员智能指针也会一并销毁。}
+\note{[0:20--0:50] C++ 不含运行时垃圾回收，现代 C++ 常用 shared\_ptr 管理堆对象：如上方代码所示，make\_shared 创建对象时强引用计数为 1；拷贝指针 q = p 时计数变为 2；离开花括号作用域时栈指针自动销毁，计数归零即自动释放堆对象，无需手写 delete。}
 \end{frame}
 
 % ==============================================================================
-% Slide 3: Background II - Cycle Leak & weak_ptr [0:55 - 1:35]
+% Slide 3: Background II - Cycle Leak [0:50 - 1:20]
 % ==============================================================================
 \setsec{1.\ 背景介绍}
-\begin{frame}{背景 II：循环引用阻碍计数归零，需用 \code{weak_ptr} 破环}
+\begin{frame}[fragile]{背景 II：双向强引用阻碍计数归零，导致内存泄漏}
 \vspace{1mm}
 \begin{columns}[T,onlytextwidth]
-\begin{column}{.48\textwidth}
+\begin{column}{.53\textwidth}
+{\small\textbf{代码示例：两个对象互相强持有}\par}
+\vspace{1.5mm}
+\begin{Verbatim}[fontsize=\footnotesize,frame=single,rulecolor=\color{RuleGray},framesep=4pt]
+struct Node {
+  shared_ptr<Node> a, b; // 强引用成员
+};
+void cycle_leak() {
+  auto h = make_shared<Node>(); // H 计数 = 1
+  auto t = make_shared<Node>(); // T 计数 = 1
+  h->a = t;                     // T 计数 = 2
+  t->b = h;                     // H 计数 = 2
+} // h, t 销毁各减 1：H, T 计数剩 1 -> 泄漏
+\end{Verbatim}
+\end{column}
+
+\begin{column}{.44\textwidth}
 \centering
-{\small\bad{问题：双向强引用导致内存泄漏}\par}
-\vspace{1.8mm}
+{\small\bad{退出作用域后的内存状态}\par}
+\vspace{1.5mm}
 \begin{tikzpicture}[>=Stealth]
-  \node[stagebox,minimum width=6.40cm,minimum height=4.40cm] at (2.2,-1.15) {};
-  \node[deadptr] (h) at (0.65,0.42) {栈 \code{h} 销毁};
-  \node[deadptr] (t) at (3.75,0.42) {栈 \code{t} 销毁};
-  \node[heap,draw=Rust] (H) at (0.65,-1.22) {\textbf{对象 H}\\\bad{计数 = 1}};
-  \node[heap,draw=Rust] (T) at (3.75,-1.22) {\textbf{对象 T}\\\bad{计数 = 1}};
+  \node[stagebox,minimum width=6.15cm,minimum height=4.15cm] at (2.2,-1.12) {};
+  \node[deadptr] (h) at (0.72,0.36) {栈 \code{h} 销毁};
+  \node[deadptr] (t) at (3.68,0.36) {栈 \code{t} 销毁};
+  \node[heap,draw=Rust] (H) at (0.72,-1.18) {\textbf{对象 H}\\\bad{计数 = 1}};
+  \node[heap,draw=Rust] (T) at (3.68,-1.18) {\textbf{对象 T}\\\bad{计数 = 1}};
   \draw[densely dashed,RuleGray] (h) -- (H);
   \draw[densely dashed,RuleGray] (t) -- (T);
   \draw[strong,Rust] (H) to[bend left=22] node[above,font=\footnotesize]{成员 \code{a}（强）} (T);
   \draw[strong,Rust] (T) to[bend left=22] node[below,font=\footnotesize]{成员 \code{b}（强）} (H);
-  \node[font=\footnotesize,text=Navy,align=center] at (2.2,-2.72) {函数退出后外部已不可达，但彼此强持有\\\bad{计数恒为 1，无法析构释放}};
+  \node[font=\footnotesize,text=Navy,align=center] at (2.2,-2.58) {外部已不可达，但彼此强持有\\\bad{计数恒为 1，无法析构释放}};
 \end{tikzpicture}
 \end{column}
+\end{columns}
+\note{[0:50--1:20] 引用计数的典型缺陷是循环引用：看左侧代码，创建对象 H 与 T 时计数各为 1，执行 h->a = t 与 t->b = h 互相强持有后，两者计数均升为 2。函数退出时栈指针 h、t 销毁各减 1，H 与 T 的计数仍剩 1，外部已无法访问却永远无法释放，造成内存泄漏。}
+\end{frame}
 
-\begin{column}{.48\textwidth}
+% ==============================================================================
+% Slide 4: Background III - weak_ptr & Modification Cost [1:20 - 1:55]
+% ==============================================================================
+\setsec{1.\ 背景介绍}
+\begin{frame}[fragile]{背景 III：用 \code{weak_ptr} 弱引用破环与代码修改代价}
+\vspace{0.5mm}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.53\textwidth}
+{\small\textbf{代码示例：弱化字段 \code{b} 与读取判空}\par}
+\vspace{1.2mm}
+\begin{Verbatim}[fontsize=\footnotesize,frame=single,rulecolor=\color{RuleGray},framesep=4pt]
+struct Node {
+  shared_ptr<Node> a; // 强引用（增加计数）
+  weak_ptr<Node>   b; // 弱引用（不增加计数）
+};
+
+// 弱引用不保活，每处读取均须 lock() 判空
+// 改前（强引用）：t->b->work();
+if (auto p = t->b.lock()) {
+  p->work();
+}
+\end{Verbatim}
+\end{column}
+
+\begin{column}{.44\textwidth}
 \centering
-{\small\good{常规解法：将环上一条边改为 \code{weak_ptr}}\par}
-\vspace{1.8mm}
+{\small\good{退出作用域后的级联释放}\par}
+\vspace{1.2mm}
 \begin{tikzpicture}[>=Stealth]
-  \node[stagebox,minimum width=6.40cm,minimum height=4.40cm] at (2.2,-1.15) {};
-  \node[deadptr] (h2) at (0.65,0.42) {栈 \code{h} 销毁};
-  \node[deadptr] (t2) at (3.75,0.42) {栈 \code{t} 销毁};
-  \node[heap,draw=Teal] (H2) at (0.65,-1.22) {\textbf{对象 H}\\计数 $1\to 0$};
-  \node[heap,draw=Teal] (T2) at (3.75,-1.22) {\textbf{对象 T}\\计数 $2\to 1\to 0$};
+  \node[stagebox,minimum width=6.15cm,minimum height=4.00cm] at (2.2,-1.08) {};
+  \node[deadptr] (h2) at (0.72,0.36) {栈 \code{h} 销毁};
+  \node[deadptr] (t2) at (3.68,0.36) {栈 \code{t} 销毁};
+  \node[heap,draw=Teal] (H2) at (0.72,-1.14) {\textbf{对象 H}\\计数 $1\to 0$};
+  \node[heap,draw=Teal] (T2) at (3.68,-1.14) {\textbf{对象 T}\\计数 $2\to 1\to 0$};
   \draw[densely dashed,RuleGray] (h2) -- (H2);
   \draw[densely dashed,RuleGray] (t2) -- (T2);
   \draw[strong] (H2) to[bend left=22] node[above,font=\footnotesize]{成员 \code{a}（强）} (T2);
   \draw[weak] (T2) to[bend left=22] node[below,font=\footnotesize,text=Teal]{\code{b} 弱引用（不计数）} (H2);
-  \node[font=\footnotesize,text=Navy,align=center] at (2.2,-2.72) {\good{H 归 0 析构} $\to$ 销毁 \code{a} $\to$ \good{T 归 0 析构}\\{\scriptsize\muted{弱引用不保活，每处读取均须判空（引入修改代价）}}};
+  \node[font=\footnotesize,text=Navy,align=center] at (2.2,-2.52) {\good{H 归 0 析构} $\to$ 销毁 \code{a} $\to$ \good{T 归 0 析构}};
 \end{tikzpicture}
 \end{column}
 \end{columns}
-\note{[0:55--1:35] 引用计数的典型缺陷是循环引用：若 H 与 T 通过成员指针互相强持有，函数退出后栈指针销毁，但两者计数均为 1，导致内存泄漏。常规解法是将环上一条边改为 weak\_ptr 弱引用——弱引用不增加强计数，但也不保证目标存活，每次读取点都必须改为调用 lock() 并判空，因此不同字段具有不同的代码修改成本。}
+
+\vspace{1.8mm}
+\strip{%
+  \textbf{修改代价来源}：字段在源码中\textbf{读取点越多}，需改写为 \code{lock()} 判空的代码就越多
+}
+\note{[1:20--1:55] 常规解法是将环上一条边（如 b）改为 weak\_ptr 弱引用：弱引用不增加强计数，函数退出时 H 计数从 1 归 0 析构，进而销毁成员 a 使 T 也归 0 释放。但如左下代码所示，weak\_ptr 不保证对象存活，原先直接用箭头访问的每一处读点都必须改写为 lock() 判空，因此读取点越多的字段修改代价越高。}
 \end{frame}
 
 % ==============================================================================
@@ -311,7 +361,7 @@ int required_live(bool drop) {
 % Slide 6: Big Picture - 4-Step Closed Loop [2:55 - 3:30]
 % ==============================================================================
 \setsec{3.\ 方法与实例}
-\begin{frame}{总体方法：符号执行检测与反例引导修复（CEGIS）闭环}
+\begin{frame}{总体方法：基于符号执行的检测与反例引导修复（CEGIS）闭环}
 \vspace{2.5mm}
 \begin{center}
 \begin{tikzpicture}[>=Stealth,
@@ -703,7 +753,7 @@ int required_live(bool drop) {
 \begin{center}
 {\normalsize\color{Navy}\bfseries 谢谢各位老师与同学，欢迎提问与指正！}
 \end{center}
-\note{[8:20--9:00] 最后说明适用边界：当独立条件分支达到 11 个时会触及一万状态上限并保守返回未决；目前建模范围限于单文件同步代码，尚未覆盖多线程并发与虚函数多态，字段弱化与出口清理也还处于分别寻优阶段。总结而言，spcycle 将路径敏感符号检测、MaxSMT 最小代价选边与 CEGIS 存活验证结合为完整闭环，在保证零误修的前提下实现了 C++ 智能指针循环引用的自动修复。汇报完毕，谢谢大家，欢迎老师和同学们提问指正！}
+\note{[8:20--9:00] 最后说明适用边界：当独立条件分支达到 11 个时会触及一万状态上限并保守返回未决；目前建模范围限于单文件同步代码，尚未覆盖多线程并发与虚函数多态，字段弱化与出口清理也还处于分别寻优阶段。总结而言，spcycle 将路径敏感符号执行、MaxSMT 最小代价选边与 CEGIS 存活验证结合为完整闭环，在保证零误修的前提下实现了 C++ 智能指针循环引用的自动修复。汇报完毕，谢谢大家，欢迎老师和同学们提问指正！}
 \end{frame}
 
 % ==============================================================================
