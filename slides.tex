@@ -246,7 +246,7 @@ struct Node {
   weak_ptr<Node>   b; // 弱引用（不增加计数）
 };
 
-// 弱引用不保活，每处读取均须 lock() 判空
+// 弱引用不保证对象存在，每处读取均须 lock() 判空
 // 改前（强引用）：t->b->work();
 if (auto p = t->b.lock()) {
   p->work();
@@ -334,9 +334,9 @@ int required_live(bool drop) {
   auto h = make_shared<Node>(); // 对象 H
   auto t = make_shared<Node>(); // 对象 T
   h->a = t; t->b = h;  // [1] 双向强引用成环
-  if (drop) t.reset(); // [2] reset t (计数-1)
-  checkpoint();        // [3] 此处要求 T 存活
-  return 0;            // [4] 函数出口均须释放
+  if (drop) t.reset(); // [2] T 计数 -1
+  checkpoint();        // [3] 要求此处 T 存活
+  return 0;            // [4] 要求出口处均释放
 }
 \end{Verbatim}
 \end{column}
@@ -344,13 +344,13 @@ int required_live(bool drop) {
 \begin{column}{.44\textwidth}
 \vspace{3mm}
 \panel{\linewidth}{%
-  {\normalsize\bfseries 修复面临的权衡}\\[2mm]
+  {\normalsize\bfseries 修复面临的问题}\\[2mm]
   \begin{itemize}\setlength{\itemsep}{1.8mm}
     \item \textbf{代价不同}：\code{a} 改动少（代价 1），\code{b} 改动多（代价 5）
     \item \textbf{存活风险}：若选代价更小的 \code{a} 改为弱引用，\code{drop=true} 置空 \code{t} 后，\code{T} 能否活到 \code{[3]}？
   \end{itemize}
   \vspace{2mm}
-  {\footnotesize\color{Slate}目标：求得\good{不提前析构、无泄漏且代价最小}的方案。}
+  {\footnotesize\color{Slate}目标：\good{不提前析构、无泄漏且代价最小}的方案。}
 }
 \end{column}
 \end{columns}
@@ -492,7 +492,7 @@ int required_live(bool drop) {
 
   % Stage 3
   \node[stagebox,minimum width=4.25cm,minimum height=3.45cm] at (9.60,0) {};
-  \node[font=\footnotesize\bfseries,text=Navy] at (9.60,1.35) {3.\ 导出诊断与具体见证};
+  \node[font=\footnotesize\bfseries,text=Navy] at (9.60,1.35) {3.\ 导出诊断与具体实例};
   \node[font=\footnotesize,text=Navy,align=left,text width=3.80cm] at (9.60,-0.15) {
     $\bullet$ \textbf{成环字段}：\code{Node::a, b}\\[2.2mm]
     $\bullet$ \textbf{触发输入}：\code{drop = false/true}\\[2.2mm]
@@ -589,7 +589,7 @@ int required_live(bool drop) {
   \node[font=\footnotesize\bfseries,text=Navy] at (9.62,1.44) {3.\ 冲突学习与批量剪枝};
   \node[font=\footnotesize,text=Navy,align=left,text width=3.65cm] at (9.62,-0.22) {
     $\bullet$ 原生编译运行复核反例\\[2.2mm]
-    $\bullet$ 冲突学习：\bad{禁止弱化 \code{a}}\\[2.2mm]
+    $\bullet$ 冲突学习：\bad{弱化 \code{a} 一定不可行}\\[2.2mm]
     $\bullet$ \textbf{批量排除}所有含 \code{a} 的组合\\
     % \quad{\scriptsize\muted{（8 字段基准：8 轮降至 2 轮）}}
   };
@@ -645,9 +645,9 @@ int required_live(bool drop) {
 % Slide 13: NEW Dedicated Visual Explanation of Exit-Reset [6:55 - 7:35]
 % ==============================================================================
 \setsec{3.\ 方法与实例}
-\begin{frame}{互补修复模式：函数出口显式置空（\code{--repair exit-reset}）}
+\begin{frame}{互补修复模式：函数出口处显式 reset（\code{--repair exit-reset}）}
 \strip{%
-  \textbf{问题}：若运行期 \code{H} 与 \code{T} 均需对方保活，\bad{改任一字段为 \code{weak_ptr} 都会提前析构}\ $\Rightarrow$\ \textbf{运行期不改类型，退出前置空断环}
+  \textbf{问题}：若运行期 \code{H} 与 \code{T} 均需保证对象存在，\bad{改任一字段为 \code{weak_ptr} 都会提前析构}\ $\Rightarrow$\ \textbf{运行期不改类型，退出前 reset 手动断环}
 }
 \vspace{1.8mm}
 \begin{center}
@@ -684,7 +684,7 @@ int required_live(bool drop) {
 \end{tikzpicture}
 \end{center}
 \vspace{1mm}
-{\footnotesize\color{Slate}\centering Z3 从少到多搜索最少条数的 \code{reset()} 置空语句，自动插桩并重跑全路径验证后输出补丁。\par}
+{\footnotesize\color{Slate}\centering Z3 从少到多搜索最少条数的 \code{reset()} 语句，自动插桩并重跑全路径验证后输出修复方式。\par}
 \note{[6:55--7:35] 如果遇到更严格的情况——比如另一条分支会提前重置 h，导致无论把 a 还是 b 改成 weak\_ptr 都会引发提前析构，此时修改字段类型已经无解。为此 spcycle 提供了互补的“函数出口显式清理”模式（exit-reset）：结构体字段仍然保持 shared\_ptr 不变，保证整个函数执行期间都不会提前析构；等到函数末尾右花括号退出前，自动合成插入最少条数的 if (h) h->a.reset() 手动剪断强边，离开作用域时两个对象即可正常归零释放。}
 \end{frame}
 
@@ -710,7 +710,7 @@ int required_live(bool drop) {
 
 \vspace{2.5mm}
 \strip{%
-  \textbf{开源项目历史缺陷验证}（\texttt{VKarpick/checkers}，\texttt{26431bc}）$\cdot$ 自动拒绝弱化 \texttt{child}（防提前析构）并选中 \texttt{parent}，与原提交一致
+  \textbf{开源项目历史缺陷验证}（\texttt{VKarpick/checkers}，能够自动检测问题并给出正确修复方案，与原提交一致
 }
 \note{[7:35--8:20] 汇总四组实验评测结果：第一，在 36 个多分支程序上路径敏感检测全部正确且零误报；第二，在 14 对扩展基准上，随机测试未能命中的 1/65536 稀疏分支和静态缓存超期全部检出；第三，在 27 个可修任务上全部求得满足契约的最小代价解且零误修，而仅取首轮最小代价解只有 15 例安全；第四，在 spdlog、Boost.Signals2、BehaviorTree.CPP 三大开源库及 15 对独立未见测试集上均通过重编译与运行验证，开源跳棋历史缺陷的选边结果也与原提交一致。}
 \end{frame}
