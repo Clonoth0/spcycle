@@ -1,7 +1,8 @@
 % !TeX program = xelatex
-% spcycle 课程汇报，15 页主讲内容和 3 页备查。使用 XeLaTeX 编译两遍。
+% spcycle 蓝青版。使用 XeLaTeX 编译两遍。
 \documentclass[UTF8,aspectratio=169,11pt,fontset=none]{ctexbeamer}
 \usepackage{booktabs,tabularx,array,tikz,fancyvrb,amsmath,amssymb}
+\usepackage{colortbl}
 \usetikzlibrary{arrows.meta,positioning,calc,plotmarks,fit,backgrounds}
 
 % 中文正文和代码注释使用同一种黑体。无系统字体时保留 TeX Live 字体。
@@ -20,85 +21,103 @@
 \XeTeXgenerateactualtext=1
 \linespread{1.07}
 
-% 标题与引导信息用蓝色，错误和验证结果用红、绿两色。
-\definecolor{Navy}{HTML}{17365D}
-\definecolor{Ink}{HTML}{202124}
-\definecolor{Accent}{HTML}{2457A7}
-\definecolor{Success}{HTML}{167044}
-\definecolor{Failure}{HTML}{B4232C}
-\definecolor{Slate}{HTML}{59636E}
-\definecolor{RuleGray}{HTML}{D5D9DF}
-\definecolor{PanelGray}{HTML}{F5F6F8}
-
+% 保留 Beamer 默认版式，颜色区分标题、引用类型与验证结果。
+\usetheme{default}
 \usefonttheme{professionalfonts}
+\definecolor{Ink}{HTML}{202A35}
+\definecolor{Navy}{HTML}{173B61}
+\definecolor{Blue}{HTML}{205BA2}
+\definecolor{Accent}{HTML}{00756F}
+\definecolor{Failure}{HTML}{AC332C}
+\definecolor{Slate}{HTML}{516173}
+\definecolor{RuleGray}{HTML}{A0B1BF}
+\definecolor{CodePaper}{HTML}{F2F6FA}
+\definecolor{ObjectPaper}{HTML}{EAF3FC}
 \setbeamercolor{normal text}{fg=Ink,bg=white}
-\setbeamercolor{structure}{fg=Accent}
+\setbeamercolor{structure}{fg=Navy}
+\setbeamercolor{itemize item}{fg=Accent}
 \setbeamercolor{frametitle}{fg=Navy}
-\setbeamercolor{footline}{fg=Slate,bg=white}
-\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamercolor{page number in head/foot}{fg=Slate}
 \setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize item}{\raisebox{.12ex}{\small$\bullet$}}
+\setbeamertemplate{footline}[frame number]
+\addtobeamertemplate{footline}{}{\vskip1.2mm}
+\setbeamertemplate{page number in head/foot}[appendixframenumber]
+\setbeamerfont{page number in head/foot}{size=\scriptsize}
+\setbeamerfont{frametitle}{size={\fontsize{16}{20}},series=\bfseries}
+\setbeamertemplate{frametitle}[default][left,leftskip=5mm]
+\addtobeamertemplate{frametitle}{\vspace{1.3mm}}{}
 \setbeamersize{text margin left=8mm,text margin right=8mm}
-\setbeamertemplate{itemize item}{\color{Accent}$\bullet$}
-\setbeamertemplate{itemize subitem}{\color{Slate}--}
 
-\newcommand{\totalmain}{15}
-\setbeamertemplate{frametitle}{%
-  \vspace{2.2mm}%
-  {\usebeamerfont{frametitle}\insertframetitle\par}
-  \vspace{-1mm}{\color{RuleGray}\rule{\textwidth}{0.5pt}}\par
-}
-\setbeamertemplate{footline}{%
-  \hbox to \paperwidth{\hfill\color{Slate}\scriptsize
-    \insertframenumber\ifnum\value{framenumber}>\totalmain\else\,/\,\totalmain\fi
-    \hspace{8mm}}\vskip2.4mm
+\title{spcycle}
+\subtitle{基于符号执行的 C++ 智能指针循环引用检测与修复}
+\author{北京大学《软件分析技术》课程项目}
+\date{\href{https://github.com/Clonoth0/spcycle}{\texttt{github.com/Clonoth0/spcycle}}}
+\setbeamerfont{title}{size={\fontsize{32}{37}},series=\bfseries}
+\setbeamerfont{subtitle}{size={\fontsize{15}{20}},series=\mdseries}
+\setbeamercolor{title}{fg=Navy}
+\setbeamercolor{subtitle}{fg=Ink}
+\setbeamercolor{date}{fg=Accent}
+\setbeamerfont{date}{size=\small}
+
+\setbeamertemplate{title page}{%
+  \raggedright
+  \vspace*{8mm}
+  {\color{Slate}\insertauthor\par}
+  \vspace{13mm}
+  {\usebeamerfont{title}\usebeamercolor[fg]{title}\inserttitle\par}
+  \vspace{3mm}
+  {\usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\insertsubtitle\par}
+  \vfill
+  {\usebeamerfont{date}\usebeamercolor[fg]{date}\insertdate\par}
+  \vspace*{8mm}
 }
 \setbeamertemplate{note page}[plain]
 \setbeameroption{hide notes}
 % ---- 辅助宏 ----
-\newcommand{\key}[1]{\textcolor{Accent}{\textbf{#1}}}
+\newcommand{\key}[1]{\textcolor{Blue}{\textbf{#1}}}
 \newcommand{\heading}[1]{\textcolor{Navy}{\textbf{#1}}}
-\newcommand{\good}[1]{\textcolor{Success}{\textbf{#1}}}
+\newcommand{\good}[1]{\textcolor{Accent}{\textbf{#1}}}
 \newcommand{\bad}[1]{\textcolor{Failure}{\textbf{#1}}}
 \newcommand{\muted}[1]{\textcolor{Slate}{#1}}
 \newcommand{\code}[1]{\texttt{\detokenize{#1}}}
 
-% 同一宽度的代码区，保留 Verbatim 的缩进和空格。
+% 仅代码区使用底色。图中的对象节点单独着色。
 \newsavebox{\snippet}
 \newenvironment{codeblock}{%
   \setlength{\fboxsep}{4pt}%
   \begin{lrbox}{\snippet}\begin{minipage}{\dimexpr\linewidth-2\fboxsep\relax}%
+  \renewcommand{\FancyVerbFormatLine}[1]{\formatcode##1//\endlinecode}%
 }{%
   \end{minipage}\end{lrbox}%
-  \noindent\colorbox{PanelGray}{\usebox{\snippet}}\par
+  \noindent\colorbox{CodePaper}{\usebox{\snippet}}\par
 }
-\newcommand{\strip}[1]{\par\begingroup\centering\small #1\par\endgroup}
+\def\formatcode#1//#2\endlinecode{%
+  #1\if\relax\detokenize{#2}\relax\else
+    \textcolor{Slate}{//\commenttext#2\endlinecode}%
+  \fi}
+\def\commenttext#1//\endlinecode{#1}
+\newcommand{\strip}[1]{\par\begingroup\raggedright\small #1\par\endgroup}
 \newcommand{\panel}[2]{\begin{minipage}[t]{#1}\raggedright\small #2\end{minipage}}
 
 \tikzset{
-  stagebox/.style={fill=PanelGray,draw=none,inner sep=0pt},
-  ptr/.style={draw=Slate,fill=white,rounded corners=1pt,minimum width=1.30cm,minimum height=.50cm,font=\footnotesize\bfseries,align=center},
+  stagebox/.style={fill=none,draw=none,inner sep=0pt},
+  ptr/.style={draw=Slate,fill=white,minimum width=1.30cm,minimum height=.50cm,font=\footnotesize\bfseries,align=center},
   deadptr/.style={draw=RuleGray,dashed,fill=white,text=Slate,minimum width=1.30cm,minimum height=.50cm,font=\footnotesize,align=center},
-  heap/.style={draw=Slate,fill=white,rounded corners=1pt,minimum width=2.20cm,minimum height=.92cm,font=\footnotesize,align=center,semithick},
-  obj/.style={circle,draw=Slate,fill=white,minimum size=9.0mm,semithick,font=\normalsize\bfseries},
-  strong/.style={-{Stealth[length=2.2mm]},thick,Ink},
+  heap/.style={draw=Blue,fill=ObjectPaper,text=Navy,minimum width=2.20cm,minimum height=.92cm,font=\footnotesize,align=center,semithick},
+  obj/.style={circle,draw=Blue,fill=ObjectPaper,text=Navy,minimum size=9.0mm,semithick,font=\normalsize\bfseries},
+  strong/.style={-{Stealth[length=2.2mm]},thick,Navy},
   weak/.style={-{Stealth[length=2.2mm]},thick,densely dashed,Accent}
 }
 
 \begin{document}
 
+\arrayrulecolor{RuleGray}
 % ==============================================================================
 % 1  封面
 % ==============================================================================
-\begin{frame}[plain]
-\vspace{10mm}
-{\small\color{Slate}北京大学《软件分析技术》课程项目\par}
-\vspace{13mm}
-{\fontsize{29}{34}\selectfont\bfseries\color{Accent}spcycle\par}
-\vspace{3mm}
-{\Large\bfseries\color{Navy}基于符号执行的 C++ 智能指针循环引用检测与修复\par}
-\vfill
-{\small\color{Slate}\href{https://github.com/Clonoth0/spcycle}{\code{github.com/Clonoth0/spcycle}}\par}
-\vspace{7mm}
+\begin{frame}[plain,t]
+\titlepage
 \note{[0:00--0:20] 各位老师、同学好。今天汇报的项目是 spcycle，一个针对 C++ 智能指针的循环引用检测与修复工具。将强引用改为弱引用可以消除循环引用，但也可能导致对象提前析构。这个项目关注的是，如何在消除泄漏的同时，保证程序使用对象时它仍然有效。}
 \end{frame}
 
@@ -141,10 +160,10 @@ void demo() {
 
   % Box 3
   \node[stagebox,minimum width=4.20cm,minimum height=3.10cm] at (9.60,0) {};
-  \node[font=\footnotesize\bfseries,text=Success] at (9.60,1.15) {\code{[3]} 离开作用域};
+  \node[font=\footnotesize\bfseries,text=Accent] at (9.60,1.15) {\code{[3]} 离开作用域};
   \node[deadptr,minimum height=.44cm] (p3) at (8.68,0.48) {\code{p} 销毁};
   \node[deadptr,minimum height=.44cm] (q3) at (10.52,0.48) {\code{q} 销毁};
-  \node[heap,minimum height=.82cm,dashed,draw=Success,text=Success] (o3) at (9.60,-0.50) {\textbf{堆对象 O}\\计数 = \textbf{0} $\Rightarrow$ 释放};
+  \node[heap,minimum height=.82cm,dashed,fill=Accent!5,draw=Accent,text=Accent] (o3) at (9.60,-0.50) {\textbf{堆对象 O}\\计数 = \textbf{0} $\Rightarrow$ 释放};
   \draw[densely dashed,RuleGray] (p3) -- (o3);
   \draw[densely dashed,RuleGray] (q3) -- (o3);
   \node[font=\footnotesize,text=Slate] at (9.60,-1.27) {无需手动调用 \code{delete}};
@@ -159,7 +178,7 @@ void demo() {
 \begin{frame}[fragile]{循环引用问题}
 \vspace{1mm}
 \begin{columns}[T,onlytextwidth]
-\begin{column}{.53\textwidth}
+\begin{column}{.54\textwidth}
 {\small\heading{H 和 T 互相引用}\par}
 \vspace{1.5mm}
 \begin{codeblock}
@@ -328,24 +347,24 @@ int required_live(bool drop) {
 \begin{tikzpicture}[>=Stealth,
   pbox/.style={text width=2.93cm,align=center,inner sep=0pt,font=\footnotesize}]
   \node[pbox] (s1) at (0,0) {%
-    \muted{第一步}\\[2.5mm]
-    {\normalsize\key{符号执行 + Z3}}\\[2.5mm]
+    \textcolor{Accent}{第一步}\\[2.5mm]
+    {\normalsize\heading{符号执行 + Z3}}\\[2.5mm]
     沿可行路径追踪\\强、弱引用关系};
   \node[pbox] (s2) at (3.47,0) {%
-    \muted{第二步}\\[2.5mm]
-    {\normalsize\key{检测循环引用}}\\[2.5mm]
+    \textcolor{Accent}{第二步}\\[2.5mm]
+    {\normalsize\heading{检测循环引用}}\\[2.5mm]
     模拟局部变量析构\\查找强连通分量};
   \node[pbox] (s3) at (6.94,0) {%
-    \muted{第三步}\\[2.5mm]
-    {\normalsize\key{选择修复方案}}\\[2.5mm]
+    \textcolor{Accent}{第三步}\\[2.5mm]
+    {\normalsize\heading{选择修复方案}}\\[2.5mm]
     用 MaxSMT 求解\\最小代价断环方案};
   \node[pbox] (s4) at (11.30,0) {%
-    \muted{第四步}\\[2.5mm]
-    {\normalsize\key{验证修复方案}}\\[2.5mm]
+    \textcolor{Accent}{第四步}\\[2.5mm]
+    {\normalsize\heading{验证修复方案}}\\[2.5mm]
     检查对象是否\\提前析构或泄漏};
   \draw[->,thick,Slate] (s1) -- (s2);
   \draw[->,thick,Slate] (s2) -- (s3);
-  \draw[->,thick,Accent] (s3.10) -- node[above,font=\footnotesize]{候选解} (s4.170);
+  \draw[->,thick,Slate] (s3.10) -- node[above,font=\footnotesize]{候选解} (s4.170);
   \draw[->,thick,Slate] (s4.190) -- node[below,font=\footnotesize]{反例} (s3.-10);
 \end{tikzpicture}
 \end{center}
@@ -378,10 +397,10 @@ int required_live(bool drop) {
   \draw[strong] (T0) to[bend left=22] node[below,font=\footnotesize\bfseries]{\code{b}} (H0);
 
   % Branch box
-  \node[draw=Slate,semithick,fill=white,rounded corners=2.5pt,font=\footnotesize\bfseries,inner sep=4pt] (cond) at (3.20,0) {\code{if (drop)}};
+  \node[draw=Slate,semithick,fill=white,font=\footnotesize\bfseries,inner sep=4pt] (cond) at (3.20,0) {\code{if (drop)}};
   \draw[->,thick,Slate] (2.02,0) -- (cond);
-  \draw[->,thick,Ink] (cond.north) |- node[pos=0.61,above,font=\footnotesize\bfseries,text=Ink]{\code{drop=false}} (4.85,1.22);
-  \draw[->,thick,Ink] (cond.south) |- node[pos=0.61,below,font=\footnotesize\bfseries,text=Ink]{\code{drop=true}} (4.85,-1.22);
+  \draw[->,thick,Ink] (cond.north) |- node[pos=0.61,above,font=\footnotesize\bfseries,text=Blue]{\code{drop=false}} (4.85,1.22);
+  \draw[->,thick,Ink] (cond.south) |- node[pos=0.61,below,font=\footnotesize\bfseries,text=Blue]{\code{drop=true}} (4.85,-1.22);
 
   % Top right: drop=false
   \node[stagebox,minimum width=6.35cm,minimum height=2.34cm] at (8.05,1.28) {};
@@ -401,7 +420,7 @@ int required_live(bool drop) {
   \node[obj,minimum size=6.6mm,font=\footnotesize\bfseries] (H2) at (5.65,-1.68) {H};
   \node[obj,minimum size=6.6mm,font=\footnotesize\bfseries] (T2) at (7.95,-1.68) {T};
   \draw[strong] (h2)--(H2);
-  \draw[strong,Ink] (H2) to[bend left=18] node[above,font=\footnotesize\bfseries,text=Ink]{\code{a}} (T2);
+  \draw[strong,Navy] (H2) to[bend left=18] node[above,font=\footnotesize\bfseries,text=Ink]{\code{a}} (T2);
   \draw[strong] (T2) to[bend left=18] node[below,font=\footnotesize]{\code{b}} (H2);
   \node[font=\footnotesize,text=Ink,align=left,anchor=west] at (8.65,-1.28) {执行 \code{t.reset()}\\H 通过 \code{a} 持有 T};
 \end{tikzpicture}
@@ -532,7 +551,7 @@ int required_live(bool drop) {
   \node[ptr,minimum width=0.95cm] (h2) at (3.92,0.70) {\code{h}};
   \node[deadptr,minimum width=0.95cm] (t2) at (6.04,0.70) {\code{t} 已空};
   \node[obj,minimum size=8.4mm] (H2) at (3.92,-0.42) {H};
-  \node[obj,minimum size=8.4mm,dashed,draw=Failure,text=Failure,font=\footnotesize\bfseries] (T2) at (6.04,-0.42) {T 析构};
+  \node[obj,minimum size=8.4mm,dashed,fill=Failure!4,draw=Failure,text=Failure,font=\footnotesize\bfseries] (T2) at (6.04,-0.42) {T 析构};
   \draw[strong] (h2)--(H2);
   \draw[weak,Failure] (H2.15) -- node[above,font=\footnotesize,text=Failure]{已失效} (T2.165);
   \node[font=\footnotesize\bfseries,text=Failure] at (4.98,-1.48) {T 在检查点前析构};
@@ -565,12 +584,12 @@ int required_live(bool drop) {
 \begin{center}
 \begin{tikzpicture}[>=Stealth]
   \node[stagebox,minimum width=5.60cm,minimum height=3.45cm] at (1.50,-0.25) {};
-  \node[font=\footnotesize\bfseries,text=Accent] at (1.50,1.14) {第二轮候选方案};
+  \node[font=\footnotesize\bfseries,text=Navy] at (1.50,1.14) {第二轮候选方案};
   \node[ptr,minimum width=0.90cm,minimum height=0.42cm] (hp) at (-0.15,0.46) {栈 \code{h}};
   \node[obj,minimum size=8.0mm] (h2) at (-0.15,-0.62) {H};
   \node[obj,minimum size=8.0mm] (t2) at (3.15,-0.62) {T};
   \draw[strong] (hp) -- (h2);
-  \draw[strong,Ink] (h2.16) -- node[above,font=\footnotesize\bfseries,text=Ink]{\code{a} 保持强引用} (t2.164);
+  \draw[strong,Navy] (h2.16) -- node[above,font=\footnotesize\bfseries,text=Ink]{\code{a} 保持强引用} (t2.164);
   \draw[weak] (t2.196) -- node[below,font=\footnotesize\bfseries,text=Accent]{\code{b} 改为 \code{weak_ptr}} (h2.-16);
   \node[font=\footnotesize,text=Ink] at (1.50,-1.54) {函数返回时，先释放 H，再释放 T};
 \end{tikzpicture}
@@ -621,21 +640,21 @@ int required_live(bool drop) {
 
   % Stage 2: Right before function exit '}'
   \node[stagebox,minimum width=4.35cm,minimum height=3.30cm] at (4.86,0) {};
-  \node[font=\footnotesize\bfseries,text=Accent] at (4.86,1.28) {函数返回前};
-  \node[fill=white,draw=Accent,rounded corners=2pt,inner sep=4pt,font=\footnotesize\bfseries,text=Accent] at (4.86,0.47) {\code{if (h) h->a.reset();}};
+  \node[font=\footnotesize\bfseries,text=Navy] at (4.86,1.28) {函数返回前};
+  \node[fill=white,draw=none,inner sep=4pt,font=\footnotesize\bfseries,text=Blue] at (4.86,0.47) {\code{if (h) h->a.reset();}};
   \node[obj,minimum size=7.0mm] (H2) at (3.83,-0.54) {H};
   \node[obj,minimum size=7.0mm] (T2) at (5.89,-0.54) {T};
   \draw[densely dotted,Accent,thick] (H2) to[bend left=18] (T2);
   \draw[strong] (T2) to[bend left=18] (H2);
-  \node[font=\footnotesize,text=Navy] at (4.86,-1.24) {清空 \code{h->a}};
+  \node[font=\footnotesize,text=Ink] at (4.86,-1.24) {清空 \code{h->a}};
 
   \draw[->,thick,Slate] (7.14,0) -- (7.54,0);
 
   % Stage 3: Scope exit
   \node[stagebox,minimum width=4.00cm,minimum height=3.30cm] at (9.64,0) {};
-  \node[font=\footnotesize\bfseries,text=Success] at (9.64,1.28) {离开函数作用域};
-  \node[obj,minimum size=7.8mm,dashed,draw=Success,text=Success] (H3) at (8.64,0.12) {H};
-  \node[obj,minimum size=7.8mm,dashed,draw=Success,text=Success] (T3) at (10.64,0.12) {T};
+  \node[font=\footnotesize\bfseries,text=Accent] at (9.64,1.28) {离开函数作用域};
+  \node[obj,minimum size=7.8mm,dashed,fill=Accent!5,draw=Accent,text=Accent] (H3) at (8.64,0.12) {H};
+  \node[obj,minimum size=7.8mm,dashed,fill=Accent!5,draw=Accent,text=Accent] (T3) at (10.64,0.12) {T};
   \node[font=\footnotesize,text=Ink,align=center] at (9.64,-1.08) {局部变量销毁后\\\good{T 和 H 依次释放}};
 \end{tikzpicture}
 \end{center}
@@ -729,7 +748,7 @@ int required_live(bool drop) {
   }
   \draw[Failure,dashed,thick] (0.5,10.0) -- (11.3,10.0);
   \node[anchor=west,font=\scriptsize\bfseries,text=Failure] at (0.7,10.55) {状态上限 10k（$n=11$ 时返回未决）};
-  \draw[Navy,very thick] plot[mark=*,mark size=1.3pt] coordinates {
+  \draw[Blue,very thick] plot[mark=*,mark size=1.3pt] coordinates {
     (1,0.013) (2,0.029) (3,0.061) (4,0.125) (5,0.253)
     (6,0.509) (7,1.019) (8,2.043) (9,4.091) (10,8.187) (11,10.0)
   };
@@ -741,7 +760,7 @@ int required_live(bool drop) {
     (1,0.003) (2,0.006) (3,0.022) (4,0.055) (5,0.120)
     (6,0.249) (7,0.506) (8,1.019) (9,2.044) (10,4.093) (11,6.141)
   };
-  \draw[Navy,very thick] (0.9,8.4) -- (1.8,8.4) node[right,font=\scriptsize,text=Navy]{探索状态数 $O(2^n)$};
+  \draw[Blue,very thick] (0.9,8.4) -- (1.8,8.4) node[right,font=\scriptsize,text=Blue]{探索状态数 $O(2^n)$};
   \draw[Slate,thick,dashed] (0.9,7.1) -- (1.8,7.1) node[right,font=\scriptsize,text=Slate]{Z3 查询（关缓存）};
   \draw[Accent,thick] (0.9,5.8) -- (1.8,5.8) node[right,font=\scriptsize,text=Accent]{Z3 查询（开缓存，$-33.3\%$）};
 \end{tikzpicture}
@@ -778,7 +797,7 @@ int required_live(bool drop) {
 \begin{column}{.46\textwidth}
 \begin{center}
 \begin{tikzpicture}[>=Stealth,
-  b/.style={draw=Slate,fill=white,rounded corners=2pt,minimum width=1.82cm,minimum height=.50cm,font=\scriptsize\bfseries}]
+  b/.style={draw=Slate,fill=white,minimum width=1.82cm,minimum height=.50cm,font=\scriptsize\bfseries}]
   \node[font=\footnotesize\bfseries,text=Navy] at (2.25,0.91) {\code{spdlog 1.14.1} 中的两种引用};
   \node[b] (l) at (0,0) {\code{async_logger}};
   \node[b] (p) at (4.55,0) {\code{thread_pool}};
