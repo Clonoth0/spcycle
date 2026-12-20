@@ -32,6 +32,7 @@ struct Limits {
     bool learn_conflicts = true;
     bool reuse_models = true;
     bool state_merge = false;
+    bool loop_summary = false;
     bool static_usage = true;
     bool generalize_repairs = true;
     bool exit_reset = false;

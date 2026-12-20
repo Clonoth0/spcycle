@@ -1,4 +1,5 @@
 #include "frontend/cfg.hpp"
+#include "frontend/loop_summary.hpp"
 #include "core/types.hpp"
 #include <z3++.h>
 #include <regex>
@@ -131,6 +132,88 @@ bool ControlFlow::may_modify_counter(Cursor c, Cursor counter) {
     return false;
 }
 
+namespace {
+// Exclude references (which may name the field being changed), globals,
+// volatile reads and all computations, including moves and temporary owners.
+bool plain_local(Cursor expr) {
+    auto decl=clang_getCursorReferenced(expr);
+    if (expr.kind!=CXCursor_DeclRefExpr ||
+        (decl.kind!=CXCursor_VarDecl && decl.kind!=CXCursor_ParmDecl)) return false;
+    auto type=clang_getCanonicalType(clang_getCursorType(decl));
+    return clang_getCursorSemanticParent(decl).kind==CXCursor_FunctionDecl &&
+           clang_Cursor_getStorageClass(decl)!=CX_SC_Static &&
+           clang_Cursor_getStorageClass(decl)!=CX_SC_Extern &&
+           type.kind!=CXType_LValueReference && type.kind!=CXType_RValueReference &&
+           !clang_isVolatileQualifiedType(type);
+}
+
+bool collect_writes(Cursor stmt,std::vector<unsigned>& bases) {
+    stmt=expression_call(stmt);
+    if (stmt.kind==CXCursor_CompoundStmt) {
+        for (auto child:children(stmt)) if (!collect_writes(child,bases)) return false;
+        return true;
+    }
+    if (stmt.kind!=CXCursor_CallExpr) return false;
+    auto fn=clang_getCursorReferenced(stmt);
+    if (!in_std(fn)) return false;
+    auto argc=clang_Cursor_getNumArguments(stmt);
+    Cursor field;
+    if (name(fn)=="operator=" && argc==2) {
+        auto rhs=expression_call(clang_Cursor_getArgument(stmt,1));
+        if (!plain_local(rhs) || pointer_kind(rhs)!="shared_ptr") return false;
+        field=expression_call(clang_Cursor_getArgument(stmt,0));
+    } else if (name(fn)=="reset" && argc==0) {
+        auto parts=children(stmt);
+        if (parts.size()!=1 || parts.front().kind!=CXCursor_MemberRefExpr) return false;
+        auto receiver=children(parts.front());
+        if (receiver.size()!=1) return false;
+        field=expression_call(receiver.front());
+    } else return false;
+
+    if (field.kind!=CXCursor_MemberRefExpr || clang_getCursorReferenced(field).kind!=CXCursor_FieldDecl ||
+        pointer_kind(field)!="shared_ptr") return false;
+    auto parts=children(field);
+    if (parts.size()!=1) return false;
+    auto arrow=expression_call(parts.front());
+    if (arrow.kind!=CXCursor_CallExpr || !in_std(clang_getCursorReferenced(arrow)) ||
+        name(arrow)!="operator->" || clang_Cursor_getNumArguments(arrow)!=1) return false;
+    auto base=expression_call(clang_Cursor_getArgument(arrow,0));
+    if (!plain_local(base) || pointer_kind(base)!="shared_ptr") return false;
+    bases.push_back(position(clang_getCursorReferenced(base)));
+    return true;
+}
+}
+
+std::vector<unsigned> idempotent_loop_bases(Cursor loop) {
+    auto parts=children(loop);
+    if (parts.size()!=4 || parts[0].kind!=CXCursor_DeclStmt) return {};
+    auto vars=children(parts[0]),cmp=children(parts[1]);
+    if (vars.size()!=1 || cmp.size()!=2 ||
+        clang_isVolatileQualifiedType(clang_getCanonicalType(clang_getCursorType(vars.front())))) return {};
+    auto init=expression_call(clang_Cursor_getVarDeclInitializer(vars.front()));
+    auto bound=expression_call(cmp[1]);
+    // counted() checks int induction, unit increment and constant <= overflow.
+    // For a symbolic bound only strict < guarantees no overflow at INT_MAX.
+    if (init.kind!=CXCursor_IntegerLiteral ||
+        (bound.kind!=CXCursor_IntegerLiteral &&
+         (!plain_local(bound) || clang_equalCursors(clang_getCursorReferenced(bound),vars.front()) ||
+          clang_getCursorBinaryOperatorKind(parts[1])!=CXBinaryOperator_LT))) return {};
+    std::vector<unsigned> bases;
+    if (!collect_writes(parts[3],bases)) return {};
+    return bases;
+}
+
+void ControlFlow::add_loop_summary(int head,Cursor loop,Cursor body,int exit,int unwind) {
+    if (!summarize_loops) return;
+    auto bases=idempotent_loop_bases(loop);
+    if (bases.empty()) return;
+    // Reuse normal transfers (including releases and repair-time weak writes).
+    // Each iteration overwrites fixed slots with fixed values. Even when
+    // destinations alias, the same final write wins on every iteration.
+    int once=lower(body,exit,unwind);
+    loop_summaries.emplace(head,LoopSummary{std::move(bases),once});
+}
+
 int ControlFlow::counted(Cursor stmt, const Children& parts, int next, int on_return) {
     auto cmp=parts.size()==4 ? clang_getCursorBinaryOperatorKind(parts[1]) : CXBinaryOperator_Invalid;
     if (parts.size()!=4 || parts[0].kind!=CXCursor_DeclStmt ||
@@ -168,6 +251,7 @@ int ControlFlow::counted(Cursor stmt, const Children& parts, int next, int on_re
         int head=branch(parts[1],enter,done);
         int step=emit_statement(parts[2],head);
         blocks[enter].next=lower(parts[3],step,unwind);
+        add_loop_summary(enter,stmt,parts[3],done,unwind);
         return emit_statement(counter,head);
     }
     auto first = constant(init);
@@ -178,6 +262,7 @@ int ControlFlow::counted(Cursor stmt, const Children& parts, int next, int on_re
     blocks[head].trips = first<=limit ? limit-first+(cmp==CXBinaryOperator_LE) : 0;
     int body = lower(parts[3],head,on_return);
     blocks[head].next = body;
+    if (blocks[head].trips>1) add_loop_summary(head,stmt,parts[3],next,on_return);
     return head;
 }
 int ControlFlow::lower(Cursor stmt, int next, int on_return) {

@@ -103,11 +103,10 @@ def main():
     check(sorted((lines[e['from']], lines[e['to']], e['write']['line'], e['write']['column'])
                  for e in cycle['edges'])==[(17,18,20,5),(18,17,20,25)], 'trigger cycle edges')
     # Verify all local relative Markdown links across top-level docs.
-    doc_files = [ROOT / 'README.md', ROOT / 'SPECIFICATION.md']
+    doc_files = [ROOT / name for name in ('README.md', 'SPECIFICATION.md', 'report.md')]
     broken_links = []
     for doc in doc_files:
-        if not doc.exists():
-            continue
+        check(doc.is_file(), f'missing documentation: {doc.name}')
         for lineno, text in enumerate(doc.read_text(encoding='utf-8').splitlines(), 1):
             for match in re.finditer(r'\[[^\]]+\]\(([^)#]+)(?:#[^)]*)?\)', text):
                 target = match.group(1).strip()

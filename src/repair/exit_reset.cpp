@@ -48,7 +48,7 @@ VariantCheck check(Cursor fn,Cursor body,const Limits& opts,Clock::time_point st
     result.origin="exit_reset";
     result.all=opts.include_rooted_cycles.value_or(false);
     result.read_rules(opts.behavior_file,name(fn));
-    result.reason=RepairTrace(fn,true,true,opts.summaries.get()).limitation;
+    result.reason=RepairTrace(fn,true,true,opts.summaries.get(),opts.loop_summary).limitation;
     if (!result.reason.empty() || !remaining) {
         if (!remaining) result.reason="max_states";
         return result;

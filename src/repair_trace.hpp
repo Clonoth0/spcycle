@@ -1,4 +1,5 @@
 #pragma once
+#include "frontend/loop_summary.hpp"
 
 // A deliberately sufficient trace-preservation proof for the modeled C++17 subset.
 // Editable fields may receive writes, but never supply a base, argument, guard,
@@ -11,7 +12,9 @@ public:
     const bool variant;
     const bool callback_edits;
     const LibrarySummaries* library;
-    explicit RepairTrace(Cursor entry,bool verify=false,bool callbacks=false,const LibrarySummaries* summaries=nullptr): variant(verify), callback_edits(callbacks),library(summaries) {
+    const bool loop_summary;
+    explicit RepairTrace(Cursor entry,bool verify=false,bool callbacks=false,const LibrarySummaries* summaries=nullptr,
+                         bool loops=false): variant(verify), callback_edits(callbacks),library(summaries),loop_summary(loops) {
         auto unit=clang_getTranslationUnitCursor(clang_Cursor_getTranslationUnit(entry));
         catalogue(unit);
         for (int i=0;i<clang_Cursor_getNumArguments(entry);++i)
@@ -286,6 +289,13 @@ private:
             expression(clang_Cursor_getVarDeclInitializer(c));
             return;
         }
+        case CXCursor_ForStmt:
+            if (!loop_summary || idempotent_loop_bases(c).empty()) break;
+            statement(parts[0]);
+            expression(parts[1]);
+            expression(parts[2]);
+            statement(parts[3]);
+            return;
         case CXCursor_CXXForRangeStmt:
             if (!callback_edits || parts.size()!=3 ||
                 !callback_protocol::function_sequence(clang_getCursorType(parts[1]))) {

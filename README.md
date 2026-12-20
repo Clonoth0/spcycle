@@ -2,7 +2,7 @@
 
 > 面向 C++17 `std::shared_ptr` / `std::weak_ptr` 强引用环与超期保活问题的路径敏感符号分析、安全弱化修复与出口清理工具。
 
-[展示文稿 PDF](slides.pdf) · [Beamer 源稿](slides.tex) · [离线交互演示](demo/index.html) · [规格说明](SPECIFICATION.md)
+[实现报告](report.md) · [规格说明](SPECIFICATION.md) · [展示文稿 PDF](slides.pdf) · [Beamer 源稿](slides.tex) · [离线交互演示](demo/index.html)
 
 ---
 
@@ -15,7 +15,31 @@
 
 `spcycle` 构建了从缺陷检测到修复验证的完整闭环：
 1. **三值有界符号检测**：在释放边界（默认函数退出处，或用户指定的 `release_by` 检查点）沿可行路径精确模拟控制块与存储指针的强/弱引用关系及引用计数归零后的联动释放，输出附带具体触发输入的 JSON 诊断；遇到预算上限、超时、可达的未定义行为或未建模语法时，保守返回 `inconclusive`（未决）而非猜测结论。
-2. **契约保持的安全修复（CEGIS 与出口清理）**：先通过 MaxSMT（带权重的可满足性优化求解）以拓扑序约束选出改动代价最小的断环字段，再对候选修改进行符号模拟验证与实际编译运行核查；若发现违约反例，提取导致违约的**最小冲突核心**并一次性排除所有包含该冲突字段的候选组合。对于业务期间必须保持强引用的环，额外提供 `--repair exit-reset`，在函数出口前自动合成最小数量的 `reset()` 清理语句。
+2. **契约保持的安全修复（CEGIS 与出口清理）**：先用 MaxSMT 选择低代价断环方案，再按修改后的语义检查对象生命周期。多轮搜索要求原生重放确认反例。只有在固定轨迹下能证明存活违约具有单调性时，才批量排除含相同冲突核心的组合。对于运行期间需要强引用的环，还可尝试在 `void` 入口末尾插入 `reset()`。
+
+### 30 秒看懂：输入、诊断与修复示例
+
+以下条件强引用环（节选自 [examples/cycles.cpp](examples/cycles.cpp)）仅在 `keep == true` 时泄漏，常规静态检查器容易漏报，动态测试若未覆盖该分支也会错过：
+
+~~~cpp
+void branch_cycle(bool keep) {
+    auto a = make_node();
+    auto b = make_node();
+    a->next = b;
+    if (keep) b->next = a; // keep == true 时函数退出形成强引用环
+}
+~~~
+
+完成下文的 Linux 构建后，在仓库根目录运行：
+
+~~~bash
+build/linux/spcycle -p build/linux --entry branch_cycle --format json \
+  --repair maxsmt --verify-repair examples/cycles.cpp
+~~~
+
+`diagnostics[0].witness` 给出 `{"keep": true}`。两条边来自同一个字段声明 `Node::next`，弱化它会同时影响两条边。这个入口的 `repair_verification.status` 为 `VERIFIED_WITHIN_BOUNDS`。
+
+> 想深入了解内部数据结构、Tarjan 判环、MaxSMT 拓扑序编码与 CEGIS 冲突核心算法，请直接阅读 [实现报告 (report.md)](report.md)。
 
 ### 核心技术模块与课程知识对照
 
@@ -25,7 +49,7 @@
 | **流/域敏感指针与所有权图** | 流敏感与域敏感指针分析、强更新（Strong Update） | 将智能指针拆分为**控制块（`OwnerGroup`）**与**存储地址（`StoredAddress`）**，支持别名构造、`weak_ptr::lock()`、函数内局部静态强根（`static_local`），以及释放边界的 Tarjan 强连通分量（SCC）与外部根可达判定；核心 `PathState` 与多库协议状态彻底解耦 | [path_state.hpp](src/engine/path_state.hpp)、[protocol_states.hpp](src/summaries/protocol_states.hpp)、[diagnostics.hpp](src/diagnostics.hpp)、[recovery_contracts.hpp](src/recovery_contracts.hpp) |
 | **过程间分析、容器与回调摘要** | 过程间调用栈上下文敏感分析、声明式函数摘要 | 使用显式活动调用栈（默认深度 16）精确匹配调用与返回并写回引用参数；支持局部变量与局部结构体成员标准容器、显式捕获 lambda、有序回调列表跨函数传递、JSON 声明式库摘要及独立解耦的三大开源库协议转移单元 | [container_model.cpp](src/summaries/container_model.cpp)、[closure_model.cpp](src/summaries/closure_model.cpp)、[callback_sequence.cpp](src/summaries/callback_sequence.cpp)、[library_summary.cpp](src/summaries/library_summary.cpp)、[protocol_cache.cpp](src/summaries/protocol_cache.cpp) |
 | **路径约束与 Z3 求解优化** | SMT 位向量理论（`BitVec`）、SSA 形式、CDCL/DPLL(T) 不可满足核心（UNSAT Core）与冲突学习 | 默认累计约束 Z3 后端（`smt`）：路径单赋值（SSA）整数建模、8–64 位定宽位向量、C++17 未定义行为检查、**不可满足核心（UNSAT Core）剪枝**与 **SAT 已有解复用**；保留非关系区间域（`interval`）作对照 | [smt_solver.hpp](src/smt_solver.hpp)、[smt_integers.hpp](src/smt_integers.hpp)、[symbolic_constraints.hpp](src/symbolic_constraints.hpp) |
-| **契约保持修复合成** | MaxSMT 约束优化、反例引导程序合成（CEGIS）与冲突制导剪枝 | 以字段唯一标识（USR）为布尔变量、对象拓扑序为整型变量构造 MaxSMT 断环约束，并结合静态字段使用分析（`UseIndex`）；配合符号模拟验证、实际运行复核、最小冲突核心批量排除与 `--repair exit-reset` 出口清理合成 | [joint_repair.cpp](src/repair/joint_repair.cpp)、[cegis.hpp](src/cegis.hpp)、[repair_verification.hpp](src/repair_verification.hpp)、[exit_reset.cpp](src/repair/exit_reset.cpp) |
+| **契约保持修复合成** | MaxSMT 约束优化、反例引导程序合成（CEGIS）与冲突制导剪枝 | 以字段唯一标识（USR）为布尔变量、对象拓扑序为整型变量构造 MaxSMT 断环约束，并结合静态字段使用分析（`UseIndex`）；配合符号模拟验证、实际运行复核、冲突核心批量排除与 `--repair exit-reset` 出口清理合成 | [joint_repair.cpp](src/repair/joint_repair.cpp)、[cegis.hpp](src/cegis.hpp)、[repair_verification.hpp](src/repair_verification.hpp)、[exit_reset.cpp](src/repair/exit_reset.cpp) |
 
 ---
 
@@ -48,24 +72,28 @@ C++17 源码 + compile_commands.json（+ 可选 --contracts / --behavior-contrac
         │                                     诊断 JSON（源码位置、路径条件、具体触发输入）
         ▼
 [安全修复闭环（CEGIS 字段弱化 / 函数出口显式清理）]
-  MaxSMT 最小代价选解（联动 UseIndex）──► 候选修改符号模拟 ──► 编译并实际运行核查
+  MaxSMT 最小代价选解（联动 UseIndex）──► 候选修改符号模拟 ──► 违约时由外部驱动重放
         ▲                                                              │
-        └────────── 确认违约反例，提取最小冲突核心并批量排除错误候选 ◄─────────┘
+        └────────── 确认反例后排除候选，满足单调性时可批量排除 ◄─────────┘
   （可选模式：--repair exit-reset 在 void 入口退出前合成最小数量 reset() 清理语句）
 ```
 
 ### 关键能力与诊断读法
+
+- **幂等循环摘要（可选）**：在分析命令中加 `--loop-summary`，可将符合条件的 `for` 循环按零次和至少一次分别处理。支持固定字段的重复复制赋值和无参 `reset()`，具体限制见[规格说明](SPECIFICATION.md#3-执行状态与对象身份)。默认关闭，原有的 5 次展开预算不变。
 
 - **约束引擎与求解加速**：默认使用 `--constraint-engine smt`，同时开启不可满足核心剪枝（`--no-conflict-learning` 可关闭）与已有解复用（`--no-model-reuse` 可关闭）；非关系区间域对照请传入 `--constraint-engine interval`。支持 `--search bfs|dfs|coverage` 搜索策略，以及合并无副作用标量冗余分支的 `--state-merge`。
 - **容器、闭包、回调协议与静态强根**：
   - 支持局部变量及简单局部结构体成员中的标准容器（`vector` / `deque` / `list` / `map` / `unordered_map` 存放 `shared_ptr`，常量键）；
   - 支持显式命名捕获 lambda、局部 `std::function`（含单标量参数派发）、有序回调列表与范围遍历、可见辅助函数的值/常引用传参，以及 `--library-summaries PATH` 声明式单槽/多槽队列摘要（示例见 [tests/m3_library.json](tests/m3_library.json)）；
   - 内置 `BehaviorTree.CPP` 订阅句柄、`Boost.Signals2` 具名槽/派发期增删与递归派发、`spdlog` 同步 `callback_sink_st`（含 `log_msg::level` / `thread_id`）及当前源文件中默认初始化的函数内 `static std::shared_ptr<T>`（诊断中标注为 `static_local` 根）。
-- **修复模式与可信边界**：
-  - `--repair maxsmt --verify-repair` 在单条命令内选出最低代价断环候选并执行全路径反事实符号验证（无需外部驱动）；
-  - `--repair maxsmt-cegis` 支持首轮违约后的多轮冲突核心剪枝与重选（`--point-blocking` 可退回逐组合排除）：若首轮首选方案直接通过符号验证，单命令即可返回 `VERIFIED_WITHIN_BOUNDS`；**若首轮候选违约，继续多轮排除与搜索必须配合 `--replay-stdio --format json` 并通过 [cegis_replay.py](cegis_replay.py) 挂载原生重放驱动**（未挂载驱动时，分析器保留反例并以 `UNVERIFIED`、`reason: "replay_required"` 停在第 1 轮，避免未经实际运行确认就误删候选）。默认由静态使用分析 `UseIndex` 禁止弱化必须独占所有权的 `MustOwn` 字段（`--ignore-static-usage` 可关闭）；修复代价支持默认权重 1、手工指定或 `sites` 自动估算（`1 + 读取点数 + 5 × 接口改动数`，敏感性对照见 [demo/cost_sensitivity.json](demo/cost_sensitivity.json)）；
-  - `--repair exit-reset --format json` 面向业务期间必须保持强引用的环，在 `void` 入口退出前合成最少条数的 `if (owner) owner->field.reset();` 语句；
-  - `VERIFIED_WITHIN_BOUNDS` 表示在当前候选修复空间、业务契约与探索预算内未发现违约，不等价于无界循环或任意未建模外部调用下的全程序形式化证明。
+- **三种修复模式与适用场景**：
+  - **单轮选解与符号验证（`--repair maxsmt --verify-repair`）**：无需外部驱动，单命令选出最低代价断环字段并做全路径反事实符号验证。
+  - **多轮反例引导修复（`--repair maxsmt-cegis`）**：当首轮最低代价字段违反存活契约时，配合 `--replay-stdio --format json` 与 [cegis_replay.py](cegis_replay.py) 挂载原生编译重放驱动，经实际运行确认后排除失败候选并继续搜索（未挂载驱动时按设计停在第 1 轮并返回 `replay_required`，避免误删候选）。
+  - **函数出口显式清理（`--repair exit-reset --format json`）**：当业务期间每条边都必须强保活（纯弱化无解）时，在 `void` 入口退出前自动合成最少条数的 `if (owner) owner->field.reset();` 语句。
+- **静态保护、代价估算与可信边界**：
+  - 默认由 `UseIndex` 禁止弱化必须保留强引用的 `MustOwn` 字段（`--ignore-static-usage` 可关闭）；修复代价支持默认权重 1、手工权重或按清单提供的 `sites` 计数估算（`1 + 读取点数 + 5 × 接口改动数`，敏感性对照见 [demo/cost_sensitivity.json](demo/cost_sensitivity.json)）。
+  - `VERIFIED_WITHIN_BOUNDS` 表示在当前修复空间、业务契约与探索预算内未发现违约，不等价于无界循环或任意未建模外部调用下的全程序形式化证明。
 - **如何阅读 JSON 诊断报告**：务必先检查 `analysis_status`、`boundary_reached`、`limitation` 与 `cutoffs`。**只有当 `analysis_status == "complete"` 且 `boundary_reached == true` 时，空的 `diagnostics` 才代表有界探索范围内确认无环。** 完整字段规范见 [SPECIFICATION.md](SPECIFICATION.md)。
 
 | 预算参数 | 默认值 | 含义 |
@@ -136,14 +164,14 @@ try {
    spcycle -p <target_build> --entry <function_name> --format json path/to/file.cpp
    ~~~
 3. **选择修复模式与工程配置**：
-   - **为什么不同字段的弱化代价不同**：将 `shared_ptr<T>` 改为 `weak_ptr<T>` 后，C++ 禁用了直接 `->` / `*` 解引用，工程中每一处读取点都必须补充 `.lock()` 与判空分支，跨函数签名传播的改造量更大。不传 `--repair-cost` 时所有候选字段默认代价为 `1`（由 `UseIndex` 自动剔除必须独占所有权的 `MustOwn` 字段）；也可通过清单按 `sites 字段 读点数 接口改动数`（计为 `1 + 读点数 + 5 × 接口改动数`）或显式权重反映真实改造工作量。
+   - **为什么不同字段的弱化代价不同**：将 `shared_ptr<T>` 改为 `weak_ptr<T>` 后，C++ 禁用了直接 `->` / `*` 解引用，工程中每一处读取点都必须补充 `.lock()` 与判空分支，跨函数签名传播的改造量更大。不传 `--repair-cost` 时所有候选字段默认代价为 `1`（由 `UseIndex` 自动剔除必须保留强引用的 `MustOwn` 字段）；也可通过清单按 `sites 字段 读点数 接口改动数`（计为 `1 + 读点数 + 5 × 接口改动数`）或显式权重反映真实改造工作量。
    - **修复模式选型与调用要求（单命令验证 vs. 多轮原生重放闭环）**：
 
-   | 修复模式 | 命令行调用方式 | 外部重放驱动 | 适用场景、优势与停止条件 |
+   | 修复模式 | 核心调用参数 | 是否需要外部驱动 | 适用场景与行为说明 |
    |---|---|---|---|
-   | **字段弱化：单轮首选验证** | `spcycle -p <build> --entry <fn> --repair maxsmt --verify-repair [--repair-cost FILE] [--behavior-contracts FILE] --format json <file.cpp>` | **不需要**（单命令直跑） | 从所有权结构上根治强环（符合 RAII）。选出最低代价候选并做全路径符号验证：若首选方案即安全则直接返回 `VERIFIED_WITHIN_BOUNDS`；**若首选方案违约则返回 `REJECTED` 并给出反例输入**（注：直接单跑不带 `--replay-stdio` 的 `--repair maxsmt-cegis` 在首轮违约时同样不会自动跳入第 2 轮，而是按设计停在 `UNVERIFIED` / `replay_required`） |
-   | **字段弱化：多轮反例引导（CEGIS）** | `python -B cegis_replay.py --oracle <驱动> ... -- spcycle -p <build> --entry <fn> --format json --repair maxsmt-cegis --replay-stdio [--repair-cost FILE] [--behavior-contracts FILE] <file.cpp>` | **必须接入**（可直接使用通用驱动 [demo/compile_oracle.py](demo/compile_oracle.py)） | **首选低代价字段会破坏业务存活或交付契约时使用**。每轮违约反例经外部驱动编译运行原程序与候选变体确认（回传确认字节 `'C'`）后，分析器提取最小冲突核心批量排除错误组合并继续搜索次优安全解；读取点多时需在落盘补丁中配套补 `.lock()` 判空 |
-   | **函数出口显式置空**（互补） | `spcycle -p <build> --entry <void_fn> --repair exit-reset --format json [--behavior-contracts FILE] [--contracts FILE] <file.cpp>` | **不需要**（单命令内置重解析循环） | **运行期环上每条边均须强保活（纯类型弱化无解）时使用**。保持 `shared_ptr` 类型不变（零读取点改造、中间检查点不提前析构），在 `void` 函数末尾 `}` 前自动合成最少条数的 `if (owner) owner->field.reset();` 字节级补丁；仅适用于函数退出即可拆环的局部会话场景 |
+   | **单轮首选弱化** | `--repair maxsmt --verify-repair` | 不需要 | 优先尝试从所有权结构根治强环；首选方案安全即返回 `VERIFIED_WITHIN_BOUNDS`，违约则返回 `REJECTED` 与反例 |
+   | **多轮 CEGIS 弱化** | `cegis_replay.py ... -- spcycle ... --repair maxsmt-cegis --replay-stdio --format json` | 必须接入（可用 [compile_oracle.py](demo/compile_oracle.py)） | 首选字段破坏存活/交付契约时使用；经原生重放确认反例后，排除失败候选并继续按代价搜索 |
+   | **出口显式清理** | `--repair exit-reset --format json` | 不需要 | 业务期间所有边均须强保活（纯弱化无解）时使用；保持类型不变，在 `void` 入口末尾合成最少 `reset()` 语句 |
 
    - **如何为自定义 C++ 文件一键挂载多轮 `maxsmt-cegis` 原生重放**：仓库提供了跨平台通用编译重放适配器 [demo/compile_oracle.py](demo/compile_oracle.py)。只要在源文件中提供一个接收反例参数并检验业务断言的测试 `main`（例如 `#ifdef REPLAY_MAIN` 下原程序返回退出码 `0`、候选违约时返回非 `0`，或按列输出检查点存活标记 `1`/`0`；注意测试用的全局 `weak_ptr` 观察器应置于该宏内并在静态分析模式下将观察宏定义为空，如 [tests/variant_cases.cpp](tests/variant_cases.cpp)），即可无需手写专用脚本直接完成多轮 CEGIS 搜索：
      ~~~bash
@@ -171,6 +199,16 @@ python -B acceptance/m3-fifth/audit.py               # 核对复杂环与延迟�
 
 ### 3. 命令行端到端演示
 
+**循环摘要对照**（[examples/cycles.cpp](examples/cycles.cpp)）
+
+~~~bash
+out=build/linux
+"$out/spcycle" -p "$out" --entry six_iterations --format json examples/cycles.cpp
+"$out/spcycle" -p "$out" --entry six_iterations --format json --loop-summary examples/cycles.cpp
+~~~
+
+默认模式在第 6 次迭代前返回 `inconclusive`，`cutoffs` 包含 `max_loop_iterations`。启用摘要后，重复的 `p->next = p` 只执行一次，`summarized_loops` 为 `1`，分析完成并报告一个自环。
+
 **演示 A：多变量路径可行性判定与具体输入复现**（[tests/smt_cases.cpp](tests/smt_cases.cpp)）
 
 ~~~bash
@@ -196,7 +234,7 @@ python3 cegis_replay.py --oracle python3 \
   --repair maxsmt-cegis --replay-stdio \
   --repair-cost tests/required_live.costs --behavior-contracts tests/variant.behavior \
   "$PWD/tests/variant_cases.cpp"
-# 第 1 轮尝试将 Node::a(代价 1) 改为 weak_ptr -> drop=true 时对象在第 98 行提前析构，经实际运行确认后排除
+# 第 1 轮尝试将 Node::a(代价 1) 改为 weak_ptr -> drop=true 时对象在第 97 行 reset 后析构，未活到第 98 行，经实际运行确认后排除
 # 第 2 轮改选 Node::b(代价 5) -> 通过所有路径的存活契约与拆环验证
 
 # (2) 尾部间接保活用例 tail_cegis.cpp（使用跨平台通用编译驱动 demo/compile_oracle.py，Linux 与 Windows 通用）：
@@ -252,7 +290,7 @@ out=build/linux
 |---|---:|---:|---|
 | 仅验证 MaxSMT 首选方案 | 15/26 | 0/15 | 首选方案违反存活契约时直接放弃 |
 | **反例反馈后 CEGIS 重新选解** | **26/26** | **0/26** | 全部达到穷举最低安全代价，另 4 例确认弱化无解 |
-| **叠加 `--repair exit-reset` 出口清理** | **27/30** | **0/27** | 攻克 1 例纯弱化无解任务 `edit_08_2`（其余 3 例原程序在出口前已违约） |
+| **叠加 `--repair exit-reset` 出口清理** | **27/30** | **0/27** | 攻克 1 例业务期须全强保活的纯弱化无解任务（其余 3 例原程序在出口前已违约） |
 
 ### 3. 工程与求解优化收益及扩展性边界
 
@@ -261,7 +299,7 @@ out=build/linux
 | 拆分静态核心库后修改 CLI 的增量编译耗时（Linux 中位数） | 16.422 s | **2.076 s** | **-87.4%**（将单一大文件拆分为 `spcycle_core` 静态库与独立模块，[验收记录](acceptance/improvements/验收.md)） |
 | 开启求解缓存后 36 个路径测试的 Z3 调用次数 | 346 次 | **211 次** | **-39.0%**（不可满足核心剪枝降 10.1% + 已有解复用再降 28.9%，结论完全一致） |
 | 开启冲突核心剪枝后 8 个候选字段搜索的修复轮次 | 8 轮 | **2 轮** | **-75.0%**（发现某字段违约后，一次性排除所有包含该字段的候选组合） |
-| 独立布尔分支压力测试（`n = 9` 个独立分支） | 3,066 次查询 | **2,044 次查询** | 查询数 **-33.3%**，但探索状态数仍为 **4,091**（总耗时 `4.09 s → 4.05 s`，>94% 消耗在状态复制与语句解释）；`n = 10` 正常完成，`n = 11` 触发状态上限 `10,000` 并诚实报 `inconclusive`（[曲线图](acceptance/classroom/scale.svg) · [原始数据](acceptance/classroom/scale.csv)） |
+| 独立布尔分支压力测试（`n = 9` 个独立分支） | 3,066 次查询 | **2,044 次查询** | 查询数 **-33.3%**，但探索状态数仍为 **4,091**（总耗时 `4.09 s → 4.05 s`，求解器计时占比不足 6%，其余开销未单独拆分）；`n = 10` 正常完成，`n = 11` 触发状态上限 `10,000` 并报告 `inconclusive`（[曲线图](acceptance/classroom/scale.svg) · [原始数据](acceptance/classroom/scale.csv)） |
 
 > **关键结论**：求解缓存可显著减少 Z3 调用次数，但**无法消除路径数量随独立条件数呈指数增长的本质瓶颈**；预算截断机制保证了超界时诚实报告未决，而非给出误导性结论。
 
@@ -288,7 +326,7 @@ out=build/linux
 > 全部 14 个无环阴性对照均为 0 误报；后两组检验的是用户声明的业务释放期限，不应视为 LeakSanitizer 的常规泄漏漏报。
 
 **（3）真实开源项目历史缺陷验证（`VKarpick/checkers` 提交 `26431bc`，[复验记录](acceptance/classroom/复验.md)）**
-- 直接分析原头文件 `node.h` 时，因尚未建模基类构造函数，工具诚实返回 `inconclusive`；
+- 直接分析原头文件 `node.h` 时，因尚未建模基类构造函数，工具返回 `inconclusive`；
 - 在手工简化的父子节点模型上，`spcycle` 第 1 轮拒绝弱化 `child`（会导致叶节点提前析构），第 2 轮选中 `parent`，与原项目开发者的实际修复提交完全一致；将结论手工映射回原头文件编译并运行两次，业务读写正常，释放根节点后存活对象数由 2 降至 0。
 
 ### 5. 真实开源库与独立未见测试集评测
@@ -306,7 +344,7 @@ out=build/linux
 | **复杂环与延迟队列双轨测试集** | 三节点环、八字形交叠双环、尾部保活、声明式延迟队列与异步池（6 对） | **6/6（100%）** | **6/6（100%）** | **0/6** | **0/12** | [报告](acceptance/m3-fifth/复验.md) · [计分](acceptance/m3-fifth/scores.json) |
 | **合计** | **15 对（30 个独立未见程序）** | **15/15（100%）** | **15/15（100%）** | **0/15** | **0/30** | — |
 
-> - **同步双对象环测试集**（4 对 C++17 事件总线、3 对 Boost.Signals2、各 1 对 BehaviorTree.CPP 与 spdlog）：全部 9 份出口清理补丁均经自动改写、重编译并双进程验证通过；在提前释放订阅句柄的用例（`bus_early_drop_retain`）中，`exit-reset` 在首个候选清理点失效后自动改选了有效清理位置。
+> - **同步双对象环测试集**（4 对 C++17 事件总线、3 对 Boost.Signals2、各 1 对 BehaviorTree.CPP 与 spdlog）：全部 9 份出口清理补丁均经自动改写、重编译并双进程验证通过；在提前释放订阅句柄的事件总线用例中，`exit-reset` 在首个候选清理点失效后自动改选了有效清理位置。
 > - **复杂环与延迟队列双轨测试集**：同时覆盖出口清理（4/4）与 CEGIS 字段弱化（2/2）两条修复路线——八字形双环需同时清空两个字段；异步池用例中弱化 `Task::worker` 会丢失必要交付，CEGIS 拒绝该方案并改弱 `Worker::pool` 以同时满足交付与释放。给定 JSON 摘要的测试覆盖确定性延迟调度，未涵盖真实多线程竞争与锁序交错。
 
 ---
@@ -315,7 +353,7 @@ out=build/linux
 
 当前版本的明确边界与后续改进方向如下：
 
-1. **状态归并与循环抽象（应对路径爆炸）**：当前 `--state-merge` 仅合并目标相同、且只涉及标量无副作用计算的冗余分支；一般的**堆同构状态归并**、关系型循环不变量与动态符号混合执行（Concolic）回退仍待实现。
+1. **状态归并与循环抽象（应对路径爆炸）**：`--loop-summary` 仅概括可证明幂等的受限循环，`--state-merge` 仅合并目标相同、且只涉及标量无副作用计算的冗余分支；一般的**堆同构状态归并**、关系型循环不变量与动态符号混合执行（Concolic）回退仍待实现。
 2. **修复空间的联合优化**：`--repair exit-reset` 目前独立于字段弱化（`maxsmt-cegis`）寻优，且仅支持在 `void` 入口退出前插桩，尚未实现两种修复策略的联合最小代价优化，也未支持在提前 `return` 或业务关闭点插桩。
 3. **容器、回调与静态强根的建模边界**：标准容器目前覆盖局部变量及简单局部结构体成员；堆对象成员容器、符号键（`key:*`）、自定义分配器、运行期动态初始化的静态变量、线程局部变量（`thread_local`）与任意仿函数仍保守报未决。
 4. **多态与全程序分析**：过程间调用目前限于单个源文件内可见的直接函数调用，尚未接入类层次/快速类型分析（CHA/RTA）虚函数分发、跨源文件函数摘要，以及 `std::unique_ptr`、`std::enable_shared_from_this`、在自定义析构函数中手动拆环、C++ 异常展开与多线程并发执行建模。
@@ -327,10 +365,11 @@ out=build/linux
 ```text
 spcycle/
 ├── CMakeLists.txt          # CMake 构建与 33(Linux)/24(Win) 项 CTest 测试注册
-├── README.md               # 项目总览、构建、演示与实证评测汇总
+├── README.md               # 项目总览、快速上手与实证评测汇总
+├── report.md               # 核心算法、数据结构与工程权衡实现报告
 ├── SPECIFICATION.md        # 命令行接口、建模边界与 JSON 报告规范
 ├── cegis_replay.py         # 修复验证阶段调用原生对照程序的桥接脚本
-├── slides.tex / slides.pdf # 10 分钟展示 Beamer 源稿与成品 PDF（14 页正片 + 3 页备查）
+├── slides.tex / slides.pdf # 10 分钟展示 Beamer 源稿与成品 PDF（15 页正片（含封面）+ 3 页备查）
 ├── demo/                   # 离线交互演示页、现场重跑、通用编译重放适配器(compile_oracle.py)与一致性核验脚本
 ├── src/                    # 核心源码（cli / core / frontend / constraints / engine / summaries / repair）
 ├── examples/               # 演示样例（cycles.cpp / field_usage.cpp / symbolic_cases.cpp）

@@ -75,7 +75,8 @@ class JointRepair {
         if (!in.eof()) throw std::runtime_error("cannot read repair cost file");
     }
 public:
-    JointRepair(Cursor entry,const fs::path& rules,bool all,SolverProfile& stats,const CacheModel* implementation=nullptr,Diagnostics* uses=nullptr):profile(stats),trace(entry),usage_source(uses),cache_model(implementation),closed_space(!rules.empty()),include_rooted(all) {
+    JointRepair(Cursor entry,const fs::path& rules,bool all,SolverProfile& stats,const CacheModel* implementation=nullptr,
+                Diagnostics* uses=nullptr,bool loops=false):profile(stats),trace(entry,false,false,nullptr,loops),usage_source(uses),cache_model(implementation),closed_space(!rules.empty()),include_rooted(all) {
         if (cache_model) {
             trace.used.clear();
             trace.declarations.clear();

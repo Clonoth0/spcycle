@@ -25,6 +25,8 @@ int execute(const std::vector<std::string>& argv) {
             limits.summaries=std::make_shared<LibrarySummaries>(fs::u8path(argv[++i]));
         } else if (arg=="--state-merge") {
             limits.state_merge=true;
+        } else if (arg=="--loop-summary") {
+            limits.loop_summary=true;
         } else if (arg=="--point-blocking") {
             limits.generalize_repairs=false;
         } else if (arg=="--no-model-reuse") {
@@ -108,7 +110,7 @@ int execute(const std::vector<std::string>& argv) {
     if (!limits.verify && !limits.joint_repair && !limits.exit_reset && limits.include_rooted_cycles.has_value()) throw std::runtime_error("--repair-scope requires --repair maxsmt");
     if (!limits.verify && !limits.joint_repair && !limits.repair_cost.empty()) throw std::runtime_error("--repair-cost requires --repair maxsmt");
     if (!limits.smt && !limits.dump_smt.empty()) throw std::runtime_error("--dump-smt requires --constraint-engine smt");
-    if (source.empty() || db.empty()) throw std::runtime_error("usage: spcycle [--search bfs|dfs|coverage] [--no-conflict-learning] [--no-model-reuse] [--ignore-static-usage] [--point-blocking] [--state-merge] [--library-summaries PATH] [--max-repair-iterations N] [--replay-stdio] [--reuse-counterexamples] [--verify-repair | --verify-fields FILE] [--behavior-contracts FILE] [--repair maxsmt|maxsmt-cegis|exit-reset] [--repair-scope retained|all] [--repair-cost FILE] [--contracts FILE] [--constraint-engine interval|smt] [--dump-smt DIR] [--engine symbolic] [--max-states N] -p BUILD --entry NAME [--max-call-depth D] [--max-loop-iterations L] [--solver-timeout-ms MS] [--analysis-timeout-s S] [--boundary-line N] [--format text|json] SOURCE");
+    if (source.empty() || db.empty()) throw std::runtime_error("usage: spcycle [--search bfs|dfs|coverage] [--no-conflict-learning] [--no-model-reuse] [--ignore-static-usage] [--point-blocking] [--state-merge] [--loop-summary] [--library-summaries PATH] [--max-repair-iterations N] [--replay-stdio] [--reuse-counterexamples] [--verify-repair | --verify-fields FILE] [--behavior-contracts FILE] [--repair maxsmt|maxsmt-cegis|exit-reset] [--repair-scope retained|all] [--repair-cost FILE] [--contracts FILE] [--constraint-engine interval|smt] [--dump-smt DIR] [--engine symbolic] [--max-states N] -p BUILD --entry NAME [--max-call-depth D] [--max-loop-iterations L] [--solver-timeout-ms MS] [--analysis-timeout-s S] [--boundary-line N] [--format text|json] SOURCE");
     analyze_entry(fs::absolute(fs::u8path(source)).u8string(), db, entry, limits, boundary, format=="json", start);
     return 0;
 }

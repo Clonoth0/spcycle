@@ -34,7 +34,7 @@
 ```text
 spcycle -p BUILD [--entry NAME] [--format text|json]
         [--constraint-engine smt|interval] [--search bfs|dfs|coverage]
-        [--state-merge] [--no-conflict-learning] [--no-model-reuse] [--dump-smt DIR]
+        [--loop-summary] [--state-merge] [--no-conflict-learning] [--no-model-reuse] [--dump-smt DIR]
         [--contracts FILE] [--boundary-line N] [--library-summaries PATH]
         [--repair maxsmt|maxsmt-cegis|exit-reset] [--repair-scope retained|all]
         [--repair-cost FILE] [--behavior-contracts FILE] [--ignore-static-usage]
@@ -50,9 +50,10 @@ spcycle -p BUILD [--entry NAME] [--format text|json]
 |---|---|---|
 | `SOURCE`、`-p BUILD` | 各一个路径，必填 | 待分析源文件，以及含 `compile_commands.json` 的构建目录。提取该源文件的第一条编译命令及工作目录以获取完整解析参数 |
 | `--entry` | 名称，默认 `main` | 主翻译单元中有函数体的顶层自由函数，按名称匹配。缺失或存在多个重载定义时报错 |
-| `--format` | `text`（默认）或 `json` | `text` 用于终端快速审查；`json` 向标准输出写入单个 UTF-8 JSON 对象，包含判定状态、路径证据与源码位置 |
+| `--format` | `text`（默认）或 `json` | `text` 用于终端快速审查；`json` 默认向标准输出写入单个 UTF-8 JSON 对象（`--replay-stdio` 会先按行发送重放请求），包含判定状态、路径证据与源码位置 |
 | `--constraint-engine` | `smt`（默认）或 `interval` | 选择同一显式调用栈执行器使用的路径约束后端（默认 Z3 位向量后端 `smt`，或非关系区间域对照 `interval`） |
 | `--search` | `bfs`（默认）、`dfs`、`coverage` | 广度优先（FIFO）、深度优先或新 CFG 基本块优先调度，均受相同资源预算限制 |
+| `--loop-summary` | 可选标志，默认关闭 | 对满足第 3 节条件的 `for` 循环使用幂等摘要。未匹配时保留原执行和截断规则 |
 | `--state-merge` | 可选标志 | 合并纯标量条件的两个相同 CFG 后继（布尔条件须无副作用且无待检未定义行为） |
 | `--no-conflict-learning` / `--no-model-reuse` | 可选标志 | 独立关闭 UNSAT 核心包含剪枝或整路径 SAT 模型复用；实际求解调用次数记录于 `solver_profile.path_queries` |
 | `--contracts` | 可选文件路径 | 显式对象释放期限清单（`release_by`），缺省使用函数出口局部回收规则（`local_exit`） |
@@ -78,6 +79,17 @@ spcycle -p BUILD [--entry NAME] [--format text|json]
 ---
 
 ## 3. 执行状态与对象身份
+
+### 循环摘要的适用范围
+
+默认逐次展开循环。启用 `--loop-summary` 时，前端为满足以下条件的计数循环建立只执行一轮的候选路径：
+
+- 循环计数器为非易变的局部 `int`，从整数字面量开始，每轮自增 1。固定上界可用 `<` 或 `<=` 比较整数字面量。对于直接读取的局部变量或按值形参上界，要求使用 `<`，符号上界需要 SMT 后端。已知零次的循环跳过循环体，已知一次的循环按原方式执行。
+- 循环体只含 `p->field = q`、`p->field.reset()` 或这些操作的顺序组合。字段为 `shared_ptr`，句柄来自局部变量或按值形参，不接受引用变量、移动、字段读取、分支或新分配。执行时还要求每个写入基址的控制块保活其存储地址所属的分配实例。
+- 对符号上界保留首次条件判断，两条路径分别表示零次和至少一次。进入摘要时仍按原顺序执行一次循环体并处理级联释放。字段弱化验证会重建 CFG，使用候选的所有权语义。
+- 展开预算为 0、显式 `--boundary-line`、`--contracts`、独立分支消融及专用缓存或协议模型下不启用摘要。验证时，若存活检查点或事件观察行位于循环内，该循环也回退到常规执行。无法摘要时仍可能因预算耗尽而返回未决。
+
+### 状态组成
 
 | 状态分量 | 表示及不变式 |
 |---|---|
@@ -191,17 +203,17 @@ both   cycle_release release_by "file:include/behaviortree_cpp/blackboard.h@65:4
 
 ### 8.1 静态字段用途分类（`UseIndex`）与单字段候选排序
 
-用途分析从主翻译单元内的字段读取点出发，追踪局部复制、实参传递、返回值与外逸，按优先级将字段划分为 `MustOwn`（必须独占/保活所有权）、`Unknown`、`MayOwn` 与 `LikelyBorrow`（已验证允许过期，如具备判空跳过或显式报错分支）。默认修复搜索会自动禁止弱化 `MustOwn` 字段（`--ignore-static-usage` 可关闭）。
+用途分析从主翻译单元内的字段读取点出发，追踪局部复制、实参传递、返回值与外逸，按优先级将字段划分为 `MustOwn`（必须保留强引用）、`Unknown`、`MayOwn` 与 `LikelyBorrow`（已验证允许过期，如具备判空跳过或显式报错分支）。默认修复搜索会自动禁止弱化 `MustOwn` 字段（`--ignore-static-usage` 可关闭）。
 
 ### 8.2 联合弱化与 MaxSMT 拓扑序编码（`--repair maxsmt`）
 
-为每个候选 `shared_ptr` 字段声明的 Clang USR 建立布尔变量 `weak(field)`；对每个可行路径快照中的每个目标 SCC，为其中控制块节点分配独立整数拓扑序变量 `order(u)`，并对每条强边 `u -> v` 添加硬约束：
+在能够证明执行轨迹保持不变时，为每个候选 `shared_ptr` 字段声明的 Clang USR 建立布尔变量 `weak(field)`；对每个可行路径快照中的每个目标 SCC，为其中控制块节点分配独立整数拓扑序变量 `order(u)`，并对每条强边 `u -> v` 添加硬约束：
 
 ```text
 weak(field) ∨ (order(u) < order(v))
 ```
 
-保留的强边全部满足严格拓扑序当且仅当残余强引用图无环。字段决策在所有可行路径快照间共享，每个字段只计一次修改代价。
+保留的强边全部满足严格拓扑序当且仅当残余强引用图无环。字段决策在所有可行路径快照间共享，每个字段只计一次修改代价。若修改可能改变执行轨迹，原图无法完整刻画修改后的边。此时单独的结构求解会要求重执行，候选搜索则允许非空修改并交给验证器检查。
 
 **修改代价配置（`--repair-cost FILE`）**：未提供清单时，所有可弱化字段默认代价为 `1`。传入清单后仅显式允许的字段可参与弱化：
 
@@ -224,13 +236,13 @@ weak(field) ∨ (order(u) < order(v))
 
 验证状态取值：`VERIFIED_WITHIN_BOUNDS`（有界探索与给定契约下全部通过）、`REJECTED`（检出具体输入反例导致残余强环、提前析构、空解引用或契约违约）、`UNVERIFIED`（探索截断或存在未建模效果）或 `NOT_APPLICABLE`（原程序无目标环）。
 
-### 8.4 反例引导修复（`--repair maxsmt-cegis`）与最小冲突核心剪枝
+### 8.4 反例引导修复（`--repair maxsmt-cegis`）与冲突核心剪枝
 
 `--repair maxsmt-cegis` 将 MaxSMT 选解、全路径反事实符号重执行与原生编译运行复核串成闭环。**原生确认门槛**：为避免符号模型保守近似在未经实测的情况下误删合法候选，每当某轮候选方案被符号验证判定为 `REJECTED` 时，分析器要求经由外部原生重放驱动核实该反例后才生成阻塞子句：
 - **未启用 `--replay-stdio`（单命令直跑）**：若第 1 轮最低代价候选直接通过符号验证，返回 `VERIFIED_WITHIN_BOUNDS`；若第 1 轮候选违约被拒，分析器保留具体反例输入并以 `cegis.status = "UNVERIFIED"`、`cegis.reason = "replay_required"` 停在第 1 轮。
 - **启用 `--replay-stdio --format json`（多轮闭环搜索）**：分析器每次遇到违约反例时向标准输出刷出一行 `{"type": "replay_request", ...}` JSON 请求，并从标准输入读取单字节回执（`C` = `confirmed` 原生确认违约、`M` = `mismatch` 原生未复现、`U` = `oracle_unknown`）。配套桥接器 [cegis_replay.py](cegis_replay.py) 可连接预编译对照驱动（如 [required_live_oracle.py](acceptance/required_live_oracle.py)）或跨平台通用编译重放适配器 [demo/compile_oracle.py](demo/compile_oracle.py)。
 
-当候选字段集 $S$ 的违约反例获原生确认（`C`）后，在满足固定轨迹单调性前提下通过删除法提取**极小冲突核心** $C \subseteq S$，向 MaxSMT 加入泛化阻塞子句 $\bigvee_{f \in C} \neg \mathrm{edit}(f)$，一次性剪除所有包含冲突核心的候选超集（亦可通过 `--point-blocking` 退回逐组合排除）：
+当候选字段集 $S$ 的违约反例获原生确认（`C`）后，在满足固定轨迹单调性前提下对同一反例逐字段尝试删除并复核，得到**冲突核心** $C \subseteq S$，向 MaxSMT 加入泛化阻塞子句 $\bigvee_{f \in C} \neg \mathrm{edit}(f)$，一次性剪除所有包含冲突核心的候选超集（亦可通过 `--point-blocking` 退回逐组合排除）。删除法不保证核心的字段数全局最少。未满足泛化条件时，仅阻塞经确认失败的那一个组合。
 
 | `cegis.status` | 结束条件与含义 |
 |---|---|
@@ -268,11 +280,12 @@ weak(field) ∨ (order(u) < order(v))
 | 层次 | 主要字段与约定 |
 |---|---|
 | 请求与完成状态 | `entry`、`source`、`engine`（固定 `"symbolic"`）、`constraint_backend`（`"smt"` / `"interval"`）、`limits`、`cutoffs`、`analysis_status`（`"complete"` / `"inconclusive"`）、`limitation`、`boundary_reached` |
+| 循环摘要 | 常规 JSON 分析报告仅在指定 `--loop-summary` 时增加 `summarized_loops`，按原程序各路径实际进入摘要的次数累加。该值不含候选重执行次数，也不代表跳过的迭代数 |
 | 探索工作量与求解统计 | `explored_states`、`predicate_queries`、`peak_call_depth`、`frame_pushes`/`frame_returns`、`smt_statistics`（Z3 版本与 `sat`/`unsat`/`unknown`/`timeout` 计数）、`solver_profile`（`path_queries`、`optimization_queries`、`solver_us`） |
 | 诊断分量（`diagnostics[]`） | `boundary_line`、`ownership`、`confidence`、`roots`、`smt_conditions`、`witness`（按入口形参名给出可直接复现的具体布尔/整数输入）、`objects`、`edges`、`candidates` |
 | 回收与修复验证 | `recovery_contracts[]`、`release_boundaries[]`、`lifetime_snapshots[]`、`joint_repair`、`repair_verification`、`cegis`（含逐轮 `iterations`、`conflict_core`、`selected` 与 `minimum_verified_cost`） |
 
-例如，运行 `spcycle -p build --entry narrow_range --format json examples/symbolic_cases.cpp`，可在对应诊断分量的 `conditions` 中读到触发自环的精确输入范围（用 `4` 或 `6` 调用可复现自环，用 `5` 调用则正常释放）：
+例如，运行 `build/linux/spcycle -p build/linux --entry narrow_range --constraint-engine interval --format json examples/symbolic_cases.cpp`，可在对应诊断分量的 `conditions` 中读到触发自环的精确输入范围（用 `4` 或 `6` 调用可复现自环，用 `5` 调用则正常释放）：
 
 ```json
 {

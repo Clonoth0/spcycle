@@ -3,6 +3,31 @@
 #include "repair/exit_reset.hpp"
 #include "frontend/compilation_db.hpp"
 
+namespace {
+bool can_summarize_loop(const PathState& state,Cursor loop,const std::vector<unsigned>& bases,
+                        const VariantCheck* variant) {
+    if (state.iterations.count(position(loop))) return false;
+    for (auto slot:bases) {
+        // Aliasing shared_ptrs may own another allocation, so a field write
+        // could leave the next iteration with a dangling base.
+        auto it=state.locals.find(slot);
+        if (it==state.locals.end()) return false;
+        const auto& value=it->second;
+        if (!value.group || !value.stored || *value.group<value.stored->allocation ||
+            value.stored->allocation<*value.group) return false;
+    }
+    if (variant) {
+        // Do not skip a repeated observation or an event on the increment.
+        auto first=position(loop,true),last=end_line(loop);
+        auto inside=[&](unsigned line){return first<=line && line<=last;};
+        for (const auto& rule:variant->rules)
+            if (inside(rule.line) || (rule.kind=="event_any" &&
+                std::any_of(rule.values.begin(),rule.values.end(),inside))) return false;
+    }
+    return true;
+}
+}
+
 void ControlFlow::run(Cursor entry_function, Cursor body, const Limits& limits, unsigned boundary, bool json, Clock::time_point start, VariantCheck* variant) {
     scalar_calls=limits.smt;
     std::string limitation;
@@ -25,6 +50,10 @@ void ControlFlow::run(Cursor entry_function, Cursor body, const Limits& limits, 
         if (caches && variant) for (const auto& id:variant->selected)
             if (!caches->rewrites.count(id)) throw std::runtime_error("unreviewed persistent cache rewrite");
         if (limits.fenced_through) validate_spdlog_schedule(entry_function,limits.fenced_through);
+        // Preserve per-iteration observations and specialized protocol traces.
+        summarize_loops=limits.loop_summary && limits.max_loop_iterations>0 &&
+            !boundary && limits.contracts_file.empty() && !limits.independent_guards &&
+            !caches && !spdlog_entry && !limits.fenced_through;
         entry=scope(body,-1,-1,true);
         // Return observations may precede the first conditional. Preserve a
         // coherent input for every snapshot and by-value callback predicate.
@@ -36,7 +65,7 @@ void ControlFlow::run(Cursor entry_function, Cursor body, const Limits& limits, 
     Diagnostics diagnostics(entry_function);
     RecoveryChecks recovery(read_contracts(limits.contracts_file,name(entry_function)));
     std::optional<JointRepair> repair;
-    if (!variant && (limits.joint_repair || limits.verify)) repair.emplace(entry_function,limits.repair_cost,limits.include_rooted_cycles.value_or(false),*limits.profile,caches,limits.static_usage ? &diagnostics : nullptr);
+    if (!variant && (limits.joint_repair || limits.verify)) repair.emplace(entry_function,limits.repair_cost,limits.include_rooted_cycles.value_or(false),*limits.profile,caches,limits.static_usage ? &diagnostics : nullptr,summarize_loops);
     FactorySummaries factories;
     std::optional<SmtSolver> smt;
     if (limits.smt) smt.emplace(entry_function,limits.solver_timeout_ms,limits.dump_smt,*limits.profile,limits.independent_guards,limits.learn_conflicts,limits.reuse_models);
@@ -52,7 +81,7 @@ void ControlFlow::run(Cursor entry_function, Cursor body, const Limits& limits, 
     struct Task { int id; PathState state; Stack stack; };
     std::map<std::string,int> procedure_entries;
     std::deque<Task> work;
-    size_t merged=0;
+    size_t merged=0, summarized=0;
     std::set<int> discovered;
     CallBounds calls{limits.max_call_depth};
     const auto deadline = start + std::chrono::seconds(limits.analysis_timeout_s);
@@ -129,6 +158,15 @@ void ControlFlow::run(Cursor entry_function, Cursor body, const Limits& limits, 
             // Lowering a newly reached procedure can grow blocks.
             const auto block = blocks[id];
             state.at_release_site(block.event==Event::Leave ? end_line(block.cursor) : position(block.cursor,true));
+            if (!loop_summaries.empty() && (block.event==Event::CountedLoop || block.event==Event::WhileEnter)) {
+                auto summary=loop_summaries.find(id);
+                if (summary!=loop_summaries.end() &&
+                    can_summarize_loop(state,block.cursor,summary->second.bases,variant)) {
+                    ++summarized;
+                    enqueue(summary->second.once,std::move(state),stack);
+                    continue;
+                }
+            }
             if (block.event==Event::WhileEnter || block.event==Event::WhileExit) {
                 auto site=position(block.cursor);
                 if (block.event==Event::WhileExit) state.iterations.erase(site);
@@ -358,7 +396,7 @@ void ControlFlow::run(Cursor entry_function, Cursor body, const Limits& limits, 
         v.read_rules(limits.behavior_file,name(entry_function));
         unsigned remaining=limits.max_states-static_cast<unsigned>(admitted);
         const auto coverage=caches && limitation.empty()
-            ? std::string{} : RepairTrace(entry_function,true).limitation;
+            ? std::string{} : RepairTrace(entry_function,true,false,nullptr,summarize_loops).limitation;
         auto verify=[&](VariantCheck& candidate,unsigned round) {
             auto rerun_limits=limits;
             rerun_limits.max_states=remaining;
@@ -410,7 +448,7 @@ void ControlFlow::run(Cursor entry_function, Cursor body, const Limits& limits, 
         }
         for (const auto& reason : cutoffs) reasons.push_back(quote(reason));
         for (const auto& item : diagnostics.records) records.push_back(item.first);
-        std::cout << obj({{"entry", quote(name(entry_function))}, {"source", quote(diagnostics.source)},
+        std::vector<std::pair<std::string,std::string>> report{{"entry", quote(name(entry_function))}, {"source", quote(diagnostics.source)},
             {"engine",quote("symbolic")},{"explored_states",number(steps)},{"predicate_queries",number(queries)},
             {"analysis_status",quote(limitation.empty() ? "complete" : "inconclusive")},
             {"limitation",limitation.empty() ? "null" : quote(limitation)},
@@ -429,7 +467,9 @@ void ControlFlow::run(Cursor entry_function, Cursor body, const Limits& limits, 
             {"recovery_contracts",array(recovery.results(complete_exploration))},
             {"signals2_protocol",array({signal_traces.begin(),signal_traces.end()})},{"automatic_release_points",array({cleanup_points.begin(),cleanup_points.end()})},{"release_boundaries",array({recovery.snapshots.begin(),recovery.snapshots.end()})},
             {"lifetime_snapshots",array({lifetime_snapshots.begin(),lifetime_snapshots.end()})},{"live_groups", numbers(live_counts)}, {"objects", number(allocated.size())},
-            {"witnesses", number(witnesses.size())}, {"frame_pushes", number(pushes)}, {"frame_returns",number(pops)}}) << "\n";
+            {"witnesses", number(witnesses.size())}, {"frame_pushes", number(pushes)}, {"frame_returns",number(pops)}};
+        if (limits.loop_summary) report.emplace_back("summarized_loops",number(summarized));
+        std::cout << obj(report) << "\n";
         return;
     }
     for (const auto& result:protocol_exits) std::cout<<(limits.board_impl?"Blackboard protocol: ":"spdlog protocol: ")<<result<<"\n";

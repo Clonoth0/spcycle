@@ -9,13 +9,81 @@ import tempfile
 tool=Path(sys.argv[1]).resolve()
 src=Path(__file__).with_name("improvement_cases.cpp").resolve()
 pair=src.with_name("smt_cases.cpp")
+loops=src.with_name("loop_summary_cases.cpp")
+
+def check_loop_summaries(analyze,work):
+    def summary(entry,*opts):
+        return analyze(entry,"--loop-summary",*opts,file=loops)
+
+    default=analyze("many_copies",file=loops)
+    assert default["cutoffs"]==["max_loop_iterations"] and "summarized_loops" not in default
+    for mode in ("smt","interval"):
+        d=summary("many_copies","--constraint-engine",mode,"--max-loop-iterations","1")
+        assert d["analysis_status"]=="complete" and d["summarized_loops"]==1,d
+        assert d["witnesses"]==1 and d["live_groups"]==[1],d
+    assert summary("many_copies","--max-loop-iterations","0")["cutoffs"]==["max_loop_iterations"]
+    d=summary("no_copies","--max-loop-iterations","0")
+    assert d["analysis_status"]=="complete" and not d["diagnostics"] and not d["summarized_loops"],d
+    d=summary("conditional_copies")
+    assert d["analysis_status"]=="complete" and d["summarized_loops"]==1,d
+    assert d["live_groups"]==[0,1] and d["diagnostics"][0]["witness"]["n"]>0,d
+    d=summary("guarded_pair","--max-loop-iterations","1")
+    assert d["analysis_status"]=="complete" and d["summarized_loops"]==1,d
+    assert d["live_groups"]==[0,2] and d["diagnostics"][0]["witness"]["n"]>100,d
+
+    # Compare the observable result to normal execution with sufficient budget.
+    for entry,live in (("pair_copies",2),("clear_cycle",0),("same_target",0)):
+        full=analyze(entry,"--max-loop-iterations","8",file=loops)
+        fast=summary(entry)
+        assert fast["summarized_loops"]==1 and fast["analysis_status"]=="complete",fast
+        assert fast["live_groups"]==[live] and fast["explored_states"]<full["explored_states"],fast
+        # Unrolling records an SSA equality for every induction variable value.
+        for report in (fast,full):
+            for diag in report["diagnostics"]:
+                diag.pop("smt_conditions")
+        for key in ("diagnostics","objects","witnesses","lifetime_snapshots","cutoffs"):
+            assert fast[key]==full[key],(entry,key,fast[key],full[key])
+
+    for entry in ("last_iteration","allocations","dependent_read","alias_base","changing_bound","inclusive_bound"):
+        d=summary(entry)
+        assert d["summarized_loops"]==0 and "max_loop_iterations" in d["cutoffs"],(entry,d)
+    assert summary("last_iteration","--max-loop-iterations","8")["witnesses"]==1
+    for entry,live in (("moved_source",0),("referenced_source",1)):
+        d=summary(entry)
+        assert d["analysis_status"]=="complete" and d["summarized_loops"]==0,d
+        assert d["live_groups"]==[live],d
+    d=summary("sequential_summaries")
+    assert d["analysis_status"]=="complete" and d["summarized_loops"]==2,d
+    assert d["live_groups"]==[0] and not d["diagnostics"],d
+    d=summary("overflow_at_increment")
+    assert d["analysis_status"]=="inconclusive" and d["summarized_loops"]==0,d
+    assert any(u["witness"]["n"]==2147483647 for u in d["undefined_behavior"]),d
+    d=summary("pair_copies","--repair","maxsmt","--verify-repair")
+    assert d["repair_verification"]["status"]=="VERIFIED_WITHIN_BOUNDS",d
+    d=summary("pair_copies","--repair","exit-reset")
+    assert d["status"]=="VERIFIED_WITHIN_BOUNDS" and d["edits"],d
+
+    # The first visit passes, the second must fail even with the option on.
+    def line(marker):
+        return next(i for i,s in enumerate(loops.read_text().splitlines(),1) if marker in s)
+    access=line("checked access")
+    rule=work/"loop.behavior"
+    rule.write_text(f"second_visit repeated_check live_before {line('checked allocation')} {access}\n")
+    candidate=work/"unchanged.fields"
+    candidate.write_text("")
+    d=summary("repeated_check","--verify-fields",candidate,"--behavior-contracts",rule)
+    assert d["repair_verification"]["status"]=="REJECTED",d
+    d=summary("repeated_check","--boundary-line",str(access))
+    assert d["summarized_loops"]==0 and d["boundary_reached"],d
+
 with tempfile.TemporaryDirectory() as t:
     work=Path(t)
     compiler=shutil.which("g++") or "clang++"
-    db=[dict(directory=str(s.parent),file=str(s),arguments=[compiler,"-std=c++17","-c",str(s)]) for s in (src,pair)]
+    db=[dict(directory=str(s.parent),file=str(s),arguments=[compiler,"-std=c++17","-c",str(s)]) for s in (src,pair,loops)]
     (work/"compile_commands.json").write_text(json.dumps(db))
     def analyze(entry, *opts, file=src):
         return json.loads(subprocess.check_output([tool,"-p",work,"--entry",entry,"--format","json",*opts,file],timeout=35))
+    check_loop_summaries(analyze,work)
     for strategy in ("bfs","dfs","coverage"):
         for entry,count in (("exclusive_pair",0),("feasible_pair",1)):
             d=analyze(entry,"--search",strategy,file=pair)

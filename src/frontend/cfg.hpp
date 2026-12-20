@@ -1,5 +1,6 @@
 #pragma once
 #include "engine/executor.hpp"
+#include <map>
 
 // libclang exposes statements and source ranges. Lower the supported structured
 // subset to explicit CFG edges; return edges run the same lexical cleanups.
@@ -18,6 +19,13 @@ struct Block {
 class VariantCheck;
 class ControlFlow {
     std::vector<Block> blocks;
+    struct LoopSummary {
+        std::vector<unsigned> bases;
+        int once;
+    };
+    bool summarize_loops = false;
+    std::map<int,LoopSummary> loop_summaries;
+    void add_loop_summary(int head,Cursor loop,Cursor body,int exit,int unwind);
     bool scalar_calls = false;
     bool spdlog_entry = false;
     static bool reads_variable(Cursor c);
