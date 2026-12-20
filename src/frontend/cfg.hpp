@@ -4,7 +4,7 @@
 
 // libclang exposes statements and source ranges. Lower the supported structured
 // subset to explicit CFG edges; return edges run the same lexical cleanups.
-enum class Event { Statement, Branch, Leave, Return, Call, While, WhileEnter, WhileExit, CountedLoop, SequenceLoop };
+enum class Event { Statement, Branch, Leave, Return, Call, While, WhileEnter, WhileExit, CountedLoop, SummaryIteration, SequenceLoop };
 struct Block {
     Event event;
     Cursor cursor;
@@ -21,7 +21,7 @@ class ControlFlow {
     std::vector<Block> blocks;
     struct LoopSummary {
         std::vector<unsigned> bases;
-        int once;
+        int entry;
     };
     bool summarize_loops = false;
     std::map<int,LoopSummary> loop_summaries;

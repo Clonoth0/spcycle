@@ -163,7 +163,7 @@ void ControlFlow::run(Cursor entry_function, Cursor body, const Limits& limits, 
                 if (summary!=loop_summaries.end() &&
                     can_summarize_loop(state,block.cursor,summary->second.bases,variant)) {
                     ++summarized;
-                    enqueue(summary->second.once,std::move(state),stack);
+                    enqueue(summary->second.entry,std::move(state),stack);
                     continue;
                 }
             }
@@ -187,6 +187,11 @@ void ControlFlow::run(Cursor entry_function, Cursor body, const Limits& limits, 
                     state.iterations.erase(position(block.cursor));
                     enqueue(block.alternate,std::move(state),stack);
                 }
+                continue;
+            }
+            if (block.event==Event::SummaryIteration) {
+                state.induction(block.cursor,block.trips);
+                enqueue(block.next,std::move(state),stack);
                 continue;
             }
             if (block.event == Event::CountedLoop) {

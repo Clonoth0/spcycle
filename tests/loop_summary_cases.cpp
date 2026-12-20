@@ -133,3 +133,53 @@ void overflow_at_increment(int n) {
     auto p = std::make_shared<Link>();
     for (int i = 2147483646; i <= n; ++i) p->next = p;
 }
+
+void invariant_choice(int n, bool keep) {
+    auto p = std::make_shared<Link>();
+    for (int i = 0; i < n; ++i) {
+        if (!keep) p->next.reset();
+        else p->next = p;
+    }
+}
+
+void separate_phases(int cut) {
+    auto p = std::make_shared<Link>();
+    auto q = std::make_shared<Link>();
+    // Only a path visiting both arms creates a cycle.
+    for (int i = 3; i <= 10; ++i) {
+        if (cut > i) p->next = q;
+        else q->back = p;
+    }
+}
+
+void phase_overwrite(int cut) {
+    auto p = std::make_shared<Link>();
+    for (int i = 0; i < 1000000; ++i) {
+        if (i < cut) p->next = p;
+        else p->next.reset();
+    }
+    if (cut >= 1000000) p->next.reset();
+}
+
+void middle_only() {
+    auto p = std::make_shared<Link>();
+    for (int i = 0; i < 8; ++i) {
+        if (i >= 2) {
+            if (i < 5) p->next = p;
+        }
+    }
+}
+
+void changing_choice(int cut) {
+    auto p = std::make_shared<Link>();
+    for (int i = 0; i < 8; ++i) {
+        if (cut-- > 1) p->next = p;
+        else p->next.reset();
+    }
+}
+
+void symbolic_end(int n) {
+    auto p = std::make_shared<Link>();
+    for (int i = 0; i < n; ++i)
+        if (i >= 6) p->next = p;
+}

@@ -58,6 +58,32 @@ def check_loop_summaries(analyze,work):
     d=summary("overflow_at_increment")
     assert d["analysis_status"]=="inconclusive" and d["summarized_loops"]==0,d
     assert any(u["witness"]["n"]==2147483647 for u in d["undefined_behavior"]),d
+
+    d=summary("invariant_choice","--max-loop-iterations","1")
+    assert d["analysis_status"]=="complete" and d["summarized_loops"]==1,d
+    witness=d["diagnostics"][0]["witness"]
+    assert d["live_groups"]==[0,1] and witness["keep"] and witness["n"]>0,d
+
+    # Unrolling distinguishes every switch point. The summary groups all
+    # switches inside the loop, but must still report the same two edges.
+    full=analyze("separate_phases","--max-loop-iterations","8",file=loops)
+    fast=summary("separate_phases","--max-loop-iterations","1")
+    assert fast["analysis_status"]==full["analysis_status"]=="complete",fast
+    assert fast["summarized_loops"]==1 and fast["explored_states"]<full["explored_states"],fast
+    assert fast["live_groups"]==full["live_groups"]==[0,2],fast
+    assert {d["witness"]["cut"] for d in full["diagnostics"]}==set(range(4,11)),full
+    assert fast["diagnostics"] and all(3<d["witness"]["cut"]<=10 for d in fast["diagnostics"]),fast
+    assert all(d["edges"]==full["diagnostics"][0]["edges"] for d in fast["diagnostics"]),fast
+    d=summary("separate_phases","--repair","maxsmt","--verify-repair")
+    assert d["repair_verification"]["status"]=="VERIFIED_WITHIN_BOUNDS",d
+    d=summary("phase_overwrite")
+    assert d["analysis_status"]=="complete" and d["summarized_loops"]==1,d
+    assert d["live_groups"]==[0] and not d["diagnostics"],d
+
+    for entry in ("middle_only","changing_choice","symbolic_end"):
+        d=summary(entry)
+        assert d["summarized_loops"]==0 and d["analysis_status"]=="inconclusive",(entry,d)
+    assert summary("middle_only","--max-loop-iterations","8")["witnesses"]==1
     d=summary("pair_copies","--repair","maxsmt","--verify-repair")
     assert d["repair_verification"]["status"]=="VERIFIED_WITHIN_BOUNDS",d
     d=summary("pair_copies","--repair","exit-reset")

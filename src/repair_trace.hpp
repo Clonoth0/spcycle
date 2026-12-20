@@ -290,7 +290,7 @@ private:
             return;
         }
         case CXCursor_ForStmt:
-            if (!loop_summary || idempotent_loop_bases(c).empty()) break;
+            if (!loop_summary || ownership_loop(c).bases.empty()) break;
             statement(parts[0]);
             expression(parts[1]);
             expression(parts[2]);

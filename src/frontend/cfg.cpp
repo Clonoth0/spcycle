@@ -147,11 +147,53 @@ bool plain_local(Cursor expr) {
            !clang_isVolatileQualifiedType(type);
 }
 
-bool collect_writes(Cursor stmt,std::vector<unsigned>& bases) {
+// Only compare stable scalar values. In particular, a field read, a call,
+// or even a reference to an otherwise plain int could vary between visits.
+bool stable_scalar(Cursor expr,Cursor counter) {
+    expr=expression_call(expr);
+    if (expr.kind==CXCursor_IntegerLiteral || expr.kind==CXCursor_CXXBoolLiteralExpr) return true;
+    return plain_local(expr) && integer_type(expr) &&
+           !clang_equalCursors(clang_getCursorReferenced(expr),counter);
+}
+
+bool summary_guard(Cursor cond,Cursor counter,OwnershipLoop& plan) {
+    cond=expression_call(cond);
+    if (stable_scalar(cond,counter)) return true;
+    auto parts=children(cond);
+    if (parts.size()==1 && clang_getCursorUnaryOperatorKind(cond)==CXUnaryOperator_LNot)
+        return stable_scalar(parts[0],counter);
+    if (parts.size()!=2 || cond.kind!=CXCursor_BinaryOperator) return false;
+    auto op=clang_getCursorBinaryOperatorKind(cond);
+    bool ordered=op==CXBinaryOperator_LT || op==CXBinaryOperator_LE ||
+                 op==CXBinaryOperator_GT || op==CXBinaryOperator_GE;
+    if (!ordered && op!=CXBinaryOperator_EQ && op!=CXBinaryOperator_NE) return false;
+    if (stable_scalar(parts[0],counter) && stable_scalar(parts[1],counter)) return true;
+
+    // More than one switch could hide a distinct middle phase. Restrict
+    // comparisons to int so the counter stays ordered after conversions.
+    if (!ordered || plan.split) return false;
+    auto lhs=expression_call(parts[0]),rhs=expression_call(parts[1]);
+    if (clang_getCanonicalType(clang_getCursorType(lhs)).kind!=CXType_Int ||
+        clang_getCanonicalType(clang_getCursorType(rhs)).kind!=CXType_Int) return false;
+    if (lhs.kind!=CXCursor_DeclRefExpr || !clang_equalCursors(clang_getCursorReferenced(lhs),counter))
+        std::swap(lhs,rhs);
+    if (lhs.kind!=CXCursor_DeclRefExpr || !clang_equalCursors(clang_getCursorReferenced(lhs),counter) ||
+        !stable_scalar(rhs,counter)) return false;
+    plan.split=true;
+    return true;
+}
+
+bool collect_writes(Cursor stmt,Cursor counter,OwnershipLoop& plan) {
     stmt=expression_call(stmt);
     if (stmt.kind==CXCursor_CompoundStmt) {
-        for (auto child:children(stmt)) if (!collect_writes(child,bases)) return false;
+        for (auto child:children(stmt)) if (!collect_writes(child,counter,plan)) return false;
         return true;
+    }
+    if (stmt.kind==CXCursor_IfStmt) {
+        auto parts=children(stmt);
+        if ((parts.size()!=2 && parts.size()!=3) || !summary_guard(parts[0],counter,plan)) return false;
+        return collect_writes(parts[1],counter,plan) &&
+               (parts.size()==2 || collect_writes(parts[2],counter,plan));
     }
     if (stmt.kind!=CXCursor_CallExpr) return false;
     auto fn=clang_getCursorReferenced(stmt);
@@ -179,12 +221,12 @@ bool collect_writes(Cursor stmt,std::vector<unsigned>& bases) {
         name(arrow)!="operator->" || clang_Cursor_getNumArguments(arrow)!=1) return false;
     auto base=expression_call(clang_Cursor_getArgument(arrow,0));
     if (!plain_local(base) || pointer_kind(base)!="shared_ptr") return false;
-    bases.push_back(position(clang_getCursorReferenced(base)));
+    plan.bases.push_back(position(clang_getCursorReferenced(base)));
     return true;
 }
 }
 
-std::vector<unsigned> idempotent_loop_bases(Cursor loop) {
+OwnershipLoop ownership_loop(Cursor loop) {
     auto parts=children(loop);
     if (parts.size()!=4 || parts[0].kind!=CXCursor_DeclStmt) return {};
     auto vars=children(parts[0]),cmp=children(parts[1]);
@@ -198,20 +240,38 @@ std::vector<unsigned> idempotent_loop_bases(Cursor loop) {
         (bound.kind!=CXCursor_IntegerLiteral &&
          (!plain_local(bound) || clang_equalCursors(clang_getCursorReferenced(bound),vars.front()) ||
           clang_getCursorBinaryOperatorKind(parts[1])!=CXBinaryOperator_LT))) return {};
-    std::vector<unsigned> bases;
-    if (!collect_writes(parts[3],bases)) return {};
-    return bases;
+    OwnershipLoop plan;
+    if (!collect_writes(parts[3],vars.front(),plan)) return {};
+    if (plan.split && (bound.kind!=CXCursor_IntegerLiteral ||
+        clang_getCanonicalType(clang_getCursorType(init)).kind!=CXType_Int)) return {};
+    return plan;
 }
 
 void ControlFlow::add_loop_summary(int head,Cursor loop,Cursor body,int exit,int unwind) {
     if (!summarize_loops) return;
-    auto bases=idempotent_loop_bases(loop);
-    if (bases.empty()) return;
-    // Reuse normal transfers (including releases and repair-time weak writes).
-    // Each iteration overwrites fixed slots with fixed values. Even when
-    // destinations alias, the same final write wins on every iteration.
-    int once=lower(body,exit,unwind);
-    loop_summaries.emplace(head,LoopSummary{std::move(bases),once});
+    auto plan=ownership_loop(loop);
+    if (plan.bases.empty()) return;
+    int entry;
+    if (plan.split) {
+        if (!scalar_calls || blocks[head].event!=Event::CountedLoop) return;
+        // The only varying guard is monotone. Each nonempty phase is
+        // idempotent, so F_last(F_first(H)) is exact even if both coincide.
+        // Use normal SMT branches to retain correlations with the threshold.
+        auto counter=children(children(loop).front()).front();
+        auto last=blocks[head].trips-1;
+        Block leave{Event::Leave,loop,exit};
+        leave.drop={position(counter)};
+        auto iteration=[&](unsigned long long offset,int next) {
+            Block step{Event::SummaryIteration,counter,lower(body,next,unwind)};
+            step.trips=offset;
+            return add(step);
+        };
+        entry=iteration(0,iteration(last,add(leave)));
+    } else {
+        // All guards and writes are invariant along each incoming path.
+        entry=lower(body,exit,unwind);
+    }
+    loop_summaries.emplace(head,LoopSummary{std::move(plan.bases),entry});
 }
 
 int ControlFlow::counted(Cursor stmt, const Children& parts, int next, int on_return) {
