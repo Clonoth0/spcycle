@@ -238,7 +238,7 @@ struct Model : CacheModel {
                 if(c.kind==CXCursor_DeclRefExpr && param.kind==CXCursor_ParmDecl &&
                    clang_getCanonicalType(clang_getCursorType(param)).kind==CXType_Bool &&
                    clang_equalCursors(clang_getCursorSemanticParent(param),entry))
-                    input_bools.emplace(position(param),c);
+                    input_bools.emplace(slot_id(param),c);
             });
     }
     static bool std_call_expired(Cursor c) {

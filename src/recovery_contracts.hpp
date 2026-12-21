@@ -166,8 +166,8 @@ public:
                  const std::string& model,VariantCheck* variant) {
         using namespace json_output;
         RetentionGraph facts(view);
-        for (const auto& [slot,v]:locals) if (v.group) facts.add_root(*v.group,"local",diag.at(slot));
-        for (const auto& [slot,v]:statics) if (v.group) facts.add_root(*v.group,"static_local",diag.at(slot));
+        for (const auto& [slot,v]:locals) if (v.group) facts.add_root(*v.group,"local",diag.at(slot_offset(slot)));
+        for (const auto& [slot,v]:statics) if (v.group) facts.add_root(*v.group,"static_local",diag.at(slot_offset(slot)));
         if (returned.group) facts.add_root(*returned.group,"return",diag.at(return_site));
         for (const auto& root:outer) facts.add_root(root,"caller",diag.allocation(root));
         for (const auto& [site,targets]:escaped)

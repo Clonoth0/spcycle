@@ -120,7 +120,9 @@ spcycle -p BUILD [--entry NAME] [--format text|json]
 | 可见直接调用与过程返回 | 主文件内受支持的自由函数压入返回点、调用者状态和引用写回槽；支持按值复制所有者、左值引用绑定槽、整数表达式求值与整数返回值传递。超出 `--max-call-depth` 停止该路径并记未决 |
 | 不透明外部调用 | 记录调用位置和可能被外部保活的实参及其可达对象（若接收仍可锁定的 `weak_ptr` 亦可能取得外部强根）；观察边界包含此类不确定影响时保守降级 |
 
-执行每条已建模语句和作用域清理事件后，引擎从强入边数与外部保活根数均为零的对象开始执行**引用计数归零级联析构**：销毁对象会释放其内部持有的所有出边并使指向它的弱观察器失效。互相强持有的有环分量即使失去最后一个外部根，仍会因内部强边而存留。一般用户自定义析构函数体内的任意副作用不作执行模拟。
+同一次宏展开中的多个局部变量或形参可能共享源码偏移，分析时按声明区分其槽，诊断仍指向宏调用位置。一个声明语句中连续定义多个变量时，各初始化器按顺序分别求值。前一个初始化器产生的、未延长生命周期的临时强句柄在下一个初始化器开始前释放。对已建模的 `get()`、`expired()` 比较，即使保存结果的布尔变量后续未使用，也需要执行接收对象上的移动构造等副作用。
+
+在已建模的完整表达式结束和作用域清理后，引擎从强入边数与外部保活根数均为零的对象开始执行**引用计数归零级联析构**。销毁对象会释放其内部持有的所有出边并使指向它的弱观察器失效。互相强持有的有环分量即使失去最后一个外部根，仍会因内部强边而存留。一般用户自定义析构函数体内的任意副作用不作执行模拟。
 
 ### 带参构造细节
 
@@ -191,7 +193,7 @@ spcycle -p BUILD [--entry NAME] [--format text|json]
 | `unknown-external` | 无已知根可达，但存在不透明外部调用可能外逸的根可达 | `confidence` 标为 `possible`，记录相关调用并抑制自动弱化建议 |
 | `retained` | 已知外部根及可能外逸根均不可达 | 在该路径与边界下确认为**外部不可达强引用环**（`confidence: "strong"`） |
 
-**判定无环的严格准则**：仅当进程退出码为 `0`、`analysis_status == "complete"`、`boundary_reached == true`，且 `diagnostics` 中无 `ownership == "retained"` 条目（或 `diagnostics` 为空）时，才代表有界探索范围内确认无强环泄漏。
+**普通分析的判读条件**。先核对入口、`analysis_scope` 和观察边界。进程退出码为 `0`、`analysis_status == "complete"` 且 `boundary_reached == true` 时，空的 `diagnostics` 表示本次有界分析在该边界未发现强环。若只有 `externally-held`，则该边界存在强环，但每个报告的环都有已知外部根，后续根释放时的情况需另行检查。`unknown-external` 或 `inconclusive` 不能支持无泄漏结论。显式回收期限还需逐项查看 `recovery_contracts`。
 
 ### 显式回收契约（`--contracts`）与函数内静态强根（`static_local`）
 
@@ -245,6 +247,8 @@ weak(field) ∨ (order(u) < order(v))
 | `return_after LINE INT ...` | 在触发指定行号事件的路径上验证返回值属于指定集合（如区分成功码与过期错误码） |
 
 验证状态取值：`VERIFIED_WITHIN_BOUNDS`（有界探索与给定契约下全部通过）、`REJECTED`（检出具体输入反例导致残余强环、提前析构、空解引用或契约违约）、`UNVERIFIED`（探索截断或存在未建模效果）或 `NOT_APPLICABLE`（原程序无目标环）。
+
+读取结果时，`--repair maxsmt --verify-repair` 和 `--verify-fields` 查看 `repair_verification.status`，`--repair maxsmt-cegis` 查看 `cegis.status`，`--repair exit-reset` 查看顶层 `status`。单独运行 `--repair maxsmt` 只生成候选。即使符号验证通过，实际弱化字段后仍需编译并检查各读取点的 `lock()` 失败处理。未写入契约的业务行为不在验证结论内。
 
 ### 8.4 反例引导修复（`--repair maxsmt-cegis`）与冲突核心剪枝
 
@@ -329,5 +333,6 @@ weak(field) ∨ (order(u) < order(v))
 | `refresh_cycle` / `write_cycle` / `spdlog_pending` | 区分允许过期跳过、必须完成写入及异步在途消息保活，拒绝会导致提前析构或丢写的弱化方案 |
 | `escapes` / `nonlinear` / 极小预算测试 | 不可见调用外逸、可达算术未定义行为、状态预算耗尽分别保守返回 `inconclusive`；非法参数返回退出码 `2` |
 | 原生运行时交叉验证 | CTest 编译真实 C++ 强/弱引用及出口清理版本，使用 `weak_ptr` 观测析构并核对业务契约 |
+| [双环修复回放](tests/repair_replay.py) | 穷举四组输入。只弱化一个字段时必须报告可原生复现的残余环，双字段弱化与实际出口补丁均须释放对象。将状态预算限制为 1 时两种修复均须返回 `UNVERIFIED` |
 
 全量测试依次覆盖双平台 CTest 回归及基础 47 入口默认配置，严格区分 TP、TN、FP、FN 与 `inconclusive`（未决单列计入分母）。完整实证评测汇总见 [README](README.md)。

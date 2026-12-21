@@ -62,7 +62,7 @@ inline std::optional<BlackboardCleanup> cleanup_expectation(Cursor body) {
     cleanup=expression_call(cleanup);
     if (!bt_method(cleanup,"Blackboard","unset") || !clang_equalCursors(local_reference(cleanup),handle)) return {};
     try {
-        return BlackboardCleanup{position(reset),position(observer),position(sample),position(snapshot,true),
+        return BlackboardCleanup{position(reset),slot_id(observer),slot_id(sample),position(snapshot,true),
                                  position(cleanup,true),board_key(cleanup)};
     } catch (const std::runtime_error&) { return {}; }
 }

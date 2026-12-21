@@ -14,7 +14,7 @@ void PathState::require_stable_range(unsigned id,Cursor site) const {
 bool PathState::bind_sequence_element(Cursor loop,size_t index) {
     auto parts=children(loop);
     auto source=sequence_source(parts[1]);
-    auto id=position(parts[0]);
+    auto id=slot_id(parts[0]);
     auto type=clang_getCanonicalType(clang_getCursorType(parts[0]));
     const bool reference=type.kind==CXType_LValueReference;
     if (reference) type=clang_getPointeeType(type);

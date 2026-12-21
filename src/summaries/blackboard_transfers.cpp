@@ -77,7 +77,7 @@ void PathState::lock_entry(Cursor var,Cursor call) {
         if (bits<0 || bits%8) throw std::runtime_error("unresolved Entry::value layout");
         address=StoredAddress{*entry.group,bits/8,{field_id(bt_state.bt_impl->value_field)}};
     }
-    bt_state.locked_views[position(var)]=address;
+    bt_state.locked_views[slot_id(var)]=address;
     board_alias(call,"getAnyLocked",Value({},address),"borrowed Entry::value");
 }
 
@@ -173,7 +173,7 @@ Value PathState::tree_value(Cursor expr) {
     }
     if (name(call)=="move" && in_std(clang_getCursorReferenced(call))) {
         auto var=clang_getCursorReferenced(expression_call(clang_Cursor_getArgument(call,0)));
-        unsigned id=position(var);
+        unsigned id=slot_id(var);
         if (trees.count(id)) {
             auto root=locals.at(id);
             locals.at(id)={};
@@ -185,7 +185,7 @@ Value PathState::tree_value(Cursor expr) {
 
 std::optional<PathState::CleanupPair> PathState::cleanup_targets(const BlackboardCleanup& site,Cursor reset) const {
     auto w=weak_handles.find(site.observer);
-    auto local=locals.find(position(local_reference(reset)));
+    auto local=locals.find(slot_id(local_reference(reset)));
     if (w==weak_handles.end() || !w->second.group || local==locals.end() || !local->second.group) return {};
     const auto& parent=*w->second.group;
     auto values=field_values.find(parent);

@@ -163,10 +163,10 @@ public:
                 }
                 for (const auto& [slot, value] : locals)
                     if (value.group && upstream.count(ids.at(*value.group)))
-                        roots.push_back(obj({{"kind",quote("local")},{"location",at(slot)}}));
+                        roots.push_back(obj({{"kind",quote("local")},{"location",at(slot_offset(slot))}}));
                 for (const auto& [slot, value] : statics)
                     if (value.group && upstream.count(ids.at(*value.group)))
-                        roots.push_back(obj({{"kind",quote("static_local")},{"location",at(slot)}}));
+                        roots.push_back(obj({{"kind",quote("static_local")},{"location",at(slot_offset(slot))}}));
                 if (returned.group && upstream.count(ids.at(*returned.group))) roots.push_back(obj({{"kind",quote("return")}}));
                 for (const auto& [site, targets] : escaped)
                     for (const auto& target : targets) if (upstream.count(ids.at(target)))

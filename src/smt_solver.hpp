@@ -82,7 +82,7 @@ public:
             if (!type) continue;
             auto label = name(p);
             if (label.empty()) continue;
-            auto id = position(p);
+            auto id = slot_id(p);
             auto sym = "input_" + std::to_string(id);
             parameters.emplace(id, type->boolean() ? ctx.bool_const(sym.c_str()) : ctx.bv_const(sym.c_str(),type->bits));
             input_types.emplace(id,*type);
@@ -130,7 +130,7 @@ public:
             return ScalarExpr{bits(clang_getEnumConstantDeclValue(clang_getCursorReferenced(c)),type->bits),{}};
         if (c.kind == CXCursor_DeclRefExpr || c.kind == CXCursor_CallExpr) {
             const auto& table = c.kind == CXCursor_CallExpr ? results : env;
-            auto id = position(c.kind == CXCursor_CallExpr ? c : clang_getCursorReferenced(c));
+            auto id = c.kind == CXCursor_CallExpr ? position(c) : slot_id(clang_getCursorReferenced(c));
             auto it = table.find(id);
             if (it != table.end()) return ScalarExpr{it->second,{}};
             return {};

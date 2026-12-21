@@ -17,6 +17,9 @@ public:
                          bool loops=false): variant(verify), callback_edits(callbacks),library(summaries),loop_summary(loops) {
         auto unit=clang_getTranslationUnitCursor(clang_Cursor_getTranslationUnit(entry));
         catalogue(unit);
+        auto result=clang_getCanonicalType(clang_getCursorResultType(entry));
+        if (result.kind==CXType_LValueReference || result.kind==CXType_RValueReference)
+            reject(entry,"returned reference lifetime after repair is unproven");
         for (int i=0;i<clang_Cursor_getNumArguments(entry);++i)
             if (!integer_type(clang_Cursor_getArgument(entry,i))) reject(entry,"non-scalar entry argument");
         function(entry);
@@ -78,7 +81,7 @@ private:
     }
     std::set<unsigned> range_locals;
     bool local(Cursor d) const {
-        if (d.kind==CXCursor_VarDecl && range_locals.count(position(d))) return true;
+        if (d.kind==CXCursor_VarDecl && range_locals.count(slot_id(d))) return true;
         if (d.kind==CXCursor_ParmDecl) return true;
         return d.kind==CXCursor_VarDecl && clang_getCursorSemanticParent(d).kind==CXCursor_FunctionDecl &&
                clang_Cursor_getStorageClass(d)!=CX_SC_Static && clang_Cursor_getStorageClass(d)!=CX_SC_Extern;
@@ -303,9 +306,9 @@ private:
                 return;
             }
             expression(parts[1]);
-            range_locals.insert(position(parts[0]));
+            range_locals.insert(slot_id(parts[0]));
             statement(parts[2]);
-            range_locals.erase(position(parts[0]));
+            range_locals.erase(slot_id(parts[0]));
             return;
         case CXCursor_IfStmt:
             if (variant && (parts.size()==3 || parts.size()==4) &&

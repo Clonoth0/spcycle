@@ -37,7 +37,7 @@ public:
                 if (!v) throw std::runtime_error("unsupported integer literal");
                 auto n=clang_EvalResult_getAsLongLong(v);
                 clang_EvalResult_dispose(v);
-                auto& domain=next.integer_inputs[position(param)];
+                auto& domain=next.integer_inputs[slot_id(param)];
                 domain.name=name(param);
                 return domain.restrict_to(op,n,truth);
             }

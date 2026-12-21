@@ -40,7 +40,7 @@ std::optional<Value> PathState::spdlog_allocation(Cursor call,const Slots& bindi
             auto visit=[&](auto& self,Cursor node)->void {
                 auto decl=clang_getCursorReferenced(node);
                 if (decl.kind==CXCursor_VarDecl && pointer_kind(decl)=="shared_ptr") {
-                    auto value=read(local_slot(position(decl)));
+                    auto value=read(local_slot(slot_id(decl)));
                     protocol_edge(obj,"on_thread_stop.capture",value,callback);
                     captured=true;
                 }
@@ -109,7 +109,7 @@ bool PathState::spdlog_statement(Cursor stmt) {
     auto pool=load_owner(slot,stmt);
     bool live=pool.group && graph.count(*pool.group);
     if (pointer_kind(spd_state.logger_pool_field)=="weak_ptr" || weakened(slot)) {
-        if (live) lock_temporaries.insert(*pool.group);
+        if (live) temporary_owners.insert(*pool.group);
         if (observed.group) protocol_event(*observed.group,live?"pool_lock_acquired":"pool_lock_expired",method);
     }
     if (!live) {

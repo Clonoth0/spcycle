@@ -6,7 +6,7 @@ using ProtocolReceiver=callback_protocol::Receiver;
 namespace {
 unsigned local_id(Cursor expr) {
     auto c=expression_call(expr);
-    return c.kind==CXCursor_DeclRefExpr ? position(clang_getCursorReferenced(c)) : 0;
+    return c.kind==CXCursor_DeclRefExpr ? slot_id(clang_getCursorReferenced(c)) : 0;
 }
 unsigned copied_local(Cursor c) {
     c=expression_call(c);
@@ -116,7 +116,7 @@ PathState::Closure PathState::make_closure(Cursor expr) {
         auto key=item.substr(start,equal==std::string::npos?equal:equal-start);
         auto it=captures.find(key);
         if (key.empty() || it==captures.end()) throw unsupported(c,"expected explicit named lambda capture");
-        auto id=position(it->second);
+        auto id=slot_id(it->second);
         ++matched;
         if (equal!=std::string::npos) {
             if (reference || pointer_kind(it->second)!="weak_ptr") throw unsupported(c,"unsupported init capture");
@@ -193,7 +193,7 @@ bool PathState::callback_declaration(Cursor var) {
     auto type=clang_getCanonicalType(clang_getCursorType(var));
     auto fields=callback_protocol::container_fields(var);
     if (!fields.empty()) {
-        auto& members=member_sequences[position(var)];
+        auto& members=member_sequences[slot_id(var)];
         for (auto field:fields) {
             auto key=next_member--;
             members.emplace(field_id(field),key);
@@ -206,10 +206,10 @@ bool PathState::callback_declaration(Cursor var) {
         if (init.kind!=CXCursor_CallExpr || clang_getCursorReferenced(init).kind!=CXCursor_Constructor)
             throw unsupported(var,"unsupported callback sequence initializer");
         int argc=clang_Cursor_getNumArguments(init);
-        if (argc==0) callback_sequences.try_emplace(position(var));
+        if (argc==0) callback_sequences.try_emplace(slot_id(var));
         else if (clang_CXXConstructor_isCopyConstructor(clang_getCursorReferenced(init)) &&
                  callback_sequences.count(copied_local(init)))
-            callback_sequences.emplace(position(var),callback_sequences.at(copied_local(init)));
+            callback_sequences.emplace(slot_id(var),callback_sequences.at(copied_local(init)));
         else throw unsupported(var,"unsupported callback sequence constructor");
         return true;
     }
@@ -220,37 +220,37 @@ bool PathState::callback_declaration(Cursor var) {
         if (*kind==ProtocolReceiver::CallbackSink) {
             if (argc!=1) throw unsupported(var,"expected callback sink target");
             auto target=make_closure(clang_Cursor_getArgument(init,0));
-            callback_registrations.emplace(++next_subscription,CallbackRegistration{position(var),*kind,std::move(target)});
+            callback_registrations.emplace(++next_subscription,CallbackRegistration{slot_id(var),*kind,std::move(target)});
         } else {
             // Boost supplies default policy arguments; reject user-supplied arguments.
             for (int i=0;i<argc;++i) if (position(clang_Cursor_getArgument(init,i)))
                 throw unsupported(var,"nondefault signal constructor");
         }
-        protocol_receivers.emplace(position(var),*kind);
+        protocol_receivers.emplace(slot_id(var),*kind);
         return true;
     }
     auto action=callback_protocol::action(init);
     if (action==ProtocolAction::Subscribe || action==ProtocolAction::Connect) {
         auto bus=local_id(method_base(init));
         auto expected=action==ProtocolAction::Subscribe?ProtocolReceiver::BlackboardSignal:ProtocolReceiver::BoostSignal;
-        subscription_tokens[position(var)]=subscribe(init,bus,expected);
+        subscription_tokens[slot_id(var)]=subscribe(init,bus,expected);
         return true;
     }
     auto source=subscription_tokens.find(copied_local(init));
     if (source!=subscription_tokens.end()) {
         if (type.kind==CXType_LValueReference || type.kind==CXType_RValueReference)
             throw unsupported(var,"subscription reference alias");
-        subscription_tokens[position(var)]=source->second;
+        subscription_tokens[slot_id(var)]=source->second;
         return true;
     }
     if (summaries && summaries->receiver(type)) {
         if (init.kind!=CXCursor_CallExpr || clang_getCursorReferenced(init).kind!=CXCursor_Constructor ||
             clang_Cursor_getNumArguments(init)!=0) throw unsupported(var,"expected default summary receiver");
-        callback_slots.try_emplace(position(var));
+        callback_slots.try_emplace(slot_id(var));
         return true;
     }
     if (pointer_kind(var)!="function" && init.kind!=CXCursor_LambdaExpr && !lambda_type(var)) return false;
-    callbacks[position(var)]=make_closure(init);
+    callbacks[slot_id(var)]=make_closure(init);
     return true;
 }
 
@@ -495,7 +495,7 @@ PathState PathState::enter_callback(Cursor site,Writebacks& writes) const {
             if (!smt || !clang_equalTypes(clang_getCanonicalType(clang_getCursorType(f.parameter)),
                                           clang_getCanonicalType(clang_getCursorType(arg))))
                 throw unsupported(c,"callback scalar parameter conversion");
-            auto id=position(f.parameter);
+            auto id=slot_id(f.parameter);
             auto value=frame.smt->translate(arg,scalars,call_results);
             if (!value || !value->checks.empty()) throw unsupported(c,"unsupported callback scalar argument");
             frame.scalar_cells.insert(id);

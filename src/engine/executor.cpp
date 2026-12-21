@@ -29,6 +29,7 @@ bool can_summarize_loop(const PathState& state,Cursor loop,const std::vector<uns
 }
 
 void ControlFlow::run(Cursor entry_function, Cursor body, const Limits& limits, unsigned boundary, bool json, Clock::time_point start, VariantCheck* variant) {
+    DeclarationSlots slots;
     scalar_calls=limits.smt;
     std::string limitation;
     int entry=-1;
@@ -202,7 +203,7 @@ void ControlFlow::run(Cursor entry_function, Cursor body, const Limits& limits, 
                     ++i;
                     enqueue(block.next,std::move(state),stack);
                 } else {
-                    if (smt) state.drop(position(children(children(block.cursor).front()).front()));
+                    if (smt) state.drop(slot_id(children(children(block.cursor).front()).front()));
                     state.iterations.erase(position(block.cursor));
                     enqueue(block.alternate,std::move(state),stack);
                 }
@@ -259,8 +260,10 @@ void ControlFlow::run(Cursor entry_function, Cursor body, const Limits& limits, 
                     // Both successors have the identical frame, heap and scalar environment.
                 // For a total side-effect-free guard their disjunction is the original prefix.
                 if (limits.state_merge && signal_model.slots.empty() && block.event==Event::Branch && block.next==block.alternate &&
-                    state.total_scalar_guard(block.cursor)) {
+                    block.finish_true && block.finish_false && state.total_scalar_guard(block.cursor)) {
                     ++merged;
+                    state.finish_expression();
+                    state.release();
                     enqueue(block.next,std::move(state),stack);
                     continue;
                 }
@@ -280,8 +283,10 @@ void ControlFlow::run(Cursor entry_function, Cursor body, const Limits& limits, 
                             continue; // The complementary successor still has its own query.
                         }
                         for (auto& branch : branches) {
-                            branch.finish_expression();
-                            if (variant) branch.release();
+                            if (truth ? block.finish_true : block.finish_false) {
+                                branch.finish_expression();
+                                branch.release();
+                            }
                             if (block.event == Event::While) {
                                 auto site = position(block.cursor);
                                 if (!truth) branch.iterations.erase(site);
@@ -302,7 +307,7 @@ void ControlFlow::run(Cursor entry_function, Cursor body, const Limits& limits, 
                     if (block.function_exit && stack) {
                         auto caller = stack->caller;
                         caller.apply_exit(state,stack->writes,stack->call);
-                        if (variant && stack->standalone) {
+                        if (stack->standalone) {
                             caller.completed(position(stack->call,true));
                             caller.finish_expression();
                             caller.release();

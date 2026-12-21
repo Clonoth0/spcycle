@@ -6,8 +6,12 @@
 #include <utility>
 #include <vector>
 
-struct Node { std::shared_ptr<Node> next; };
+struct Node {
+    std::shared_ptr<Node> next, first;
+    std::weak_ptr<Node> observer;
+};
 using P = std::shared_ptr<Node>;
+using W = std::weak_ptr<Node>;
 
 #ifdef NATIVE_REPLAY
 #include <cstdio>
@@ -203,6 +207,211 @@ void temporary_owner() {
     if (r) a->next = a;
 }
 
+void attach(W token, P node) {
+    int step = 0; // A statement boundary must not destroy the caller's temporary.
+    if (!token.expired()) node->next = node;
+}
+
+void temporary_argument() {
+    auto b = std::make_shared<Node>();
+    OBSERVE(b);
+    attach(std::make_shared<Node>(), b);
+}
+
+void two_cycles() {
+    auto b = std::make_shared<Node>();
+    OBSERVE(b);
+    b->first = b;
+    attach(std::make_shared<Node>(), b);
+}
+
+void reset_source(W token, P& source, P b) {
+    source.reset();
+    if (token.expired()) b->next = b;
+}
+
+void named_argument() {
+    auto b = std::make_shared<Node>();
+    OBSERVE(b);
+    auto a = std::make_shared<Node>();
+    reset_source(a, a, b);
+}
+
+void moved_condition() {
+    auto b = std::make_shared<Node>();
+    OBSERVE(b);
+    auto a = std::make_shared<Node>();
+    W w = a;
+    if (P(std::move(a))) {
+        if (w.expired()) b->next = b;
+    }
+}
+
+void moved_comparison() {
+    auto b = std::make_shared<Node>();
+    OBSERVE(b);
+    auto a = std::make_shared<Node>();
+    W w = a;
+    if (P(std::move(a)) != nullptr) {
+        if (!w.expired()) b->next = b;
+    }
+}
+
+int still_alive(W w) {
+    int step = 0;
+    if (w.expired()) return 0;
+    return 1;
+}
+
+void short_circuit_lifetime() {
+    auto b = std::make_shared<Node>();
+    OBSERVE(b);
+    auto a = std::make_shared<Node>();
+    W w = a;
+    if (P(std::move(a)) && still_alive(w)) {
+        if (w.expired()) b->next = b;
+    }
+}
+
+void reset_observer(const W& w, P b) {
+    b->observer.reset();
+    if (w.expired()) b->next = b;
+}
+
+void weak_argument() {
+    auto b = std::make_shared<Node>();
+    OBSERVE(b);
+    b->observer = b;
+    reset_observer(std::move(b->observer), b);
+}
+
+void weak_local() {
+    auto b = std::make_shared<Node>();
+    OBSERVE(b);
+    b->observer = b;
+    const W& w = std::move(b->observer);
+    b->observer.reset();
+    if (w.expired()) b->next = b;
+}
+
+void link_if_empty(P copy, P moved, P b) {
+    if (!copy) b->next = b;
+}
+
+void independent_arguments() {
+    auto b = std::make_shared<Node>();
+    OBSERVE(b);
+    auto a = b;
+    link_if_empty(b, std::move(a), b);
+}
+
+#define OWNER_PAIR auto a = std::make_shared<Node>(); auto b = std::make_shared<Node>()
+void macro_distinct() {
+    auto node = std::make_shared<Node>();
+    OBSERVE(node);
+    OWNER_PAIR;
+    if (a != b) node->next = node;
+}
+
+void macro_equal() {
+    auto node = std::make_shared<Node>();
+    OBSERVE(node);
+    OWNER_PAIR;
+    if (a == b) node->next = node;
+}
+#undef OWNER_PAIR
+
+#define OWNER_PARAMETERS P a, P b
+void link_macro_parameters(OWNER_PARAMETERS) {
+    if (a != b) b->next = b;
+}
+#undef OWNER_PARAMETERS
+
+void macro_parameters() {
+    auto a = std::make_shared<Node>();
+    auto b = std::make_shared<Node>();
+    OBSERVE(b);
+    link_macro_parameters(a, b);
+}
+
+#define LOCAL_LIMITS int lo = 0; int hi = 1
+void macro_cycles() {
+    auto node = std::make_shared<Node>();
+    OBSERVE(node);
+    node->first = node;
+    LOCAL_LIMITS;
+    if (lo < hi) node->next = node;
+}
+#undef LOCAL_LIMITS
+
+void separate_initializers() {
+    auto node = std::make_shared<Node>();
+    OBSERVE(node);
+    auto a = std::make_shared<Node>();
+    W w = a;
+    P x = P(std::move(a))->next, y = w.lock();
+    if (!y) node->next = node;
+}
+
+void separate_if_initializers() {
+    auto node = std::make_shared<Node>();
+    OBSERVE(node);
+    auto a = std::make_shared<Node>();
+    W w = a;
+    if (P x = P(std::move(a))->next, y = w.lock(); y) node->next = node;
+}
+
+void moved_get() {
+    auto node = std::make_shared<Node>();
+    OBSERVE(node);
+    auto a = std::make_shared<Node>();
+    W w = a;
+    bool is_null = P(std::move(a)).get() == nullptr;
+    if (w.expired()) node->next = node;
+}
+
+void moved_expired() {
+    auto node = std::make_shared<Node>();
+    OBSERVE(node);
+    W w = node;
+    bool alive = W(std::move(w)).expired() == false;
+    if (w.expired()) node->next = node;
+}
+
+void observer_values() {
+    auto node = std::make_shared<Node>();
+    OBSERVE(node);
+    auto a = std::make_shared<Node>();
+    W w = a;
+    bool alive = false == W(std::move(w)).expired();
+    bool nonnull = !(nullptr == P(std::move(a)).get());
+    if (alive && nonnull && w.expired()) node->next = node;
+}
+
+void observer_before_release() {
+    auto node = std::make_shared<Node>();
+    OBSERVE(node);
+    auto a = std::make_shared<Node>();
+    W w = a;
+    bool present = P(std::move(a)).get() != nullptr;
+    if (!present || !w.expired()) node->next = node;
+}
+
+// Legal C++17, but different argument orders can produce different graphs.
+void argument_order() {
+    auto a = std::make_shared<Node>();
+    auto b = std::make_shared<Node>();
+    link_if_empty(a, std::move(a), b);
+}
+
+void element_order() {
+    std::vector<P> v;
+    v.push_back(std::make_shared<Node>());
+    auto b = std::make_shared<Node>();
+    auto& ref = v[0];
+    link_if_empty(std::move(ref), v.front(), b);
+}
+
 // Analyzer-only cases. Never dereference invalidated references in native tests.
 void destroyed_field() {
     auto a = std::make_shared<Node>();
@@ -244,7 +453,7 @@ void check(const char* name, void (*fn)()) {
     fn();
     auto p = watch.lock();
     std::printf("%s %d\n", name, p && p->next == p);
-    if (p) p->next.reset();
+    if (p) { p->next.reset(); p->first.reset(); }
 }
 int main() {
     check("vector_reference", vector_reference);
@@ -263,5 +472,24 @@ int main() {
     check("map_reference", map_reference);
     check("unordered_copy", unordered_copy);
     check("temporary_owner", temporary_owner);
+    check("temporary_argument", temporary_argument);
+    check("two_cycles", two_cycles);
+    check("named_argument", named_argument);
+    check("moved_condition", moved_condition);
+    check("moved_comparison", moved_comparison);
+    check("short_circuit_lifetime", short_circuit_lifetime);
+    check("weak_argument", weak_argument);
+    check("weak_local", weak_local);
+    check("independent_arguments", independent_arguments);
+    check("macro_distinct", macro_distinct);
+    check("macro_equal", macro_equal);
+    check("macro_parameters", macro_parameters);
+    check("macro_cycles", macro_cycles);
+    check("separate_initializers", separate_initializers);
+    check("separate_if_initializers", separate_if_initializers);
+    check("moved_get", moved_get);
+    check("moved_expired", moved_expired);
+    check("observer_values", observer_values);
+    check("observer_before_release", observer_before_release);
 }
 #endif

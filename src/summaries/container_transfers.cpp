@@ -19,13 +19,13 @@ unsigned PathState::container_receiver(Cursor call) const {
 
 unsigned PathState::sequence_source(Cursor expr) const {
     auto base=expression_call(expr);
-    if (base.kind==CXCursor_DeclRefExpr) return position(clang_getCursorReferenced(base));
+    if (base.kind==CXCursor_DeclRefExpr) return slot_id(clang_getCursorReferenced(base));
     if (base.kind!=CXCursor_MemberRefExpr || member_sequences.empty()) return 0;
     auto parts=children(base);
     if (parts.size()!=1) return 0;
     auto instance=expression_call(parts.front());
     if (instance.kind!=CXCursor_DeclRefExpr) return 0;
-    auto record=member_sequences.find(position(clang_getCursorReferenced(instance)));
+    auto record=member_sequences.find(slot_id(clang_getCursorReferenced(instance)));
     if (record==member_sequences.end()) return 0;
     auto field=record->second.find(field_id(clang_getCursorReferenced(base)));
     return field==record->second.end()?0:field->second;
@@ -68,7 +68,7 @@ unsigned PathState::new_element(unsigned container,Value value) {
 void PathState::declare_container(Cursor var,Cursor init) {
     auto ctor=expression_call(init);
     auto decl=clang_getCursorReferenced(ctor);
-    auto id=position(var);
+    auto id=slot_id(var);
     if (ctor.kind==CXCursor_CallExpr && decl.kind==CXCursor_Constructor) {
         int argc=clang_Cursor_getNumArguments(ctor);
         if (argc==0) {

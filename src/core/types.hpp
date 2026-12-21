@@ -4,7 +4,7 @@
 #include <set>
 #include <tuple>
 
-// Source offsets are unique within the supported single main file.
+// A dynamic instance distinguishes allocations at a shared expansion site.
 struct OwnerGroup {
     unsigned allocation;
     std::vector<unsigned> context;

@@ -94,7 +94,7 @@ C++17 源码 + compile_commands.json（+ 可选 --contracts / --behavior-contrac
 - **静态保护、代价估算与可信边界**：
   - 默认由 `UseIndex` 禁止弱化必须保留强引用的 `MustOwn` 字段（`--ignore-static-usage` 可关闭）；修复代价支持默认权重 1、手工权重或按清单提供的 `sites` 计数估算（`1 + 读取点数 + 5 × 接口改动数`，敏感性对照见 [demo/cost_sensitivity.json](demo/cost_sensitivity.json)）。
   - `VERIFIED_WITHIN_BOUNDS` 表示在当前修复空间、业务契约与探索预算内未发现违约，不等价于无界循环或任意未建模外部调用下的全程序形式化证明。
-- **如何阅读 JSON 诊断报告**：务必先检查 `analysis_status`、`boundary_reached`、`limitation` 与 `cutoffs`。**只有当 `analysis_status == "complete"` 且 `boundary_reached == true` 时，空的 `diagnostics` 才代表有界探索范围内确认无环。** 完整字段规范见 [SPECIFICATION.md](SPECIFICATION.md)。
+- **如何阅读 JSON 诊断报告**。先确认入口、观察边界和分析范围符合预期。普通分析只有在 `analysis_status == "complete"`、`boundary_reached == true` 且 `diagnostics` 为空时，才能说本次有界分析在该边界未发现强环。`externally-held` 表示环仍存在且有已知外部根。遇到 `inconclusive`，请检查 `limitation` 和 `cutoffs`，不要把空列表计作通过。各修复模式的判定字段见 [规格说明第 8.3 节](SPECIFICATION.md)。
 
 | 预算参数 | 默认值 | 含义 |
 |---|---:|---|
@@ -148,6 +148,18 @@ try {
     subst R: /D
 }
 ~~~
+
+### 提交前快速核验
+
+构建后在仓库根目录运行下列命令。Windows 下将 `python3` 换成 `python`，将可执行文件路径换成 `build/win/spcycle.exe`。
+
+~~~bash
+python3 tests/repair_replay.py build/linux/spcycle
+~~~
+
+[快速测试](tests/repair_replay.py)用两个布尔参数分别控制两条自环。它编译原程序、两种单字段弱化、双字段弱化和应用实际 `exit-reset` 补丁后的程序，每个版本运行全部四种输入。测试用弱引用检查函数退出时对象是否释放，逐一复现残余环反例，并检查状态预算耗尽时工具不会宣布修复成功。
+
+这项检查已纳入 `improvement_regression`。提交前仍应运行上面的完整 CTest，核对失败项和跳过项。对自己的程序，还需给出业务存活契约，并在实际编译配置下验证修复后的关键行为。仅检查出口释放无法发现回调丢失或对象提前析构。
 
 ---
 
@@ -273,7 +285,7 @@ out=build/linux
 
 ### 1. 双平台回归测试与基础 47 入口
 
-- **双平台全量测试（CTest）**：Linux **33/33**（含 9 项真实上游开源库集成测试与静态局部强根回归）、Windows **24/24**，均零跳过。[Linux 测试记录](acceptance/m3-fifth/linux.xml) · [Windows 测试记录](acceptance/m3-fifth/windows.xml)
+- **双平台 CTest 存档**。该轮评测中 Linux **33/33**（含 9 项真实上游开源库集成测试与静态局部强根回归）、Windows **24/24**，均零跳过。[Linux 测试记录](acceptance/m3-fifth/linux.xml) · [Windows 测试记录](acceptance/m3-fifth/windows.xml)。这些记录仅对应当时的测试版本，当前工作区结果以重新运行 CTest 为准。
 - **基础 47 入口回归**：非关系区间域（`interval`）与默认 SMT（`smt`）两种后端均达到**正确检出 19、正确判无环 25、误报 0、漏报 0、未决 3**（其中 2 例涉及未建模外部调用，1 例涉及非线性运算/未定义行为）。[逐项结论](acceptance/m3-fifth/legacy.json)
 
 ### 2. 核心模块对照实验（原生穷举真值）

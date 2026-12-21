@@ -143,7 +143,7 @@ void PathState::visit_expiry(Cursor node,const std::string& requested,bool inver
         const auto metric=!requested.empty()?requested:name(decl)=="sink_probe"?"sink_released":
                           name(decl)=="pending_logger"?"queued_logger_expired_final":"";
         if (metric.empty()) return;
-        auto value=weak_handles.at(position(decl));
+        auto value=weak_handles.at(slot_id(decl));
         bool expired=!value.group || !graph.count(*value.group);
         Cursor field=metric=="pool_expired_at_release"?spd_state.logger_pool_field:
             metric=="queued_logger_alive"?spd_state.message_worker:clang_getNullCursor();

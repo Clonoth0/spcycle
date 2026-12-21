@@ -127,7 +127,9 @@ public:
 private:
     VariantCheck* variant;
     std::set<unsigned> events;
-    std::set<OwnerGroup> lock_temporaries;
+    // Strong temporaries live through the caller's full-expression, including
+    // any intervening helper calls and short-circuit operands.
+    std::set<OwnerGroup> temporary_owners;
     bool strengthened(const Location& slot) const;
     bool weakened(const Location& slot) const {
         return variant && slot.owner && pointer_kind(slot.field)=="shared_ptr" && variant->selected.count(field_id(slot.field));
@@ -221,7 +223,17 @@ private:
         for (const auto& field : slot.path) key+=field+"/";
         return key+field_id(slot.field);
     }
+    // Only active while binding sibling arguments. Identify a slot by its
+    // storage, not the control block currently stored in it.
+    struct ArgumentAccess {
+        unsigned line;
+        int index;
+        std::map<std::pair<size_t,std::string>,std::pair<int,bool>> accesses;
+    };
+    std::optional<ArgumentAccess> evaluating_args;
+    void note_access(const Location& slot,bool writing);
     Value read(Location slot) {
+        if (evaluating_args) note_access(slot,false);
         if (!slot.owner) {
             if (auto w=weak_handles.find(slot.local);w!=weak_handles.end()) return w->second;
             if (auto it=static_owners.find(slot.local); it!=static_owners.end()) return it->second;
@@ -243,10 +255,12 @@ private:
         variant->locks.insert(obj({{"field_id",quote(field_id(slot.field))},{"line",number(position(site,true))},
             {"acquired",live?"true":"false"},{"witness",input_model()}}));
         if (!live) return {};
-        lock_temporaries.insert(*value.group);
+        // The consumer owns this lock result. observe_handle pins it only
+        // when it is materialized separately from its destination.
         return value;
     }
     void write(Location slot, Value rhs, Cursor source) {
+        if (evaluating_args) note_access(slot,true);
         if (!slot.owner) {
             if (auto w=weak_handles.find(slot.local);w!=weak_handles.end()) w->second=rhs;
             else if (auto it=static_owners.find(slot.local); it!=static_owners.end()) it->second=rhs;
@@ -349,8 +363,8 @@ private:
     Value board_get(Cursor call, bool output=false);
     void board_store(Cursor call);
 
-    // These expressions only observe scalar state. Do not treat arbitrary calls
-    // nested inside a comparison or an ostream insertion as harmless.
+    std::optional<bool> observer_comparison(Cursor expr);
+    // Account for ownership effects even when the scalar result is unused.
     bool observation(Cursor c);
 
     Value tree_value(Cursor expr);
@@ -435,6 +449,7 @@ private:
     }
 
     Value eval(Cursor expr, const Slots& locals, std::vector<unsigned> context);
+    Value observe_handle(Cursor expr,const Slots& bindings,const Context& ctx);
 
     static bool std_call(Cursor expr,const char* label) {
         return expr.kind==CXCursor_CallExpr && name(expr)==label && in_std(clang_getCursorReferenced(expr));
@@ -507,15 +522,15 @@ private:
         return false;
     }
     bool mentions_container(Cursor expr) const {
-        if (expr.kind==CXCursor_DeclRefExpr && (containers.count(position(clang_getCursorReferenced(expr))) ||
-            member_sequences.count(position(clang_getCursorReferenced(expr))))) return true;
+        if (expr.kind==CXCursor_DeclRefExpr && (containers.count(slot_id(clang_getCursorReferenced(expr))) ||
+            member_sequences.count(slot_id(clang_getCursorReferenced(expr))))) return true;
         for (auto child:children(expr)) if (mentions_container(child)) return true;
         return false;
     }
     bool mentions_owner(Cursor expr) const {
         if (pointer_kind(expr)=="shared_ptr") return true;
         if (expr.kind==CXCursor_DeclRefExpr) {
-            auto id=position(clang_getCursorReferenced(expr));
+            auto id=slot_id(clang_getCursorReferenced(expr));
             if (containers.count(id) || member_sequences.count(id) || (locals.count(id) && !trees.count(id)) || static_owners.count(id) || references.count(id)) return true;
         }
         for (auto child : children(expr)) if (mentions_owner(child)) return true;
@@ -547,7 +562,7 @@ public:
             for (const auto& [id,value] : scalars) scalar_cells.insert(id);
         }
     }
-    void finish_expression() { call_results.clear(); lock_temporaries.clear(); }
+    void finish_expression() { call_results.clear(); temporary_owners.clear(); }
     void completed(unsigned line) {
         if (variant) for (auto& rule:variant->rules)
             if ((rule.kind=="event_any" && rule.values.count(line)) ||
@@ -558,7 +573,7 @@ public:
     void induction(Cursor var, long long n) {
         if (smt) {
             auto term = scalar_value(clang_Cursor_getVarDeclInitializer(var));
-            scalar_store(position(var),term + term.ctx().bv_val(static_cast<int64_t>(n),32));
+            scalar_store(slot_id(var),term + term.ctx().bv_val(static_cast<int64_t>(n),32));
         }
     }
 

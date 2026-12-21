@@ -6,6 +6,8 @@ import subprocess
 import sys
 import tempfile
 
+from repair_replay import check_repairs
+
 tool=Path(sys.argv[1]).resolve()
 src=Path(__file__).with_name("improvement_cases.cpp").resolve()
 pair=src.with_name("smt_cases.cpp")
@@ -17,7 +19,9 @@ def check_references(analyze,work,compiler):
     subprocess.run([compiler,"-std=c++17","-DNATIVE_REPLAY",references,"-o",native],check=True)
     results=subprocess.check_output([native],text=True,timeout=10)
     expected={name:int(value) for name,value in (row.split() for row in results.splitlines())}
-    assert {name for name,value in expected.items() if not value}=={"vector_value","list_reference"}
+    assert {name for name,value in expected.items() if not value}=={
+        "vector_value","list_reference","moved_comparison","independent_arguments",
+        "macro_equal","separate_if_initializers","observer_before_release"}
     for mode in ("smt","interval"):
         d=analyze("branch_reference","--constraint-engine",mode,file=references)
         assert d["analysis_status"]=="complete" and d["live_groups"]==[0,1],(mode,d)
@@ -27,12 +31,39 @@ def check_references(analyze,work,compiler):
         else:
             assert diag["conditions"]==[{"parameter":"replace","value":True}],diag
         for entry,count in expected.items():
+            if entry in ("short_circuit_lifetime","macro_cycles") and mode=="interval":
+                continue  # integer calls and local integer comparisons require SMT
             d=analyze(entry,"--constraint-engine",mode,file=references)
             assert d["analysis_status"]=="complete" and d["boundary_reached"],(entry,mode,d)
             assert len(d["diagnostics"])==count and d["live_groups"]==[count],(entry,mode,d)
         for entry in ("destroyed_field","erased_reference","growing_vector","conditional_reference"):
             d=analyze(entry,"--constraint-engine",mode,file=references)
             assert d["analysis_status"]=="inconclusive",(entry,mode,d)
+        for entry in ("argument_order","element_order"):
+            d=analyze(entry,"--constraint-engine",mode,file=references)
+            assert d["analysis_status"]=="inconclusive" and "order-dependent" in d["limitation"],(entry,mode,d)
+
+    # Both self-loops must be removed even when the guard uses macro locals.
+    candidate=work/"temporary.fields"
+    for entry in ("two_cycles","macro_cycles"):
+        for fields,status in (("Node::first","REJECTED"),("Node::next","REJECTED"),
+                              ("Node::first\nNode::next","VERIFIED_WITHIN_BOUNDS")):
+            candidate.write_text(fields+"\n")
+            d=analyze(entry,"--verify-fields",candidate,file=references)
+            assert d["repair_verification"]["status"]==status,(entry,d)
+        d=analyze(entry,"--repair","maxsmt","--verify-repair",file=references)
+        if d["repair_verification"]["status"]=="VERIFIED_WITHIN_BOUNDS":
+            joint=d["joint_repair"]
+            fields={f["field"] for f in joint["fields"] if f["field_id"] in joint["selected"]}
+            assert fields=={"Node::first","Node::next"},(entry,d)
+        else:
+            assert d["repair_verification"]["status"]=="REJECTED",(entry,d)
+    # Only 'first' is visible at exit in two_cycles. Both writes are visible in macro_cycles.
+    d=analyze("two_cycles","--repair","exit-reset",file=references)
+    assert d["status"]=="NO_REPAIR_IN_CURRENT_SPACE" and not d["edits"],d
+    d=analyze("macro_cycles","--repair","exit-reset",file=references)
+    edits="".join(e["new"] for e in d["edits"])
+    assert d["status"]=="VERIFIED_WITHIN_BOUNDS" and "first.reset()" in edits and "next.reset()" in edits,d
 
 def check_loop_summaries(analyze,work):
     def summary(entry,*opts):
@@ -133,6 +164,9 @@ with tempfile.TemporaryDirectory() as t:
     def analyze(entry, *opts, file=src):
         return json.loads(subprocess.check_output([tool,"-p",work,"--entry",entry,"--format","json",*opts,file],timeout=35))
     check_references(analyze,work,compiler)
+    check_repairs(tool,compiler)
+    subprocess.run([sys.executable, src.with_name("ownership_diff.py"), tool,
+                    "--compiler", compiler, "--quick", "--strict"], check=True)
     check_loop_summaries(analyze,work)
     for strategy in ("bfs","dfs","coverage"):
         for entry,count in (("exclusive_pair",0),("feasible_pair",1)):

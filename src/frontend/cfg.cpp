@@ -66,18 +66,33 @@ int ControlFlow::before_expression(Cursor c, int next) {
     return next;
 }
 int ControlFlow::emit_statement(Cursor c,int next) {
+    if (c.kind==CXCursor_DeclStmt) {
+        auto vars=children(c);
+        // Each initializer is a full-expression. Run calls and temporary
+        // cleanup before the next declarator, including in an if initializer.
+        if (vars.size()>1 && std::all_of(vars.begin(),vars.end(),[](Cursor v){ return v.kind==CXCursor_VarDecl; })) {
+            for (auto it=vars.rbegin();it!=vars.rend();++it) next=emit_statement(*it,next);
+            return next;
+        }
+    }
     return before_expression(c,add({Event::Statement,c,next}));
 }
-int ControlFlow::branch(Cursor condition,int yes,int no) {
+int ControlFlow::branch(Cursor condition,int yes,int no,bool finish_true,bool finish_false) {
     auto c=expression_call(condition);
     auto op=clang_getCursorBinaryOperatorKind(c);
     // Splitting only guards with calls preserves pure-Boolean SMT queries.
     if (scalar_calls && (op==CXBinaryOperator_LAnd || op==CXBinaryOperator_LOr) && has_scalar_call(c)) {
         auto parts=children(c);
-        auto rhs=branch(parts.at(1),yes,no);
-        return op==CXBinaryOperator_LAnd ? branch(parts.at(0),rhs,no) : branch(parts.at(0),yes,rhs);
+        // A short-circuit edge ends the expression only if it leaves the
+        // whole condition. Keep temporary owners alive on edges into the RHS.
+        auto rhs=branch(parts.at(1),yes,no,finish_true,finish_false);
+        return op==CXBinaryOperator_LAnd ? branch(parts.at(0),rhs,no,false,finish_false)
+                                         : branch(parts.at(0),yes,rhs,finish_true,false);
     }
-    return before_expression(condition,add({Event::Branch,condition,yes,no}));
+    Block test{Event::Branch,condition,yes,no};
+    test.finish_true=finish_true;
+    test.finish_false=finish_false;
+    return before_expression(condition,add(test));
 }
 bool ControlFlow::has_scalar_call(Cursor c) {
     if (c.kind==CXCursor_CallExpr && integer_type(c) && clang_getCursorReferenced(c).kind==CXCursor_FunctionDecl)
@@ -221,7 +236,7 @@ bool collect_writes(Cursor stmt,Cursor counter,OwnershipLoop& plan) {
         name(arrow)!="operator->" || clang_Cursor_getNumArguments(arrow)!=1) return false;
     auto base=expression_call(clang_Cursor_getArgument(arrow,0));
     if (!plain_local(base) || pointer_kind(base)!="shared_ptr") return false;
-    plan.bases.push_back(position(clang_getCursorReferenced(base)));
+    plan.bases.push_back(slot_id(clang_getCursorReferenced(base)));
     return true;
 }
 }
@@ -260,7 +275,7 @@ void ControlFlow::add_loop_summary(int head,Cursor loop,Cursor body,int exit,int
         auto counter=children(children(loop).front()).front();
         auto last=blocks[head].trips-1;
         Block leave{Event::Leave,loop,exit};
-        leave.drop={position(counter)};
+        leave.drop={slot_id(counter)};
         auto iteration=[&](unsigned long long offset,int next) {
             Block step{Event::SummaryIteration,counter,lower(body,next,unwind)};
             step.trips=offset;
@@ -302,7 +317,7 @@ int ControlFlow::counted(Cursor stmt, const Children& parts, int next, int on_re
     };
     if (scalar_calls && (!integer_constant(init) || !integer_constant(comparison[1]))) {
         Block clean{Event::Leave,stmt,next};
-        clean.drop={position(counter)};
+        clean.drop={slot_id(counter)};
         int exit=add(clean);
         clean.next=on_return;
         int unwind=add(clean);
@@ -338,7 +353,7 @@ int ControlFlow::lower(Cursor stmt, int next, int on_return) {
             throw std::runtime_error("unsupported range-for declaration");
         int head=add({Event::SequenceLoop,stmt,-1,next});
         Block leave{Event::Leave,stmt,head};
-        leave.drop={position(parts[0])};
+        leave.drop={slot_id(parts[0])};
         int step=add(leave);
         leave.next=on_return;
         int unwind=add(leave);
@@ -374,7 +389,7 @@ int ControlFlow::lower(Cursor stmt, int next, int on_return) {
             // arm. Both fall-through and early return destroy this scope.
             Block leave{Event::Leave,stmt,next};
             auto decls=parts[0].kind==CXCursor_VarDecl ? Children{parts[0]} : children(parts[0]);
-            for (auto decl : decls) leave.drop.push_back(position(decl));
+            for (auto decl : decls) leave.drop.push_back(slot_id(decl));
             int after=add(leave);
             leave.next=on_return;
             int unwind=add(leave);
@@ -421,20 +436,12 @@ int ControlFlow::scope(Cursor cursor, int next, int on_return, bool outer) {
     Block leave{Event::Leave, cursor, next};
     leave.function_exit = outer;
     for (auto stmt : statements) if (stmt.kind == CXCursor_DeclStmt)
-        for (auto var : children(stmt)) leave.drop.push_back(position(var));
+        for (auto var : children(stmt)) leave.drop.push_back(slot_id(var));
     int normal = add(leave);
     leave.next = on_return;
     int unwind = next == on_return ? normal : add(leave);
     int first = normal;
     for (auto it = statements.rbegin(); it != statements.rend(); ++it) {
-        if (it->kind == CXCursor_DeclStmt && scalar_calls) {
-            auto vars=children(*it);
-            // Evaluate declarations in order, including their own initializer calls.
-            if (std::all_of(vars.begin(),vars.end(),[](Cursor v){return integer_type(v).has_value();})) {
-                for (auto v=vars.rbegin();v!=vars.rend();++v) first=emit_statement(*v,first);
-                continue;
-            }
-        }
         first = it->kind == CXCursor_DeclStmt ? emit_statement(*it,first) : lower(*it,first,unwind);
     }
     return first;

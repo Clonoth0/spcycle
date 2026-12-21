@@ -14,6 +14,7 @@ struct Block {
     bool function_exit = false;
     unsigned long long trips = 0;
     bool standalone_call = false;
+    bool finish_true = true, finish_false = true;
 };
 
 class VariantCheck;
@@ -33,7 +34,7 @@ class ControlFlow {
     static void check_siblings(const Children& parts,Cursor evaluated);
     int before_expression(Cursor c, int next);
     int emit_statement(Cursor c,int next);
-    int branch(Cursor condition,int yes,int no);
+    int branch(Cursor condition,int yes,int no,bool finish_true=true,bool finish_false=true);
     static bool has_scalar_call(Cursor c);
     int add(Block block);
     static long long constant(Cursor expr);

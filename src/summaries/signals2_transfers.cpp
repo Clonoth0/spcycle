@@ -8,7 +8,7 @@ void PathState::signal_moment(const char* event,size_t instance,unsigned line) {
 
 PathState::SignalAddress PathState::signal_address(Cursor c) {
     c=expression_call(c);
-    if(c.kind==CXCursor_DeclRefExpr) return {sig_state.local_signals.at(position(clang_getCursorReferenced(c))),"signal"};
+    if(c.kind==CXCursor_DeclRefExpr) return {sig_state.local_signals.at(slot_id(clang_getCursorReferenced(c))),"signal"};
     auto loc=location(c,locals);
     return {*loc.owner,"signal:"+slot_key(loc)};
 }
@@ -26,7 +26,7 @@ OwnerGroup PathState::attach_slot(Cursor call,const SignalAddress& sig,Value val
     protocol_edge(sig.first,sig.second+"/"+std::to_string(slot.instance),Value(slot),call);
     Subscription sub{slot,shape,true,sig};
     if(!clang_Cursor_isNull(shape.handle)) {
-        auto id=position(clang_getCursorReferenced(shape.handle));
+        auto id=slot_id(clang_getCursorReferenced(shape.handle));
         if(!sig_state.connections.count(id)) throw std::runtime_error("captured connection is outside its lifetime");
         sub.handle=id;
         sub.handle_generation=sig_state.handle_generations.at(id);
@@ -67,10 +67,10 @@ bool PathState::signal_statement(Cursor stmt) {
         auto v=vars.front();
         auto type=record(clang_getCursorType(v));
         if(type!="boost::signals2::signal" && type!="boost::signals2::connection") return false;
-        if(type=="boost::signals2::connection") ++sig_state.handle_generations[position(v)];
+        if(type=="boost::signals2::connection") ++sig_state.handle_generations[slot_id(v)];
         auto init=expression_call(clang_Cursor_getVarDeclInitializer(v));
         if(type=="boost::signals2::connection" && method(init,"signal","connect"))
-            sig_state.connections[position(v)]=connect_signal(init);
+            sig_state.connections[slot_id(v)]=connect_signal(init);
         else {
             if(init.kind!=CXCursor_CallExpr || clang_getCursorReferenced(init).kind!=CXCursor_Constructor)
                 throw std::runtime_error("unreviewed signal/connection initializer");
@@ -79,8 +79,8 @@ bool PathState::signal_statement(Cursor stmt) {
                     throw std::runtime_error("non-default signal/connection constructor");
             if(type=="boost::signals2::signal") {
                 auto g=allocate({position(v),context});
-                sig_state.local_signals[position(v)]=g; locals[position(v)]=Value(g);
-            } else sig_state.connections[position(v)]=std::nullopt;
+                sig_state.local_signals[slot_id(v)]=g; locals[slot_id(v)]=Value(g);
+            } else sig_state.connections[slot_id(v)]=std::nullopt;
         }
         return true;
     }
@@ -90,11 +90,11 @@ bool PathState::signal_statement(Cursor stmt) {
         auto rhs=expression_call(clang_Cursor_getArgument(stmt,1));
         if(lhs.kind!=CXCursor_DeclRefExpr || !method(rhs,"signal","connect"))
             throw std::runtime_error("unsupported connection assignment");
-        sig_state.connections.at(position(clang_getCursorReferenced(lhs)))=connect_signal(rhs);
+        sig_state.connections.at(slot_id(clang_getCursorReferenced(lhs)))=connect_signal(rhs);
         return true;
     }
     if(method(stmt,"connection","disconnect")) {
-        auto handle=sig_state.connections.at(position(clang_getCursorReferenced(expression_call(method_base(stmt)))));
+        auto handle=sig_state.connections.at(slot_id(clang_getCursorReferenced(expression_call(method_base(stmt)))));
         if(handle) for(auto& s:sig_state.subscriptions) if(s.object.instance==handle->instance) disconnect(s,stmt);
         return true;
     }
@@ -184,7 +184,7 @@ void PathState::dispatch_signal(const SignalAddress& signal,Cursor call) {
             // A plain write follows nested dispatch; an installer performs its
             // capture read before dispatch and never repeats it on resume.
             if(clang_Cursor_isNull(sub.shape.nested)) capture_effect(sub,frame.call);
-            if(frame.acquired_pin) lock_temporaries.erase(sub.object);
+            if(frame.acquired_pin) temporary_owners.erase(sub.object);
             frame.active.reset();
             release();
             continue;
@@ -199,7 +199,7 @@ void PathState::dispatch_signal(const SignalAddress& signal,Cursor call) {
         const auto sub=sig_state.subscriptions[index];
         if(!matches(sub,frame.signal) || !callback_enabled(sub)) continue;
         frame.active=index;
-        frame.acquired_pin=lock_temporaries.insert(sub.object).second;
+        frame.acquired_pin=temporary_owners.insert(sub.object).second;
         if(sub.handle && sub.cancel) {
             auto remove=connection_value(sub);
             if(remove) for(auto& other:sig_state.subscriptions)
@@ -215,7 +215,7 @@ void PathState::signal_expiry(Cursor call) {
     using namespace json_output;
     if(!sig_state.signals->deadlines.count(position(call))) return;
     auto receiver=expression_call(method_base(call));
-    auto id=position(clang_getCursorReferenced(receiver));
+    auto id=slot_id(clang_getCursorReferenced(receiver));
     auto target=weak_handles.at(id);
     if(!target.group || !smt) throw std::runtime_error("signal expiry requires resolved observer and SMT");
     bool live=graph.count(*target.group);
