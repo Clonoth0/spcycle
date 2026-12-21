@@ -669,48 +669,7 @@ int required_live(bool drop) {
 \end{frame}
 
 % ==============================================================================
-% 13  如果两个字段都不能改成弱引用呢？
-% ==============================================================================
-\begin{frame}[t]{如果两个字段都不能改成弱引用呢？}
-\stepintro{换一个 \code{void} 函数。两条路径分别清空 \code{q} 或 \code{p}，但检查点要求 X 和 Y 都存活。}
-\begin{columns}[T,onlytextwidth]
-\begin{column}{.38\textwidth}
-\keepcode
-\end{column}
-\begin{column}{.59\textwidth}
-\centering
-\vspace{1.5mm}
-\begin{tikzpicture}[>=Stealth]
-  % Stage 1: During execution
-  \node[font=\footnotesize\bfseries,text=Navy] at (0,1.22) {到达检查点时};
-  \node[obj,minimum size=7.8mm] (H1) at (-1.00,0.18) {X};
-  \node[obj,minimum size=7.8mm] (T1) at (1.00,0.18) {Y};
-  \draw[strong] (H1) to[bend left=22] node[above,font=\footnotesize]{\code{a}（强）} (T1);
-  \draw[strong] (T1) to[bend left=22] node[below,font=\footnotesize]{\code{b}（强）} (H1);
-  \node[font=\footnotesize,text=Slate,align=center] at (0,-0.98) {清空 \code{q} 时，Y 靠 \code{a} 存活\\清空 \code{p} 时，X 靠 \code{b} 存活};
-
-  \draw[->,thick,Slate] (1.68,0.18) -- node[above,font=\scriptsize,text=Blue,align=center]{返回前执行\\框中清理语句} (3.52,0.18);
-
-  % Stage 2: Scope exit
-  \node[font=\footnotesize\bfseries,text=Accent] at (5.12,1.22) {离开函数作用域};
-  \node[obj,minimum size=7.8mm,dashed,fill=Accent!5,draw=Accent,text=Accent] (H3) at (4.18,0.18) {X};
-  \node[obj,minimum size=7.8mm,dashed,fill=Accent!5,draw=Accent,text=Accent] (T3) at (6.06,0.18) {Y};
-  \node[font=\footnotesize,text=Ink,align=center] at (5.12,-0.98) {两条路径上\\\good{X 和 Y 都已释放}};
-
-  % Bottom note inside right column
-  \node[font=\footnotesize,text=Ink,align=left,anchor=north west,text width=7.95cm] at (-1.45,-1.72) {%
-    通过剩下的局部指针清空对应强引用，每条路径仅执行一次 \code{reset}。%
-  };
-\end{tikzpicture}
-\end{column}
-\end{columns}
-\vspace{2.0mm}
-\strip{\code{--repair exit-reset} 用 Z3 选择清理语句，逐一验证候选方案。本例至少需要两条语句。}
-\note{[6:00--6:35] 这里换一个例子。一路提前清空 q，另一路提前清空 p，检查点还要求两个对象都在。弱化 a 会在第一条路径上出错，弱化 b 会在第二条路径上出错。我们可以把断环推迟到检查点之后。函数末尾加上图中的两句代码，每条路径只会执行一次 reset。这样既能保证检查点处的存活，也能在返回时释放两个对象。}
-\end{frame}
-
-% ==============================================================================
-% 14  实验结果
+% 13  实验结果
 % ==============================================================================
 \begin{frame}{实验结果}
 \vspace{0.6mm}
@@ -779,8 +738,47 @@ int required_live(bool drop) {
 % ==============================================================================
 \appendix
 
-% Backup A1: Branch Scalability Curve
-\begin{frame}{备查 A1　分支增多后，时间花在哪里？}
+% Backup A1: Exit-Reset Repair
+\begin{frame}[t]{备查 A1　如果两个字段都不能改成弱引用呢？}
+\stepintro{换一个 \code{void} 函数。两条路径分别清空 \code{q} 或 \code{p}，但检查点要求 X 和 Y 都存活。}
+\begin{columns}[T,onlytextwidth]
+\begin{column}{.38\textwidth}
+\keepcode
+\end{column}
+\begin{column}{.59\textwidth}
+\centering
+\vspace{1.5mm}
+\begin{tikzpicture}[>=Stealth]
+  % Stage 1: During execution
+  \node[font=\footnotesize\bfseries,text=Navy] at (0,1.22) {到达检查点时};
+  \node[obj,minimum size=7.8mm] (H1) at (-1.00,0.18) {X};
+  \node[obj,minimum size=7.8mm] (T1) at (1.00,0.18) {Y};
+  \draw[strong] (H1) to[bend left=22] node[above,font=\footnotesize]{\code{a}（强）} (T1);
+  \draw[strong] (T1) to[bend left=22] node[below,font=\footnotesize]{\code{b}（强）} (H1);
+  \node[font=\footnotesize,text=Slate,align=center] at (0,-0.98) {清空 \code{q} 时，Y 靠 \code{a} 存活\\清空 \code{p} 时，X 靠 \code{b} 存活};
+
+  \draw[->,thick,Slate] (1.68,0.18) -- node[above,font=\scriptsize,text=Blue,align=center]{返回前执行\\框中清理语句} (3.52,0.18);
+
+  % Stage 2: Scope exit
+  \node[font=\footnotesize\bfseries,text=Accent] at (5.12,1.22) {离开函数作用域};
+  \node[obj,minimum size=7.8mm,dashed,fill=Accent!5,draw=Accent,text=Accent] (H3) at (4.18,0.18) {X};
+  \node[obj,minimum size=7.8mm,dashed,fill=Accent!5,draw=Accent,text=Accent] (T3) at (6.06,0.18) {Y};
+  \node[font=\footnotesize,text=Ink,align=center] at (5.12,-0.98) {两条路径上\\\good{X 和 Y 都已释放}};
+
+  % Bottom note inside right column
+  \node[font=\footnotesize,text=Ink,align=left,anchor=north west,text width=7.95cm] at (-1.45,-1.72) {%
+    通过剩下的局部指针清空对应强引用，每条路径仅执行一次 \code{reset}。%
+  };
+\end{tikzpicture}
+\end{column}
+\end{columns}
+\vspace{2.0mm}
+\strip{\code{--repair exit-reset} 用 Z3 选择清理语句，逐一验证候选方案。本例至少需要两条语句。}
+\note{这里换一个例子。一路提前清空 q，另一路提前清空 p，检查点还要求两个对象都在。弱化 a 会在第一条路径上出错，弱化 b 会在第二条路径上出错。我们可以把断环推迟到检查点之后。函数末尾加上图中的两句代码，每条路径只会执行一次 reset。这样既能保证检查点处的存活，也能在返回时释放两个对象。}
+\end{frame}
+
+% Backup A2: Branch Scalability Curve
+\begin{frame}{备查 A2　分支增多后，时间花在哪里？}
 \begin{columns}[T,onlytextwidth]
 \begin{column}{.53\textwidth}
 \begin{center}
@@ -826,8 +824,8 @@ int required_live(bool drop) {
 \end{columns}
 \end{frame}
 
-% Backup A2: MaxSMT Encoding & Real OSS Ownership
-\begin{frame}{备查 A2　多个环交织时，如何选择要修改的字段？}
+% Backup A3: MaxSMT Encoding & Real OSS Ownership
+\begin{frame}{备查 A3　多个环交织时，如何选择要修改的字段？}
 \begin{columns}[T,onlytextwidth]
 \begin{column}{.50\textwidth}
 \panel{\linewidth}{%
@@ -865,8 +863,8 @@ int required_live(bool drop) {
 \end{columns}
 \end{frame}
 
-% Backup A3: Independent Test Suite & Budgets
-\begin{frame}{备查 A3　独立测试集与默认分析参数}
+% Backup A4: Independent Test Suite & Budgets
+\begin{frame}{备查 A4　独立测试集与默认分析参数}
 \begin{columns}[T,onlytextwidth]
 \begin{column}{.54\textwidth}
 {\footnotesize\heading{独立测试集（15 对，共 30 例）}\par}
