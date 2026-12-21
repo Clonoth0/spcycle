@@ -82,7 +82,7 @@ Value PathState::clear_cache(const CacheKey& key,const char* event) {
 std::set<OwnerGroup> PathState::persistent_roots() const {
     auto roots=outer_roots;
     callback_roots(roots);
-    for (const auto& item:containers) item.second.retain(roots);
+    container_roots(roots);
     for (const auto& [key,slot]:cache_state.cache_slots) {
         const auto& effect=cache_state.cache_effects.at(key.site);
         if (effect.storage!=CacheStorage::Member && effect.strong && slot.value.group) roots.insert(*slot.value.group);

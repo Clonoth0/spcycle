@@ -157,9 +157,18 @@ spcycle -p BUILD [--entry NAME] [--format text|json]
 
 ### 5.2 局部智能指针容器、回调序列与范围 `for`
 
-支持标准分配器的局部顺序容器（`vector`、`deque`、`list`）及常量键关联容器（`map`、`unordered_map`）存储 `shared_ptr` 或 `std::function<void()>`，同时支持主文件中默认构造的简单局部 `struct` 直接包含上述容器字段（离开结构体作用域时一并释放）。多库协议状态按值语义与核心 `PathState` 解耦，独立拆分在 [protocol_states.hpp](src/summaries/protocol_states.hpp) 与 `src/summaries/*_transfers.cpp` 中（独立测试验证见 [双对象环测试集](acceptance/m3-fourth/复验.md) 与 [复杂环拓扑与延迟队列双轨测试集](acceptance/m3-fifth/复验.md)）。
+以下容器使用标准分配器，支持默认构造和从同类型局部变量复制构造。主文件中默认构造的简单局部 `struct` 也可以直接包含这些容器字段，离开作用域时一并释放。
 
-支持默认构造、复制构造、尾部插入、首尾弹出、清空、`front`/`back`/常量下标/`at` 访问以及范围 `for` 遍历（受 `--max-loop-iterations` 约束）。越界访问、空序列弹出、遍历期间修改源序列、堆对象内嵌容器及符号键等超出建模子集的情形均保守返回 `inconclusive`。
+| 容器 | 元素或映射值 | 支持的主要操作 |
+|---|---|---|
+| `vector`、`deque`、`list` | `shared_ptr<T>` 或 `std::function<void()>` | 尾部插入、`pop_back`、`clear`、`front`、`back`、范围 `for`。其中 `deque` 和 `list` 支持 `pop_front`，`vector` 和 `deque` 支持常量下标和 `at` |
+| `map`、`unordered_map` | `shared_ptr<T>` | 使用常量 `int` 键或简单字符串字面量键的 `operator[]`、`at`、按键 `erase`，以及 `clear`。仅支持标准比较、哈希和判等策略 |
+
+复制智能指针容器时，副本与原容器有各自的元素，元素中的 `shared_ptr` 共享原控制块。例如，复制后清空 `v[0]` 不会清空副本中的对应元素。相反，`const auto& r = v[0]` 绑定到原元素，`v[0].reset()` 后 `r` 也为空。用 `const P& r = std::move(a)` 绑定同类型智能指针时，`r` 仍指代 `a`，绑定本身不会转移所有权。
+
+范围 `for` 受 `--max-loop-iterations` 约束。越界访问、空序列弹出、遍历期间修改源序列、堆对象内嵌容器、符号键、使用已失效的元素引用或无法确定引用绑定位置时，分析返回 `inconclusive`。工具不跟踪 `vector` 的容量，仍有元素引用在作用域内时追加元素也按未决处理。
+
+多库协议状态按值语义与核心 `PathState` 解耦，独立拆分在 [protocol_states.hpp](src/summaries/protocol_states.hpp) 与 `src/summaries/*_transfers.cpp` 中（独立测试验证见 [双对象环测试集](acceptance/m3-fourth/复验.md) 与 [复杂环拓扑与延迟队列双轨测试集](acceptance/m3-fifth/复验.md)）。
 
 ---
 

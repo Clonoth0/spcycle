@@ -225,8 +225,11 @@ private:
         if (!slot.owner) {
             if (auto w=weak_handles.find(slot.local);w!=weak_handles.end()) return w->second;
             if (auto it=static_owners.find(slot.local); it!=static_owners.end()) return it->second;
+            if (auto it=elements.find(slot.local); it!=elements.end()) return it->second.value;
+            if (!locals.count(slot.local)) throw std::runtime_error("invalidated smart pointer reference");
             return locals.at(slot.local);
         }
+        if (!graph.count(*slot.owner)) throw std::runtime_error("reference to a destroyed smart pointer field");
         auto& values=field_values[*slot.owner];
         auto it=values.find(slot_key(slot));
         return it==values.end() ? Value{} : it->second;
@@ -247,9 +250,14 @@ private:
         if (!slot.owner) {
             if (auto w=weak_handles.find(slot.local);w!=weak_handles.end()) w->second=rhs;
             else if (auto it=static_owners.find(slot.local); it!=static_owners.end()) it->second=rhs;
-            else locals.at(slot.local)=rhs;
+            else if (auto it=elements.find(slot.local); it!=elements.end()) {
+                require_stable_range(it->second.container,source);
+                it->second.value=rhs;
+            } else if (auto it=locals.find(slot.local);it!=locals.end()) it->second=rhs;
+            else throw std::runtime_error("invalidated smart pointer reference");
             return;
         }
+        if (!graph.count(*slot.owner)) throw std::runtime_error("reference to a destroyed smart pointer field");
         auto key=slot_key(slot);
         field_values[*slot.owner][key]=rhs;
         auto kind=pointer_kind(slot.field);
@@ -303,13 +311,19 @@ private:
     void callback_roots(std::set<OwnerGroup>&,const Closure* borrowed_by=nullptr) const;
     bool mentions_callback(Cursor) const;
     std::map<unsigned,ContainerSlots> containers;
-    // Synthetic slots distinguish the same field on independent local records.
+    std::map<unsigned,ContainerCell> elements;
+    // Member containers and element cells share one synthetic id space.
     std::map<unsigned,std::map<std::string,unsigned>> member_sequences;
     unsigned next_member=~0u;
     unsigned sequence_source(Cursor) const;
     unsigned container_receiver(Cursor) const;
     ContainerSlots* local_container(Cursor);
-    Value* element_slot(Cursor);
+    unsigned element_slot(Cursor);
+    unsigned new_element(unsigned,Value);
+    void declare_container(Cursor,Cursor);
+    void clear_container(ContainerSlots&);
+    void drop_container(unsigned);
+    void container_roots(std::set<OwnerGroup>&,const std::map<unsigned,unsigned>* borrowed=nullptr) const;
     static long long constant_container_key(Cursor);
     bool container_statement(Cursor);
     Slots weak_handles;  // observers are not roots
@@ -455,11 +469,15 @@ private:
     }
     std::optional<StoredAddress> raw_pointer(Cursor expr,const Slots& bindings);
     Location location(Cursor expr, const Slots& bindings);
+    std::optional<Location> reference_location(Cursor);
     Value consume(Cursor arg,Cursor callee,const Slots& bindings) {
         auto formal=clang_Cursor_getArgument(callee,0);
         bool transfers=clang_getCanonicalType(clang_getCursorType(formal)).kind==CXType_RValueReference;
         auto moved=expression_call(arg);
-        if (transfers && std_call(moved,"move") && clang_Cursor_getNumArguments(moved)==1) {
+        // A forwarding reference (e.g. emplace_back) can be const P&&.
+        // Constructing a shared_ptr from that expression copies the handle.
+        if (transfers && std_call(moved,"move") && clang_Cursor_getNumArguments(moved)==1 &&
+            !clang_isConstQualifiedType(clang_getCanonicalType(clang_getCursorType(moved)))) {
             auto slot=location(clang_Cursor_getArgument(moved,0),bindings);
             auto value=read(slot);
             write(slot,{},moved);

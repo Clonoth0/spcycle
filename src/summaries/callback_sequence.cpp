@@ -25,7 +25,9 @@ bool PathState::bind_sequence_element(Cursor loop,size_t index) {
                container_kind(clang_getCursorType(parts[1]))==ContainerKind::Sequence &&
                pointer_kind(type)=="shared_ptr" && (!reference || clang_isConstQualifiedType(type))) {
         if (index>=seq->second.sequence.size()) return false;
-        locals.emplace(id,seq->second.sequence[index]);
+        auto cell=seq->second.sequence[index];
+        if (reference) references.emplace(id,Location{cell,{},clang_getNullCursor()});
+        else locals.emplace(id,elements.at(cell).value);
     } else throw sequence_error(loop,"unsupported range source or binding");
     range_sources[id]=source;
     return true;

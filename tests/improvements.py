@@ -10,6 +10,29 @@ tool=Path(sys.argv[1]).resolve()
 src=Path(__file__).with_name("improvement_cases.cpp").resolve()
 pair=src.with_name("smt_cases.cpp")
 loops=src.with_name("loop_summary_cases.cpp")
+references=src.with_name("reference_cases.cpp")
+
+def check_references(analyze,work,compiler):
+    native=work/"references.exe"
+    subprocess.run([compiler,"-std=c++17","-DNATIVE_REPLAY",references,"-o",native],check=True)
+    results=subprocess.check_output([native],text=True,timeout=10)
+    expected={name:int(value) for name,value in (row.split() for row in results.splitlines())}
+    assert {name for name,value in expected.items() if not value}=={"vector_value","list_reference"}
+    for mode in ("smt","interval"):
+        d=analyze("branch_reference","--constraint-engine",mode,file=references)
+        assert d["analysis_status"]=="complete" and d["live_groups"]==[0,1],(mode,d)
+        diag,=d["diagnostics"]
+        if mode=="smt":
+            assert diag["witness"]["replace"] is True,diag
+        else:
+            assert diag["conditions"]==[{"parameter":"replace","value":True}],diag
+        for entry,count in expected.items():
+            d=analyze(entry,"--constraint-engine",mode,file=references)
+            assert d["analysis_status"]=="complete" and d["boundary_reached"],(entry,mode,d)
+            assert len(d["diagnostics"])==count and d["live_groups"]==[count],(entry,mode,d)
+        for entry in ("destroyed_field","erased_reference","growing_vector","conditional_reference"):
+            d=analyze(entry,"--constraint-engine",mode,file=references)
+            assert d["analysis_status"]=="inconclusive",(entry,mode,d)
 
 def check_loop_summaries(analyze,work):
     def summary(entry,*opts):
@@ -105,10 +128,11 @@ def check_loop_summaries(analyze,work):
 with tempfile.TemporaryDirectory() as t:
     work=Path(t)
     compiler=shutil.which("g++") or "clang++"
-    db=[dict(directory=str(s.parent),file=str(s),arguments=[compiler,"-std=c++17","-c",str(s)]) for s in (src,pair,loops)]
+    db=[dict(directory=str(s.parent),file=str(s),arguments=[compiler,"-std=c++17","-c",str(s)]) for s in (src,pair,loops,references)]
     (work/"compile_commands.json").write_text(json.dumps(db))
     def analyze(entry, *opts, file=src):
         return json.loads(subprocess.check_output([tool,"-p",work,"--entry",entry,"--format","json",*opts,file],timeout=35))
+    check_references(analyze,work,compiler)
     check_loop_summaries(analyze,work)
     for strategy in ("bfs","dfs","coverage"):
         for entry,count in (("exclusive_pair",0),("feasible_pair",1)):

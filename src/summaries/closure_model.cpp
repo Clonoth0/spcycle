@@ -431,8 +431,9 @@ PathState PathState::enter_callback(Cursor site,Writebacks& writes) const {
     frame.scalar_cells.clear();
     for (auto& [id,v]:frame.scalars) frame.scalar_cells.insert(id);
     callback_roots(frame.outer_roots,&f);
-    for (auto& [id,slots]:containers) slots.retain(frame.outer_roots);
+    container_roots(frame.outer_roots);
     frame.containers.clear();
+    frame.elements.clear();
     frame.callbacks.clear();
     frame.callback_slots.clear();
     frame.isolate_callback_storage();

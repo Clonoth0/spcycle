@@ -72,11 +72,7 @@ void PathState::statement(Cursor stmt) {
             }
             auto type=clang_getCanonicalType(clang_getCursorType(var));
             if (container_kind(type)!=ContainerKind::Other) {
-                auto ctor=expression_call(init);
-                if (ctor.kind!=CXCursor_CallExpr || clang_getCursorReferenced(ctor).kind!=CXCursor_Constructor ||
-                    clang_Cursor_getNumArguments(ctor)!=0)
-                    throw std::runtime_error("unsupported container initializer on line "+std::to_string(position(var,true)));
-                containers.try_emplace(position(var));
+                declare_container(var,init);
                 continue;
             }
             if (smt && type.kind==CXType_LValueReference && integer_type(clang_getPointeeType(type))) {
@@ -138,6 +134,10 @@ void PathState::statement(Cursor stmt) {
                         (observation(init) || opaque_nonowner_expression(init))) continue;
                     scalar_store(id,assigned_value(init));
                 }
+                continue;
+            }
+            if (type.kind==CXType_RValueReference && pointer_kind(clang_getPointeeType(type))=="shared_ptr") {
+                bind_owner(position(var),type,init);
                 continue;
             }
             auto target=type.kind==CXType_LValueReference ? clang_getPointeeType(type) : type;
@@ -203,7 +203,7 @@ void PathState::release() {
         for (const auto& target : targets) ++incoming[target];
     std::set<OwnerGroup> held;
     callback_roots(held);
-    for (const auto& item:containers) item.second.retain(held);
+    container_roots(held);
     for (const auto& obj:held) ++incoming[obj];
     for (const auto& obj : outer_roots) ++incoming[obj];
     for (const auto& [key,slot]:cache_state.cache_slots) {
@@ -520,7 +520,7 @@ void PathState::apply_exit(const PathState& output, const Writebacks& writes, Cu
         else invalidate_scalar(actual);
     }
     for (const auto& [formal, actual] : writes.owners)
-        locals.at(actual) = output.locals.at(formal);
+        write({actual,{},clang_getNullCursor()},output.locals.at(formal),call);
     release();
 }
 
@@ -532,10 +532,10 @@ void PathState::drop(unsigned id) {
     range_sources.erase(id);
     forwarded_cells.erase(id);
     callback_slots.erase(id);
-    containers.erase(id);
+    drop_container(id);
     if (auto record=member_sequences.find(id);record!=member_sequences.end()) {
         for (const auto& item:record->second) {
-            containers.erase(item.second);
+            drop_container(item.second);
             callback_sequences.erase(item.second);
         }
         member_sequences.erase(record);
@@ -765,7 +765,7 @@ Value PathState::eval(Cursor expr, const Slots& locals, std::vector<unsigned> co
         if (locals.count(id) || static_owners.count(id) || references.count(id) || weak_handles.count(id)) return read(local_slot(id));
     }
     if (expr.kind == CXCursor_CallExpr) {
-        if (auto slot=element_slot(expr)) return *slot;
+        if (auto slot=element_slot(expr)) return elements.at(slot).value;
         auto callee = clang_getCursorReferenced(expr);
         auto temporary=elided_handle_value(expr);
         if (!clang_Cursor_isNull(temporary)) return eval(temporary,locals,context);
@@ -892,6 +892,11 @@ std::optional<StoredAddress> PathState::raw_pointer(Cursor expr,const Slots& bin
 
 Location PathState::location(Cursor expr, const Slots& bindings) {
     expr=expression_call(expr);
+    if (expr.kind==CXCursor_CallExpr) {
+        if (auto cell=element_slot(expr)) return {cell,{},clang_getNullCursor()};
+        if (std_call(expr,"move") && clang_Cursor_getNumArguments(expr)==1)
+            return location(clang_Cursor_getArgument(expr,0),bindings);
+    }
     auto decl=clang_getCursorReferenced(expr);
     if (expr.kind==CXCursor_DeclRefExpr) {
         auto id=position(decl);
@@ -927,24 +932,31 @@ bool PathState::opaque_nonowner_expression(Cursor expr) {
     return true;
 }
 
+std::optional<Location> PathState::reference_location(Cursor arg) {
+    auto actual=expression_call(arg);
+    // Only a genuine prvalue can initialize a separate lifetime-extended
+    // temporary. In particular, std::move is a cast, not a move construction.
+    if (actual.kind==CXCursor_CallExpr) {
+        auto fn=clang_getCursorReferenced(actual);
+        auto result=clang_getCanonicalType(clang_getCursorResultType(fn));
+        if (fn.kind==CXCursor_Constructor ||
+            (result.kind==CXType_Record && pointer_kind(result)=="shared_ptr")) return {};
+    }
+    return location(actual,locals);
+}
+
 void PathState::bind_owner(unsigned id, CXType type, Cursor arg) {
-    bool ref = type.kind == CXType_LValueReference;
+    bool ref = type.kind == CXType_LValueReference || type.kind==CXType_RValueReference;
     auto value_type = ref ? clang_getPointeeType(type) : type;
     if (pointer_kind(value_type) != "shared_ptr")
         throw std::runtime_error("expected a shared_ptr binding");
-    auto actual = arg;
-    while (actual.kind == CXCursor_UnexposedExpr || actual.kind == CXCursor_ParenExpr) {
-        auto parts = children(actual);
-        if (parts.size() != 1) break;
-        actual = parts.front();
-    }
-    if (ref && (actual.kind == CXCursor_DeclRefExpr || actual.kind == CXCursor_MemberRefExpr)) {
-        auto slot=location(actual,locals);
-        if (!weakened(slot)) references.emplace(id,slot);
-        else if (clang_isConstQualifiedType(value_type)) locals.emplace(id,load_owner(slot,actual));
+    auto slot=ref ? reference_location(arg) : std::nullopt;
+    if (slot) {
+        if (!weakened(*slot)) references.emplace(id,*slot);
+        else if (clang_isConstQualifiedType(value_type)) locals.emplace(id,load_owner(*slot,arg));
         else throw std::runtime_error("mutable reference to rewritten field");
     }
-    else if (!ref || clang_isConstQualifiedType(value_type))
+    else if (type.kind!=CXType_LValueReference || clang_isConstQualifiedType(value_type))
         locals.emplace(id, eval(arg, locals, context));
     else throw std::runtime_error("unsupported mutable reference argument");
 }
@@ -1107,24 +1119,18 @@ PathState PathState::enter(Cursor call, Cursor fn, Writebacks& writebacks) {
                 throw std::runtime_error("unsupported non-owner argument on line "+std::to_string(position(arg,true)));
             continue;
         }
-        Cursor actual = arg;
-        while (actual.kind == CXCursor_UnexposedExpr || actual.kind == CXCursor_ParenExpr) {
-            auto parts = children(actual);
-            if (parts.size() != 1) break;
-            actual = parts.front();
-        }
-        if (ref && (actual.kind == CXCursor_DeclRefExpr || actual.kind == CXCursor_MemberRefExpr)) {
-            Location slot = location(actual, locals);
+        auto binding=ref ? reference_location(arg) : std::nullopt;
+        if (binding) {
+            Location slot = *binding;
             if (weakened(slot)) {
                 if (!clang_isConstQualifiedType(target)) throw std::runtime_error("mutable parameter bound to rewritten field");
-                arguments.emplace(id,load_owner(slot,actual));
+                arguments.emplace(id,load_owner(slot,arg));
             } else if (slot.owner || static_owners.count(slot.local)) refs.emplace(id, slot);
             else {
                 auto [cell, first] = borrowed.emplace(slot.local, id);
-                if (first) {
-                    arguments.emplace(id, read(slot));
-                    writebacks.owners.emplace(id, slot.local);
-                } else refs.emplace(id, Location{cell->second, {}, clang_getNullCursor()});
+                if (!first) refs.emplace(id, Location{cell->second, {}, clang_getNullCursor()});
+                if (!clang_isConstQualifiedType(target))
+                    writebacks.owners.emplace(cell->second, slot.local);
             }
         } else {
             if (ref && !clang_isConstQualifiedType(target))
@@ -1137,9 +1143,14 @@ PathState PathState::enter(Cursor call, Cursor fn, Writebacks& writebacks) {
             if (variant && !ref) lock_temporaries=std::move(previous_temporaries);
         }
     }
+    // A sibling argument may move from a referenced cell. All references
+    // see its value at call entry, regardless of argument evaluation order.
+    for (const auto& [actual,formal]:borrowed)
+        arguments.emplace(formal,read({actual,{},clang_getNullCursor()}));
     PathState result = *this;
-    for (const auto& item:containers) item.second.retain(result.outer_roots);
+    container_roots(result.outer_roots,&borrowed);
     result.containers.clear();
+    result.elements.clear();
     callback_roots(result.outer_roots);
     result.callbacks=std::move(callback_args);
     result.callback_slots.clear();
