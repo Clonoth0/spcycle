@@ -494,7 +494,7 @@ int required_live(bool drop) {
 % 9  第二步：检测循环引用
 % ==============================================================================
 \begin{frame}[t]{第二步：检测循环引用}
-\stepintro{工具用 Tarjan 算法在强引用图中找出含环的强连通分量，再检查外部能否访问这些对象。}
+\stepintro{函数出口（或指定释放边界）销毁局部变量后，用 Tarjan 算法找强环，再查外部能否访问。}
 \begin{columns}[T,onlytextwidth]
 \begin{column}{.38\textwidth}
 \reqcode{2}
